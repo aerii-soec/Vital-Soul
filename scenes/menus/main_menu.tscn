@@ -1,0 +1,146 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/menus/main_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2")
+
+[node name="Center" type="CenterContainer" parent="SafeArea"]
+layout_mode = 2
+
+[node name="Pages" type="VBoxContainer" parent="SafeArea/Center"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Menu" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Menu"]
+layout_mode = 2
+text = "VITAL SOUL"
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="SafeArea/Center/Pages/Menu"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Play"
+
+[node name="Settings" type="Button" parent="SafeArea/Center/Pages/Menu"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="Button" parent="SafeArea/Center/Pages/Menu"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Quit"
+
+[node name="Play" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Play"]
+layout_mode = 2
+text = "Play with 1-4 players"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Play"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Player"
+placeholder_text = "Your name"
+max_length = 20
+
+[node name="Address" type="HBoxContainer" parent="SafeArea/Center/Pages/Play"]
+layout_mode = 2
+
+[node name="IP" type="LineEdit" parent="SafeArea/Center/Pages/Play/Address"]
+custom_minimum_size = Vector2(230, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "Host IP (Join Game)"
+
+[node name="Port" type="SpinBox" parent="SafeArea/Center/Pages/Play/Address"]
+custom_minimum_size = Vector2(125, 44)
+layout_mode = 2
+min_value = 1024.0
+max_value = 65535.0
+value = 7000.0
+
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Play"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Host" type="Button" parent="SafeArea/Center/Pages/Play/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host Game"
+
+[node name="Join" type="Button" parent="SafeArea/Center/Pages/Play/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join Game"
+
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Play"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Back"
+
+[node name="Settings" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Settings"]
+layout_mode = 2
+text = "Settings"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="DebugTouch" type="CheckButton" parent="SafeArea/Center/Pages/Settings"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Show touch controls on desktop"
+theme_override_font_sizes/font_size = 14
+
+[node name="Help" type="Label" parent="SafeArea/Center/Pages/Settings"]
+layout_mode = 2
+text = "Keyboard: WASD / arrow keys\nGamepad: left stick / D-pad\nMouse can test enabled touch controls."
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Settings"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Back"
+
+[node name="Status" type="Label" parent="SafeArea/Center/Pages"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

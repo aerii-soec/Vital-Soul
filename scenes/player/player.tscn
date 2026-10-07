@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://l5pglg64kdso"]
+
+[ext_resource type="Script" uid="uid://jwowp16k61or" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cbblgpt4rw0x5" path="res://art/player_placeholder.svg" id="2"]
+[ext_resource type="Script" uid="uid://u4428h6ddf0f" path="res://scripts/player/local_player_input.gd" id="3"]
+[ext_resource type="Script" uid="uid://cgh5mwlw86dmu" path="res://scripts/interaction/player_interactor.gd" id="4_interactor"]
+
+[sub_resource type="AtlasTexture" id="Atlas_1_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_2_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_3_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_0_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_1_1"]
+atlas = ExtResource("2")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_1_2"]
+atlas = ExtResource("2")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_2_1"]
+atlas = ExtResource("2")
+region = Rect2(16, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_2_2"]
+atlas = ExtResource("2")
+region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_3_1"]
+atlas = ExtResource("2")
+region = Rect2(16, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_3_2"]
+atlas = ExtResource("2")
+region = Rect2(32, 72, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_0_1"]
+atlas = ExtResource("2")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="Atlas_0_2"]
+atlas = ExtResource("2")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_1_0")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_2_0")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_3_0")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_0_0")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_1_2")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_2_2")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_3_2")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_0_2")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(10, 8)
+
+[sub_resource type="CircleShape2D" id="InteractionShape"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D" unique_id=300246073]
+y_sort_enabled = true
+motion_mode = 1
+platform_on_leave = 2
+platform_floor_layers = 0
+script = ExtResource("1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=417660080]
+sprite_frames = SubResource("Frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1840864380]
+shape = SubResource("BodyShape")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1360809484]
+position = Vector2(0, 16)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1160633216]
+shape = SubResource("InteractionShape")
+
+[node name="NameLabel" type="Label" parent="." unique_id=1744577260]
+z_index = 100
+z_as_relative = false
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+text = "Player"
+horizontal_alignment = 1
+
+[node name="LocalInput" type="Node" parent="." unique_id=505564129]
+script = ExtResource("3")
+
+[node name="InteractionIndicator" type="Label" parent="." unique_id=1255870892]
+visible = false
+z_index = 100
+z_as_relative = false
+offset_left = -90.0
+offset_top = -58.0
+offset_right = 90.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Interactor" type="Node" parent="." unique_id=420763403]
+script = ExtResource("4_interactor")

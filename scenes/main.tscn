@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="2_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/network_panel.tscn" id="3_hud"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction_feedback.tscn" id="4_feedback"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/dialogue_box.tscn" id="5_dialogue"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="TouchControls" parent="." instance=ExtResource("2_touch")]
+
+[node name="NetworkPanel" parent="." instance=ExtResource("3_hud")]
+
+[node name="Screens" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Root" type="Control" parent="Screens"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+[node name="InteractionFeedback" parent="." instance=ExtResource("4_feedback")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("5_dialogue")]
+

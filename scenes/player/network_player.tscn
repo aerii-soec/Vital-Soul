@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/network/network_player_input.gd" id="2"]
+
+[ext_resource type="Script" path="res://scripts/network/remote_player_smoothing.gd" id="3"]
+
+[sub_resource type="SceneReplicationConfig" id="StateConfig"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:last_facing_direction")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:movement_state")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="NetworkPlayer" instance=ExtResource("1")]
+external_movement_driver = true
+
+[node name="NetworkInput" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
+public_visibility = false
+replication_interval = 0.05
+replication_config = SubResource("StateConfig")
+[node name="RemoteSmoothing" type="Node" parent="."]
+script = ExtResource("3")
+

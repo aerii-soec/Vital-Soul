@@ -1,0 +1,87 @@
+extends CanvasLayer
+## View/input only; all graph progress and choice validation live in the manager.
+@onready var overlay: Control = $Root
+@onready var panel: PanelContainer = $Root/SafeArea/Center/Panel
+@onready var contents: VBoxContainer = $Root/SafeArea/Center/Panel/Margin/Contents
+@onready var body: VBoxContainer = contents.get_node("Scroll/Body")
+@onready var choices: VBoxContainer = body.get_node("Choices")
+@onready var continue_button: Button = contents.get_node("Continue")
+var _view: Dictionary = {"active": false}
+var _release_gate: bool = true
+
+func _ready() -> void:
+	DialogueManager.presentation_changed.connect(_present)
+	continue_button.pressed.connect(_advance)
+	body.get_node("Text").gui_input.connect(_on_text_input)
+	get_viewport().size_changed.connect(_resize)
+	_present(DialogueManager.current_view())
+
+func _present(view: Dictionary) -> void:
+	_view = view
+	overlay.visible = view.get("active", false)
+	_release_gate = true
+	for child in choices.get_children():
+		choices.remove_child(child)
+		child.queue_free()
+	if not overlay.visible:
+		var focused := get_viewport().gui_get_focus_owner()
+		if focused != null and overlay.is_ancestor_of(focused): focused.release_focus()
+		return
+	contents.get_node("Speaker").text = view.speaker
+	body.get_node("Text").text = view.text
+	continue_button.visible = view.choices.is_empty()
+	continue_button.disabled = not view.can_control
+	var driver_name := "Player"
+	var driver := NetworkManager.get_player(int(view.driver_peer))
+	if driver != null: driver_name = driver.display_name
+	contents.get_node("Hint").text = "Tap text or Continue · E / Action · Cancel to close" if view.can_control else "Shared dialogue · %s is choosing" % driver_name
+	for item in view.choices:
+		var button := Button.new()
+		button.text = item.text
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size.y = 44
+		button.add_theme_font_size_override("font_size", 18)
+		button.disabled = not view.can_control
+		button.pressed.connect(_choose.bind(String(item.id)))
+		choices.add_child(button)
+	_resize()
+	contents.get_node("Scroll").scroll_vertical = 0
+	if view.can_control:
+		if choices.get_child_count() > 0: choices.get_child(0).grab_focus.call_deferred()
+		else: continue_button.grab_focus.call_deferred()
+
+func _resize() -> void:
+	var available: Vector2 = $Root/SafeArea.size
+	var safe: MarginContainer = $Root/SafeArea
+	available -= Vector2(safe.get_theme_constant("margin_left") + safe.get_theme_constant("margin_right"), safe.get_theme_constant("margin_top") + safe.get_theme_constant("margin_bottom"))
+	panel.custom_minimum_size = Vector2(minf(600, available.x), minf(320, available.y))
+
+func _process(_delta: float) -> void:
+	if _release_gate:
+		for action in ["interact", "action", "cancel", "pause", "ui_accept"]:
+			if Input.is_action_pressed(action): return
+		_release_gate = false
+
+func _advance() -> void:
+	if not _release_gate and _view.get("active", false) and _view.can_control and _view.choices.is_empty():
+		DialogueManager.request_step()
+
+func _choose(id: String) -> void:
+	if not _release_gate: DialogueManager.request_step(id)
+
+func _on_text_input(event: InputEvent) -> void:
+	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+		_advance()
+		get_viewport().set_input_as_handled()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not overlay.visible: return
+	if event.is_action_pressed("cancel") or event.is_action_pressed("pause"):
+		if not _release_gate and _view.can_control: DialogueManager.request_step("", true)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("interact") or event.is_action_pressed("action"):
+		if _view.choices.is_empty(): _advance()
+		elif not _release_gate and _view.can_control:
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused is Button and focused.get_parent() == choices: focused.pressed.emit()
+		get_viewport().set_input_as_handled()

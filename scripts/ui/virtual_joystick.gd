@@ -1,0 +1,72 @@
+@tool
+extends Control
+## Analog vector stays separate from global action state so lifting a thumb
+## cannot release a keyboard key or gamepad direction that is still held.
+
+@export_range(0.0, 0.5, 0.01) var deadzone: float = 0.15
+var movement_vector := Vector2.ZERO
+var debug_mouse_enabled := false
+var touch_index := -1
+var mouse_active := false
+var knob_offset := Vector2.ZERO
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visibility_changed.connect(_on_visibility_changed)
+	resized.connect(queue_redraw)
+
+func _input(event: InputEvent) -> void:
+	# Ignore mouse events synthesized from real fingers; touch has its own path.
+	if (event is InputEventMouseButton or event is InputEventMouseMotion) and event.device == -1:
+		return
+	if Engine.is_editor_hint() or not is_visible_in_tree():
+		return
+	if event is InputEventScreenTouch:
+		if event.index == touch_index and (not event.pressed or event.canceled):
+			reset()
+			get_viewport().set_input_as_handled()
+		elif event.pressed and touch_index == -1 and not mouse_active and _contains(event.position):
+			touch_index = event.index
+			_update_vector(event.position)
+			get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag and event.index == touch_index:
+		_update_vector(event.position)
+		get_viewport().set_input_as_handled()
+	elif debug_mouse_enabled and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed and mouse_active:
+			reset()
+		elif event.pressed and touch_index == -1 and _contains(event.position):
+			mouse_active = true
+			_update_vector(event.position)
+	elif debug_mouse_enabled and event is InputEventMouseMotion and mouse_active:
+		_update_vector(event.position)
+
+func _contains(viewport_position: Vector2) -> bool:
+	var local := get_global_transform_with_canvas().affine_inverse() * viewport_position
+	return local.distance_to(size * 0.5) <= size.x * 0.5
+
+func _update_vector(viewport_position: Vector2) -> void:
+	var local := get_global_transform_with_canvas().affine_inverse() * viewport_position
+	var radius := size.x * 0.5 - 12.0
+	var raw := ((local - size * 0.5) / radius).limit_length(1.0)
+	knob_offset = raw * radius
+	var magnitude := raw.length()
+	movement_vector = Vector2.ZERO if magnitude <= deadzone else raw.normalized() * ((magnitude - deadzone) / (1.0 - deadzone))
+	queue_redraw()
+
+func reset() -> void:
+	touch_index = -1
+	mouse_active = false
+	movement_vector = Vector2.ZERO
+	knob_offset = Vector2.ZERO
+	queue_redraw()
+
+func _on_visibility_changed() -> void:
+	if not is_visible_in_tree():
+		reset()
+
+func _draw() -> void:
+	var center := size * 0.5
+	draw_circle(center, size.x * 0.5 - 3.0, Color(0.12, 0.16, 0.20, 0.45))
+	draw_arc(center, size.x * 0.5 - 3.0, 0.0, TAU, 48, Color(0.8, 0.85, 0.9, 0.55), 2.0)
+	draw_circle(center + knob_offset, 18.0, Color(0.8, 0.85, 0.9, 0.65))

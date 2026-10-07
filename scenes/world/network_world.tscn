@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/sync_test_room.tscn" id="2"]
+
+[node name="NetworkWorld" instance=ExtResource("1")]
+room_scene = ExtResource("2")

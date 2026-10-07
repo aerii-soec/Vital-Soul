@@ -1,0 +1,113 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/touch_button.svg" id="3"]
+
+[sub_resource type="CircleShape2D" id="InteractShape"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="ActionShape"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="PauseShape"]
+radius = 20.0
+
+[sub_resource type="AtlasTexture" id="ButtonTexture"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 56, 56)
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="Controls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="Controls"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 232.0
+offset_right = 128.0
+offset_bottom = 344.0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Interact" type="TouchScreenButton" parent="Controls"]
+position = Vector2(596, 316)
+
+
+texture_filter = 1
+shape = SubResource("InteractShape")
+shape_centered = false
+action = "interact"
+
+[node name="Backdrop" type="Sprite2D" parent="Controls/Interact"]
+texture = SubResource("ButtonTexture")
+modulate = Color(1, 1, 1, 0.85)
+
+[node name="Label" type="Label" parent="Controls/Interact"]
+offset_left = -28.0
+offset_top = -10.0
+offset_right = 28.0
+offset_bottom = 10.0
+theme_override_font_sizes/font_size = 10
+text = "Interact"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Action" type="TouchScreenButton" parent="Controls"]
+position = Vector2(528, 316)
+
+
+texture_filter = 1
+shape = SubResource("ActionShape")
+shape_centered = false
+action = "action"
+
+[node name="Backdrop" type="Sprite2D" parent="Controls/Action"]
+scale = Vector2(0.857143, 0.857143)
+texture = SubResource("ButtonTexture")
+modulate = Color(1, 1, 1, 0.85)
+
+[node name="Label" type="Label" parent="Controls/Action"]
+offset_left = -28.0
+offset_top = -10.0
+offset_right = 28.0
+offset_bottom = 10.0
+theme_override_font_sizes/font_size = 10
+text = "Action"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Pause" type="TouchScreenButton" parent="Controls"]
+position = Vector2(604, 36)
+
+
+texture_filter = 1
+shape = SubResource("PauseShape")
+shape_centered = false
+action = "pause"
+
+[node name="Backdrop" type="Sprite2D" parent="Controls/Pause"]
+scale = Vector2(0.714286, 0.714286)
+texture = SubResource("ButtonTexture")
+modulate = Color(1, 1, 1, 0.85)
+
+[node name="Label" type="Label" parent="Controls/Pause"]
+offset_left = -28.0
+offset_top = -10.0
+offset_right = 28.0
+offset_bottom = 10.0
+theme_override_font_sizes/font_size = 10
+text = "Pause"
+horizontal_alignment = 1
+mouse_filter = 2
+
+
