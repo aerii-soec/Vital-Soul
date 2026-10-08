@@ -25,6 +25,10 @@ func _physics_process(delta: float) -> void:
 				submit_input.rpc_id(1, local_movement)
 	if multiplayer.is_server():
 		_since_input += delta
+		for battle in get_tree().get_nodes_in_group("battle_input"):
+			if battle.is_active(): _movement = Vector2.ZERO
+		for transition in get_tree().get_nodes_in_group("room_transition_input"):
+			if transition.busy: _movement = Vector2.ZERO
 		if _since_input > INPUT_TIMEOUT or DialogueManager.is_peer_blocked(player.peer_id):
 			_movement = Vector2.ZERO
 		player.apply_movement(_movement)

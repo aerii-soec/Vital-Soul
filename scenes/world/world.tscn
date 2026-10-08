@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/network/network_world.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/room_transitions.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/room_fade.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle.tscn" id="4"]
 
 [node name="World" type="Node2D"]
 y_sort_enabled = true
@@ -19,3 +22,10 @@ spawn_limit = 4
 [node name="RoomSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Rooms")
 spawn_limit = 1
+
+[node name="Transitions" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="RoomFade" parent="Transitions" instance=ExtResource("3")]
+
+[node name="Battle" parent="." instance=ExtResource("4")]

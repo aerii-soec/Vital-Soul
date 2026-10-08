@@ -1,7 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/sync_test_room.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/world/room_definition.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/hall.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/lookout.tscn" id="5"]
+
+[sub_resource type="Resource" id="Hall"]
+script = ExtResource("3")
+room_id = &"Hall"
+scene = ExtResource("4")
+
+[sub_resource type="Resource" id="Lookout"]
+script = ExtResource("3")
+room_id = &"Lookout"
+scene = ExtResource("5")
 
 [node name="NetworkWorld" instance=ExtResource("1")]
 room_scene = ExtResource("2")
+room_definitions = Array[ExtResource("3")]([SubResource("Hall"), SubResource("Lookout")])

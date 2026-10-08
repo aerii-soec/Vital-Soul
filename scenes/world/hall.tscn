@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="2"]
+
+[node name="Hall" instance=ExtResource("1")]
+room_id = &"Hall"
+
+[node name="Floor" parent="."]
+color = Color(0.18, 0.15, 0.20, 1)
+
+[node name="NorthExit" parent="Objects" instance=ExtResource("2")]
+position = Vector2(320, 64)
+interaction_id = &"north_exit"
+interaction_prompt = "Go to Lookout"
+destination_room = &"Lookout"
+destination_entry = &"south_entry"
+
+[node name="SouthExit" parent="Objects" instance=ExtResource("2")]
+position = Vector2(320, 296)
+interaction_id = &"south_exit"
+interaction_prompt = "Return to Test Room"
+destination_room = &"TestRoom"
+destination_entry = &"north_entry"
+
+[node name="RoomLabel" type="Label" parent="."]
+z_index = 100
+offset_left = 32.0
+offset_top = 18.0
+offset_right = 520.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 14
+text = "Hall · North: Lookout · South: Test Room"
+mouse_filter = 2

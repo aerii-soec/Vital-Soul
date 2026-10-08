@@ -61,3 +61,11 @@ func _process(_delta: float) -> void:
 func get_render_position() -> Vector2:
 	return player.global_position if multiplayer.is_server() else rendered_position
 
+func reset_after_teleport() -> void:
+	_samples.clear()
+	rendered_position = player.global_position
+	player.get_node("AnimatedSprite2D").position = _sprite_origin
+	player.get_node("NameLabel").position = _label_origin
+	player.get_node("InteractionIndicator").position = _indicator_origin
+	if not multiplayer.is_server(): _capture_snapshot()
+

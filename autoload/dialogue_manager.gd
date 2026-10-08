@@ -46,6 +46,8 @@ func current_view() -> Dictionary:
 	return {"active": false}
 
 func start_shared(path: String, driver_peer: int = 1) -> bool:
+	for battle in get_tree().get_nodes_in_group("battle_input"):
+		if battle.is_active(): return false
 	if not is_host() or _shared != null or NetworkManager.is_disconnecting:
 		return false
 	if NetworkManager.is_session_active() and (not NetworkManager.simulation_started or not NetworkManager.is_peer_world_loaded(driver_peer)):
@@ -74,6 +76,8 @@ func start_shared(path: String, driver_peer: int = 1) -> bool:
 	return true
 
 func start_private(path: String) -> bool:
+	for battle in get_tree().get_nodes_in_group("battle_input"):
+		if battle.is_active(): return false
 	if _private != null or shared_view.get("active", false):
 		return false
 	var definition := DialogueDefinition.from_file(path)

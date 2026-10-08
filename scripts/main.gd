@@ -5,9 +5,11 @@ const MAIN_MENU: PackedScene = preload("res://scenes/menus/main_menu.tscn")
 const LOBBY: PackedScene = preload("res://scenes/menus/lobby.tscn")
 const OFFLINE_ROOM: PackedScene = preload("res://scenes/world/test_room.tscn")
 const NETWORK_WORLD: PackedScene = preload("res://scenes/world/network_world.tscn")
+const TRANSITION_TEST: PackedScene = preload("res://scenes/world/offline_world.tscn")
 var _quitting: bool = false
 
 func _ready() -> void:
+	add_to_group("gameplay_navigation")
 	get_tree().auto_accept_quit = false
 	NetworkManager.session_started.connect(_show_lobby)
 	NetworkManager.session_ended.connect(_show_menu)
@@ -61,6 +63,13 @@ func return_to_menu() -> void:
 	else:
 		_show_menu("")
 
+func open_room_transition_test() -> void:
+	if NetworkManager.is_session_active(): return
+	_clear_children($Screens/Root)
+	_replace_world(TRANSITION_TEST, "OfflineWorld")
+	$NetworkPanel.show()
+	$TouchControls.set_gameplay_enabled(true)
+
 func _replace_world(scene: PackedScene, node_name: String) -> void:
 	_clear_children($World)
 	var world := scene.instantiate()
@@ -75,8 +84,16 @@ func _clear_children(parent: Node) -> void:
 func _set_touch_debug(enabled: bool) -> void:
 	$TouchControls.debug_show_controls = enabled
 
-func _on_dialogue_changed(view: Dictionary) -> void:
-	$TouchControls.set_gameplay_enabled(not view.get("active", false) and $World.get_child_count() > 0)
+func _on_dialogue_changed(_view: Dictionary) -> void:
+	refresh_gameplay_controls()
+
+func refresh_gameplay_controls() -> void:
+	var blocked: bool = DialogueManager.current_view().get("active", false)
+	for battle in get_tree().get_nodes_in_group("battle_input"):
+		if battle.is_active(): blocked = true
+	for transition in get_tree().get_nodes_in_group("room_transition_input"):
+		if transition.busy: blocked = true
+	$TouchControls.set_gameplay_enabled(not blocked and $World.get_child_count() > 0)
 
 func _start_from_arguments() -> void:
 	var arguments := OS.get_cmdline_user_args()
@@ -87,7 +104,12 @@ func _start_from_arguments() -> void:
 			port = argument.trim_prefix("--port=").to_int()
 		elif argument.begins_with("--name="):
 			player_name = argument.trim_prefix("--name=")
-	if "--offline-test" in arguments:
+	if "--battle-test" in arguments:
+		open_room_transition_test()
+		_start_battle_test.call_deferred()
+	elif "--room-transitions-test" in arguments:
+		open_room_transition_test()
+	elif "--offline-test" in arguments:
 		open_offline_test_room()
 	elif "--host" in arguments:
 		NetworkManager.host_session(port, player_name)
@@ -100,6 +122,11 @@ func _start_from_arguments() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
 		_quit_game()
+
+func _start_battle_test() -> void:
+	await get_tree().process_frame
+	var world := get_tree().get_first_node_in_group("active_game_world")
+	if world != null: world.battle.controller.begin()
 
 func _quit_game() -> void:
 	if _quitting:

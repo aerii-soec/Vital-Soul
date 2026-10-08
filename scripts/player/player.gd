@@ -20,6 +20,7 @@ var facing_animation: StringName = &"down"
 
 func _ready() -> void:
 	name_label.text = display_name
+	_update_facing_visuals()
 	update_animation(false)
 
 func _physics_process(_delta: float) -> void:

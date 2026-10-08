@@ -5,11 +5,18 @@ signal interaction_applied(peer_id: int, interaction_id: StringName)
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/network_player.tscn")
 @export var room_scene: PackedScene
 @export var initial_room_id: StringName = &"TestRoom"
+@export var room_definitions: Array[RoomDefinition] = []
+@export var offline_mode: bool = false
+@onready var transitions: Node = $Transitions
+@onready var battle: CanvasLayer = $Battle
 @onready var players: Node2D = $Players
 @onready var rooms: Node2D = $Rooms
 @onready var spawner: MultiplayerSpawner = $MultiplayerSpawner
 @onready var room_spawner: MultiplayerSpawner = $RoomSpawner
 var current_room: RoomController
+var current_entry: StringName = &"default"
+var room_epoch: int = 0
+var _room_states: Dictionary = {}
 var _slots: Dictionary = {}
 var _last_interaction: Dictionary[int, int] = {}
 
@@ -20,6 +27,7 @@ func _ready() -> void:
 	NetworkManager.game_worlds_ready.connect(_spawn_roster)
 	NetworkManager.peer_world_ready.connect(_on_peer_world_ready)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	if offline_mode: _start_offline.call_deferred()
 
 func _spawn_roster() -> void:
 	if current_room == null:
@@ -28,10 +36,17 @@ func _spawn_roster() -> void:
 	for record in NetworkManager.players:
 		spawn_player(record.peer_id)
 
-func _create_room(id: Variant) -> Node:
-	var room := room_scene.instantiate() as RoomController
-	room.name = String(id)
-	room.room_id = StringName(id)
+func _create_room(data: Variant) -> Node:
+	var descriptor: Dictionary = data if data is Dictionary else {"room_id": String(data), "epoch": 0, "entry": "default", "state": {}}
+	var id := StringName(descriptor.room_id)
+	room_epoch = int(descriptor.epoch)
+	current_entry = StringName(descriptor.entry)
+	var room := scene_for_room(id).instantiate() as RoomController
+	room.spawn_offline_player = false
+	room.name = String(id) if room_epoch == 0 else "%s_%d" % [id, room_epoch]
+	room.room_id = id
+	room.generation = room_epoch
+	room.restore_state(descriptor.get("state", {}))
 	room.set_multiplayer_authority(1)
 	current_room = room
 	return room
@@ -48,7 +63,7 @@ func spawn_player(peer_id: int) -> void:
 		return
 	_slots[peer_id] = record.slot
 	var player := spawner.spawn({"peer_id": peer_id, "slot": record.slot,
-		"position": current_room.get_spawn_position(record.slot), "name": record.display_name})
+		"position": current_room.get_entry_position(current_entry, record.slot), "facing": current_room.get_entry_facing(current_entry), "name": record.display_name})
 	_reveal_to_loaded_peers(player)
 
 func _create_player(data: Variant) -> Node:
@@ -56,6 +71,7 @@ func _create_player(data: Variant) -> Node:
 	player.name = str(int(data.peer_id))
 	player.peer_id = int(data.peer_id)
 	player.position = to_local(data.position)
+	player.last_facing_direction = data.get("facing", Vector2.DOWN)
 	player.display_name = String(data.name)
 	player.set_multiplayer_authority(1)
 	player.get_node("NetworkInput").set_multiplayer_authority(player.peer_id)
@@ -75,6 +91,7 @@ func _on_peer_world_ready(peer_id: int) -> void:
 		var sync: MultiplayerSynchronizer = node.get_node("StateSynchronizer")
 		sync.set_visibility_for(peer_id, true)
 	spawn_player(peer_id)
+	transitions.include_peer(peer_id)
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	if not multiplayer.is_server():
@@ -85,30 +102,33 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	if player != null:
 		player.queue_free()
 
-func request_interaction(id: StringName, expected_revision: int = -1) -> void:
-	if not NetworkManager.simulation_started or NetworkManager.is_disconnecting or current_room == null:
+func request_interaction(id: StringName, expected_revision: int = -1, expected_epoch: int = -1) -> void:
+	if (not offline_mode and not NetworkManager.simulation_started) or NetworkManager.is_disconnecting or not is_instance_valid(current_room):
 		return
+	if expected_epoch < 0: expected_epoch = room_epoch
 	var target := current_room.get_interactable(id)
 	if target == null:
 		return
 	if expected_revision < 0:
 		expected_revision = target.revision
 	if multiplayer.is_server():
-		_apply_interaction(1, id, expected_revision)
+		_apply_interaction(1, id, expected_revision, expected_epoch)
 	else:
-		_request_interaction.rpc_id(1, id, expected_revision)
+		_request_interaction.rpc_id(1, id, expected_revision, expected_epoch)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _request_interaction(id: StringName, expected_revision: int) -> void:
+func _request_interaction(id: StringName, expected_revision: int, expected_epoch: int) -> void:
 	if multiplayer.is_server():
-		_apply_interaction(multiplayer.get_remote_sender_id(), id, expected_revision)
+		_apply_interaction(multiplayer.get_remote_sender_id(), id, expected_revision, expected_epoch)
 
-func _apply_interaction(peer_id: int, id: StringName, expected_revision: int) -> void:
+func _apply_interaction(peer_id: int, id: StringName, expected_revision: int, expected_epoch: int) -> void:
+	if battle.controller.is_active(): return
+	if transitions.busy or expected_epoch != room_epoch: return
 	if DialogueManager.is_peer_blocked(peer_id):
 		return
-	if not multiplayer.is_server() or not NetworkManager.simulation_started or NetworkManager.is_disconnecting:
+	if not multiplayer.is_server() or (not offline_mode and not NetworkManager.simulation_started) or NetworkManager.is_disconnecting:
 		return
-	if current_room == null or not NetworkManager.is_peer_world_loaded(peer_id):
+	if not is_instance_valid(current_room) or (not offline_mode and not NetworkManager.is_peer_world_loaded(peer_id)):
 		return
 	var player := players.get_node_or_null(str(peer_id)) as PlayerController
 	var object := current_room.get_interactable(id)
@@ -141,3 +161,72 @@ func _send_feedback(peer_id: int, message: String) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _interaction_feedback(message: String) -> void:
 	get_tree().call_group("interaction_feedback", "show_notice", message)
+
+func scene_for_room(id: StringName) -> PackedScene:
+	if id == initial_room_id: return room_scene
+	for definition in room_definitions:
+		if definition.room_id == id: return definition.scene
+	return null
+
+func validate_destination(id: StringName, spawn_entry: StringName) -> bool:
+	var scene := scene_for_room(id)
+	if scene == null: return false
+	var candidate := scene.instantiate() as RoomController
+	if candidate == null: return false
+	var valid := candidate.has_entry(spawn_entry)
+	candidate.free()
+	return valid
+
+func loaded_peer_ids() -> Array[int]:
+	var ids: Array[int] = [1]
+	return ids if offline_mode else NetworkManager.get_loaded_peers()
+
+func replace_room(id: StringName, spawn_entry: StringName, generation: int) -> void:
+	var old := current_room
+	_room_states[String(old.room_id)] = old.capture_state()
+	current_room = null
+	rooms.remove_child(old)
+	old.queue_free()
+	await get_tree().process_frame
+	if not is_inside_tree(): return
+	var descriptor := {"room_id": String(id), "epoch": generation, "entry": String(spawn_entry), "state": _room_states.get(String(id), {})}
+	if offline_mode: rooms.add_child(_create_room(descriptor))
+	else:
+		var room := room_spawner.spawn(descriptor)
+		_reveal_to_loaded_peers(room)
+		for record in NetworkManager.players: spawn_player(record.peer_id)
+	for player in players.get_children():
+		var slot: int = 0 if offline_mode else NetworkManager.get_player(player.peer_id).slot
+		player.global_position = current_room.get_entry_position(spawn_entry, slot)
+		player.last_facing_direction = current_room.get_entry_facing(spawn_entry)
+		player.velocity = Vector2.ZERO
+		player.movement_state = false
+		player.refresh_replica_visuals()
+	_last_interaction.clear()
+
+func player_arrivals() -> Dictionary:
+	var result: Dictionary = {}
+	for player in players.get_children():
+		if not offline_mode and not NetworkManager.is_peer_world_loaded(player.peer_id): continue
+		result[str(player.peer_id)] = {"position": player.global_position, "facing": player.last_facing_direction}
+	return result
+
+func apply_arrivals(arrivals: Dictionary) -> void:
+	for id in arrivals:
+		var player := players.get_node_or_null(String(id)) as PlayerController
+		if player == null: continue
+		player.global_position = arrivals[id].position
+		player.last_facing_direction = arrivals[id].facing
+		player.velocity = Vector2.ZERO
+		player.movement_state = false
+		player.refresh_replica_visuals()
+		var smoothing := player.get_node_or_null("RemoteSmoothing")
+		if smoothing != null: smoothing.reset_after_teleport()
+
+func _start_offline() -> void:
+	if not is_inside_tree(): return
+	rooms.add_child(_create_room(initial_room_id))
+	var player := preload("res://scenes/player/player.tscn").instantiate() as PlayerController
+	player.name = "1"
+	player.position = current_room.get_spawn_position(0)
+	players.add_child(player)

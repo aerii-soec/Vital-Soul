@@ -1,7 +1,7 @@
-# Vital Soul - Step 8
+# Vital Soul - Step 10
 
 Godot 4.7, GDScript only, 2D pixel-art RPG foundation. Android first; iOS later.
-F5 opens MainMenu. Step 8 adds centralized host-authoritative campaign flags and stable campaign player IDs, with a Guard dialogue example. Battles and the full story are not implemented.
+F5 opens MainMenu. Step 10 adds the host-authoritative Dummy battle foundation, command turns and practice soul movement. Final attack patterns and the full story are not implemented.
 
 ## Play and lobby
 1. Choose Play, enter a player name, then Host Game in one instance.
@@ -286,3 +286,70 @@ See [StoryManager API, identity rules and examples](data/story/README.md) and [d
 godot --headless --path . --script res://tests/story_test.gd
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\run_dialogue_multiplayer_tests.ps1
 ```
+
+## Step 9: room transitions
+
+Three connected test rooms now form Test Room ↔ Hall ↔ Lookout. Use Interact at the north/south exits. Host Game can run solo or with a party of up to four. For the offline tour, run `godot --path . -- --room-transitions-test` (add `--touch-controls` for desktop touch debugging). See [room setup, authority and tests](data/rooms/README.md).
+
+World retains Player nodes and the multiplayer session while its host-owned RoomSpawner replaces rooms. Named `default`, `north_entry` and `south_entry` markers provide spaced party arrivals. The transition coordinator waits for matching fade/load acknowledgements, freezes gameplay on the host, enrolls late joiners and removes disconnected peers from barriers. Room generations reject old interaction requests. StoryManager/campaign IDs remain unchanged, and visited rooms retain interactable state for the World lifetime.
+
+### Step 9 created files
+
+- `scripts/world/room_definition.gd`: approved room catalog Resource.
+- `scripts/world/room_entry.gd`: named Marker2D arrivals, facing and slot spacing.
+- `scripts/world/room_exit.gd` and `scenes/world/objects/room_exit.tscn`: generic exit interaction and destination configuration.
+- `scripts/world/room_transitions.gd`: persistent host-controlled transition barriers, fades, late joins, timeouts and input locks.
+- `scripts/ui/room_fade.gd` and `scenes/ui/room_fade.tscn`: reusable full viewport fade UI.
+- `scenes/world/hall.tscn` and `scenes/world/lookout.tscn`: two small rooms connected to the existing test room.
+- `scenes/world/offline_world.tscn`: offline tour using the same room catalog/coordinator.
+- `data/rooms/README.md`: room authoring, networking protocol and usage.
+- `tests/room_transition_test.gd` and `tests/run_room_transition_tests.ps1`: focused offline and real ENet checks.
+- Godot-generated `.gd.uid` sidecars accompany new scripts.
+
+### Step 9 modified files
+
+- `scripts/world/room.gd` and `scenes/world/room.tscn`: named entries, room generations and interactable state capture/restore.
+- `scripts/network/network_world.gd` and `scenes/world/world.tscn`: persistent transitions, catalog lookup, room spawning/replacement, avatar arrival handling and generation-checked interaction RPCs.
+- `scenes/world/network_world.tscn`: exported Hall/Lookout catalog.
+- `scenes/world/sync_test_room.tscn`: north exit to Hall and updated test-room hint.
+- `scripts/player/player.gd`: initialize facing from supplied spawn direction.
+- `scripts/player/local_player_input.gd` and `scripts/network/network_player_input.gd`: local/host movement locks during transitions.
+- `scripts/network/remote_player_smoothing.gd`: clear interpolation on room teleports.
+- `scripts/main.gd`: offline room-tour launch and shared modal/touch visibility handling.
+- `tests/multiplayer_peer_test.gd`: transition commands, instance IDs and room-aware snapshots.
+- `README.md`: current step, usage and file list.
+
+No autoloads or project settings were changed in Step 9. Room-tour/ENet tests and existing gameplay regressions pass with no Godot errors. Physical Android/iOS testing remains outstanding.
+
+## Step 10: battle foundation
+
+Interact with Dummy at `(100, 150)` in Test Room to start a shared practice battle for the loaded party. The host runs START → command selection → action resolution → enemy attack → dodge → evaluation → next turn/end. FIGHT, ACT, ITEM and DEFEND have simple prototype behavior; the dodge arena intentionally has no bullets or final attack patterns. The offline shortcut is `godot --path . -- --battle-test --touch-controls`.
+
+Battle logic uses typed models and an authoritative controller, with separate enemy/arena/soul/UI presentation. World avatars, campaign state and the multiplayer session remain intact. Clients request only their own command/dodge intent; the host controls health, actions, phases, victory/defeat and battle closure. Disconnects remove pending actors; late joiners spectate until the next encounter. See [battle rules, scene structure, authority and tests](data/battle/README.md).
+
+### Step 10 created files
+
+- `scripts/battle/battle_model.gd` and `battle_participant.gd`: pure rules and minimal typed participant state.
+- `scripts/battle/enemy_definition.gd` and `data/enemies/dummy.tres`: small Dummy data Resource.
+- `scripts/battle/battle_controller.gd`: host timing, validated requests, damage/result authority and lifecycle.
+- `scripts/battle/soul_state_transport.gd`: dedicated position-only synchronizer root.
+- `scripts/battle/battle_view.gd`, `battle_ui.gd`, `battle_arena.gd`, `enemy_presentation.gd` and `soul_presentation.gd`: separate presentation/input, safe-area UI and visual interpolation.
+- `scenes/battle/battle.tscn`, `battle_layout.tscn` and `soul.tscn`: reusable Battle/EnemyPresentation/BattleArena/Players/Souls/BattleUI composition.
+- `scripts/battle/battle_encounter.gd` and `scenes/npc/dummy_encounter.tscn`: generic validated world interaction for Dummy.
+- `tests/battle_test.gd` and `tests/run_battle_tests.ps1`: focused model/UI and four-peer ENet checks.
+- `data/battle/README.md`: usage, prototype rules, extension hooks and authority model.
+- Godot-generated `.gd.uid` sidecars accompany new scripts.
+
+### Step 10 modified files
+
+- `scenes/world/world.tscn`: persistent Battle instance.
+- `scripts/network/network_world.gd`: Battle reference and overworld interaction lock.
+- `scripts/world/room_transitions.gd`: block room changes during an active battle.
+- `scripts/player/local_player_input.gd` and `scripts/network/network_player_input.gd`: local and host-enforced overworld input locks.
+- `autoload/dialogue_manager.gd`: prevent dialogue overlapping active battles.
+- `scripts/main.gd`: battle-aware gameplay touch visibility and offline battle demo shortcut.
+- `scenes/world/sync_test_room.tscn`: Dummy encounter instance and interaction revision replication.
+- `tests/multiplayer_peer_test.gd`: battle commands, state/position snapshots and completion observations.
+- `README.md`: current step, usage and complete file list.
+
+No project settings or autoload registrations were added in Step 10. Battle/model/UI/ENet tests, Compatibility rendering checks and existing gameplay/room/multiplayer regressions pass. Physical mobile testing remains outstanding. No later step, final attack patterns or complicated RPG stats were implemented.

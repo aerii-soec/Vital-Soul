@@ -15,6 +15,9 @@ var _previous_visual: Dictionary = {}
 var dialogue: Node
 var dialogue_events: Array[String] = []
 var story_write_accepted: bool = false
+var transition_attempt: bool = false
+var battle_attempt: bool = false
+var battle_events: Array[String] = []
 
 func _initialize() -> void:
 	for argument in OS.get_cmdline_user_args():
@@ -33,6 +36,8 @@ func start() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	main.name = "Main"
 	root.add_child(main)
+	manager.game_started.connect(func() -> void:
+		main.get_node("World/NetworkWorld/Battle/Controller").battle_finished.connect(func(_id: int, result: String) -> void: battle_events.append(result)))
 	if role == "host":
 		manager.host_session(port, "Host")
 	else:
@@ -57,6 +62,37 @@ func _process(delta: float) -> bool:
 func execute(command: String) -> void:
 	var tokens := command.split(" ")
 	match tokens[0]:
+		"BATTLE_BEGIN":
+			battle_attempt = main.get_node("World/NetworkWorld/Battle/Controller").begin()
+		"BATTLE_COMMAND":
+			main.get_node("World/NetworkWorld/Battle/Controller").submit_command(int(tokens[1]))
+		"BATTLE_RAW":
+			var battle := main.get_node("World/NetworkWorld/Battle/Controller")
+			battle._command.rpc_id(1, int(tokens[1]), int(tokens[2]), int(tokens[3]))
+			battle._command.rpc_id(1, int(tokens[1]), int(tokens[2]), int(tokens[3]))
+		"BATTLE_HIT":
+			battle_attempt = main.get_node("World/NetworkWorld/Battle/Controller").apply_hit(int(tokens[1]))
+		"BATTLE_CLOSE":
+			battle_attempt = main.get_node("World/NetworkWorld/Battle/Controller").close_battle()
+		"BATTLE_DODGE_TIME":
+			main.get_node("World/NetworkWorld/Battle/Controller").dodge_duration = float(tokens[1])
+		"BATTLE_TOUCH":
+			var joystick: Control = main.get_node("World/NetworkWorld/Battle").joystick
+			joystick.visible = true
+			var direction := Vector2(float(tokens[1]), float(tokens[2]))
+			var event := InputEventScreenTouch.new()
+			event.index = 55
+			event.position = joystick.global_position + joystick.size * 0.5 + direction * 36
+			event.pressed = not direction.is_zero_approx()
+			Input.parse_input_event(event)
+			Input.flush_buffered_events()
+		"FADE_DURATION":
+			main.get_node("World/NetworkWorld/Transitions/RoomFade").duration = float(tokens[1])
+		"TRANSITION_LOCAL":
+			transition_attempt = main.get_node("World/NetworkWorld").transitions.begin(StringName(tokens[1]), StringName(tokens[2]))
+		"EXIT_STALE":
+			var world := main.get_node_or_null("World/NetworkWorld")
+			if world != null: world.request_interaction(StringName(tokens[1]), int(tokens[2]), int(tokens[3]))
 		"STORY_GLOBAL":
 			story_write_accepted = root.get_node("StoryManager").set_global(tokens[1], story_value(tokens[2], tokens[3]))
 		"STORY_PLAYER":
@@ -180,6 +216,7 @@ func write_snapshot() -> void:
 	if container != null:
 		for player in container.get_children():
 			roster[str(player.peer_id)] = {
+				"instance_id": player.get_instance_id(),
 				"position": [player.position.x, player.position.y],
 				"facing": [player.last_facing_direction.x, player.last_facing_direction.y],
 				"moving": player.movement_state,
@@ -206,9 +243,14 @@ func write_snapshot() -> void:
 				"ready": row.get_node("Ready").text, "host": row.get_node("Host").text})
 	var world_state: Dictionary = {}
 	var world := main.get_node_or_null("World/NetworkWorld")
-	if world != null and world.current_room != null:
+	if world != null and is_instance_valid(world.current_room):
 		var room: Node = world.current_room
-		world_state = {
+		world_state = {"room_id": String(room.room_id), "entry": String(world.current_entry), "epoch": world.room_epoch,
+			"busy": world.transitions.busy, "phase": world.transitions.phase,
+			"fade_visible": world.transitions.fade.get_node("Cover").visible,
+			"room_authority": room.get_multiplayer_authority(), "room_count": world.rooms.get_child_count()}
+		if room.has_node("Objects/Door"):
+			world_state.merge({
 			"door_open": room.get_node("Objects/Door").active,
 			"switch_active": room.get_node("Objects/Switch").active,
 			"collected": room.get_node("Objects/Collectible").active,
@@ -219,8 +261,10 @@ func write_snapshot() -> void:
 		"door_revision": room.get_node("Objects/Door").revision,
 		"switch_revision": room.get_node("Objects/Switch").revision,
 		"pickup_revision": room.get_node("Objects/Collectible").revision
-		}
+		})
 	var snapshot := {
+		"battle": battle_snapshot(world), "battle_attempt": battle_attempt, "battle_events": battle_events,
+		"transition_attempt": transition_attempt,
 		"campaign": root.get_node("StoryManager").snapshot(),
 		"story_player_id": manager.get_story_player_id(get_multiplayer().get_unique_id()),
 		"dialogue": dialogue.current_view(), "story": dialogue.story_variables,
@@ -243,6 +287,22 @@ func write_snapshot() -> void:
 	}
 	var file := FileAccess.open(directory.path_join(role + ".json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(snapshot))
+
+func battle_snapshot(world: Node) -> Dictionary:
+	if world == null: return {"active": false}
+	var controller: Node = world.battle.controller
+	var state: Dictionary = controller.view.duplicate(true)
+	if state.has("members"):
+		for member in state.members:
+			var point: Vector2 = member.position
+			member.position = [point.x, point.y]
+	var positions: Dictionary = {}
+	for id in controller.soul_frame.get("positions", {}):
+		var point: Vector2 = controller.soul_frame.positions[id]
+		positions[id] = [point.x, point.y]
+	state["positions"] = positions
+	state["visible"] = world.battle.get_node("Screen").visible
+	return state
 
 func story_value(kind: String, value: String) -> Variant:
 	match kind:

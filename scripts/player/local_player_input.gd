@@ -14,6 +14,10 @@ func wants_interaction() -> bool:
 	return not is_input_blocked() and Input.is_action_just_pressed("interact")
 
 func is_input_blocked() -> bool:
+	for battle in get_tree().get_nodes_in_group("battle_input"):
+		if battle.blocks_world_input(): return true
+	for transition in get_tree().get_nodes_in_group("room_transition_input"):
+		if transition.blocks_input(): return true
 	if DialogueManager.blocks_player_input():
 		return true
 	var focused := get_viewport().gui_get_focus_owner()

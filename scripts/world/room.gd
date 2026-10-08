@@ -5,6 +5,7 @@ extends Node2D
 @export var room_id: StringName = &"TestRoom"
 @export var spawn_offline_player: bool = false
 var _interactables: Dictionary[StringName, Interactable] = {}
+var generation: int = 0
 
 func _ready() -> void:
 	for node in $Objects.find_children("*", "", true, false):
@@ -27,8 +28,34 @@ func register_interactable(object: Interactable) -> void:
 	object.tree_exiting.connect(_unregister_interactable.bind(object.interaction_id, object), CONNECT_ONE_SHOT)
 
 func get_spawn_position(slot: int) -> Vector2:
+	if has_entry(&"default"): return get_entry_position(&"default", slot)
 	var points := $SpawnPoints.get_children()
 	return points[clampi(slot, 0, points.size() - 1)].global_position
+
+func has_entry(entry: StringName) -> bool:
+	return String(entry).is_valid_identifier() and get_node_or_null("Entries/" + String(entry)) is RoomEntry
+
+func get_entry_position(entry: StringName, slot: int) -> Vector2:
+	return (get_node("Entries/" + String(entry)) as RoomEntry).position_for_slot(slot)
+
+func get_entry_facing(entry: StringName) -> Vector2:
+	return (get_node("Entries/" + String(entry)) as RoomEntry).facing.normalized()
+
+func capture_state() -> Dictionary:
+	var state: Dictionary = {}
+	for id in _interactables:
+		var object: Interactable = _interactables[id]
+		var values := {"revision": object.revision}
+		if object is StatefulInteractable: values["active"] = object.active
+		state[String(id)] = values
+	return state
+
+func restore_state(state: Dictionary) -> void:
+	for node in $Objects.find_children("*", "", true, false):
+		if node is Interactable and state.has(String(node.interaction_id)):
+			var values: Dictionary = state[String(node.interaction_id)]
+			node.revision = int(values.get("revision", 0))
+			if node is StatefulInteractable: node.active = bool(values.get("active", false))
 
 func get_interactable(id: StringName) -> Interactable:
 	return _interactables.get(id)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/door.tscn" id="2"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objects/sign.tscn" id="5_sign"]
 [ext_resource type="PackedScene" path="res://scenes/npc/guide.tscn" id="6_guide"]
 [ext_resource type="PackedScene" path="res://scenes/npc/guard.tscn" id="7_guard"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="8_exit"]
+[ext_resource type="PackedScene" path="res://scenes/npc/dummy_encounter.tscn" id="9_dummy"]
 
 [sub_resource type="SceneReplicationConfig" id="RoomState"]
 properties/0/path = NodePath("Objects/Door:active")
@@ -35,6 +37,9 @@ properties/6/replication_mode = 2
 properties/7/path = NodePath("Objects/Guard:revision")
 properties/7/spawn = true
 properties/7/replication_mode = 2
+properties/8/path = NodePath("Objects/Dummy:revision")
+properties/8/spawn = true
+properties/8/replication_mode = 2
 
 [sub_resource type="RectangleShape2D" id="PartitionShape"]
 size = Vector2(16, 100)
@@ -60,6 +65,16 @@ position = Vector2(320, 110)
 
 [node name="Guard" parent="Objects" instance=ExtResource("7_guard")]
 position = Vector2(160, 220)
+
+[node name="Dummy" parent="Objects" instance=ExtResource("9_dummy")]
+position = Vector2(100, 150)
+
+[node name="NorthExit" parent="Objects" instance=ExtResource("8_exit")]
+position = Vector2(320, 64)
+interaction_id = &"north_exit"
+interaction_prompt = "Go to Hall"
+destination_room = &"Hall"
+destination_entry = &"south_entry"
 
 [node name="Partition" type="StaticBody2D" parent="."]
 z_index = -10
@@ -87,7 +102,7 @@ offset_left = 190.0
 offset_top = 18.0
 offset_right = 580.0
 offset_bottom = 36.0
-text = "Interact: sign, door, switch, pickup"
+text = "Interact: objects / NPCs · North exit: Hall"
 theme_override_font_sizes/font_size = 12
 mouse_filter = 2
 

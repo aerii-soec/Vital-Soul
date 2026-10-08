@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/room.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="2"]
 
 [sub_resource type="RectangleShape2D" id="HorizontalWall"]
 size = Vector2(600, 16)
@@ -69,3 +70,18 @@ position = Vector2(370, 180)
 [node name="StateSynchronizer" type="MultiplayerSynchronizer" parent="."]
 public_visibility = false
 replication_config = SubResource("EmptyState")
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="default" type="Marker2D" parent="Entries"]
+position = Vector2(310, 180)
+script = ExtResource("2")
+
+[node name="north_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320, 88)
+script = ExtResource("2")
+
+[node name="south_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320, 272)
+script = ExtResource("2")
+facing = Vector2(0, -1)
