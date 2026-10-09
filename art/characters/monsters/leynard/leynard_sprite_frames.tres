@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dvafmlsc41l11"]
+
+[ext_resource type="Texture2D" uid="uid://bbmm7lor84vbl" path="res://art/characters/leynard.png" id="1_jac1o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrml8"]
+atlas = ExtResource("1_jac1o")
+region = Rect2(0, 128, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrml8")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 8.0
+}]

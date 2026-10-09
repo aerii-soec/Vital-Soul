@@ -4,7 +4,7 @@ extends Node2D
 const MAIN_MENU: PackedScene = preload("res://scenes/menus/main_menu.tscn")
 const LOBBY: PackedScene = preload("res://scenes/menus/lobby.tscn")
 const OFFLINE_ROOM: PackedScene = preload("res://scenes/world/test_room.tscn")
-const NETWORK_WORLD: PackedScene = preload("res://scenes/world/network_world.tscn")
+const NETWORK_WORLD: PackedScene = preload("res://scenes/world/arrival_world.tscn")
 const TRANSITION_TEST: PackedScene = preload("res://scenes/world/offline_world.tscn")
 var _quitting: bool = false
 
@@ -15,11 +15,18 @@ func _ready() -> void:
 	NetworkManager.session_ended.connect(_show_menu)
 	NetworkManager.game_started.connect(_start_network_world)
 	DialogueManager.presentation_changed.connect(_on_dialogue_changed)
+	ChoiceManager.presentation_changed.connect(
+		_on_choice_changed
+	)
 	$NetworkPanel.return_to_menu.connect(return_to_menu)
 	_show_menu("")
 	_start_from_arguments.call_deferred()
-
+func _on_choice_changed(
+	_view: Dictionary
+) -> void:
+	refresh_gameplay_controls()
 func _show_menu(_reason: String) -> void:
+	AudioManager.show_menu()
 	DialogueManager.reset()
 	StoryManager.reset_campaign()
 	$InteractionFeedback.close_message()
@@ -30,8 +37,11 @@ func _show_menu(_reason: String) -> void:
 	screen.quit_requested.connect(_quit_game)
 	screen.touch_debug_changed.connect(_set_touch_debug)
 	_show_screen(screen)
+	if not _reason.is_empty() and _reason != "Disconnected":
+		$InteractionFeedback.show_notice(_reason)
 
 func _show_lobby() -> void:
+	AudioManager.show_menu()
 	DialogueManager.reset()
 	$InteractionFeedback.close_message()
 	_clear_children($World)
@@ -58,6 +68,8 @@ func open_offline_test_room() -> void:
 	$TouchControls.set_gameplay_enabled(true)
 
 func return_to_menu() -> void:
+	SaveManager.save_at_lifecycle_boundary()
+
 	if NetworkManager.is_session_active():
 		NetworkManager.disconnect_session()
 	else:
@@ -89,6 +101,15 @@ func _on_dialogue_changed(_view: Dictionary) -> void:
 
 func refresh_gameplay_controls() -> void:
 	var blocked: bool = DialogueManager.current_view().get("active", false)
+	for gate in get_tree().get_nodes_in_group("local_input_gate"):
+		if gate.blocks_input(): blocked = true
+	for flow in get_tree().get_nodes_in_group("arrival_flow"):
+		if flow.blocks_input(): blocked = true
+	if ChoiceManager.current_view().get(
+		"active",
+		false
+	):
+		blocked = true
 	for battle in get_tree().get_nodes_in_group("battle_input"):
 		if battle.is_active(): blocked = true
 	for transition in get_tree().get_nodes_in_group("room_transition_input"):
@@ -131,8 +152,14 @@ func _start_battle_test() -> void:
 func _quit_game() -> void:
 	if _quitting:
 		return
+
 	_quitting = true
+
+	SaveManager.save_at_lifecycle_boundary()
+
 	NetworkManager.disconnect_session()
+
 	while NetworkManager.is_session_active():
 		await get_tree().process_frame
+
 	get_tree().quit()

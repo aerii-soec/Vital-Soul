@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://o6ybw73hydkv"]
+
+[ext_resource type="Texture2D" uid="uid://cjxymcanogdl0" path="res://art/battle/enemies/dummy/dummy.png" id="1_gguv3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hrwr"]
+atlas = ExtResource("1_gguv3")
+region = Rect2(0, 1536, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hrwr")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 8.0
+}]

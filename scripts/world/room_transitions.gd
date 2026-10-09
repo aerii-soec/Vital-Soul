@@ -23,13 +23,15 @@ var _release_gate: bool = false
 func _ready() -> void:
 	add_to_group("room_transition_input")
 	multiplayer.peer_disconnected.connect(_peer_left)
+	set_process(false)
 
 func begin(room_id: StringName, spawn_entry: StringName) -> bool:
+	if ChoiceManager.is_choice_active() or SaveManager.is_loading_campaign(): return false
 	if world.battle.controller.is_active(): return false
 	if not multiplayer.is_server() or busy or DialogueManager.shared_view.get("active", false): return false
 	if not world.offline_mode and (not NetworkManager.simulation_started or NetworkManager.is_disconnecting): return false
 	if not world.validate_destination(room_id, spawn_entry): return false
-	epoch += 1
+	epoch = maxi(epoch, world.room_epoch) + 1
 	destination = room_id
 	entry = spawn_entry
 	_participants = world.loaded_peer_ids()
@@ -49,10 +51,12 @@ func _begin_fade(id: int) -> void:
 	if busy and id <= epoch: return
 	epoch = id
 	busy = true
+	set_process(multiplayer.is_server())
 	_black = false
 	_arrival_ready = false
 	_lock_ui()
 	transition_started.emit(id)
+	AudioManager.play_event(&"room_transition")
 	await fade.fade_out()
 	if not is_inside_tree() or id != epoch: return
 	_black = true
@@ -131,6 +135,7 @@ func _finish_fade(id: int) -> void:
 func _release(id: int) -> void:
 	if id != epoch: return
 	busy = false
+	set_process(false)
 	_black = false
 	_install_ticket += 1
 	_block_until_frame = Engine.get_physics_frames() + 2

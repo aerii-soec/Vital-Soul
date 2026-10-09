@@ -9,6 +9,10 @@ extends Node
 @onready var indicator: Label = get_node(indicator_path)
 var current_target: Interactable
 
+func _ready() -> void:
+	# Host reach validation is a direct call and does not require this callback.
+	set_physics_process(is_local_player())
+
 func is_local_player() -> bool:
 	return not player.external_movement_driver or (NetworkManager.is_session_active() and player.peer_id == multiplayer.get_unique_id())
 
@@ -70,6 +74,7 @@ func try_interact() -> void:
 	refresh_target()
 	if current_target == null:
 		return
+	AudioManager.play_event(&"interaction") # Local press feedback, not success/authority.
 	if not current_target.affects_world_state():
 		var result := current_target.execute_local(player)
 		if not result.message.is_empty():

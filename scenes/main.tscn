@@ -1,25 +1,27 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://c5dt43mbah5ay"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dceokpkoands8" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="2_touch"]
 [ext_resource type="PackedScene" path="res://scenes/ui/network_panel.tscn" id="3_hud"]
-
 [ext_resource type="PackedScene" path="res://scenes/ui/interaction_feedback.tscn" id="4_feedback"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/dialogue_box.tscn" id="5_dialogue"]
+[ext_resource type="PackedScene" uid="uid://bg45opjnk8m8a" path="res://scenes/ui/chocie_overlay.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/performance_overlay.tscn" id="7_performance"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile_runtime.tscn" id="8_mobile"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=744749665]
 script = ExtResource("1_main")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=1248525611]
 
-[node name="TouchControls" parent="." instance=ExtResource("2_touch")]
+[node name="TouchControls" parent="." unique_id=1244493238 instance=ExtResource("2_touch")]
 
-[node name="NetworkPanel" parent="." instance=ExtResource("3_hud")]
+[node name="NetworkPanel" parent="." unique_id=1268246198 instance=ExtResource("3_hud")]
 
-[node name="Screens" type="CanvasLayer" parent="."]
+[node name="Screens" type="CanvasLayer" parent="." unique_id=730498553]
 layer = 30
 
-[node name="Root" type="Control" parent="Screens"]
+[node name="Root" type="Control" parent="Screens" unique_id=691214931]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +29,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-[node name="InteractionFeedback" parent="." instance=ExtResource("4_feedback")]
 
-[node name="DialogueBox" parent="." instance=ExtResource("5_dialogue")]
+[node name="InteractionFeedback" parent="." unique_id=2096966854 instance=ExtResource("4_feedback")]
 
+[node name="DialogueBox" parent="." unique_id=632411477 instance=ExtResource("5_dialogue")]
+
+[node name="ChocieOverlay" parent="." unique_id=1798138777 instance=ExtResource("6_tefeu")]
+
+[node name="PerformanceOverlay" parent="." instance=ExtResource("7_performance")]
+
+[node name="MobileRuntime" parent="." instance=ExtResource("8_mobile")]

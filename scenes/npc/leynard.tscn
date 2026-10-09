@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dnh1ycx78sxgy"]
+
+[ext_resource type="Script" uid="uid://62km1j3too27" path="res://scripts/arrival/arrival_npc.gd" id="1"]
+[ext_resource type="Script" uid="uid://c46sug1vij54w" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
+[ext_resource type="SpriteFrames" uid="uid://dvafmlsc41l11" path="res://art/characters/monsters/leynard/leynard_sprite_frames.tres" id="art_idle"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+
+[node name="Leynard" type="Node2D" unique_id=1571726002]
+script = ExtResource("1")
+role = 2
+appearance = 1
+interaction_id = &"arrival_leynard"
+display_name = "Leynard"
+interaction_prompt = "Talk to Leynard"
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=235772872]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=435803656]
+shape = SubResource("Reach")
+
+[node name="Visual" parent="." unique_id=983603471 instance=ExtResource("art_visual")]
+scale = Vector2(2, 2)
+placeholder = 1
+sprite_frames = ExtResource("art_idle")

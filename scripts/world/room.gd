@@ -4,10 +4,14 @@ extends Node2D
 
 @export var room_id: StringName = &"TestRoom"
 @export var spawn_offline_player: bool = false
+@export_group("Audio")
+@export var background_music: AudioStream
+@export var ambience: AudioStream
 var _interactables: Dictionary[StringName, Interactable] = {}
 var generation: int = 0
 
 func _ready() -> void:
+	AudioManager.enter_room(self, background_music, ambience)
 	for node in $Objects.find_children("*", "", true, false):
 		if node is Interactable:
 			register_interactable(node)

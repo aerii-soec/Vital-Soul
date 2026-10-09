@@ -46,6 +46,7 @@ func current_view() -> Dictionary:
 	return {"active": false}
 
 func start_shared(path: String, driver_peer: int = 1) -> bool:
+	if ChoiceManager.is_choice_active(): return false
 	for battle in get_tree().get_nodes_in_group("battle_input"):
 		if battle.is_active(): return false
 	if not is_host() or _shared != null or NetworkManager.is_disconnecting:

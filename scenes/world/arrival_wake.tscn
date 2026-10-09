@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_inspectable.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/echo_shard.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_gate.tscn" id="4"]
+
+[sub_resource type="SceneReplicationConfig" id="ArrivalState"]
+properties/0/path = NodePath("Objects/WakeStone:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/CrackedTablet:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/BrokenPillar:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/StillBasin:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/EchoShard:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/HallExit:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[node name="ArrivalWake" instance=ExtResource("1")]
+room_id = &"ArrivalWake"
+
+[node name="Floor" parent="."]
+color = Color(0.13, 0.16, 0.22, 1)
+
+[node name="WakeStone" parent="Objects" instance=ExtResource("2")]
+position = Vector2(320, 190)
+interaction_id = &"arrival_wakestone"
+display_name = "Waking Stone"
+interaction_prompt = "Remember waking"
+role = 1
+dialogue_file = "res://data/dialogue/arrival/opening.json"
+
+[node name="CrackedTablet" parent="Objects" instance=ExtResource("2")]
+position = Vector2(190, 110)
+interaction_id = &"arrival_tablet"
+display_name = "Cracked Tablet"
+interaction_prompt = "Read tablet"
+dialogue_file = "res://data/dialogue/arrival/tablet.json"
+
+[node name="BrokenPillar" parent="Objects" instance=ExtResource("2")]
+position = Vector2(435, 120)
+interaction_id = &"arrival_pillar"
+display_name = "Broken Pillar"
+interaction_prompt = "Inspect pillar"
+appearance = 3
+dialogue_file = "res://data/dialogue/arrival/pillar.json"
+
+[node name="StillBasin" parent="Objects" instance=ExtResource("2")]
+position = Vector2(460, 235)
+interaction_id = &"arrival_basin"
+display_name = "Still Basin"
+interaction_prompt = "Inspect basin"
+appearance = 4
+dialogue_file = "res://data/dialogue/arrival/basin.json"
+
+[node name="EchoShard" parent="Objects" instance=ExtResource("3")]
+position = Vector2(160, 215)
+
+[node name="HallExit" parent="Objects" instance=ExtResource("4")]
+position = Vector2(320, 70)
+interaction_id = &"arrival_hall_exit"
+display_name = "Hall Passage"
+interaction_prompt = "Enter the hall"
+destination_room = &"ArrivalHall"
+destination_entry = &"south_entry"
+
+[node name="StateSynchronizer" parent="."]
+delta_interval = 0.0
+replication_config = SubResource("ArrivalState")
+
+[node name="default" parent="Entries"]
+party_spacing = 72.0
+
+[node name="RoomTitle" type="Label" parent="."]
+z_index = 100
+z_as_relative = false
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 615.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 14
+text = "THE ARRIVAL  /  WAKING CHAMBER"
+horizontal_alignment = 1
+mouse_filter = 2

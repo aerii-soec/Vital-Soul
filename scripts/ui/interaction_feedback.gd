@@ -6,6 +6,7 @@ var _block_until_physics_frame: int = -1
 var _notice_time: float = 0.0
 
 func _ready() -> void:
+	set_process(false)
 	add_to_group("interaction_feedback")
 	$Center/Panel/Contents/Close.pressed.connect(close_message)
 
@@ -18,6 +19,7 @@ func close_message() -> void:
 	panel.hide()
 	$Notice.hide()
 	_notice_time = 0.0
+	set_process(false)
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused != null and panel.is_ancestor_of(focused):
 		focused.release_focus()
@@ -36,9 +38,11 @@ func show_notice(message: String) -> void:
 	$Notice.text = message
 	$Notice.show()
 	_notice_time = 2.0
+	set_process(true)
 
 func _process(delta: float) -> void:
 	if _notice_time > 0:
 		_notice_time -= delta
 		if _notice_time <= 0:
 			$Notice.hide()
+			set_process(false)

@@ -1,0 +1,76 @@
+{
+  "id": "arrival_opening",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "Cold stone presses against your back.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "THUMP.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "",
+      "text": "Your head hurts.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "",
+      "text": "You remember your name.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "",
+      "text": "You do not remember how you arrived here.",
+      "next": "party"
+    },
+    {
+      "id": "party",
+      "type": "branch",
+      "when": {
+        "key": "player_count",
+        "op": ">",
+        "value": 1
+      },
+      "next": "others",
+      "else": "alone"
+    },
+    {
+      "id": "others",
+      "text": "Movement stirs elsewhere in the chamber.\nYou are not the only one waking.",
+      "next": "n5"
+    },
+    {
+      "id": "alone",
+      "text": "Only your own breathing answers the ruins.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "",
+      "text": "Dust hangs in the air. Somewhere under the floor, a pulse misses a beat.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "",
+      "text": "The chamber is listening.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "global.arrival_intro_seen": true
+      }
+    }
+  ]
+}

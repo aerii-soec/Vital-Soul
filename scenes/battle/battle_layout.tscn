@@ -1,95 +1,110 @@
-[gd_scene load_steps=5 format=3]
-[ext_resource type="Script" path="res://scripts/battle/enemy_presentation.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/battle/battle_arena.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/battle/battle_ui.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="4"]
+[gd_scene format=3 uid="uid://b1j7hcakwet7d"]
 
-[node name="Layout" type="VBoxContainer"]
+[ext_resource type="Script" uid="uid://ct317m1f1c55x" path="res://scripts/battle/enemy_presentation.gd" id="1"]
+[ext_resource type="Script" uid="uid://dhm7n4fygjx28" path="res://scripts/battle/battle_arena.gd" id="2"]
+[ext_resource type="Script" uid="uid://bjwusujsigqvg" path="res://scripts/battle/battle_ui.gd" id="3"]
+[ext_resource type="Script" uid="uid://ccxafc5yef1ho" path="res://scripts/ui/virtual_joystick.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="5_art"]
+
+[node name="Layout" type="VBoxContainer" unique_id=2070655243]
 theme_override_constants/separation = 6
 
-[node name="EnemyPresentation" type="Control" parent="."]
+[node name="EnemyPresentation" type="Control" parent="." unique_id=1559593885]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 script = ExtResource("1")
 
-[node name="BattleArena" type="Control" parent="."]
+[node name="Visual" parent="EnemyPresentation" instance=ExtResource("5_art")]
+placeholder = 4
+align_feet = false
+sprite_offset = Vector2(0, 0)
+
+[node name="BattleArena" type="Control" parent="." unique_id=1277968411]
 custom_minimum_size = Vector2(288, 128)
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("2")
 
-[node name="Players" type="Node2D" parent="BattleArena"]
-[node name="Souls" type="Node2D" parent="BattleArena/Players"]
+[node name="Players" type="Node2D" parent="BattleArena" unique_id=1995031075]
 
-[node name="Joystick" type="Control" parent="BattleArena"]
+[node name="Souls" type="Node2D" parent="BattleArena/Players" unique_id=824481165]
+
+[node name="Joystick" type="Control" parent="BattleArena" unique_id=2122247197]
 visible = false
-anchors_preset = 2
+anchors_preset = 0
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_top = -100.0
 offset_right = 96.0
 offset_bottom = -4.0
+mouse_filter = 2
 script = ExtResource("4")
 
-[node name="BattleUI" type="VBoxContainer" parent="."]
+[node name="BattleUI" type="VBoxContainer" parent="." unique_id=1014338288]
 layout_mode = 2
 theme_override_constants/separation = 4
 script = ExtResource("3")
 
-[node name="Phase" type="Label" parent="BattleUI"]
+[node name="Phase" type="Label" parent="BattleUI" unique_id=847333655]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
 
-[node name="Roster" type="Label" parent="BattleUI"]
+[node name="Roster" type="Label" parent="BattleUI" unique_id=1547600002]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
 
-[node name="Log" type="Label" parent="BattleUI"]
+[node name="Log" type="Label" parent="BattleUI" unique_id=48216665]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text_overrun_behavior = 3
+autowrap_mode = 3
+max_lines_visible = 2
 
-[node name="Controls" type="HBoxContainer" parent="BattleUI"]
+[node name="Controls" type="HBoxContainer" parent="BattleUI" unique_id=1057386946]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Commands" type="HBoxContainer" parent="BattleUI/Controls"]
+[node name="Commands" type="HBoxContainer" parent="BattleUI/Controls" unique_id=365130017]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="FIGHT" type="Button" parent="BattleUI/Controls/Commands"]
+[node name="FIGHT" type="Button" parent="BattleUI/Controls/Commands" unique_id=1918596051]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "FIGHT"
 
-[node name="ACT" type="Button" parent="BattleUI/Controls/Commands"]
+[node name="ACT" type="Button" parent="BattleUI/Controls/Commands" unique_id=1619626966]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "ACT"
 
-[node name="ITEM" type="Button" parent="BattleUI/Controls/Commands"]
+[node name="ITEM" type="Button" parent="BattleUI/Controls/Commands" unique_id=881635769]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "ITEM"
 
-[node name="DEFEND" type="Button" parent="BattleUI/Controls/Commands"]
+[node name="DEFEND" type="Button" parent="BattleUI/Controls/Commands" unique_id=1976598537]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "DEFEND"
 
-[node name="Continue" type="Button" parent="BattleUI/Controls"]
+[node name="Continue" type="Button" parent="BattleUI/Controls" unique_id=1840658133]
 visible = false
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
@@ -97,8 +112,12 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "Continue"
 
-[node name="Menu" type="Button" parent="BattleUI/Controls"]
+[node name="Menu" type="Button" parent="BattleUI/Controls" unique_id=1839961933]
 custom_minimum_size = Vector2(64, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Menu"
+
+[node name="ActMenu" type="HFlowContainer" parent="BattleUI" unique_id=1266882874]
+visible = false
+layout_mode = 2

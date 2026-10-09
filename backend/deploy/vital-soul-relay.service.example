@@ -1,0 +1,25 @@
+[Unit]
+Description=Vital Soul room/session relay
+After=network.target
+
+[Service]
+Type=simple
+User=vital-relay
+Group=vital-relay
+WorkingDirectory=/opt/vital-soul-relay
+# Install an official matching Godot console/server binary at this path.
+ExecStart=/usr/local/bin/godot --headless --path /opt/vital-soul-relay --script relay_server.gd
+Environment=RELAY_BIND_ADDRESS=127.0.0.1
+Environment=RELAY_PORT=9080
+StateDirectory=vital-soul-relay
+Environment=HOME=/var/lib/vital-soul-relay
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

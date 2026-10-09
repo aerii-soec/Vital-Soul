@@ -1,0 +1,75 @@
+[gd_scene load_steps=3 format=3 uid="uid://bg45opjnk8m8a"]
+
+[ext_resource type="Script" uid="uid://bka1pu46k7u0k" path="res://scripts/ui/choice_overlay.gd" id="1_me0gx"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2_safe"]
+
+[node name="ChocieOverlay" type="CanvasLayer" unique_id=1798138777]
+layer = 65
+script = ExtResource("1_me0gx")
+
+[node name="Root" type="Control" parent="." unique_id=1205056072]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="Root" unique_id=1394173156]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.03, 0.05, 0.9)
+
+[node name="SafeArea" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2_safe")
+
+[node name="Center" type="CenterContainer" parent="Root/SafeArea" unique_id=182895456]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/SafeArea/Center" unique_id=1532976969]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/SafeArea/Center/Panel" unique_id=2056283100]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Scroll" type="ScrollContainer" parent="Root/SafeArea/Center/Panel/Margin"]
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Contents" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Scroll" unique_id=1645542094]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Mode" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Scroll/Contents" unique_id=26059139]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="Prompt" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Scroll/Contents" unique_id=1431689304]
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="Status" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Scroll/Contents" unique_id=1416251148]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Scroll/Contents" unique_id=1955976991]
+layout_mode = 2
+
+[node name="VoteStatus" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Scroll/Contents" unique_id=2033181704]
+layout_mode = 2

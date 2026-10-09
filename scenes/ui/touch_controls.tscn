@@ -11,7 +11,7 @@ radius = 28.0
 radius = 24.0
 
 [sub_resource type="CircleShape2D" id="PauseShape"]
-radius = 20.0
+radius = 24.0
 
 [sub_resource type="AtlasTexture" id="ButtonTexture"]
 atlas = ExtResource("3")
@@ -96,7 +96,7 @@ shape_centered = false
 action = "pause"
 
 [node name="Backdrop" type="Sprite2D" parent="Controls/Pause"]
-scale = Vector2(0.714286, 0.714286)
+scale = Vector2(0.857143, 0.857143)
 texture = SubResource("ButtonTexture")
 modulate = Color(1, 1, 1, 0.85)
 

@@ -14,6 +14,7 @@ config_version=5
 
 config/name="Vital Soul"
 run/main_scene="res://scenes/main.tscn"
+config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -22,6 +23,9 @@ config/icon="res://icon.svg"
 NetworkManager="*res://autoload/network_manager.gd"
 StoryManager="*res://autoload/story_manager.gd"
 DialogueManager="*res://autoload/dialogue_manager.gd"
+ChoiceManager="*uid://cwrm25nci137q"
+SaveManager="*uid://pm013d86pkpl"
+AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
 
@@ -32,6 +36,15 @@ window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
+
+[importer_defaults]
+
+texture={
+"mipmaps/generate": false,
+"process/fix_alpha_border": true,
+"process/premult_alpha": false
+}
 
 [input]
 

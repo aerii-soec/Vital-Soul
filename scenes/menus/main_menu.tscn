@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/menus/main_menu.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="3"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -20,13 +21,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2")
+avoid_keyboard = true
 
-[node name="Center" type="CenterContainer" parent="SafeArea"]
+[node name="Center" type="ScrollContainer" parent="SafeArea"]
 layout_mode = 2
+horizontal_scroll_mode = 0
+follow_focus = true
 
 [node name="Pages" type="VBoxContainer" parent="SafeArea/Center"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="Menu" type="VBoxContainer" parent="SafeArea/Center/Pages"]
@@ -42,7 +47,7 @@ horizontal_alignment = 1
 [node name="Play" type="Button" parent="SafeArea/Center/Pages/Menu"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Play"
+text = "Multiplayer"
 
 [node name="Settings" type="Button" parent="SafeArea/Center/Pages/Menu"]
 custom_minimum_size = Vector2(0, 48)
@@ -61,7 +66,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="SafeArea/Center/Pages/Play"]
 layout_mode = 2
-text = "Play with 1-4 players"
+text = "Local / IP Multiplayer"
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
@@ -110,6 +115,56 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Back"
 
+[node name="Internet" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Internet"]
+layout_mode = 2
+text = "Multiplayer"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Internet"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+placeholder_text = "Your name"
+max_length = 20
+
+[node name="RoomCode" type="LineEdit" parent="SafeArea/Center/Pages/Internet"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+placeholder_text = "Room code to join (e.g. AB7KQ)"
+max_length = 32
+theme_override_font_sizes/font_size = 18
+
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Internet"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Host" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host Game"
+
+[node name="Join" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join Game"
+
+[node name="Local" type="Button" parent="SafeArea/Center/Pages/Internet"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Local / IP Multiplayer"
+
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Internet"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Back"
+
 [node name="Settings" type="VBoxContainer" parent="SafeArea/Center/Pages"]
 visible = false
 layout_mode = 2
@@ -121,10 +176,18 @@ text = "Settings"
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
+[node name="Preferences" parent="SafeArea/Center/Pages/Settings" instance=ExtResource("3")]
+
 [node name="DebugTouch" type="CheckButton" parent="SafeArea/Center/Pages/Settings"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Show touch controls on desktop"
+theme_override_font_sizes/font_size = 14
+
+[node name="DebugPerformance" type="CheckButton" parent="SafeArea/Center/Pages/Settings"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Show performance overlay (development)"
 theme_override_font_sizes/font_size = 14
 
 [node name="Help" type="Label" parent="SafeArea/Center/Pages/Settings"]

@@ -4,6 +4,8 @@ extends Control
 ## cannot release a keyboard key or gamepad direction that is still held.
 
 @export_range(0.0, 0.5, 0.01) var deadzone: float = 0.15
+@export_range(8.0, 28.0, 1.0) var thumb_radius: float = 18.0
+@export_range(0.5, 1.0, 0.05) var travel_ratio: float = 0.79
 var movement_vector := Vector2.ZERO
 var debug_mouse_enabled := false
 var touch_index := -1
@@ -14,6 +16,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visibility_changed.connect(_on_visibility_changed)
 	resized.connect(queue_redraw)
+	_on_visibility_changed()
 
 func _input(event: InputEvent) -> void:
 	# Ignore mouse events synthesized from real fingers; touch has its own path.
@@ -47,7 +50,7 @@ func _contains(viewport_position: Vector2) -> bool:
 
 func _update_vector(viewport_position: Vector2) -> void:
 	var local := get_global_transform_with_canvas().affine_inverse() * viewport_position
-	var radius := size.x * 0.5 - 12.0
+	var radius := maxf(1.0, size.x * 0.5 * travel_ratio)
 	var raw := ((local - size * 0.5) / radius).limit_length(1.0)
 	knob_offset = raw * radius
 	var magnitude := raw.length()
@@ -62,6 +65,7 @@ func reset() -> void:
 	queue_redraw()
 
 func _on_visibility_changed() -> void:
+	set_process_input(not Engine.is_editor_hint() and is_visible_in_tree())
 	if not is_visible_in_tree():
 		reset()
 
@@ -69,4 +73,4 @@ func _draw() -> void:
 	var center := size * 0.5
 	draw_circle(center, size.x * 0.5 - 3.0, Color(0.12, 0.16, 0.20, 0.45))
 	draw_arc(center, size.x * 0.5 - 3.0, 0.0, TAU, 48, Color(0.8, 0.85, 0.9, 0.55), 2.0)
-	draw_circle(center + knob_offset, 18.0, Color(0.8, 0.85, 0.9, 0.65))
+	draw_circle(center + knob_offset, thumb_radius * size.x / 112.0, Color(0.8, 0.85, 0.9, 0.65))

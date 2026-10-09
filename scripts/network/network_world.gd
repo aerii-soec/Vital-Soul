@@ -22,6 +22,7 @@ var _last_interaction: Dictionary[int, int] = {}
 
 func _ready() -> void:
 	add_to_group("active_game_world")
+	SaveManager.bind_world(self)
 	spawner.spawn_function = _create_player
 	room_spawner.spawn_function = _create_room
 	NetworkManager.game_worlds_ready.connect(_spawn_roster)
@@ -63,7 +64,7 @@ func spawn_player(peer_id: int) -> void:
 		return
 	_slots[peer_id] = record.slot
 	var player := spawner.spawn({"peer_id": peer_id, "slot": record.slot,
-		"position": current_room.get_entry_position(current_entry, record.slot), "facing": current_room.get_entry_facing(current_entry), "name": record.display_name})
+		"position": current_room.get_entry_position(current_entry, record.slot), "facing": current_room.get_entry_facing(current_entry), "name": record.display_name, "character_id": record.character_id})
 	_reveal_to_loaded_peers(player)
 
 func _create_player(data: Variant) -> Node:
@@ -73,10 +74,11 @@ func _create_player(data: Variant) -> Node:
 	player.position = to_local(data.position)
 	player.last_facing_direction = data.get("facing", Vector2.DOWN)
 	player.display_name = String(data.name)
+	player.character_id = PlayableCharacters.clean_id(String(data.get("character_id", PlayableCharacters.for_slot(int(data.slot)))))
 	player.set_multiplayer_authority(1)
 	player.get_node("NetworkInput").set_multiplayer_authority(player.peer_id)
-	var colors: Array[Color] = [Color.WHITE, Color(1, 0.8, 0.65), Color(0.7, 0.8, 1), Color(1, 0.7, 0.9)]
-	player.get_node("AnimatedSprite2D").modulate = colors[int(data.slot)]
+	# Production character colors belong to their artwork, not a slot-wide tint.
+	player.get_node("AnimatedSprite2D").modulate = Color.WHITE
 	return player
 
 func _reveal_to_loaded_peers(node: Node) -> void:
@@ -122,9 +124,15 @@ func _request_interaction(id: StringName, expected_revision: int, expected_epoch
 		_apply_interaction(multiplayer.get_remote_sender_id(), id, expected_revision, expected_epoch)
 
 func _apply_interaction(peer_id: int, id: StringName, expected_revision: int, expected_epoch: int) -> void:
+	if SaveManager.is_loading_campaign(): return
+	for flow in get_tree().get_nodes_in_group("arrival_flow"):
+		if flow.blocks_input(): return
 	if battle.controller.is_active(): return
 	if transitions.busy or expected_epoch != room_epoch: return
-	if DialogueManager.is_peer_blocked(peer_id):
+	if (
+		DialogueManager.is_peer_blocked(peer_id)
+		or ChoiceManager.is_peer_blocked(peer_id)
+	):
 		return
 	if not multiplayer.is_server() or (not offline_mode and not NetworkManager.simulation_started) or NetworkManager.is_disconnecting:
 		return
@@ -230,3 +238,172 @@ func _start_offline() -> void:
 	player.name = "1"
 	player.position = current_room.get_spawn_position(0)
 	players.add_child(player)
+func capture_save_state() -> Dictionary:
+	var saved_room_states := _room_states.duplicate(true)
+
+	# _room_states contains rooms we've already left.
+	# The current room has not been placed there yet,
+	# so capture it now.
+	if is_instance_valid(current_room):
+		saved_room_states[String(current_room.room_id)] = (
+			current_room.capture_state()
+		)
+
+	return {
+		"current_room": (
+			String(current_room.room_id)
+			if is_instance_valid(current_room)
+			else String(initial_room_id)
+		),
+
+		"current_entry": String(current_entry),
+
+		"room_states": saved_room_states
+	}
+func can_restore_save_state(saved: Dictionary) -> bool:
+	var room_id := StringName(
+		saved.get(
+			"current_room",
+			String(initial_room_id)
+		)
+	)
+
+	var entry_id := StringName(
+		saved.get(
+			"current_entry",
+			"default"
+		)
+	)
+
+	return validate_destination(
+		room_id,
+		entry_id
+	)
+func restore_save_state(saved: Dictionary) -> bool:
+	# Only host/offline authority can restore world state.
+	if (
+		NetworkManager.is_session_active()
+		and not multiplayer.is_server()
+	):
+		return false
+
+	if transitions.busy:
+		return false
+
+	if battle.controller.is_active():
+		return false
+
+	if not can_restore_save_state(saved):
+		return false
+
+
+	var room_id := StringName(
+		saved.get(
+			"current_room",
+			String(initial_room_id)
+		)
+	)
+
+	var entry_id := StringName(
+		saved.get(
+			"current_entry",
+			"default"
+		)
+	)
+
+	var saved_states = saved.get(
+		"room_states",
+		{}
+	)
+
+	if not saved_states is Dictionary:
+		saved_states = {}
+
+
+	# Install all previously saved room state.
+	_room_states = saved_states.duplicate(true)
+
+	current_entry = entry_id
+
+	# Remove current room WITHOUT writing its current
+	# temporary state over the saved state.
+	var old_room := current_room
+	current_room = null
+
+	if is_instance_valid(old_room):
+		rooms.remove_child(old_room)
+		old_room.queue_free()
+
+		await get_tree().process_frame
+
+
+	room_epoch += 1
+
+	var descriptor := {
+		"room_id": String(room_id),
+		"epoch": room_epoch,
+		"entry": String(entry_id),
+		"state": _room_states.get(
+			String(room_id),
+			{}
+		)
+	}
+
+
+	if offline_mode:
+		rooms.add_child(
+			_create_room(descriptor)
+		)
+
+	else:
+		var room := (
+			room_spawner.spawn(descriptor)
+			as RoomController
+		)
+
+		if room == null:
+			return false
+
+		_reveal_to_loaded_peers(room)
+
+
+	# Put all existing players at the saved room entry.
+	for player in players.get_children():
+		var slot := 0
+
+		if not offline_mode:
+			var record := NetworkManager.get_player(
+				player.peer_id
+			)
+
+			if record != null:
+				slot = record.slot
+
+		player.global_position = (
+			current_room.get_entry_position(
+				entry_id,
+				slot
+			)
+		)
+
+		player.last_facing_direction = (
+			current_room.get_entry_facing(
+				entry_id
+			)
+		)
+
+		player.velocity = Vector2.ZERO
+		player.movement_state = false
+		player.refresh_replica_visuals()
+
+		var smoothing := player.get_node_or_null(
+			"RemoteSmoothing"
+		)
+
+		if smoothing != null:
+			smoothing.reset_after_teleport()
+
+
+	_last_interaction.clear()
+
+	return true

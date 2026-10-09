@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0jxvyyu5kwrx"]
+
+[ext_resource type="Script" uid="uid://cgkrfblp07cjv" path="res://scripts/arrival/echo_shard.gd" id="1"]
+[ext_resource type="Script" uid="uid://c46sug1vij54w" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+
+[node name="EchoShard" type="Node2D" unique_id=1846762527]
+script = ExtResource("1")
+interaction_id = &"arrival_echo"
+display_name = "Echo Shard"
+interaction_prompt = "Touch Echo Shard"
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=206297637]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1815467084]
+shape = SubResource("Reach")
+
+[node name="Visual" parent="." unique_id=1266762236 instance=ExtResource("art_visual")]
+placeholder = 5

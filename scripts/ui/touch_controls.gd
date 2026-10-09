@@ -15,42 +15,64 @@ extends CanvasLayer
 @onready var pause_button: TouchScreenButton = $Controls/Pause
 var mouse_button: TouchScreenButton
 var gameplay_enabled: bool = true
+var _safe_timer: Timer
+var _last_safe := Rect2()
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		add_to_group("local_touch_controls")
 		get_tree().root.focus_exited.connect(release_controls)
+		SaveManager.setting_changed.connect(_setting_changed)
+		SaveManager.profile_loaded.connect(_apply_settings)
+		_safe_timer = Timer.new()
+		_safe_timer.wait_time = 0.25
+		_safe_timer.timeout.connect(_check_safe_area)
+		add_child(_safe_timer)
 	for button in [interact_button, action_button, pause_button]:
 		button.pressed.connect(_set_button_feedback.bind(button, true))
 		button.released.connect(_set_button_feedback.bind(button, false))
 	controls.resized.connect(_layout_controls)
 	_refresh_visibility()
 	_layout_controls.call_deferred()
+	if not Engine.is_editor_hint(): _apply_settings()
+
+func _setting_changed(key: String, _value: Variant) -> void:
+	if key.begins_with("mobile_control_"): _apply_settings()
+
+func _apply_settings() -> void:
+	controls.modulate.a = float(SaveManager.get_setting("mobile_control_opacity", 0.75))
+	var factor := float(SaveManager.get_setting("mobile_control_size", 1.0))
+	joystick.size = Vector2.ONE * 112 * factor
+	for button in [interact_button, action_button, pause_button]:
+		# Small-control preference must not shrink a touch target below 44 units.
+		button.scale = Vector2.ONE * maxf(factor, 22.0 / (button.shape as CircleShape2D).radius)
+	_layout_controls()
+
+func _check_safe_area() -> void:
+	if MobileSafeArea.viewport_safe_rect(get_viewport()) != _last_safe: _layout_controls()
 
 func _refresh_visibility() -> void:
 	var debug_enabled := debug_show_controls or (not Engine.is_editor_hint() and "--touch-controls" in OS.get_cmdline_user_args())
 	controls.visible = gameplay_enabled and (debug_enabled or (not Engine.is_editor_hint() and (OS.has_feature("mobile") or DisplayServer.is_touchscreen_available())))
 	joystick.debug_mouse_enabled = debug_enabled
+	set_process_input(not Engine.is_editor_hint() and controls.visible and debug_enabled)
+	if _safe_timer != null:
+		if controls.visible and OS.has_feature("mobile"): _safe_timer.start()
+		else: _safe_timer.stop()
 	if not controls.visible:
 		release_controls()
 
 func _layout_controls() -> void:
 	release_controls()
-	var safe := Rect2(Vector2.ZERO, controls.size)
-	if not Engine.is_editor_hint() and OS.has_feature("mobile"):
-		# Safe area is in physical screen coordinates. Invert the viewport's
-		# screen transform to include integer scaling and any letterbox offsets.
-		var screen_safe := DisplayServer.get_display_safe_area()
-		var inverse := get_viewport().get_screen_transform().affine_inverse()
-		var safe_start := inverse * Vector2(screen_safe.position)
-		var safe_end := inverse * Vector2(screen_safe.end)
-		if screen_safe.has_area():
-			safe = safe.intersection(Rect2(safe_start, safe_end - safe_start))
+	var safe := MobileSafeArea.viewport_safe_rect(get_viewport())
+	_last_safe = safe
 	var margin := 16.0
+	var factor := interact_button.scale.x
 	joystick.position = Vector2(safe.position.x + margin, safe.end.y - margin - joystick.size.y)
-	interact_button.position = Vector2(safe.end.x - margin - 28.0, safe.end.y - margin - 28.0)
-	action_button.position = interact_button.position + Vector2(-68.0, 0.0)
-	pause_button.position = Vector2(safe.end.x - margin - 20.0, safe.position.y + margin + 20.0)
+	interact_button.position = Vector2(safe.end.x - margin - 28.0 * factor, safe.end.y - margin - 28.0 * factor)
+	action_button.position = interact_button.position + Vector2(-68.0 * factor, 0.0)
+	var pause_radius := 24.0 * pause_button.scale.x
+	pause_button.position = Vector2(safe.end.x - margin - pause_radius, safe.position.y + margin + pause_radius)
 
 func get_movement_vector() -> Vector2:
 	return joystick.movement_vector if controls.is_visible_in_tree() else Vector2.ZERO

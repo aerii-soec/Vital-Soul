@@ -1,7 +1,73 @@
-[gd_resource type="Resource" script_class="BattleEnemyDefinition" load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/battle/enemy_definition.gd" id="1"]
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://ky2i3ihyf1by"]
+
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_5k7dd"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="2_knevt"]
+[ext_resource type="SpriteFrames" path="res://art/battle/enemies/dummy/dummy_friendly_sprite_frames.tres" id="art_friendly"]
+[ext_resource type="SpriteFrames" path="res://art/battle/enemies/dummy/dummy_sprite_frames.tres" id="art_idle"]
+
+[sub_resource type="Resource" id="Resource_5k7dd"]
+script = ExtResource("1_5k7dd")
+combination_id = &"compliment_joke"
+required_acts = Array[StringName]([&"compliment", &"joke"])
+response = "The compliment lands at the exact moment the joke does. Dummy tries not to laugh... and completely fails."
+set_state = {
+"mood": "delighted"
+}
+makes_spareable = true
+metadata/_custom_type_script = "uid://463q4x0joup8"
+
+[sub_resource type="Resource" id="Resource_hsxol"]
+script = ExtResource("2_knevt")
+act_id = &"compliment"
+display_name = "Compliment"
+response = "{player} compliments Dummy. Dummy stands slightly taller."
+set_state = {
+"complimented": true
+}
+metadata/_custom_type_script = "uid://dffnu4j3p2ccf"
+
+[sub_resource type="Resource" id="Resource_t3tpe"]
+script = ExtResource("2_knevt")
+act_id = &"joke"
+display_name = "Joke"
+response = "{player} tells Dummy a terrible joke. Somehow, Dummy finds it funny."
+set_state = {
+"amused": true
+}
+metadata/_custom_type_script = "uid://dffnu4j3p2ccf"
+
+[sub_resource type="Resource" id="Resource_knevt"]
+script = ExtResource("2_knevt")
+act_id = &"inspect"
+display_name = "Inspect"
+response = "{player} inspects Dummy. It's trying very hard to look threatening."
+set_state = {
+"inspected": true
+}
+metadata/_custom_type_script = "uid://dffnu4j3p2ccf"
+
+[sub_resource type="Resource" id="Resource_5qe1l"]
+script = ExtResource("2_knevt")
+act_id = &"ignore"
+display_name = "Spare"
+response = "{player} lowers their guard and leaves Dummy alone. Dummy no longer wants to fight."
+required_state = {
+"amused": true,
+"complimented": true
+}
+makes_friendly = true
+metadata/_custom_type_script = "uid://dffnu4j3p2ccf"
+
 [resource]
 script = ExtResource("1")
-enemy_id = &"dummy"
-display_name = "Dummy"
-health = 6
+battle_sprite_frames = ExtResource("art_idle")
+battle_friendly_frames = ExtResource("art_friendly")
+initial_state = {
+"amused": false,
+"complimented": false,
+"inspected": false,
+"mood": "neutral"
+}
+act_options = Array[ExtResource("2_knevt")]([SubResource("Resource_hsxol"), SubResource("Resource_t3tpe"), SubResource("Resource_knevt"), SubResource("Resource_5qe1l")])
+act_combinations = Array[ExtResource("1_5k7dd")]([SubResource("Resource_5k7dd")])

@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3]
+[ext_resource type="Script" path="res://scripts/arrival/arrival_dummy.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/dummy/dummy_sprite_frames.tres" id="art_idle"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/dummy/dummy_completed_sprite_frames.tres" id="art_completed"]
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+
+[node name="Dummy" type="Node2D"]
+script = ExtResource("1")
+interaction_id = &"arrival_dummy"
+display_name = "Dummy"
+interaction_prompt = "Approach Dummy"
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("Reach")
+
+[node name="Visual" parent="." instance=ExtResource("art_visual")]
+placeholder = 3
+sprite_frames = ExtResource("art_idle")
+completed_frames = ExtResource("art_completed")

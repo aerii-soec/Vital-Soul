@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/arrival/arrival_npc.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+
+[node name="ArrivalInspectable" type="Node2D"]
+script = ExtResource("1")
+dialogue_file = "res://data/dialogue/arrival/tablet.json"
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("Reach")
+
+[node name="Visual" parent="." instance=ExtResource("art_visual")]
+placeholder = 1

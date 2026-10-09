@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var display_name: String = "Player"
 @export var input_source_path: NodePath = ^"LocalInput"
 @export var external_movement_driver: bool = false
+@export_enum("Profile", "will", "heart", "mind", "spark") var character_id: String = "Profile"
 
 var peer_id: int = 1
 var movement_state: bool = false
@@ -19,6 +20,9 @@ var facing_animation: StringName = &"down"
 @onready var input_source: Node = get_node_or_null(input_source_path)
 
 func _ready() -> void:
+	if character_id == "Profile": character_id = PlayableCharacters.clean_id(SaveManager.get_selected_character())
+	animated_sprite.character_frames = PlayableCharacters.frames_for(character_id)
+	set_physics_process(not external_movement_driver)
 	name_label.text = display_name
 	_update_facing_visuals()
 	update_animation(false)

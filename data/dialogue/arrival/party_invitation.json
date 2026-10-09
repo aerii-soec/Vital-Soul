@@ -1,0 +1,44 @@
+{
+  "id": "arrival_party_invitation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Leynard",
+      "text": "Every present Soul resonates. The sealed gate answers.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Leynard",
+      "text": "See? Not broken. Just waiting to be noticed. Relatable.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Leynard",
+      "text": "The sanctum used to keep records. Mostly warnings, which is a rather gloomy filing system.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Leynard",
+      "text": "You can search around first. The ruins have been here a long time. Another minute won't offend them.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Leynard",
+      "text": "Decide together. I've seen what happens when a party argues in a doorway. Nobody gets lunch.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {}
+    }
+  ],
+  "on_finish": [
+    "arrival_vote"
+  ]
+}

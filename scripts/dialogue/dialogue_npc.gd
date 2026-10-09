@@ -16,6 +16,3 @@ func execute_local(_actor: PlayerController) -> InteractionResult:
 	if DialogueManager.start_private(dialogue_file): return InteractionResult.accepted()
 	return InteractionResult.rejected()
 
-func _draw() -> void:
-	draw_rect(Rect2(-7, -22, 14, 18), Color(0.55, 0.75, 0.7))
-	draw_rect(Rect2(-5, -30, 10, 8), Color(0.9, 0.8, 0.65))

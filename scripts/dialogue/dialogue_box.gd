@@ -8,27 +8,66 @@ extends CanvasLayer
 @onready var continue_button: Button = contents.get_node("Continue")
 var _view: Dictionary = {"active": false}
 var _release_gate: bool = true
+var _reveal: Timer
+var _characters := 0.0
+
+func _setting_changed(key: String, _value: Variant) -> void:
+	if key == "text_speed" and overlay.visible: _configure_reveal(false)
+
+func _configure_reveal(restart: bool) -> void:
+	var text_label: Label = body.get_node("Text")
+	if restart: _characters = 0
+	if float(SaveManager.get_setting("text_speed", 0.0)) == 0:
+		text_label.visible_characters = -1
+		_characters = text_label.get_total_character_count()
+		_reveal.stop()
+	else:
+		text_label.visible_characters = int(_characters)
+		if _characters < text_label.get_total_character_count(): _reveal.start()
+
+func _reveal_tick() -> void:
+	var text_label: Label = body.get_node("Text")
+	_characters += 40.0 * float(SaveManager.get_setting("text_speed", 0.0)) * _reveal.wait_time
+	text_label.visible_characters = int(_characters)
+	if _characters >= text_label.get_total_character_count():
+		text_label.visible_characters = -1
+		_reveal.stop()
 
 func _ready() -> void:
+	_reveal = Timer.new()
+	_reveal.wait_time = 1.0 / 30.0
+	_reveal.timeout.connect(_reveal_tick)
+	add_child(_reveal)
+	SaveManager.setting_changed.connect(_setting_changed)
+	$Root/SafeArea.safe_area_changed.connect(_resize.call_deferred)
+	set_process(false)
+	set_process_unhandled_input(false)
 	DialogueManager.presentation_changed.connect(_present)
 	continue_button.pressed.connect(_advance)
+	continue_button.add_to_group("semantic_audio")
 	body.get_node("Text").gui_input.connect(_on_text_input)
 	get_viewport().size_changed.connect(_resize)
 	_present(DialogueManager.current_view())
 
 func _present(view: Dictionary) -> void:
+	if view == _view: return
 	_view = view
 	overlay.visible = view.get("active", false)
+	set_process(overlay.visible and bool(view.get("can_control", false)))
+	set_process_unhandled_input(overlay.visible)
 	_release_gate = true
 	for child in choices.get_children():
 		choices.remove_child(child)
 		child.queue_free()
 	if not overlay.visible:
+		_reveal.stop()
 		var focused := get_viewport().gui_get_focus_owner()
 		if focused != null and overlay.is_ancestor_of(focused): focused.release_focus()
 		return
 	contents.get_node("Speaker").text = view.speaker
+	var new_text: bool = body.get_node("Text").text != view.text
 	body.get_node("Text").text = view.text
+	_configure_reveal(new_text)
 	continue_button.visible = view.choices.is_empty()
 	continue_button.disabled = not view.can_control
 	var driver_name := "Player"
@@ -37,6 +76,7 @@ func _present(view: Dictionary) -> void:
 	contents.get_node("Hint").text = "Tap text or Continue · E / Action · Cancel to close" if view.can_control else "Shared dialogue · %s is choosing" % driver_name
 	for item in view.choices:
 		var button := Button.new()
+		button.add_to_group("semantic_audio")
 		button.text = item.text
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size.y = 44
@@ -61,13 +101,21 @@ func _process(_delta: float) -> void:
 		for action in ["interact", "action", "cancel", "pause", "ui_accept"]:
 			if Input.is_action_pressed(action): return
 		_release_gate = false
+		set_process(false)
 
 func _advance() -> void:
+	if not _release_gate and _view.get("can_control", false) and not _reveal.is_stopped():
+		body.get_node("Text").visible_characters = -1
+		_characters = body.get_node("Text").get_total_character_count()
+		_reveal.stop()
+		return
 	if not _release_gate and _view.get("active", false) and _view.can_control and _view.choices.is_empty():
 		DialogueManager.request_step()
 
 func _choose(id: String) -> void:
-	if not _release_gate: DialogueManager.request_step(id)
+	if not _release_gate:
+		AudioManager.play_event(&"choice_select")
+		DialogueManager.request_step(id)
 
 func _on_text_input(event: InputEvent) -> void:
 	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):

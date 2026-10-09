@@ -1,0 +1,45 @@
+[gd_scene load_steps=17 format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/network_world.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/world/room_definition.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/arrival_wake.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/arrival_hall.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/arrival_sanctum.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world/sync_test_room.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/world/hall.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/world/lookout.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/arrival/arrival_director.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/arrival_overlay.tscn" id="10"]
+
+[sub_resource type="Resource" id="Wake"]
+script = ExtResource("2")
+room_id = &"ArrivalWake"
+scene = ExtResource("3")
+[sub_resource type="Resource" id="Hall"]
+script = ExtResource("2")
+room_id = &"ArrivalHall"
+scene = ExtResource("4")
+[sub_resource type="Resource" id="Sanctum"]
+script = ExtResource("2")
+room_id = &"ArrivalSanctum"
+scene = ExtResource("5")
+[sub_resource type="Resource" id="DevTest"]
+script = ExtResource("2")
+room_id = &"TestRoom"
+scene = ExtResource("6")
+[sub_resource type="Resource" id="DevHall"]
+script = ExtResource("2")
+room_id = &"Hall"
+scene = ExtResource("7")
+[sub_resource type="Resource" id="DevLookout"]
+script = ExtResource("2")
+room_id = &"Lookout"
+scene = ExtResource("8")
+
+[node name="ArrivalWorld" instance=ExtResource("1")]
+initial_room_id = &"ArrivalWake"
+room_scene = ExtResource("3")
+room_definitions = Array[ExtResource("2")]([SubResource("Wake"), SubResource("Hall"), SubResource("Sanctum"), SubResource("DevTest"), SubResource("DevHall"), SubResource("DevLookout")])
+
+[node name="ArrivalDirector" type="Node" parent="."]
+script = ExtResource("9")
+[node name="Overlay" parent="ArrivalDirector" instance=ExtResource("10")]

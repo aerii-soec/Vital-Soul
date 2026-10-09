@@ -1,0 +1,24 @@
+{
+  "id": "arrival_mural_obscured",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "The Dummy stands in front of an old mural.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "You can make out a pale shape above several figures.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {}
+    }
+  ],
+  "on_finish": []
+}

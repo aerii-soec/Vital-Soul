@@ -4,8 +4,33 @@ signal variable_changed(scope: String, key: String, old_value: Variant, new_valu
 signal state_changed(revision: int)
 signal campaign_reset
 
-const GLOBAL_DEFAULTS: Dictionary = {"met_mira": false, "basement_open": false, "chapter": 1}
-const PLAYER_DEFAULTS: Dictionary = {"talked_to_guard": false, "insulted_guard": false, "stole_key": false, "inspected_trash_count": 0}
+const GLOBAL_DEFAULTS: Dictionary = {
+	"met_mira": false,
+	"basement_open": false,
+	"chapter": 1,
+
+	"choice_test_majority": "",
+	"choice_test_unanimous": "",
+	"choice_test_complete": false,
+	"arrival_intro_seen": false,
+	"arrival_leynard_met": false,
+	"arrival_resonance_complete": false,
+	"arrival_party_decision": "",
+	"arrival_dummy_done": false,
+	"arrival_dummy_outcome": "",
+	"arrival_prophecy_seen": false,
+	"arrival_demo_complete": false
+}
+const PLAYER_DEFAULTS: Dictionary = {
+	"talked_to_guard": false,
+	"insulted_guard": false,
+	"stole_key": false,
+	"inspected_trash_count": 0,
+
+	"choice_test_private": "",
+	"arrival_attuned": false,
+	"arrival_echo_choice": ""
+}
 var _globals: Dictionary = GLOBAL_DEFAULTS.duplicate()
 var _players: Dictionary = {}
 var _revision: int = 0
@@ -132,14 +157,108 @@ func _broadcast() -> void:
 
 func _send_to_peer(peer_id: int) -> void:
 	if multiplayer.is_server() and peer_id != 1 and not NetworkManager.is_disconnecting:
-		_receive_story.rpc_id(peer_id, _revision, _globals, _players)
+		# Keep individual Echo answers in the host save, but deliver only one's own.
+		var visible_players := _players.duplicate(true)
+		var recipient := player_id_for_peer(peer_id)
+		for identity in visible_players:
+			if identity != recipient: visible_players[identity].erase("arrival_echo_choice")
+		_receive_story.rpc_id(peer_id, _revision, _globals, visible_players)
 
 @rpc("authority", "call_remote", "reliable")
 func _receive_story(revision: int, globals: Dictionary, players: Dictionary) -> void:
 	if is_authoritative() or revision <= _received_revision: return
 	_received_revision = revision
 	_replace(globals.duplicate(true), players.duplicate(true), revision)
+func restore_snapshot(saved: Dictionary) -> bool:
+	if not is_authoritative():
+		return false
 
+	if NetworkManager.is_disconnecting:
+		return false
+
+	var saved_globals = saved.get("global", {})
+	var saved_players = saved.get("players", {})
+
+	if not saved_globals is Dictionary:
+		return false
+
+	if not saved_players is Dictionary:
+		return false
+
+	# Start from the CURRENT defaults.
+	# This means new flags added in future versions
+	# automatically receive their default value.
+	var next_globals := GLOBAL_DEFAULTS.duplicate(true)
+
+	for key in saved_globals:
+		if not key is String:
+			continue
+
+		# Ignore obsolete/unknown variables.
+		if not next_globals.has(key):
+			continue
+
+		var value = _normalize(saved_globals[key])
+
+		if not _valid_value(value):
+			continue
+
+		if typeof(value) != typeof(next_globals[key]):
+			continue
+
+		next_globals[key] = value
+
+
+	var next_players: Dictionary = {}
+
+	for player_id in saved_players:
+		if not player_id is String:
+			continue
+
+		if String(player_id).is_empty():
+			continue
+
+		var saved_values = saved_players[player_id]
+
+		if not saved_values is Dictionary:
+			continue
+
+		var values := PLAYER_DEFAULTS.duplicate(true)
+
+		for key in saved_values:
+			if not key is String:
+				continue
+
+			if not values.has(key):
+				continue
+
+			var value = _normalize(saved_values[key])
+
+			if not _valid_value(value):
+				continue
+
+			if typeof(value) != typeof(values[key]):
+				continue
+
+			values[key] = value
+
+		next_players[player_id] = values
+
+	_replace(
+		next_globals,
+		next_players,
+		_revision + 1
+	)
+
+	# Add currently connected players if the save
+	# doesn't already contain them.
+	_ensure_roster()
+
+	# Host distributes the restored story state
+	# to connected clients.
+	_broadcast()
+
+	return true
 func reset_campaign() -> void:
 	_received_revision = -1
 	var players: Dictionary = {}

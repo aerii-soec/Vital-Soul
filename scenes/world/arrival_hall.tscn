@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/npc/leynard.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/resonance_pedestal.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_gate.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_inspectable.tscn" id="5"]
+
+[sub_resource type="SceneReplicationConfig" id="ArrivalState"]
+properties/0/path = NodePath("Objects/Leynard:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/ResonancePedestal:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/ResonancePedestal:answered")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/ResonancePedestal:required")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/SealedGate:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/WakeExit:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/AncientArch:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath("Objects/LeynardsSupplies:revision")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[node name="ArrivalHall" instance=ExtResource("1")]
+room_id = &"ArrivalHall"
+
+[node name="Floor" parent="."]
+color = Color(0.16, 0.19, 0.19, 1)
+
+[node name="Leynard" parent="Objects" instance=ExtResource("2")]
+position = Vector2(225, 155)
+
+[node name="ResonancePedestal" parent="Objects" instance=ExtResource("3")]
+position = Vector2(370, 170)
+
+[node name="SealedGate" parent="Objects" instance=ExtResource("4")]
+position = Vector2(320, 70)
+interaction_id = &"arrival_sealed_gate"
+display_name = "Sealed Gate"
+interaction_prompt = "Enter the sanctum"
+destination_room = &"ArrivalSanctum"
+destination_entry = &"south_entry"
+requires_resonance = true
+requires_party_decision = true
+
+[node name="WakeExit" parent="Objects" instance=ExtResource("4")]
+position = Vector2(320, 294)
+interaction_id = &"arrival_wake_exit"
+display_name = "Waking Passage"
+interaction_prompt = "Return to waking chamber"
+destination_room = &"ArrivalWake"
+destination_entry = &"north_entry"
+
+[node name="AncientArch" parent="Objects" instance=ExtResource("5")]
+position = Vector2(475, 115)
+interaction_id = &"arrival_arch"
+display_name = "Ancient Arch"
+interaction_prompt = "Inspect the arch"
+appearance = 3
+dialogue_file = "res://data/dialogue/arrival/hall_arch.json"
+
+[node name="LeynardsSupplies" parent="Objects" instance=ExtResource("5")]
+position = Vector2(450, 230)
+interaction_id = &"arrival_supplies"
+display_name = "Leynard's Supplies"
+interaction_prompt = "Inspect supplies"
+dialogue_file = "res://data/dialogue/arrival/hall_supplies.json"
+
+[node name="StateSynchronizer" parent="."]
+delta_interval = 0.0
+replication_config = SubResource("ArrivalState")
+
+[node name="default" parent="Entries"]
+party_spacing = 40.0
+
+[node name="RoomTitle" type="Label" parent="."]
+z_index = 100
+z_as_relative = false
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 615.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 14
+text = "THE ARRIVAL  /  RESONANCE HALL"
+horizontal_alignment = 1
+mouse_filter = 2

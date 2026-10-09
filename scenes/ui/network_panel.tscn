@@ -1,16 +1,35 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cp03jm8knmmwr"]
 
-[ext_resource type="Script" path="res://scripts/ui/network_panel.gd" id="1"]
+[ext_resource type="Script" uid="uid://t4q5irhsvjai" path="res://scripts/ui/network_panel.gd" id="1"]
 
-[node name="NetworkPanel" type="CanvasLayer"]
+[node name="NetworkPanel" type="CanvasLayer" unique_id=1111726956]
 layer = 20
 visible = false
 script = ExtResource("1")
 
-[node name="ReturnToMenu" type="Button" parent="."]
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 176.0
-offset_bottom = 52.0
+[node name="ReturnToMenu" type="Button" parent="." unique_id=2002509071]
+offset_right = 160.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 14
 text = "Return to Menu"
+
+[node name="SaveGame" type="Button" parent="." unique_id=418327974]
+offset_left = 168.0
+offset_right = 328.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 14
+text = "Save"
+
+[node name="LoadGame" type="Button" parent="." unique_id=1990936240]
+offset_top = 52.0
+offset_right = 160.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 14
+text = "Load"
+
+[node name="SaveStatus" type="Label" parent="." unique_id=921211443]
+offset_left = 168.0
+offset_top = 52.0
+offset_right = 328.0
+offset_bottom = 96.0
 theme_override_font_sizes/font_size = 12
