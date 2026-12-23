@@ -19,3 +19,5 @@ android/build/libs/
 *.keystore
 *.jks
 export_credentials.cfg
+# Godot Android export staging (rebuilt from the actual game on export)
+/android/build/src/main/assets/
