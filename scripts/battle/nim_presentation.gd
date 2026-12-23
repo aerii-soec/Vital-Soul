@@ -26,7 +26,7 @@ func soul(canvas: Control, rect: Rect2, point: Vector2, slot: int, echo: bool, d
 	if dark: tint = tint.darkened(0.55)
 	var radius := BattleModel.SOUL_RADIUS*minf(factor.x,factor.y)
 	canvas.draw_colored_polygon(PackedVector2Array([center+Vector2(0,-radius),center+Vector2(radius,0),center+Vector2(0,radius),center+Vector2(-radius,0)]),tint)
-func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timeline: BattleAttackPatterns.Timeline, positions: Dictionary) -> bool:
+func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timeline: BattleAttackPatterns.Timeline, positions: Dictionary, effects: BattleAttackFX) -> bool:
 	var chamber := BattleNim.chambers(packet,time)
 	var roster: Array = packet.params.get("nim_roster",[])
 	var phase := BattleNim.stage(packet,time)
@@ -72,6 +72,7 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 			label(canvas,cell.position+Vector2(4,10),NAMES[slot],8,COLORS[slot])
 	var hazards := timeline.evaluate(time)
 	hazard_count = hazards.size()
+	effects.field(rect)
 	for h in hazards:
 		var target := rect
 		if chamber:
@@ -80,7 +81,8 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 				if int(record.peer_id)==int(h.for_peer): slot=int(record.slot)
 			if slot<0: continue
 			target = BattlePersonalArenas.identity_rect(rect,slot)
-		draw_hazard(canvas,target,h)
+			effects.field(target)
+		effects.render(canvas, h)
 	for slot in range(4):
 		var record: Dictionary = {}
 		for entry in roster:
@@ -122,58 +124,3 @@ func silhouette(canvas: Control, rect: Rect2, opacity: float) -> void:
 		var delta := Vector2.from_angle(slot*TAU/4)*6
 		canvas.draw_circle(center+delta,rect.size.y*0.23,Color(COLORS[slot],opacity*0.14))
 	canvas.draw_colored_polygon(PackedVector2Array([center+Vector2(0,-30),center+Vector2(17,-7),center+Vector2(11,26),center+Vector2(-11,26),center+Vector2(-17,-7)]),Color(0.9,0.85,1,opacity*0.2))
-func draw_hazard(canvas: Control, rect: Rect2, h: Dictionary) -> void:
-	var factor := rect.size/BattleModel.ARENA_SIZE
-	var point: Vector2 = rect.position+Vector2(h.center)*factor
-	var ink := Color("f0ddff") if h.damaging else Color("a584c6")
-	if int(h.for_peer)<0: ink.a=0.18
-	if h.kind=="nim_shockwave": ink=Color("6b368b") if h.damaging else Color("91678f")
-	if h.kind=="nim_overlap": ink=Color("e4b2f4") if h.damaging else Color("b76fc9")
-	match String(h.shape):
-		"rect":
-			var box := Rect2(point-Vector2(h.size)*factor*0.5,Vector2(h.size)*factor).intersection(rect)
-			if box.has_area():
-				canvas.draw_rect(box,Color(ink,0.45) if h.damaging else Color(ink,0.1))
-				canvas.draw_rect(box,ink,false,1)
-		"segment":
-			var end: Vector2 = rect.position+Vector2(h.end)*factor
-			var polygon := PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
-			for line in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([point,end]),polygon):
-				if line.size()>1: canvas.draw_line(line[0],line[-1],ink,maxf(1,float(h.thickness)*minf(factor.x,factor.y)) if h.damaging else 1)
-		"arc_ring":
-			var points := PackedVector2Array()
-			var angle := float(h.gap_angle)+float(h.gap_width)*0.5
-			for i in range(49):
-				var a := angle+(TAU-float(h.gap_width))*i/48
-				points.append(point+Vector2(cos(a),sin(a))*float(h.radius)*factor)
-			var polygon := PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
-			for line in Geometry2D.intersect_polyline_with_polygon(points,polygon):
-				if line.size()>1: canvas.draw_polyline(line,ink,maxf(1,float(h.thickness)*minf(factor.x,factor.y)) if h.damaging else 1)
-		_:
-			var circle:=PackedVector2Array()
-			var count:=20
-			for index in range(count+1):
-				var a:=index*TAU/count
-				circle.append(point+Vector2(cos(a),sin(a))*float(h.radius)*factor)
-			var polygon:=PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
-			var extent:=Vector2.ONE*float(h.radius)*factor
-			if rect.encloses(Rect2(point-extent,extent*2)):
-				if h.damaging: canvas.draw_colored_polygon(circle.slice(0,count),Color(ink,0.45 if h.kind=="nim_core" else 0.16))
-				canvas.draw_polyline(circle,ink,2 if h.damaging else 1)
-			else:
-				if h.damaging:
-					for piece in Geometry2D.intersect_polygons(circle.slice(0,count),polygon):
-						if piece.size()>=3: canvas.draw_colored_polygon(piece,Color(ink,0.45 if h.kind=="nim_core" else 0.16))
-				for line in Geometry2D.intersect_polyline_with_polygon(circle,polygon):
-					if line.size()>1: canvas.draw_polyline(line,ink,2 if h.damaging else 1)
-			if rect.has_point(point):
-				if h.kind=="nim_overlap":
-					canvas.draw_line(point-Vector2(5,4),point+Vector2(5,-4),ink,1)
-					canvas.draw_line(point-Vector2(4,-5),point+Vector2(4,5),ink,1)
-				elif h.kind=="nim_echo":
-					var glow:=Rect2(point-Vector2(3,4),Vector2(6,8)).intersection(rect)
-					canvas.draw_rect(glow,Color(0.85,0.75,1,0.25))
-				elif h.kind in ["nim_mind","nim_spark"]:
-					canvas.draw_line(point-Vector2(2,0),point+Vector2(2,0),ink,1)
-					canvas.draw_line(point-Vector2(0,2),point+Vector2(0,2),ink,1)
-				elif h.kind=="nim_crescent": canvas.draw_line(point+Vector2(0,-2),point+Vector2(2,1),ink,1)

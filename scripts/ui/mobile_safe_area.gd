@@ -39,6 +39,8 @@ func _sync_timer() -> void:
 	else: _refresh.stop()
 
 func _update_margins() -> void:
+	# A deferred layout pass can outlive the screen during a scene change.
+	if not is_inside_tree(): return
 	var safe := viewport_safe_rect(get_viewport(), avoid_keyboard)
 	if safe == _last_safe: return
 	_last_safe = safe

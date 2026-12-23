@@ -24,10 +24,10 @@ func clear() -> void:
 	personal.clear()
 	echoes.clear()
 	rules.reset()
-func draw(canvas: Control, rect: Rect2, packet: Dictionary, elapsed: float, timeline: BattleAttackPatterns.Timeline, peer: int) -> bool:
+func draw(canvas: Control, rect: Rect2, packet: Dictionary, elapsed: float, timeline: BattleAttackPatterns.Timeline, peer: int, effects: BattleAttackFX) -> bool:
 	var component := BattleJherome.component(packet,elapsed)
 	if component.pattern == "creator_trials":
-		_draw_personal(canvas,rect,component,peer)
+		_draw_personal(canvas,rect,component,peer,effects)
 		return true
 	var geometry := BattleArenaMorph.sample(packet.params.get("arena_steps",[]),elapsed)
 	timeline.update_arena(geometry)
@@ -67,19 +67,19 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, elapsed: float, time
 			var box := Rect2(Vector2(step.center) - Vector2(step.size) * 0.5 + region.position * Vector2(step.size),region.size * Vector2(step.size))
 			canvas.draw_rect(Rect2(rect.position + box.position * factor,box.size * factor),Color("ad92c0"),false,2)
 	for region in geometry.get("blocked_regions",[]): canvas.draw_rect(Rect2(rect.position + region.position * factor,region.size * factor),Color("21162e"))
-	for hazard in hazards: _draw_hazard(canvas,rect,hazard,geometry)
+	effects.field(rect, geometry)
+	for hazard in hazards:
+		effects.render(canvas, hazard)
 	for hazard in rules.hazards(packet,elapsed):
-		if int(hazard.for_peer) == peer: _draw_hazard(canvas,rect,hazard,geometry)
+		if int(hazard.for_peer) == peer:
+			effects.render(canvas, hazard)
 	if component.pattern == "echoes_of_the_written":
 		for ghosts in echoes.values():
 			for copy in range(ghosts.size()):
 				var screen := rect.position + Vector2(ghosts[copy]) * factor
-				var ink := Color("a994bd").darkened(copy * 0.12)
-				canvas.draw_rect(Rect2(screen - Vector2(4,9),Vector2(8,16)),ink)
-				canvas.draw_rect(Rect2(screen + Vector2(-2,-7),Vector2(1,2)),Color("e2d6eb"))
-				canvas.draw_rect(Rect2(screen + Vector2(2,-7),Vector2(1,2)),Color("e2d6eb"))
+				BattleAttackArt.icon(canvas, BattleAttackArt.Icon.GHOST, screen, 16, elapsed, Color("e1c4ee").darkened(copy * 0.12))
 	return false
-func _draw_personal(canvas: Control, rect: Rect2, component: Dictionary, peer: int) -> void:
+func _draw_personal(canvas: Control, rect: Rect2, component: Dictionary, peer: int, effects: BattleAttackFX) -> void:
 	hazard_count = 0
 	if personal.states.is_empty(): return
 	var s: Dictionary = personal.states.get(peer,personal.states.values()[0])
@@ -95,15 +95,9 @@ func _draw_personal(canvas: Control, rect: Rect2, component: Dictionary, peer: i
 		for y in [24,56,88]: canvas.draw_line(rect.position + Vector2(7,y) * factor,rect.position + Vector2(281,y) * factor,Color("53495e"),1)
 	var hazards := personal.hazards(int(s.peer_id))
 	hazard_count = hazards.size()
+	effects.field(rect)
 	for hazard in hazards:
-		var center := rect.position + Vector2(hazard.center) * factor
-		var ink := Color("d8b9ea") if hazard.damaging else Color("887897")
-		if hazard.kind == "parried": ink = Color("bee6cb")
-		if hazard.shape == "rect":
-			var box := Rect2(center - Vector2(hazard.size) * factor * 0.5,Vector2(hazard.size) * factor)
-			canvas.draw_rect(box,Color(ink,0.65) if hazard.damaging else Color(ink,0.13))
-			canvas.draw_rect(box,ink,false,1)
-		else: canvas.draw_circle(center,float(hazard.radius) * factor.x,ink)
+		effects.render(canvas, hazard)
 	var soul := rect.position + Vector2(s.position) * factor
 	if int(s.get("health",1)) <= 0:
 		canvas.draw_string(ThemeDB.fallback_font,soul,"FALLEN",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("897b91"))
@@ -138,40 +132,3 @@ func _screen_polygon(points: PackedVector2Array, rect: Rect2) -> PackedVector2Ar
 	var result := PackedVector2Array()
 	for point in points: result.append(rect.position + point * rect.size / BattleModel.ARENA_SIZE)
 	return result
-func _draw_hazard(canvas: Control, rect: Rect2, h: Dictionary, geometry: Dictionary) -> void:
-	var factor := rect.size / BattleModel.ARENA_SIZE
-	var ink := Color("d7b6e8") if h.damaging else Color("927ba6")
-	if h.kind in ["golden_period","period_wave","glyph","mercy_opening"]: ink = Color("edce8d")
-	if h.shape == "segment":
-		for line in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([h.center,h.end]),geometry.polygon):
-			if line.size() < 2: continue
-			if h.damaging: canvas.draw_line(rect.position + line[0] * factor,rect.position + line[-1] * factor,ink,float(h.get("thickness",3)) * factor.x)
-			else: canvas.draw_dashed_line(rect.position + line[0] * factor,rect.position + line[-1] * factor,ink,1,4)
-		return
-	if h.kind in ["book","book_closing","book_erased"]:
-		var point := rect.position + Vector2(h.center) * factor
-		var half_height := 2.0 if h.kind == "book_erased" else 5.0
-		canvas.draw_rect(Rect2(point - Vector2(8,half_height) * factor,Vector2(16,half_height * 2) * factor),Color("d7bd98") if h.kind in ["book_closing","book_erased"] else Color("9d88af"))
-		canvas.draw_line(point - Vector2(0,5) * factor,point + Vector2(0,5) * factor,Color("382d45"),1)
-		return
-	var points := PackedVector2Array()
-	var origin: Vector2 = h.center
-	if h.shape == "rect":
-		var box := Rect2(origin - Vector2(h.size) * 0.5,h.size)
-		points = PackedVector2Array([box.position,Vector2(box.end.x,box.position.y),box.end,Vector2(box.position.x,box.end.y)])
-	elif h.shape == "arc_ring":
-		var angle := float(h.gap_angle) + float(h.gap_width) * 0.5
-		for i in range(33): points.append(origin + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * (float(h.radius) + 1.5))
-		for i in range(32,-1,-1): points.append(origin + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * maxf(0,float(h.radius) - 1.5))
-	else:
-		for i in range(16): points.append(origin + Vector2.from_angle(i * TAU / 16) * float(h.radius))
-	for clipped in Geometry2D.intersect_polygons(points,geometry.polygon):
-		if clipped.size() < 3: continue
-		var screen := _screen_polygon(clipped,rect)
-		if h.damaging or h.kind in ["golden_period","book"]: canvas.draw_colored_polygon(screen,Color(ink,0.8))
-		screen.append(screen[0])
-		canvas.draw_polyline(screen,ink,1)
-	if h.kind == "glyph":
-		var point := rect.position + origin * factor
-		canvas.draw_line(point - Vector2(4,8) * factor,point + Vector2(4,8) * factor,ink,2)
-		canvas.draw_line(point - Vector2(5,1) * factor,point + Vector2(5,1) * factor,ink,2)

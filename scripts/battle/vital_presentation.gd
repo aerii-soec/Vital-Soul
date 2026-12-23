@@ -6,7 +6,7 @@ var frame: Dictionary={}
 var hazard_count := 0
 var _drawing:=BattleNimPresentation.new()
 var _geometry:=BattleVitalRules.new()
-func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timeline: BattleAttackPatterns.Timeline, positions: Dictionary) -> bool:
+func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timeline: BattleAttackPatterns.Timeline, positions: Dictionary, effects: BattleAttackFX) -> bool:
 	var route_id:=String(packet.params.get("vital_route",""))
 	var state: Dictionary=frame.get("state",{})
 	var c:=BattleVital.component(packet,time)
@@ -96,17 +96,21 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 			for entry in packet.params.get("vital_roster",[]):
 				if int(entry.slot)==slot: member=entry
 			var peer: int=int(member.get("peer_id",-(slot+1)))
+			effects.field(cell)
 			for h in hazards:
-				if int(h.for_peer)==peer: _drawing.draw_hazard(canvas,cell,h)
+				if int(h.for_peer)==peer:
+					effects.render(canvas, h)
 			var point:=BattleVital.CENTER
 			for personal in frame.get("personal",[]):
 				if int(personal.peer_id)==peer: point=personal.position
 			_drawing.soul(canvas,cell,point,slot,peer<0)
 			canvas.draw_string(ThemeDB.fallback_font,cell.position+Vector2(4,11),BattleVital.IDENTITIES[slot].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,9,COLORS[slot])
 	else:
-		for h in hazards: _drawing.draw_hazard(canvas,rect,h)
 		# Shared morph sampler draws exactly the boundary used by host movement.
 		var geometry:=_geometry.geometry(packet,time)
+		effects.field(rect, geometry)
+		for h in hazards:
+			effects.render(canvas, h)
 		var polygon:=PackedVector2Array()
 		for point in geometry.get("polygon",[]): polygon.append(rect.position+point*factor)
 		if polygon.size()>2:

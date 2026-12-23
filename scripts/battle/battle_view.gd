@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Scene composition, layout and visual state only; battle rules live in Controller.
 @onready var controller: Node = $Controller
 @onready var arena: Control = $Screen/SafeArea/Layout/BattleArena
+@onready var portrait: Control = $Screen/SafeArea/Layout/EnemyPresentation
 @onready var ui: Control = $Screen/SafeArea/Layout/BattleUI
 @onready var joystick: Control = $Screen/SafeArea/Layout/BattleArena/Joystick
 var _local_health: int = -1
@@ -37,7 +38,18 @@ func _ready() -> void:
 	_present(controller.view)
 	joystick.visibility_changed.connect(_layout_touch)
 	arena.resized.connect(_layout_touch)
+	ui.minimum_size_changed.connect(_fit_portrait)
+	$Screen/SafeArea.safe_area_changed.connect(_fit_portrait)
+	$Screen.resized.connect(_fit_portrait)
+	_fit_portrait()
 	_layout_touch()
+
+func _fit_portrait() -> void:
+	# Preserve the arena minimum and the full touch targets when the battle log wraps.
+	var safe: MarginContainer = $Screen/SafeArea
+	var margins := safe.get_theme_constant("margin_top") + safe.get_theme_constant("margin_bottom")
+	var spacing: int = 2 * $Screen/SafeArea/Layout.get_theme_constant("separation")
+	portrait.fit_space($Screen.size.y - margins - spacing - ui.get_combined_minimum_size().y - arena.get_combined_minimum_size().y)
 
 func _setting_changed(key: String, _value: Variant) -> void:
 	if key.begins_with("mobile_control_"): _layout_touch()
@@ -87,13 +99,16 @@ func _present(state: Dictionary) -> void:
 			elif phase == BattleModel.Phase.END: AudioManager.play_event(&"battle_end")
 		_audio_battle = id
 		_audio_phase = phase
-	$Screen.visible = state.get("active", false)
+	var active := bool(state.get("active", false))
+	if $Screen.visible != active:
+		get_tree().call_group("room_pixel_effects", "set_visible", not active)
+	$Screen.visible = active
 	arena.set_battle_visible($Screen.visible)
 	ui.present(state)
-	$Screen/SafeArea/Layout/EnemyPresentation.present(controller.enemy, bool(state.get("enemy_friendly", false)))
-	$Screen/SafeArea/Layout/EnemyPresentation.present_outcome(state)
+	portrait.present(controller.enemy, bool(state.get("enemy_friendly", false)))
+	arena.fx_theme = portrait.present_outcome(state, controller.enemy, arena.souls)
 	if controller.enemy != null and controller.enemy.enemy_id in [&"james",&"renz",&"lance"]:
-		$Screen/SafeArea/Layout/EnemyPresentation.visual.visible = int(state.get("phase",0)) != BattleModel.Phase.DODGE
+		portrait.visual.visible = int(state.get("phase",0)) != BattleModel.Phase.DODGE
 	if controller.enemy != null and controller.enemy.enemy_id==&"nim": AudioManager.set_battle_duck(bool(state.get("active",false)) and bool(state.get("enemy_state",{}).get("nim_exhausted",false)))
 	if not $Screen.visible:
 		arena.clear_attack()

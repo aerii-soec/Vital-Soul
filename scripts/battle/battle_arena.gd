@@ -2,6 +2,8 @@ extends Control
 const SOUL: PackedScene = preload("res://scenes/battle/soul.tscn")
 const COLORS: Array[Color] = [Color(0.95, 0.7, 0.3), Color(0.3, 0.8, 0.9), Color(0.7, 0.5, 0.9), Color(0.5, 0.85, 0.5)]
 var _attack: Dictionary = {}
+var fx_theme: BattleFXTheme
+var _effects := BattleAttackFX.new()
 var _attack_elapsed: float = 0.0
 var _attack_sync_time_msec: int = 0
 var _positions: Dictionary = {}
@@ -14,6 +16,7 @@ var _active_hazard_count: int = 0
 var touch_reserved_width: float = 0.0
 var touch_reserved_left: float = 0.0
 var _presentation_offset := Vector2.ZERO
+var _last_layout := Rect2()
 var _audience: Dictionary = {}
 var _momentum_state: Dictionary = {}
 @onready var momentum: Node2D = $Players/Momentum
@@ -36,12 +39,16 @@ func set_presentation_offset(offset: Vector2) -> void:
 	queue_redraw()
 
 func _on_resize() -> void:
+	var rect := _arena_rect()
+	if _last_layout != rect:
+		_last_layout = rect
+		for soul in souls.get_children(): soul.clear_trail()
 	_layout_souls()
 	queue_redraw()
 
 func set_battle_visible(enabled: bool) -> void:
 	set_process(enabled and not _attack.is_empty())
-	for soul in souls.get_children(): soul.set_process(enabled and not soul.position.is_equal_approx(soul.destination))
+	for soul in souls.get_children(): soul.set_process(enabled and soul.is_visible_in_tree() and soul.needs_motion())
 func _arena_rect() -> Rect2:
 	var available := Vector2(maxf(1, size.x - touch_reserved_width), size.y)
 	var scale_factor := maxf(0.01, minf((available.x - 8) / BattleModel.ARENA_SIZE.x, (available.y - 8) / BattleModel.ARENA_SIZE.y))
@@ -79,7 +86,7 @@ func present(members: Array, hp_cap: int = 0) -> void:
 		soul.fractured_guard = bool(member.get("fractured_guard",false))
 		soul.fracture_slow = bool(member.get("fracture_slow",false))
 		var status: Dictionary=member.get("gamble_status",{})
-		soul.show_feedback(int(member.health), hp_cap, int(status.get("guard", 0)))
+		soul.show_feedback(int(member.health), hp_cap, int(status.get("guard", 0)), fx_theme if not _attack.is_empty() else null)
 		soul.gamble_guard=int(status.get("guard",0))
 		soul.gamble_fragile=bool(status.get("fragile",false))
 		soul.gamble_speed=float(status.get("speed",0))>0
@@ -161,6 +168,7 @@ func set_attack(packet: Dictionary) -> void:
 			queue_redraw()
 		return
 
+	_effects.clear()
 	_attack = packet.duplicate(true)
 	_timeline.configure(String(_attack.pattern_id), int(_attack.seed), _attack.params)
 	set_process(is_visible_in_tree())
@@ -194,6 +202,7 @@ func clear_attack() -> void:
 	_audience = {}
 	_timeline.clear()
 	if _attack.is_empty(): return
+	_effects.clear()
 	_attack.clear()
 	_active_hazard_count = 0
 	set_process(false)
@@ -233,23 +242,28 @@ func _to_screen(logical_position: Vector2) -> Vector2:
 		(rect.size / BattleModel.ARENA_SIZE)
 	)
 func _draw_attack(rect: Rect2) -> void:
+	if _attack.is_empty(): return
+	var elapsed := _visual_attack_elapsed()
+	_effects.begin(_attack, elapsed, fx_theme, _presentation_offset)
+	var occupied := rect
+	if BattleLance.enabled(_attack):
+		var envelope := BattleArenaMorph.ENVELOPE
+		var axis := rect.size / BattleModel.ARENA_SIZE
+		occupied = Rect2(rect.position + envelope.position * axis, envelope.size * axis)
+	_effects.draw_flanks(self, occupied, touch_reserved_left, size.x - touch_reserved_width + touch_reserved_left)
 	if BattleVital.enabled(_attack):
-		var chamber:=_vital.draw(self,rect,_attack,_visual_attack_elapsed(),_timeline,_positions)
+		var chamber:=_vital.draw(self,rect,_attack,elapsed,_timeline,_positions,_effects)
 		_active_hazard_count=_vital.hazard_count
 		for soul in souls.get_children(): soul.visible=not chamber
 		return
 	if BattleNim.enabled(_attack):
-		var chamber := _nim.draw(self,rect,_attack,_visual_attack_elapsed(),_timeline,_positions)
+		var chamber := _nim.draw(self,rect,_attack,elapsed,_timeline,_positions,_effects)
 		_active_hazard_count=_nim.hazard_count
 		for soul in souls.get_children(): soul.visible=not chamber
 		return
 	if BattleLance.enabled(_attack):
-		_draw_fracture_attack(rect)
+		_draw_fracture_attack(rect, elapsed)
 		return
-	if _attack.is_empty():
-		return
-
-	var elapsed := _visual_attack_elapsed()
 
 	var hazards := _timeline.evaluate(elapsed)
 	_active_hazard_count = hazards.size()
@@ -257,134 +271,19 @@ func _draw_attack(rect: Rect2) -> void:
 	illusions.present(_timeline.illusion_presentation(elapsed),rect,_focused)
 	theatre.present(_timeline.theatre_presentation(elapsed),_attack,elapsed,rect,_audience,_focused)
 
-	var scale_factor := rect.size.x / BattleModel.ARENA_SIZE.x
-	var axis_scale := rect.size / BattleModel.ARENA_SIZE
+	_render_hazards(rect, hazards)
 
-	for hazard in hazards:
-		if String(hazard.get("kind","")) in ["iron_rush","ground_wave","horn_wedge","breaking_strike","trial_crack"]:
-			_draw_momentum_hazard(rect,hazard,axis_scale,scale_factor)
-			continue
-		if String(hazard.get("kind","")) in ["feather","hypnotic_feather","stage_light","gaze_zone","gaze_burst","gaze_retake"]:
-			var point: Vector2 = rect.position + Vector2(hazard.center) * axis_scale
-			var ink := Color("e7cbdc") if bool(hazard.damaging) else Color(0.95,0.76,0.40,0.5)
-			if hazard.shape == "rect":
-				var box := Rect2(point - Vector2(hazard.size) * axis_scale * 0.5,Vector2(hazard.size) * axis_scale).intersection(rect.grow(-1))
-				if box.has_area():
-					draw_rect(box,Color(ink,0.32) if bool(hazard.damaging) else Color(ink,0.1))
-					draw_rect(box,ink,false,2)
-			elif String(hazard.kind) in ["feather","hypnotic_feather"]:
-				if rect.grow(-6 * scale_factor).has_point(point):
-					draw_line(point - Vector2(2,5) * scale_factor,point + Vector2(2,5) * scale_factor,ink,2 * scale_factor)
-					for barb in [-3,0,3]: draw_line(point + Vector2(0,barb) * scale_factor,point + Vector2(4,barb - 3) * scale_factor,ink,scale_factor)
-					if hazard.get("hypnotic",false): _draw_flow_arc(rect,point,5 * scale_factor,0,PI * 1.5,ink,scale_factor)
-			else:
-				_draw_flow_arc(rect,point,float(hazard.radius) * scale_factor,0,TAU,ink,2 * scale_factor)
-				if rect.grow(-4).has_point(point): draw_string(ThemeDB.fallback_font,point + Vector2(-3,4),"!",HORIZONTAL_ALIGNMENT_LEFT,-1,12,ink)
-			continue
-		if String(hazard.get("kind","")) == "illusion":
-			var point: Vector2 = rect.position + Vector2(hazard.center) * axis_scale
-			var fake := bool(hazard.get("illusion_fake",false)) or bool(hazard.get("route_erased",false))
-			var ink := Color(0.85,0.75,0.60,0.22 if fake and _focused else 0.8)
-			if hazard.get("route_erased",false): ink = Color(0.65,0.8,0.9,0.22)
-			if hazard.shape == "rect":
-				var box := Rect2(point - Vector2(hazard.size) * axis_scale * 0.5,Vector2(hazard.size) * axis_scale).intersection(rect.grow(-1))
-				if box.has_area(): draw_rect(box,ink,false,2)
-			else: _draw_flow_arc(rect,point,float(hazard.radius) * scale_factor,0,TAU,ink,2)
-			if _focused and rect.grow(-8).has_point(point): draw_string(ThemeDB.fallback_font,point + Vector2(-4,4),"X" if fake else "+",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color.WHITE)
-			continue
-		if int(hazard.get("for_peer",0)) > 0 and int(hazard.for_peer) != multiplayer.get_unique_id(): continue
-		var damaging := bool(
-			hazard.get("damaging", true)
-		)
-
-		var color := (
-			Color(1.0, 0.25, 0.2, 0.85)
-			if damaging
-			else Color(1.0, 0.75, 0.2, 0.35)
-		)
-
-		match String(hazard.shape):
-			"circle":
-				if String(hazard.get("kind","")) in ["current_pulse","drift_orb","thread_pulse","burden_primary","burden_echo","release_circle"]:
-					var center: Vector2 = rect.position + hazard.center * axis_scale
-					_draw_flow_arc(rect,center,float(hazard.radius) * scale_factor,0,TAU,color,2 * scale_factor)
-					if rect.grow(-scale_factor).has_point(center): draw_circle(center,scale_factor,color)
-					continue
-				draw_circle(
-					rect.position + hazard.center * axis_scale,
-					float(hazard.radius) * scale_factor,
-					color
-				)
-
-				if String(hazard.get("kind","")) in ["bass_beat","spotlight","tentacle_slam"]:
-					var center: Vector2 = rect.position + hazard.center * axis_scale
-					draw_arc(center,float(hazard.radius) * scale_factor,0,TAU,20,Color("eed9aa"),2)
-					if String(hazard.kind) == "tentacle_slam":
-						draw_rect(Rect2(center - Vector2(4,8) * scale_factor,Vector2(8,16) * scale_factor),Color("b990bb"),damaging,1)
-						for dot in range(3): draw_circle(center + Vector2(0,-4 + dot * 4) * scale_factor,1.5 * scale_factor,Color("edcbd9"))
-					if String(hazard.kind) == "bass_beat": draw_rect(Rect2(center - Vector2(3,3),Vector2(6,6)),Color("eed9aa"),false,1)
-					else:
-						draw_line(center - Vector2(5,0),center + Vector2(5,0),Color("eed9aa"),1)
-						draw_line(center - Vector2(0,5),center + Vector2(0,5),Color("eed9aa"),1)
-				if String(hazard.get("kind", "")) == "component":
-					var center: Vector2 = rect.position + hazard.center * axis_scale
-					draw_line(center - Vector2(3, 0) * scale_factor, center + Vector2(3, 0) * scale_factor, Color("dbdccb"), 1)
-					draw_line(center - Vector2(0, 3) * scale_factor, center + Vector2(0, 3) * scale_factor, Color("dbdccb"), 1)
-				if String(hazard.get("kind", "")) == "plate":
-					draw_arc(rect.position + hazard.center * axis_scale, float(hazard.radius) * scale_factor, 0, TAU, 16, Color("f3e8cf"), 1)
-
-			"rect":
-				var box := Rect2(rect.position + (hazard.center - hazard.size * 0.5) * axis_scale, hazard.size * axis_scale)
-				box = box.intersection(rect)
-				if box.size.x <= 0 or box.size.y <= 0: continue
-				var kind := String(hazard.get("kind", ""))
-				if kind == "tentacle":
-					draw_rect(box,Color("9872a3") if damaging else color)
-					draw_rect(box,Color("d3adc5"),false,2)
-					for dot in range(4,int(maxf(box.size.x,box.size.y)),8):
-						draw_circle(box.position + (Vector2(dot,box.size.y * 0.5) if box.size.x >= box.size.y else Vector2(box.size.x * 0.5,dot)),2,Color("d3adc5"))
-				elif kind == "beat_grid":
-					draw_rect(box,Color("af8d55") if damaging else color)
-					draw_rect(box,Color("e7d4a3"),false,1)
-					draw_line(box.position + Vector2(0,box.size.y * 0.5),box.position + Vector2(box.size.x,box.size.y * 0.5),Color("e7d4a3"),1)
-				elif int(hazard.get("phase_kind",0)) == 1:
-					draw_rect(box,Color("e7d6ef") if damaging else Color("d8b962"),false,2)
-					for offset in range(2,int(box.size.x),7):
-						draw_line(box.position + Vector2(offset,0),box.position + Vector2(offset,box.size.y),Color("a395b1"),1)
-				elif damaging:
-					draw_rect(box, Color("80d0d3") if kind == "scan" else Color("aa8dbd") if kind == "grid" else Color("9d7951") if kind == "table" else Color("d2c6a3"))
-					draw_rect(box, Color("ebdcc0"), false, 1)
-				else:
-					draw_rect(box, color)
-					draw_rect(box, Color("d8b962"), false, 1)
-					if kind == "landing_warning": draw_circle(box.position + Vector2(box.size.x * 0.5, box.size.y - 6), 3, Color("d8b962"))
-			"arc_ring", "orbital_arc":
-				var start := float(hazard.get("start_angle",0)) if hazard.shape == "orbital_arc" else float(hazard.gap_angle) + float(hazard.gap_width) * 0.5
-				var end := start + float(hazard.span) if hazard.shape == "orbital_arc" else start + TAU - float(hazard.gap_width)
-				if String(hazard.get("kind","")) in ["flow_ripple","memory_flower","memory_echo"]:
-					_draw_flow_arc(rect,rect.position + hazard.center * axis_scale,float(hazard.radius) * scale_factor,start,end,color,float(hazard.thickness) * scale_factor)
-					if String(hazard.kind) == "memory_flower":
-						for petal in range(8):
-							var angle := petal * TAU / 8
-							if absf(wrapf(angle - float(hazard.gap_angle),-PI,PI)) < float(hazard.gap_width) * 0.5: continue
-							var point := rect.position + (Vector2(hazard.center) + Vector2.from_angle(angle) * float(hazard.radius)) * axis_scale
-							if rect.grow(-3 * scale_factor).has_point(point): draw_circle(point,1.5 * scale_factor,Color("d1c29b"))
-					continue
-				draw_arc(rect.position + hazard.center * axis_scale,float(hazard.radius) * scale_factor,start,end,48,color,float(hazard.thickness) * scale_factor)
-			"ring":
-				draw_arc(
-					rect.position + hazard.center * axis_scale,
-					float(hazard.radius) * scale_factor,
-					0.0,
-					TAU,
-					48,
-					color,
-					maxf(
-						1.0,
-						float(hazard.thickness) *
-						scale_factor
-					)
-				)
+func _render_hazards(rect: Rect2, hazards: Array, geometry: Dictionary = {}) -> void:
+	_effects.field(rect, geometry)
+	var peer := multiplayer.get_unique_id()
+	# Draw warnings first, so a second windup never obscures a live hit.
+	# Keep every illusion together, including the non-damaging copies.
+	for live in [false,true]:
+		for hazard in hazards:
+			var owner := int(hazard.get("for_peer", 0))
+			if owner > 0 and owner != peer: continue
+			var above: bool = bool(hazard.damaging) or hazard.get("kind","") == "illusion"
+			if above == live: _effects.render(self, hazard, _focused)
 
 func _draw_resonance(rect: Rect2) -> void:
 	if _attack.is_empty(): return
@@ -421,6 +320,11 @@ func _draw_flow_arc(rect: Rect2, center: Vector2, radius: float, begin: float, e
 	# Restrict expanding Janella rings to the actual arena, including letterboxing.
 	# Scalar line clipping keeps these away from touch controls without a new viewport.
 	var bounds := rect.grow(-width * 0.5)
+	if radius <= 0 or not bounds.has_area(): return
+	if minf(bounds.size.x, bounds.size.y) > radius * 2 and bounds.grow(-radius).has_point(center):
+		draw_arc(center, radius, begin, end, clampi(ceili(radius * 1.5), 16, 64), color, width)
+		return
+	var lines := PackedVector2Array()
 	var previous := center + Vector2.from_angle(begin) * radius
 	for index in range(1,65):
 		var point := center + Vector2.from_angle(lerpf(begin,end,float(index) / 64)) * radius
@@ -435,8 +339,11 @@ func _draw_flow_arc(rect: Rect2, center: Vector2, radius: float, begin: float, e
 				var b := (bounds.end[axis] - previous[axis]) / difference[axis]
 				first = maxf(first,minf(a,b))
 				last = minf(last,maxf(a,b))
-		if first <= last: draw_line(previous + difference * first,previous + difference * last,color,width)
+		if first <= last:
+			lines.append(previous + difference * first)
+			lines.append(previous + difference * last)
 		previous = point
+	if not lines.is_empty(): draw_multiline(lines, color, width)
 
 func _draw_flow(rect: Rect2) -> void:
 	if _attack.is_empty(): return
@@ -544,38 +451,6 @@ func _draw_soul_links(rect: Rect2) -> void:
 			draw_line(end,end + direction.rotated(2.5) * 5 * scale_factor,Color("dfd6ad"),scale_factor)
 			draw_line(end,end + direction.rotated(-2.5) * 5 * scale_factor,Color("dfd6ad"),scale_factor)
 
-func _draw_momentum_hazard(rect: Rect2, hazard: Dictionary, axis: Vector2, factor: float) -> void:
-	var point: Vector2 = rect.position + Vector2(hazard.center) * axis
-	var ink := Color("dfc6a0") if hazard.damaging else Color(0.95,0.66,0.35,0.65)
-	if hazard.kind == "iron_rush":
-		if not hazard.damaging:
-			var origin: Vector2 = rect.position + Vector2(hazard.origin) * axis
-			var end: Vector2 = rect.position + Vector2(hazard.end) * axis
-			_draw_trial_line(rect,origin,end,ink,2)
-			var caption := origin.lerp(end,0.5)
-			if rect.grow(-10).has_point(caption): draw_string(ThemeDB.fallback_font,caption,str(hazard.order),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color.WHITE)
-		elif rect.grow(-2).has_point(point):
-			_draw_flow_arc(rect,point,float(hazard.radius) * factor,0,TAU,ink,2)
-			for trail in range(1,5):
-				var previous: Vector2 = point - Vector2(hazard.direction) * trail * 6 * factor
-				if rect.grow(-2).has_point(previous): draw_rect(Rect2(previous - Vector2(1,1),Vector2(2,2)),Color(ink,0.6))
-	elif hazard.shape == "sector":
-		var radius := float(hazard.radius) * factor
-		_draw_flow_arc(rect,point,radius,float(hazard.start_angle),float(hazard.start_angle) + float(hazard.span),ink,3)
-		for angle in [float(hazard.start_angle),float(hazard.start_angle) + float(hazard.span)]: _draw_trial_line(rect,point,point + Vector2.from_angle(angle) * radius,ink,2)
-	elif hazard.shape == "arc_ring": _draw_flow_arc(rect,point,float(hazard.radius) * factor,float(hazard.gap_angle) + float(hazard.gap_width) * 0.5,float(hazard.gap_angle) + TAU - float(hazard.gap_width) * 0.5,ink,float(hazard.thickness) * factor)
-	else:
-		var box := Rect2(point - Vector2(hazard.size) * axis * 0.5,Vector2(hazard.size) * axis).intersection(rect.grow(-1))
-		if box.has_area():
-			draw_rect(box,Color(ink,0.3) if hazard.damaging else Color(ink,0.1))
-			draw_rect(box,ink,false,2)
-			if hazard.kind == "breaking_strike": draw_string(ThemeDB.fallback_font,box.get_center(),str(hazard.order),HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color.WHITE)
-func _draw_trial_line(rect: Rect2, start: Vector2, end: Vector2, ink: Color, width: float) -> void:
-	for step in range(32):
-		var a := start.lerp(end,step / 32.0)
-		var b := start.lerp(end,(step + 1) / 32.0)
-		if rect.has_point(a) and rect.has_point(b): draw_line(a,b,ink,width)
-
 func _morph_geometry() -> Dictionary:
 	return BattleArenaMorph.sample(_attack.get("params",{}).get("arena_steps",[]),_visual_attack_elapsed())
 func _screen_polygon(points: PackedVector2Array, rect: Rect2) -> PackedVector2Array:
@@ -589,23 +464,22 @@ func _clamp_morph_visuals() -> void:
 	for soul in souls.get_children():
 		soul.position = rect.position + BattleArenaMorph.clamp_point((soul.position - rect.position) / factor,geometry,BattleModel.SOUL_RADIUS) * factor
 		if _positions.has(String(soul.name)): soul.destination = rect.position + BattleArenaMorph.clamp_point(_positions[String(soul.name)],geometry,BattleModel.SOUL_RADIUS) * factor
-func _draw_fracture_attack(rect: Rect2) -> void:
+func _draw_fracture_attack(rect: Rect2, elapsed: float) -> void:
 	if BattleJherome.enabled(_attack):
 		$Players/Lance.hide()
-		var elapsed := _visual_attack_elapsed()
-		var personal_mode := _creator.draw(self,rect,_attack,elapsed,_timeline,multiplayer.get_unique_id())
+		var personal_mode := _creator.draw(self,rect,_attack,elapsed,_timeline,multiplayer.get_unique_id(),_effects)
 		_active_hazard_count = _creator.hazard_count
 		for soul in souls.get_children(): soul.visible = not personal_mode
 		return
 	if BattleYhuan.enabled(_attack):
-		_draw_puppet_attack(rect)
+		_draw_puppet_attack(rect, elapsed)
 		return
 	if BattleYael.enabled(_attack):
-		_draw_yael_attack(rect)
+		_draw_yael_attack(rect, elapsed)
 		return
 	var geometry := _morph_geometry()
 	_timeline.update_arena(geometry,bool(_attack.params.get("anchor_used",false)))
-	var hazards := _timeline.evaluate(_visual_attack_elapsed())
+	var hazards := _timeline.evaluate(elapsed)
 	$Players/Lance.show()
 	var actor_position: Vector2 = BattleArenaMorph.local_point(Vector2(0.5,0.12),geometry,12)
 	for hazard in hazards:
@@ -615,43 +489,9 @@ func _draw_fracture_attack(rect: Rect2) -> void:
 	$Players/Lance.position = rect.position + actor_position * rect.size / BattleModel.ARENA_SIZE
 	$Players/Lance.scale = Vector2.ONE * minf(0.5,rect.size.y / 180)
 	$Players/Lance.present_attack(String(_attack.get("pattern_id","")),bool(_attack.get("params",{}).has("segments")))
-	$Players/Lance.present_fracture(float(_attack.params.get("pressure",35)),BattleLance.guard_at(_attack,_visual_attack_elapsed()))
+	$Players/Lance.present_fracture(float(_attack.params.get("pressure",35)),BattleLance.guard_at(_attack,elapsed))
 	_active_hazard_count = hazards.size()
-	for hazard in hazards:
-		var points := PackedVector2Array()
-		var center: Vector2 = hazard.center
-		match String(hazard.shape):
-			"rect":
-				var half: Vector2 = Vector2(hazard.size) * 0.5
-				points = PackedVector2Array([center - half,center + Vector2(half.x,-half.y),center + half,center + Vector2(-half.x,half.y)])
-			"circle":
-				for index in range(24): points.append(center + Vector2.from_angle(index * TAU / 24) * float(hazard.radius))
-			"sector":
-				points.append(center)
-				for index in range(17): points.append(center + Vector2.from_angle(float(hazard.start_angle) + float(hazard.span) * index / 16) * float(hazard.radius))
-			"arc_ring":
-				var start := float(hazard.gap_angle) + float(hazard.gap_width) * 0.5
-				var span := TAU - float(hazard.gap_width)
-				for index in range(33): points.append(center + Vector2.from_angle(start + span * index / 32) * (float(hazard.radius) + float(hazard.thickness) * 0.5))
-				for index in range(32,-1,-1): points.append(center + Vector2.from_angle(start + span * index / 32) * maxf(0,float(hazard.radius) - float(hazard.thickness) * 0.5))
-		var color := Color("cf5c37") if hazard.damaging else Color("c4a269")
-		for clipped in Geometry2D.intersect_polygons(points,geometry.polygon):
-			if clipped.size() < 3: continue
-			var screen := _screen_polygon(clipped,rect)
-			if hazard.damaging: draw_colored_polygon(screen,Color(color,0.8))
-			screen.append(screen[0])
-			draw_polyline(screen,color,1)
-		if hazard.kind in ["fracture_thrust","winged_lunge"] and not hazard.damaging:
-			var bounds: Rect2 = geometry.bounds
-			var entry: Vector2 = hazard.center
-			var direction := Vector2.DOWN if hazard.vertical else Vector2.RIGHT
-			if hazard.reverse: direction = -direction
-			if hazard.vertical: entry.y = bounds.end.y - 10 if hazard.reverse else bounds.position.y + 10
-			else: entry.x = bounds.end.x - 10 if hazard.reverse else bounds.position.x + 10
-			entry = BattleArenaMorph.clamp_point(entry,geometry,8)
-			var side := direction.orthogonal()
-			var arrow := PackedVector2Array([entry + direction * 5,entry - direction * 4 + side * 4,entry - direction * 4 - side * 4])
-			draw_colored_polygon(_screen_polygon(arrow,rect),color)
+	_render_hazards(rect, hazards, geometry)
 	for region in geometry.get("blocked_regions",[]):
 		var box: Rect2 = region
 		var polygon := PackedVector2Array([box.position,Vector2(box.end.x,box.position.y),box.end,Vector2(box.position.x,box.end.y)])
@@ -671,10 +511,9 @@ func apply_fracture_status(fractured: Array, slowed: Array) -> void:
 		soul.fracture_slow = int(str(soul.name)) in slowed
 		soul.queue_redraw()
 
-func _draw_yael_attack(rect: Rect2) -> void:
+func _draw_yael_attack(rect: Rect2, elapsed: float) -> void:
 	$Players/Lance.hide()
 	var geometry := _morph_geometry()
-	var elapsed := _visual_attack_elapsed()
 	_timeline.update_arena(geometry)
 	var hazards := _timeline.evaluate(elapsed)
 	_active_hazard_count = hazards.size()
@@ -707,37 +546,15 @@ func _draw_yael_attack(rect: Rect2) -> void:
 			var direction: Vector2 = h.get("exit_direction",Vector2.DOWN)
 			draw_line(exit,exit + direction * 18 * factor,Color("c6e9eb"),2)
 			continue
-		var points := PackedVector2Array()
-		var origin: Vector2 = h.center
 		if h.kind == "shockwave" and not h.damaging:
 			var direction := Vector2.from_angle(float(h.gap_angle))
-			var safe := BattleArenaMorph.clamp_point(origin + direction * 65,geometry,10)
+			var safe := BattleArenaMorph.clamp_point(Vector2(h.center) + direction * 65,geometry,10)
 			draw_dashed_line(center,rect.position + safe * factor,Color("d1ecd9"),2,4)
-		var ink := Color("e1b0ed") if h.damaging else Color("9eb8dc")
-		if h.kind == "dream" and h.get("harmless",false): ink = Color("708c95")
-		if h.shape == "arc_ring":
-			var angle := float(h.gap_angle) + float(h.gap_width) * 0.5
-			for i in range(33): points.append(origin + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * (float(h.radius) + float(h.thickness) * 0.5))
-			for i in range(32,-1,-1): points.append(origin + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * maxf(0,float(h.radius) - float(h.thickness) * 0.5))
-		else:
-			for i in range(16): points.append(origin + Vector2.from_angle(i * TAU / 16) * float(h.radius))
-		for clipped in Geometry2D.intersect_polygons(points,geometry.polygon):
-			if clipped.size() < 3: continue
-			var screen := _screen_polygon(clipped,rect)
-			if h.damaging: draw_colored_polygon(screen,Color(ink,0.78))
-			screen.append(screen[0])
-			draw_polyline(screen,ink,1)
-		if h.kind == "dream":
-			# Quiet square pillow versus visibly flickering star: readable without color.
-			if h.get("harmless",false): draw_rect(Rect2(center - Vector2(3,2),Vector2(6,4)),ink,false,1)
-			else:
-				draw_line(center - Vector2(3,0),center + Vector2(3,0),ink,1)
-				draw_line(center - Vector2(0,3),center + Vector2(0,3),ink,1)
+	_render_hazards(rect, hazards, geometry)
 
-func _draw_puppet_attack(rect: Rect2) -> void:
+func _draw_puppet_attack(rect: Rect2, elapsed: float) -> void:
 	$Players/Lance.hide()
 	var geometry := _morph_geometry()
-	var elapsed := _visual_attack_elapsed()
 	_timeline.update_arena(geometry)
 	var hazards := _timeline.evaluate(elapsed)
 	_active_hazard_count = hazards.size()
@@ -786,34 +603,7 @@ func _draw_puppet_attack(rect: Rect2) -> void:
 					draw_rect(Rect2(rect.position + Vector2(x,y) * factor,Vector2(16,12) * factor),Color(0.01,0.02,0.05,0.48))
 		draw_arc(rect.position + Vector2(light.center) * factor,float(light.radius) * factor.x,0,TAU,24,Color("b7d4e5"),1)
 		break
-	for h in hazards:
-		if h.shape == "spotlight": continue
-		var ink := Color("9fd3f1") if h.damaging else Color("647e9b")
-		var center := rect.position + Vector2(h.center) * factor
-		if h.shape == "segment":
-			# Clip line to convex arena so the warning and hit geometry occupy its interior.
-			for line in Geometry2D.intersect_polyline_with_polygon(PackedVector2Array([h.center,h.end]),geometry.polygon):
-				if line.size() < 2: continue
-				if h.damaging: draw_line(rect.position + line[0] * factor,rect.position + line[-1] * factor,ink,3 * factor.x)
-				else: draw_dashed_line(rect.position + line[0] * factor,rect.position + line[-1] * factor,ink,1,4)
-			continue
-		var points := PackedVector2Array()
-		if h.shape == "arc_ring":
-			var angle := float(h.gap_angle) + float(h.gap_width) * 0.5
-			for i in range(33): points.append(Vector2(h.center) + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * (float(h.radius) + 1.5))
-			for i in range(32,-1,-1): points.append(Vector2(h.center) + Vector2.from_angle(angle + (TAU - float(h.gap_width)) * i / 32) * maxf(0,float(h.radius) - 1.5))
-		else:
-			for i in range(16): points.append(Vector2(h.center) + Vector2.from_angle(i * TAU / 16) * float(h.radius))
-		for clipped in Geometry2D.intersect_polygons(points,geometry.polygon):
-			if clipped.size() < 3: continue
-			var screen := _screen_polygon(clipped,rect)
-			if h.damaging: draw_colored_polygon(screen,Color(ink,0.85))
-			screen.append(screen[0])
-			draw_polyline(screen,ink,1)
-		if h.kind == "shadow_echo": draw_string(ThemeDB.fallback_font,center + Vector2(-3,3),"+",HORIZONTAL_ALIGNMENT_LEFT,-1,10,ink)
-		if h.kind == "puppet_grasp":
-			for finger in range(3): draw_line(center + Vector2(-5 + finger * 4,-4),center + Vector2(-5 + finger * 4,5),ink,1)
-		if h.kind in ["gear","gear_repeat"]: draw_arc(center,7,0,TAU,8,ink,1)
+	_render_hazards(rect, hazards, geometry)
 	var music_params: Dictionary = _attack.params
 	var music_time := elapsed
 	for segment in _attack.params.get("segments",[]):

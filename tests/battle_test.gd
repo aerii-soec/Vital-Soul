@@ -27,20 +27,21 @@ func run_checks() -> void:
 		for member in model.members: check(model.choose(member.peer_id, BattleModel.Command.FIGHT), "Each participant chooses once")
 		check(not model.choose(1, BattleModel.Command.ACT) and model.commands_ready(), "Duplicate command cannot replace choice")
 		model.resolve_actions(enemy)
-		check(model.enemy_health == 6 - count, "Fight damage resolved by model")
+		check(model.enemy_health == maxi(0, enemy.health - count * 2), "Chapter 1 Fight damage resolved by model")
+		check(model.enemy_hit_serial == mini(count, 3), "No extra hit effects after the dummy reaches zero")
 		model.phase = BattleModel.Phase.DODGE
 		var before: Vector2 = model.members[0].position
 		model.move_soul(1, Vector2.ONE, 0.1, 90)
 		check(is_equal_approx(before.distance_to(model.members[0].position), 9.0), "Dodge diagonals normalized")
 		model.move_soul(1, Vector2(100, 100), 100, 90)
-		check(model.members[0].position == BattleModel.ARENA_SIZE - Vector2.ONE * 5, "Soul clamped to arena")
+		check(model.members[0].position == BattleModel.ARENA_SIZE - Vector2.ONE * BattleModel.SOUL_RADIUS, "Soul clamped to arena")
 		check(model.hit(1) and not model.hit(1), "Damage invulnerability prevents duplicate hits")
 		model.next_turn()
 		model.phase = BattleModel.Phase.COMMAND_SELECTION
 		for member in model.members: model.choose(member.peer_id, BattleModel.Command.DEFEND)
 		model.resolve_actions(enemy)
 		model.phase = BattleModel.Phase.DODGE
-		check(model.hit(1) and model.members[0].health == 3, "Defend protects for current dodge phase")
+		check(model.hit(1) and model.members[0].health == 24, "Defend protects for current dodge phase")
 		model.next_turn()
 		check(not model.members[0].defending, "Defense resets next turn")
 	# Step 26 removed the retired practice-bandage/inventory cases.
@@ -93,7 +94,7 @@ func run_checks() -> void:
 	await create_timer(0.18).timeout
 	Input.action_release("move_right")
 	check(controller.model.members[0].position.x > 70 and player.position == start_position, "Only battle Soul moves; world avatar frozen")
-	check(controller.apply_hit(1) and controller.model.members[0].health == 2, "Host-only hit hook")
+	check(controller.apply_hit(1) and controller.model.members[0].health == 24, "Host-only hit hook")
 	await wait_phase(controller, BattleModel.Phase.COMMAND_SELECTION)
 	# The visible fourth command is now Mercy; timeout guard remains model-only.
 	# Shorten the practice target for the final victory while leaving rules intact.
@@ -113,7 +114,7 @@ func run_checks() -> void:
 	await wait_phase(controller, BattleModel.Phase.DODGE)
 	check(controller.model.members[0].defending, "Command timeout defaults to DEFEND")
 	controller.model.members[0].defending = false
-	for hit in range(3):
+	for hit in range(controller.model.members[0].health):
 		controller.model.members[0].hit_cooldown = 0
 		controller.apply_hit(1)
 	await wait_phase(controller, BattleModel.Phase.END)

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/chapter2/janella.tscn" id="janella"]
 [ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="resident"]
 [ext_resource type="SpriteFrames" path="res://art/environment/props/v3/tablet_frames.tres" id="tablet_frames"]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="tablet_visual"]
 [ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="music"]
 [ext_resource type="PackedScene" path="res://scenes/art/environments/root_sanctuary_tiles.tscn" id="tiles"]
 [ext_resource type="Texture2D" path="res://art/environment/props/v3/tree.png" id="tree"]
@@ -97,8 +98,9 @@ position = Vector2(83,120)
 interaction_id = &"root_sanctuary_notes"
 display_name = "Shelter inscription"
 dialogue_file = "res://data/dialogue/chapter2/jhanell_sanctuary_notes.json"
-[node name="Visual" parent="Objects/Notes" index="1"]
+[node name="Visual" parent="Objects/Notes" instance=ExtResource("tablet_visual")]
 sprite_frames = ExtResource("tablet_frames")
+animation = &"idle_down"
 placeholder = 4
 
 [node name="Janella" parent="Objects" instance=ExtResource("janella")]
@@ -123,8 +125,9 @@ required_flag = "connections_origin_truth_seen"
 interaction_id = &"root_sanctuary_archive"
 display_name = "Protected archive"
 dialogue_file = "res://data/dialogue/chapter2/jhanell_revelation.json"
-[node name="Visual" parent="Objects/Archive" index="1"]
+[node name="Visual" parent="Objects/Archive" instance=ExtResource("tablet_visual")]
 sprite_frames = ExtResource("tablet_frames")
+animation = &"idle_down"
 placeholder = 4
 
 [node name="NextLead" parent="Objects" instance=ExtResource("exit")]
