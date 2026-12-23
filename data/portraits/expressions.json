@@ -1,0 +1,1939 @@
+{
+  "arrival_basin": {
+    "n0": "",
+    "n1": ""
+  },
+  "arrival_battle_intro": {
+    "n0": "leynard.worried",
+    "n1": "leynard.neutral",
+    "n2": "leynard.happy",
+    "n3": "leynard.wry",
+    "n4": ""
+  },
+  "arrival_dummy_spared": {
+    "hello": "dummy.happy"
+  },
+  "arrival_hall_arch": {
+    "n0": "",
+    "n1": ""
+  },
+  "arrival_hall_supplies": {
+    "n0": "",
+    "n1": "leynard.wry"
+  },
+  "arrival_leynard_intro": {
+    "n0": "leynard.happy",
+    "n1": "leynard.worried",
+    "n2": "leynard.wry",
+    "n3": "leynard.happy",
+    "n4": "leynard.wry",
+    "n5": "leynard.sad",
+    "n6": "leynard.worried",
+    "n7": "leynard.worried",
+    "n8": "leynard.neutral",
+    "n9": "leynard.wry",
+    "n10": "leynard.wry",
+    "n11": "leynard.neutral",
+    "n12": "leynard.worried"
+  },
+  "arrival_mural_obscured": {
+    "n0": "",
+    "n1": ""
+  },
+  "arrival_opening": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "",
+    "n4": "",
+    "others": "",
+    "alone": "",
+    "n5": "",
+    "n6": ""
+  },
+  "arrival_party_invitation": {
+    "n0": "leynard.happy",
+    "n1": "leynard.wry",
+    "n2": "leynard.wry",
+    "n3": "leynard.happy",
+    "n4": "leynard.wry"
+  },
+  "arrival_party_response": {
+    "n0": "leynard.neutral",
+    "n1": "leynard.wry",
+    "n2": "leynard.happy",
+    "search1": "leynard.wry",
+    "search2": "leynard.wry"
+  },
+  "arrival_pillar": {
+    "n0": "",
+    "n1": ""
+  },
+  "arrival_prophecy": {
+    "peace1": "leynard.happy",
+    "peace2": "leynard.wry",
+    "peace3": "leynard.worried",
+    "victory1": "leynard.sad",
+    "victory2": "leynard.angry",
+    "wait": "leynard.worried",
+    "behind": "leynard.worried",
+    "mural": "",
+    "inscription": "",
+    "c1_0": "leynard.neutral",
+    "c1_1": "leynard.wry",
+    "c1_2": "leynard.wry",
+    "c2_0": "leynard.neutral",
+    "c2_1": "leynard.neutral",
+    "c2_2": "leynard.worried",
+    "c2_3": "leynard.worried",
+    "c3_0": "leynard.neutral",
+    "c3_1": "leynard.happy",
+    "c3_2": "leynard.sad",
+    "c4_0": "leynard.neutral",
+    "c4_1": "leynard.neutral",
+    "c4_2": "leynard.neutral",
+    "c4_3": "leynard.worried",
+    "c4_4": "leynard.angry",
+    "c4_5": "leynard.angry",
+    "c4_6": "leynard.worried",
+    "c4_7": "leynard.worried",
+    "last": ""
+  },
+  "arrival_sanctum_leynard": {
+    "n0": "leynard.worried",
+    "n1": "leynard.wry",
+    "n2": "leynard.neutral",
+    "n3": "leynard.wry"
+  },
+  "arrival_sanctum_ruin": {
+    "n0": "",
+    "n1": ""
+  },
+  "arrival_tablet": {
+    "n0": "",
+    "n1": "",
+    "n2": ""
+  },
+  "arrival_wakestone": {
+    "n0": "",
+    "n1": ""
+  },
+  "first_beat_canal": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "leynard.sad"
+  },
+  "first_beat_chapter_1_end_followup": {
+    "line0": "",
+    "line1": "",
+    "locked": ""
+  },
+  "first_beat_conduit": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "leynard.worried",
+    "line4": ""
+  },
+  "first_beat_conduit_gallery_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": ""
+  },
+  "first_beat_courier": {
+    "line0": "tavi.neutral",
+    "line1": "tavi.worried",
+    "line2": "tavi.sheepish",
+    "line3": "tavi.happy"
+  },
+  "first_beat_first_beat_archive_failure": {
+    "line0": "",
+    "line1": "rjay.determined",
+    "line2": "rjay.neutral",
+    "killed0": "",
+    "killed1": ""
+  },
+  "first_beat_first_beat_archive_start": {
+    "line0": "",
+    "line1": ""
+  },
+  "first_beat_first_beat_archive_word": {
+    "line0": ""
+  },
+  "first_beat_food_stall": {
+    "line0": "nessa.happy",
+    "line1": "nessa.wry",
+    "line2": "nessa.happy",
+    "line3": "nessa.wry"
+  },
+  "first_beat_future_path": {
+    "line0": ""
+  },
+  "first_beat_gate_arrival": {
+    "line0": "leynard.happy",
+    "line1": "leynard.wry",
+    "line2": "nessa.wry",
+    "line3": "leynard.happy",
+    "line4": "leynard.happy"
+  },
+  "first_beat_gate_guide": {
+    "line0": "leynard.happy",
+    "line1": "leynard.wry",
+    "line2": "leynard.neutral",
+    "line3": "leynard.happy"
+  },
+  "first_beat_lamp_inspect": {
+    "line0": "",
+    "line1": "",
+    "line2": "leynard.worried",
+    "after": ""
+  },
+  "first_beat_legacy_soul_relay_notes": {
+    "line0": "",
+    "line1": ""
+  },
+  "first_beat_leynard_after_battle": {
+    "peace0": "leynard.happy",
+    "peace1": "leynard.sad",
+    "fight0": "leynard.worried",
+    "fight1": "leynard.angry",
+    "common": "mara.firm",
+    "line1": "leynard.worried",
+    "line2": "leynard.worried",
+    "death_line": "mara.sad"
+  },
+  "first_beat_leynard_apology": {
+    "line0": "leynard.sad"
+  },
+  "first_beat_leynard_decision": {
+    "help": "leynard.worried",
+    "move": "leynard.angry",
+    "gentle": "leynard.worried",
+    "common": "leynard.neutral",
+    "line1": "leynard.sad"
+  },
+  "first_beat_leynard_exterior": {
+    "start": "leynard.happy",
+    "party4": "leynard.worried",
+    "party3": "leynard.worried",
+    "party2": "leynard.worried",
+    "party1": "leynard.happy",
+    "road": "leynard.happy",
+    "care": "leynard.worried"
+  },
+  "first_beat_leynard_pattern": {
+    "line0": "leynard.worried",
+    "line1": "leynard.worried",
+    "four": "leynard.worried",
+    "other": "leynard.neutral",
+    "common": "leynard.worried",
+    "line2": "leynard.angry",
+    "line3": "leynard.angry"
+  },
+  "first_beat_leynard_retry": {
+    "line0": "leynard.neutral",
+    "line1": "leynard.worried"
+  },
+  "first_beat_maintenance_junction_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_market_arrival": {
+    "line0": "pella.happy",
+    "line1": "leynard.wry",
+    "line2": "pella.worried",
+    "line3": "leynard.happy",
+    "line4": "mara.worried",
+    "line5": "leynard.happy"
+  },
+  "first_beat_market_delivery": {
+    "line0": "rook.flustered",
+    "line1": "rook.neutral",
+    "line2": "rook.happy",
+    "death_line": "rook.worried"
+  },
+  "first_beat_market_sign": {
+    "line0": ""
+  },
+  "first_beat_market_vendor": {
+    "line0": "pella.happy",
+    "line1": "pella.happy",
+    "line2": "pella.worried",
+    "death_line": "pella.sad"
+  },
+  "first_beat_market_worker": {
+    "line0": "mara.neutral",
+    "line1": "mara.worried",
+    "line2": "mara.firm"
+  },
+  "first_beat_notice": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_orchard": {
+    "line0": "",
+    "line1": "",
+    "line2": "leynard.wry"
+  },
+  "first_beat_pulse_lamp": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "leynard.worried",
+    "line4": "leynard.worried",
+    "line5": "leynard.neutral"
+  },
+  "first_beat_pulseworks_lane_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_regulator_followup": {
+    "quiet": "leynard.neutral",
+    "warning": "",
+    "death_line": ""
+  },
+  "first_beat_regulator_keeper": {
+    "line0": "mara.neutral",
+    "line1": "mara.angry",
+    "line2": "mara.neutral",
+    "death_line": "mara.sad"
+  },
+  "first_beat_regulator_notice": {
+    "line0": "",
+    "line1": ""
+  },
+  "first_beat_regulator_reaction": {
+    "line0": "mara.worried",
+    "line1": "pella.worried",
+    "line2": "rook.flustered",
+    "line3": "leynard.angry",
+    "line4": "mara.worried"
+  },
+  "first_beat_relay_approach_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_repairs": {
+    "line0": "",
+    "line1": "",
+    "line2": ""
+  },
+  "first_beat_rjay_after_battle": {
+    "line0": "rjay.happy",
+    "line1": "rjay.determined",
+    "killed0": "",
+    "killed1": ""
+  },
+  "first_beat_rjay_battle_intro": {
+    "line0": "rjay.determined",
+    "line1": "rjay.worried"
+  },
+  "first_beat_rjay_confrontation": {
+    "line0": "",
+    "line1": "rjay.neutral",
+    "line2": "rjay.happy",
+    "line3": "",
+    "line4": "rjay.determined"
+  },
+  "first_beat_rjay_followup": {
+    "line0": "rjay.neutral",
+    "line1": "rjay.determined"
+  },
+  "first_beat_rjay_introduction": {
+    "line0": "rjay.happy",
+    "line1": "rjay.neutral",
+    "line2": "rjay.worried",
+    "line3": "rjay.happy",
+    "killed0": "rjay.sad",
+    "killed1": "rjay.angry",
+    "killed2": "rjay.worried"
+  },
+  "first_beat_rjay_retry": {
+    "line0": "rjay.worried",
+    "line1": "rjay.determined"
+  },
+  "first_beat_rjay_route_arrival": {
+    "line0": "",
+    "line1": ""
+  },
+  "first_beat_rjay_route_hook": {
+    "line0": "",
+    "line1": "",
+    "locked": ""
+  },
+  "first_beat_rjay_terminal": {
+    "line0": "",
+    "line1": "",
+    "locked": ""
+  },
+  "first_beat_road_guide": {
+    "line0": "leynard.happy",
+    "line1": "leynard.wry",
+    "line2": "leynard.worried",
+    "line3": "leynard.happy"
+  },
+  "first_beat_road_marker": {
+    "line0": "",
+    "line1": "",
+    "line2": ""
+  },
+  "first_beat_shared_food": {
+    "line0": "pella.happy",
+    "accept": "leynard.wry",
+    "ask": "pella.happy",
+    "refuse": "leynard.happy"
+  },
+  "first_beat_square_arrival": {
+    "line0": "leynard.neutral",
+    "line1": "leynard.wry",
+    "line2": "iona.happy",
+    "line3": "leynard.wry",
+    "line4": "leynard.neutral"
+  },
+  "first_beat_square_board": {
+    "line0": "",
+    "line1": ""
+  },
+  "first_beat_square_guide": {
+    "line0": "leynard.wry",
+    "line1": "leynard.happy",
+    "line2": "leynard.worried"
+  },
+  "first_beat_square_resident": {
+    "line0": "iona.neutral",
+    "line1": "iona.happy",
+    "line2": "iona.worried"
+  },
+  "first_beat_square_worker": {
+    "line0": "orrin.neutral",
+    "line1": "orrin.happy",
+    "line2": "orrin.worried",
+    "death_line": "orrin.sad"
+  },
+  "first_beat_sync_court_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_town_leynard": {
+    "before": "leynard.worried",
+    "before2": "leynard.happy",
+    "after": "leynard.neutral"
+  },
+  "first_beat_town_notice": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": ""
+  },
+  "first_beat_travelers": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "leynard.wry"
+  },
+  "first_beat_waystone": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "leynard.wry"
+  },
+  "first_beat_wilson_after_battle": {
+    "line0": "wilson.happy",
+    "line1": "wilson.thinking",
+    "line2": "wilson.sad",
+    "alternate0": "",
+    "alternate1": ""
+  },
+  "first_beat_wilson_basement_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": ""
+  },
+  "first_beat_wilson_battle_intro": {
+    "line0": "wilson.thinking",
+    "line1": "wilson.worried"
+  },
+  "first_beat_wilson_containment": {
+    "line0": "wilson.neutral",
+    "line1": "",
+    "line2": "wilson.angry",
+    "line3": "wilson.worried",
+    "line4": "",
+    "line5": "wilson.thinking",
+    "line6": "wilson.worried"
+  },
+  "first_beat_wilson_discovery": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "wilson.thinking",
+    "line4": "wilson.neutral",
+    "alternate0": "",
+    "alternate1": "",
+    "alternate2": ""
+  },
+  "first_beat_wilson_followup": {
+    "line0": "wilson.thinking",
+    "line1": "wilson.neutral",
+    "line2": "wilson.sad"
+  },
+  "first_beat_wilson_introduction": {
+    "line0": "wilson.neutral",
+    "line1": "wilson.thinking",
+    "line2": "wilson.worried",
+    "line3": "wilson.worried",
+    "line4": "wilson.neutral",
+    "alternate0": "wilson.sad",
+    "alternate1": "wilson.sad",
+    "alternate2": "wilson.neutral"
+  },
+  "first_beat_wilson_lead": {
+    "line0": "leynard.neutral",
+    "line1": "mara.worried",
+    "line2": "leynard.happy",
+    "line3": "leynard.neutral",
+    "line4": "leynard.angry",
+    "death_line": "mara.worried"
+  },
+  "first_beat_wilson_preparation": {
+    "line0": "wilson.neutral",
+    "line1": "wilson.happy"
+  },
+  "first_beat_wilson_recheck": {
+    "line0": "wilson.neutral",
+    "line1": "",
+    "line2": "wilson.thinking",
+    "line3": "",
+    "line4": "wilson.worried"
+  },
+  "first_beat_wilson_retry": {
+    "line0": "wilson.worried",
+    "line1": "wilson.neutral"
+  },
+  "first_beat_wilson_route_arrival": {
+    "line0": "",
+    "line1": "",
+    "line2": ""
+  },
+  "first_beat_wilson_scan": {
+    "line0": "",
+    "line1": "",
+    "line2": "wilson.thinking",
+    "line3": "wilson.worried",
+    "line4": "wilson.neutral",
+    "source1": "",
+    "source2": "",
+    "source3": "",
+    "source4": ""
+  },
+  "first_beat_wilson_terminal": {
+    "line0": "",
+    "line1": "",
+    "locked": ""
+  },
+  "first_beat_wilson_workshop_notes": {
+    "line0": "",
+    "line1": "",
+    "line2": "",
+    "line3": "",
+    "line4": ""
+  },
+  "first_beat_wilson_workshop_sign": {
+    "lead": "",
+    "word": "leynard.happy",
+    "closed": "",
+    "death_line": ""
+  },
+  "first_beat_worker": {
+    "line0": "orrin.happy",
+    "line1": "orrin.neutral",
+    "line2": "orrin.worried",
+    "line3": "orrin.tired"
+  },
+  "connections_after_battle": {
+    "dead": "attendant.sad",
+    "alive": "emman.sad",
+    "alive2": "emman.neutral"
+  },
+  "connections_avenue_notes": {
+    "n0": ""
+  },
+  "connections_battle_intro": {
+    "n0": "emman.playful"
+  },
+  "connections_chapter_opening": {
+    "n0": "",
+    "n1": "heart.happy",
+    "n2": "mind.neutral"
+  },
+  "connections_confrontation": {
+    "n0": "",
+    "n1": "emman.worried",
+    "n2": "emman.angry",
+    "n3": "",
+    "n4": "emman.worried"
+  },
+  "connections_emman_followup": {
+    "n0": "emman.sad",
+    "n1": "emman.neutral"
+  },
+  "connections_emman_wait": {
+    "n0": "emman.neutral"
+  },
+  "connections_experiment": {
+    "solo": "",
+    "party": "",
+    "n0": "",
+    "n1": "emman.happy",
+    "n2": "",
+    "n3": "emman.worried",
+    "n4": "spark.angry",
+    "n5": "emman.playful"
+  },
+  "connections_harmonic_lead": {
+    "n0": "",
+    "n1": "will.determined",
+    "n2": ""
+  },
+  "connections_harmonic_record": {
+    "n0": "",
+    "n1": "",
+    "n2": "mind.thinking",
+    "n3": "heart.worried",
+    "n4": ""
+  },
+  "connections_introduction": {
+    "n0": "emman.happy",
+    "n1": "emman.playful",
+    "n2": "mind.neutral",
+    "n3": "emman.happy"
+  },
+  "connections_janella_after_battle": {
+    "dead0": "caretaker.sad",
+    "dead1": "caretaker.worried",
+    "alive0": "janella.happy",
+    "alive1": "janella.neutral"
+  },
+  "connections_janella_answer": {
+    "fear": "janella.neutral",
+    "together": "janella.happy",
+    "unknown": "janella.happy"
+  },
+  "connections_janella_battle_intro": {
+    "n0": "janella.determined",
+    "n1": "mind.worried",
+    "n2": "janella.happy"
+  },
+  "connections_janella_confrontation": {
+    "n0": "janella.neutral",
+    "n1": "will.worried",
+    "n2": "janella.worried",
+    "n3": "janella.determined"
+  },
+  "connections_janella_court_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "connections_janella_echo_notes": {
+    "n0": "",
+    "n1": "spark.happy"
+  },
+  "connections_janella_followup": {
+    "n0": "janella.neutral",
+    "n1": "janella.happy"
+  },
+  "connections_janella_intro": {
+    "hello": "janella.happy",
+    "caution": "janella.angry",
+    "emman_loss": "janella.sad",
+    "loss": "janella.worried",
+    "welcome": "janella.happy",
+    "history": "janella.neutral",
+    "friend": "janella.worried",
+    "court": "janella.happy"
+  },
+  "connections_janella_lead": {
+    "dead0": "attendant.worried",
+    "dead1": "",
+    "alive0": "emman.neutral",
+    "alive1": "emman.happy"
+  },
+  "connections_janella_linked_notes": {
+    "n0": "",
+    "n1": "heart.neutral"
+  },
+  "connections_janella_origin_record": {
+    "n0": "",
+    "n1": "",
+    "n2": "mind.thinking",
+    "n3": "heart.worried"
+  },
+  "connections_janella_quiet_notes": {
+    "dead": "caretaker.sad",
+    "dead_friend": "caretaker.sad",
+    "alive": "caretaker.neutral",
+    "friend": "caretaker.happy"
+  },
+  "connections_janella_retry": {
+    "n0": "janella.neutral",
+    "n1": "janella.happy"
+  },
+  "connections_janella_sanctuary_guidance": {
+    "dead0": "janella.angry",
+    "alive0": "janella.neutral"
+  },
+  "connections_janella_shared_notes": {
+    "n0": "",
+    "n1": "mind.neutral"
+  },
+  "connections_janella_wait": {
+    "n0": "janella.happy",
+    "n1": "janella.neutral"
+  },
+  "connections_jhanell_after_battle": {
+    "dead0": "shelter_keeper.sad",
+    "dead1": "",
+    "alive0": "jhanell.happy"
+  },
+  "connections_jhanell_answer": {
+    "choices": "jhanell.determined",
+    "names": "jhanell.happy",
+    "fear": "jhanell.worried"
+  },
+  "connections_jhanell_approach": {
+    "dead0": "shelter_keeper.neutral",
+    "dead1": "shelter_keeper.neutral",
+    "dead2": "shelter_keeper.worried",
+    "alive0": "janella.worried",
+    "alive1": "janella.happy",
+    "alive2": "janella.happy"
+  },
+  "connections_jhanell_battle_intro": {
+    "n0": "jhanell.determined",
+    "n1": "",
+    "n2": "jhanell.neutral"
+  },
+  "connections_jhanell_confrontation": {
+    "n0": "",
+    "n1": "jhanell.neutral",
+    "n2": "jhanell.worried",
+    "n3": "jhanell.determined"
+  },
+  "connections_jhanell_followup": {
+    "cold": "jhanell.angry",
+    "n0": "jhanell.happy",
+    "n1": "jhanell.neutral"
+  },
+  "connections_jhanell_intro": {
+    "aware": "jhanell.neutral",
+    "loss": "jhanell.sad",
+    "friend": "janella.happy",
+    "familiar": "jhanell.happy",
+    "many": "jhanell.angry",
+    "care": "jhanell.happy",
+    "caution": "jhanell.sad",
+    "question": "",
+    "role": "jhanell.determined",
+    "boundary": "jhanell.neutral"
+  },
+  "connections_jhanell_janella_reaction": {
+    "absent": "shelter_keeper.sad",
+    "grief": "janella.sad",
+    "understood": "janella.worried"
+  },
+  "connections_jhanell_lead": {
+    "dead0": "",
+    "dead1": "shelter_keeper.sad",
+    "alive0": "janella.neutral",
+    "alive1": "janella.worried"
+  },
+  "connections_jhanell_memory_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "connections_jhanell_one_many_notes": {
+    "n0": "",
+    "n1": "",
+    "n2": ""
+  },
+  "connections_jhanell_retry": {
+    "n0": "jhanell.neutral",
+    "n1": "jhanell.worried"
+  },
+  "connections_jhanell_revelation": {
+    "dead0": "",
+    "dead1": "",
+    "alive0": "jhanell.sad"
+  },
+  "connections_jhanell_root_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "connections_jhanell_route_marker": {
+    "n0": "",
+    "n1": "will.determined"
+  },
+  "connections_jhanell_sanctuary_notes": {
+    "role": "",
+    "dead": "shelter_keeper.sad",
+    "alive": "shelter_keeper.happy"
+  },
+  "connections_jhanell_truth_context": {
+    "record": "",
+    "personal": "jhanell.neutral",
+    "solo": "jhanell.happy",
+    "party": "jhanell.happy",
+    "vital": "",
+    "unconfirmed": "jhanell.neutral",
+    "restricted": "",
+    "cold": "jhanell.sad"
+  },
+  "connections_masks_lead": {
+    "dead0": "",
+    "dead1": "",
+    "alive0": "jhanell.neutral",
+    "alive1": "jhanell.worried",
+    "alive2": ""
+  },
+  "connections_masks_route_marker": {
+    "n0": "",
+    "n1": ""
+  },
+  "connections_performance": {
+    "n0": "attendant.happy",
+    "n1": "emman.happy",
+    "n2": "",
+    "n3": "emman.worried"
+  },
+  "connections_plaza_notes": {
+    "n0": "",
+    "n1": "steward.happy"
+  },
+  "connections_retry": {
+    "n0": "emman.neutral"
+  },
+  "connections_soundworks_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "connections_stage_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_after_alive": {
+    "n0": "james.happy",
+    "n1": "james.neutral"
+  },
+  "masks_after_dead": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_anchor_notes": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_battle_intro": {
+    "n0": "james.smug",
+    "n1": "james.neutral"
+  },
+  "masks_clock_evidence": {
+    "n0": ""
+  },
+  "masks_confrontation": {
+    "n0": "james.neutral",
+    "n1": "james.worried",
+    "n2": "james.neutral"
+  },
+  "masks_copies_solved": {
+    "n0": "james.smug",
+    "n1": ""
+  },
+  "masks_copies_wrong": {
+    "n0": "james.smug",
+    "n1": ""
+  },
+  "masks_copy_1": {
+    "present": "james.happy",
+    "memory": ""
+  },
+  "masks_copy_2": {
+    "present": "james.happy",
+    "memory": ""
+  },
+  "masks_copy_3": {
+    "present": "james.happy",
+    "memory": ""
+  },
+  "masks_copy_4": {
+    "present": "james.happy",
+    "memory": ""
+  },
+  "masks_copy_5": {
+    "present": "james.happy",
+    "memory": ""
+  },
+  "masks_erased_resident": {
+    "voice": ""
+  },
+  "masks_hinges": {
+    "n0": ""
+  },
+  "masks_introduction": {
+    "n0": "james.smug",
+    "n1": "",
+    "n2": "james.smug",
+    "n3": "james.happy",
+    "n4": "",
+    "n5": "james.sad"
+  },
+  "masks_james_followup": {
+    "n0": "james.neutral"
+  },
+  "masks_memory_fragments": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_memory_interference": {
+    "new": "",
+    "voice": ""
+  },
+  "masks_memory_plaque": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_night_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_night_wrong": {
+    "n0": ""
+  },
+  "masks_opening": {
+    "n0": "",
+    "n1": "",
+    "n2": ""
+  },
+  "masks_present_plaque": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_real_record": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "",
+    "n4": "",
+    "n5": ""
+  },
+  "renz_after_alive": {
+    "n0": "renz.sad",
+    "n1": "heart.happy",
+    "n2": "renz.angry",
+    "n3": "will.determined",
+    "n4": "renz.worried",
+    "n5": "mind.neutral",
+    "n6": "renz.sad"
+  },
+  "renz_after_dead": {
+    "n0": "",
+    "n1": "mind.sad"
+  },
+  "renz_archive_heading": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_battle_intro": {
+    "n0": "renz.determined"
+  },
+  "renz_broken_trophy": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_caretaker": {
+    "n0": "trial_keeper.worried",
+    "n1": "trial_keeper.neutral",
+    "n2": "heart.worried",
+    "n3": "trial_keeper.happy"
+  },
+  "renz_caretaker_dead": {
+    "n0": "trial_keeper.sad"
+  },
+  "renz_champion_crowd": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_champion_plaque": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_champion_result": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_champion_solved": {
+    "n0": "",
+    "n1": "heart.happy"
+  },
+  "renz_champion_wrong": {
+    "n0": ""
+  },
+  "renz_chapter4_boundary": {
+    "n0": ""
+  },
+  "renz_confrontation": {
+    "n0": "renz.determined",
+    "n1": "will.angry",
+    "n2": "renz.angry",
+    "n3": "heart.worried",
+    "n4": "renz.angry"
+  },
+  "renz_erasure": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_followup": {
+    "n0": "renz.worried",
+    "n1": "renz.happy"
+  },
+  "renz_fractures_hook": {
+    "n0": "",
+    "n1": "mind.worried",
+    "n2": ""
+  },
+  "renz_hoofprints": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_impact_note": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_impact_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_impact_wrong": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_introduction": {
+    "n0": "trial_keeper.worried",
+    "n1": "renz.determined",
+    "n2": "spark.worried",
+    "n3": "renz.angry",
+    "n4": "mind.neutral",
+    "n5": "renz.determined"
+  },
+  "renz_leverage_note": {
+    "n0": "",
+    "n1": "",
+    "n2": ""
+  },
+  "renz_leverage_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "renz_opening": {
+    "n0": "",
+    "n1": "mind.neutral",
+    "n2": "spark.worried"
+  },
+  "renz_retry": {
+    "n0": "renz.determined"
+  },
+  "renz_training_statistics": {
+    "n0": "",
+    "n1": "trial_keeper.sad"
+  },
+  "renz_vital_individual": {
+    "n0": "",
+    "n1": "mind.thinking",
+    "n2": "spark.worried",
+    "n3": "will.worried",
+    "n4": "heart.worried"
+  },
+  "renz_vital_name": {
+    "n0": ""
+  },
+  "masks_retry": {
+    "n0": "james.neutral"
+  },
+  "stanly_after_alive": {
+    "n0": "stanly.sad",
+    "n1": "heart.happy",
+    "n2": "stanly.worried",
+    "n3": "stanly.neutral"
+  },
+  "stanly_after_dead": {
+    "n0": "",
+    "n1": "mind.neutral"
+  },
+  "stanly_audience_gaze": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_battle_intro": {
+    "n0": "stanly.smug"
+  },
+  "stanly_cancelled_program": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_confrontation": {
+    "n0": "stanly.worried",
+    "n1": "heart.resolute",
+    "n2": "stanly.neutral"
+  },
+  "stanly_dressing_note": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_followup": {
+    "n0": "stanly.happy"
+  },
+  "stanly_gaze_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_gaze_wrong": {
+    "n0": ""
+  },
+  "stanly_introduction": {
+    "n0": "stanly.smug",
+    "n1": "stanly.happy",
+    "n2": "mind.neutral",
+    "n3": "stanly.smug"
+  },
+  "stanly_known_names": {
+    "n0": "stanly.sad"
+  },
+  "stanly_occupied_seats": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_opening": {
+    "n0": "",
+    "n1": "will.neutral"
+  },
+  "stanly_perspective_note": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_perspective_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_poster": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_private_box_clue": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_private_record": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "mind.happy",
+    "n4": "",
+    "n5": ""
+  },
+  "stanly_renz_boundary": {
+    "n0": ""
+  },
+  "stanly_renz_lead": {
+    "n0": "",
+    "n1": "spark.neutral"
+  },
+  "stanly_retry": {
+    "n0": "stanly.happy"
+  },
+  "stanly_show_solved": {
+    "n0": "",
+    "n1": ""
+  },
+  "stanly_show_wrong": {
+    "n0": ""
+  },
+  "masks_stanly_lead": {
+    "n0": "",
+    "n1": ""
+  },
+  "masks_statue_solved": {
+    "n0": ""
+  },
+  "masks_statue_wrong": {
+    "n0": ""
+  },
+  "lance_after_alive": {
+    "n0": "lance.resolute",
+    "n1": "heart.happy",
+    "n2": "lance.neutral"
+  },
+  "lance_after_dead": {
+    "n0": "",
+    "n1": "",
+    "n2": "will.sad"
+  },
+  "lance_analysis": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "mind.neutral",
+    "n4": "heart.worried"
+  },
+  "lance_analysis_alive": {
+    "n0": "lance.sad",
+    "n1": "",
+    "n2": "lance.resolute"
+  },
+  "lance_analysis_dead": {
+    "n0": "worker.worried",
+    "n1": ""
+  },
+  "lance_bridge_note": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": ""
+  },
+  "lance_confrontation": {
+    "n0": "lance.worried",
+    "n1": "mind.neutral",
+    "n2": "lance.angry",
+    "n3": "will.determined",
+    "n4": "lance.angry"
+  },
+  "lance_followup": {
+    "n0": "lance.neutral",
+    "n1": "heart.happy",
+    "n2": "lance.happy"
+  },
+  "lance_hold_note": {
+    "n0": "",
+    "n1": "",
+    "n2": "will.determined"
+  },
+  "lance_introduction": {
+    "n0": "lance.resolute",
+    "n1": "will.worried",
+    "n2": "lance.worried",
+    "n3": "heart.happy",
+    "n4": "lance.angry"
+  },
+  "lance_killed_history": {
+    "n0": "lance.angry",
+    "n1": "heart.resolute"
+  },
+  "lance_main_clue": {
+    "n0": "mason.worried",
+    "n1": ""
+  },
+  "lance_opening": {
+    "n0": "",
+    "n1": "heart.worried",
+    "n2": "",
+    "n3": "",
+    "n4": "will.worried"
+  },
+  "lance_repaired_wall": {
+    "n0": "worker.worried",
+    "n1": "mind.neutral"
+  },
+  "lance_rescue": {
+    "n0": "worker.worried",
+    "n1": "lance.angry",
+    "n2": "",
+    "n3": "lance.angry"
+  },
+  "lance_retry": {
+    "n0": "lance.resolute"
+  },
+  "lance_routing_note": {
+    "n0": "",
+    "n1": "worker.neutral",
+    "n2": "heart.worried"
+  },
+  "lance_service_clue": {
+    "n0": "technician.worried",
+    "n1": "mind.thinking"
+  },
+  "lance_stabilization_lost": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "",
+    "n4": "heart.angry"
+  },
+  "lance_walkway_clue": {
+    "n0": "",
+    "n1": "spark.worried"
+  },
+  "lance_warning_sign": {
+    "n0": "",
+    "n1": "",
+    "n2": "spark.worried"
+  },
+  "lance_worker": {
+    "n0": "repair_worker.worried"
+  },
+  "lance_yael_boundary": {
+    "n0": "",
+    "n1": ""
+  },
+  "lance_yael_hook": {
+    "n0": "",
+    "n1": "mind.worried",
+    "n2": "",
+    "n3": "will.determined"
+  },
+  "yael_after_alive": {
+    "n0": "yael.asleep",
+    "n1": "heart.happy",
+    "n2": "yael.happy",
+    "n3": "will.neutral",
+    "n4": "yael.happy"
+  },
+  "yael_after_dead": {
+    "n0": "heart.sad",
+    "n1": "mind.neutral",
+    "n2": "will.sad",
+    "n3": "spark.sad"
+  },
+  "yael_analysis": {
+    "n0": "",
+    "n1": "",
+    "n2": "mind.thinking",
+    "n3": "will.worried",
+    "n4": "heart.worried",
+    "n5": "mind.neutral"
+  },
+  "yael_analysis_alive": {
+    "n0": "yael.neutral",
+    "n1": "spark.determined",
+    "n2": "yael.happy"
+  },
+  "yael_approach": {
+    "n0": ""
+  },
+  "yael_boundary": {
+    "n0": ""
+  },
+  "yael_causeway": {
+    "n0": "",
+    "n1": ""
+  },
+  "yael_confrontation": {
+    "n0": "will.neutral",
+    "n1": "yael.asleep",
+    "n2": "mind.worried",
+    "n3": "",
+    "n4": "yael.worried",
+    "n5": "spark.happy",
+    "n6": "yael.angry",
+    "n7": "heart.worried",
+    "n8": "yael.neutral"
+  },
+  "yael_followup": {
+    "n0": "yael.neutral",
+    "n1": "heart.happy",
+    "n2": "yael.happy"
+  },
+  "yael_garden": {
+    "n0": "",
+    "n1": "mind.happy"
+  },
+  "yael_introduction": {
+    "n0": "heart.neutral",
+    "n1": "yael.asleep",
+    "n2": "will.neutral",
+    "n3": "yael.worried",
+    "n4": "spark.neutral",
+    "n5": "yael.worried",
+    "n6": "spark.neutral",
+    "n7": "yael.worried",
+    "n8": "mind.neutral",
+    "n9": "yael.angry",
+    "n10": "heart.worried",
+    "n11": "yael.sad"
+  },
+  "yael_opening": {
+    "n0": "mind.thinking",
+    "n1": "will.worried",
+    "n2": "heart.worried",
+    "n3": "spark.angry",
+    "n4": "mind.neutral"
+  },
+  "yael_quiet": {
+    "n0": "spark.happy",
+    "n1": "mind.neutral",
+    "n2": "will.determined"
+  },
+  "yael_rest": {
+    "n0": "",
+    "n1": "",
+    "n2": "heart.sad"
+  },
+  "yael_retry": {
+    "n0": "yael.asleep",
+    "n1": "will.neutral",
+    "n2": "yael.happy"
+  },
+  "yael_yhuan_hook": {
+    "n0": "",
+    "n1": "mind.worried",
+    "n2": "will.determined",
+    "n3": "heart.worried"
+  },
+  "yhuan_after_alive": {
+    "n0": "yhuan.surprised",
+    "n1": "heart.happy",
+    "n2": "yhuan.happy",
+    "n3": "will.neutral",
+    "n4": "yhuan.worried",
+    "n5": "heart.happy"
+  },
+  "yhuan_after_dead": {
+    "n0": "spark.sad",
+    "n1": "mind.sad",
+    "n2": "will.worried",
+    "n3": "heart.sad"
+  },
+  "yhuan_analysis": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "",
+    "n4": ""
+  },
+  "yhuan_analysis_alive": {
+    "n0": "yhuan.sad"
+  },
+  "yhuan_chapter5_hook": {
+    "n0": "mind.thinking",
+    "n1": "will.neutral",
+    "n2": "heart.worried",
+    "n3": "mind.neutral"
+  },
+  "yhuan_clock_done": {
+    "n0": "will.happy",
+    "n1": "mind.neutral"
+  },
+  "yhuan_clock_evidence": {
+    "n0": "mind.thinking",
+    "n1": "will.neutral",
+    "n2": "spark.neutral"
+  },
+  "yhuan_confrontation": {
+    "n0": "will.determined",
+    "n1": "yhuan.sad",
+    "n2": "heart.happy",
+    "n3": "yhuan.worried"
+  },
+  "yhuan_cylinder": {
+    "n0": "mind.neutral",
+    "n1": "spark.happy"
+  },
+  "yhuan_followup": {
+    "n0": "yhuan.happy",
+    "n1": "heart.happy"
+  },
+  "yhuan_house_done": {
+    "n0": "heart.sad",
+    "n1": "will.sad"
+  },
+  "yhuan_introduction": {
+    "n0": "will.worried",
+    "n1": "mind.worried",
+    "n2": "yhuan.sad",
+    "n3": "heart.worried",
+    "n4": "yhuan.worried",
+    "n5": "spark.worried",
+    "n6": "yhuan.sad"
+  },
+  "yhuan_luggage": {
+    "n0": "mind.thinking"
+  },
+  "yhuan_meal": {
+    "n0": "heart.sad"
+  },
+  "yhuan_message": {
+    "n0": "will.worried",
+    "n1": "heart.sad"
+  },
+  "yhuan_music_done": {
+    "n0": "spark.neutral",
+    "n1": "heart.worried"
+  },
+  "yhuan_opening": {
+    "n0": "mind.neutral",
+    "n1": "spark.worried",
+    "n2": "heart.worried",
+    "n3": "will.determined"
+  },
+  "yhuan_retry": {
+    "n0": "yhuan.worried",
+    "n1": "will.happy"
+  },
+  "yhuan_waiting": {
+    "n0": "",
+    "n1": "mind.worried",
+    "n2": "will.worried",
+    "n3": "spark.determined"
+  },
+  "yhuan_wrong": {
+    "n0": "mind.neutral"
+  },
+  "jherome_approach": {
+    "n0": "mind.thinking",
+    "n1": "heart.worried",
+    "n2": "will.neutral"
+  },
+  "jherome_boundary": {
+    "n0": "",
+    "sealed": ""
+  },
+  "jherome_carving": {
+    "n0": ""
+  },
+  "jherome_desk": {
+    "n0": ""
+  },
+  "jherome_followup": {
+    "n0": "jherome.worried"
+  },
+  "jherome_followup_pacifist": {
+    "n0": "jherome.happy"
+  },
+  "jherome_meeting": {
+    "n0": "jherome.neutral",
+    "n1": "will.worried",
+    "fear_many": "jherome.sad",
+    "fear_few": "jherome.angry",
+    "n2": "jherome.worried",
+    "n3": "heart.worried",
+    "n4": "jherome.neutral",
+    "n5": "mind.angry",
+    "n6": "jherome.sad",
+    "n7": "spark.angry",
+    "n8": "jherome.resolute"
+  },
+  "jherome_meeting_genocide": {
+    "n0": "jherome.sad",
+    "n1": "jherome.sad",
+    "n2": "will.determined",
+    "n3": "jherome.angry",
+    "n4": "mind.worried",
+    "n5": "jherome.angry",
+    "n6": "jherome.resolute"
+  },
+  "jherome_meeting_pacifist": {
+    "n0": "jherome.happy",
+    "n1": "jherome.happy",
+    "n2": "heart.neutral",
+    "n3": "jherome.sad",
+    "n4": "mind.neutral",
+    "n5": "jherome.happy"
+  },
+  "jherome_peaceful_records": {
+    "n0": "jherome.neutral",
+    "n1": "jherome.sad",
+    "n2": "will.neutral",
+    "n3": "jherome.worried",
+    "n4": "spark.worried",
+    "n5": "jherome.happy"
+  },
+  "jherome_records": {
+    "n0": "mind.neutral",
+    "n1": "jherome.neutral",
+    "n2": "will.angry",
+    "n3": "jherome.sad",
+    "n4": "heart.resolute",
+    "n5": "mind.neutral"
+  },
+  "jherome_vista": {
+    "n0": "spark.happy",
+    "n1": "mind.neutral"
+  },
+  "nim_absent_heart": {
+    "n0": "heart.worried"
+  },
+  "nim_absent_mind": {
+    "n0": "mind.thinking"
+  },
+  "nim_absent_spark": {
+    "n0": "spark.worried"
+  },
+  "nim_absent_will": {
+    "n0": "will.determined"
+  },
+  "nim_after_choices": {
+    "n0": "nim.happy",
+    "n1": "mind.neutral",
+    "n2": "nim.worried"
+  },
+  "nim_after_ultimate": {
+    "n0": "nim.sad",
+    "n1": "nim.sad",
+    "n2": "nim.shaken",
+    "n3": "nim.worried",
+    "n4": "nim.neutral"
+  },
+  "nim_divided_record": {
+    "n0": "",
+    "n1": "",
+    "sealed": ""
+  },
+  "nim_followup_neutral_defeated": {
+    "n0": "nim.angry",
+    "n1": "nim.worried"
+  },
+  "nim_followup_neutral_peaceful": {
+    "n0": "nim.happy"
+  },
+  "nim_followup_pacifist": {
+    "n0": "nim.happy"
+  },
+  "nim_genocide_arrival": {
+    "n0": "nim.shaken"
+  },
+  "nim_genocide_arrival_alive": {
+    "n0": "nim.angry"
+  },
+  "nim_intro_neutral_alive": {
+    "n0": "nim.neutral",
+    "n1": "nim.worried",
+    "n2": "nim.neutral"
+  },
+  "nim_intro_neutral_dead": {
+    "n0": "nim.neutral",
+    "n1": "nim.sad",
+    "n2": "nim.worried"
+  },
+  "nim_intro_pacifist": {
+    "n0": "nim.happy",
+    "n1": "nim.happy",
+    "n2": "nim.sad"
+  },
+  "nim_neutral_barrier": {
+    "n0": "nim.worried",
+    "n1": "nim.worried",
+    "n2": "will.angry",
+    "n3": "nim.angry",
+    "n4": "mind.neutral",
+    "n5": "nim.angry"
+  },
+  "nim_observation": {
+    "n0": "",
+    "n1": ""
+  },
+  "nim_pacifist_trust": {
+    "n0": "nim.happy",
+    "n1": "nim.sad",
+    "n2": "heart.worried",
+    "n3": "nim.happy",
+    "n4": "nim.happy"
+  },
+  "nim_ready": {
+    "n0": "nim.neutral"
+  },
+  "nim_threshold": {
+    "n0": "",
+    "n1": "will.neutral"
+  },
+  "nim_truth": {
+    "n0": "nim.neutral",
+    "n1": "nim.happy",
+    "n2": "nim.neutral",
+    "n3": "nim.worried",
+    "n4": "nim.worried",
+    "n5": "nim.sad",
+    "n6": "nim.sad",
+    "n7": "nim.worried",
+    "n8": "heart.worried",
+    "n9": "mind.neutral",
+    "n10": "nim.happy",
+    "n11": "will.determined",
+    "n12": "spark.determined",
+    "n13": "nim.neutral",
+    "n14": "nim.neutral",
+    "n15": "mind.thinking",
+    "n16": "nim.worried",
+    "n17": "nim.worried",
+    "n18": "heart.angry",
+    "n19": "nim.worried",
+    "n20": "nim.sad",
+    "n21": "nim.sad",
+    "n22": "will.determined",
+    "n23": "spark.angry",
+    "n24": "nim.neutral"
+  },
+  "vital_absent_heart": {
+    "n0": "heart.sad"
+  },
+  "vital_absent_merge_heart": {
+    "n0": "heart.happy"
+  },
+  "vital_absent_merge_mind": {
+    "n0": "mind.thinking"
+  },
+  "vital_absent_merge_spark": {
+    "n0": "spark.happy"
+  },
+  "vital_absent_merge_will": {
+    "n0": "will.determined"
+  },
+  "vital_absent_mind": {
+    "n0": "mind.neutral"
+  },
+  "vital_absent_spark": {
+    "n0": "spark.worried"
+  },
+  "vital_absent_will": {
+    "n0": "will.determined"
+  },
+  "vital_completed": {
+    "n0": ""
+  },
+  "vital_credits": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": ""
+  },
+  "vital_ending_dead_pulse": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": ""
+  },
+  "vital_ending_four_souls": {
+    "n0": "",
+    "n1": "vital.happy",
+    "n2": "",
+    "n3": ""
+  },
+  "vital_ending_one_soul": {
+    "n0": "",
+    "n1": "",
+    "n2": "vital.sad",
+    "n3": ""
+  },
+  "vital_ending_vital_soul": {
+    "n0": "",
+    "n1": "",
+    "n2": "",
+    "n3": "vital.happy",
+    "n4": ""
+  },
+  "vital_final_affirmation": {
+    "n0": "vital.happy",
+    "n1": ""
+  },
+  "vital_intro_genocide": {
+    "n0": "",
+    "n1": "vital.worried",
+    "n2": "vital.angry",
+    "n3": "",
+    "n4": "vital.angry"
+  },
+  "vital_intro_neutral": {
+    "n0": "vital.sad",
+    "n1": "vital.neutral",
+    "n2": "vital.determined",
+    "n3": "",
+    "n4": "vital.worried"
+  },
+  "vital_intro_pacifist": {
+    "n0": "",
+    "n1": "vital.worried",
+    "n2": "",
+    "n3": "vital.worried",
+    "n4": "vital.determined"
+  },
+  "vital_manifestation": {
+    "n0": "",
+    "n1": "",
+    "n2": "vital.worried",
+    "n3": "",
+    "n4": "vital.neutral",
+    "n5": "vital.neutral",
+    "n6": "vital.sad",
+    "n7": ""
+  },
+  "vital_name_affirmation": {
+    "n0": "vital.determined",
+    "n1": ""
+  },
+  "vital_neutral_decision": {
+    "n0": "vital.sad",
+    "n1": "vital.worried",
+    "n2": "",
+    "n3": ""
+  },
+  "choice_test_complete": {
+    "complete": ""
+  },
+  "ending_connections_four_souls": {
+    "n0": ""
+  },
+  "ending_connections_one_soul": {
+    "n0": ""
+  },
+  "ending_connections_vital_soul": {
+    "n0": ""
+  },
+  "ending_fractures_four_souls": {
+    "n0": ""
+  },
+  "ending_fractures_one_soul": {
+    "n0": ""
+  },
+  "ending_fractures_vital_soul": {
+    "n0": ""
+  },
+  "ending_hearthbeat_four_souls": {
+    "n0": ""
+  },
+  "ending_hearthbeat_one_soul": {
+    "n0": ""
+  },
+  "ending_hearthbeat_vital_soul": {
+    "n0": ""
+  },
+  "ending_jherome_four_souls": {
+    "n0": "jherome.neutral",
+    "n1": "jherome.happy"
+  },
+  "ending_jherome_one_soul": {
+    "n0": "jherome.worried",
+    "n1": "jherome.sad"
+  },
+  "ending_jherome_vital_soul": {
+    "n0": "jherome.sad",
+    "n1": "jherome.worried"
+  },
+  "ending_masks_four_souls": {
+    "n0": ""
+  },
+  "ending_masks_one_soul": {
+    "n0": ""
+  },
+  "ending_masks_vital_soul": {
+    "n0": ""
+  },
+  "ending_nim_four_souls": {
+    "n0": "nim.sad",
+    "n1": "nim.happy"
+  },
+  "ending_nim_one_soul": {
+    "n0": "nim.worried",
+    "n1": "vital.sad",
+    "n2": "nim.sad",
+    "n3": "nim.sad"
+  },
+  "ending_nim_vital_soul": {
+    "n0": "nim.worried",
+    "n1": "vital.happy",
+    "n2": "nim.happy"
+  },
+  "ending_opening_dead_pulse": {
+    "n0": "",
+    "n1": "",
+    "n2": ""
+  },
+  "ending_opening_four_souls": {
+    "n0": "vital.happy",
+    "n1": "heart.worried",
+    "n2": "vital.worried",
+    "n3": "will.determined",
+    "n4": "mind.neutral",
+    "n5": "spark.happy",
+    "n6": "vital.happy",
+    "n7": ""
+  },
+  "ending_opening_one_soul": {
+    "n0": "vital.sad",
+    "n1": "will.neutral",
+    "n2": "heart.sad",
+    "n3": "mind.sad",
+    "n4": "spark.happy",
+    "n5": "",
+    "n6": "vital.sad"
+  },
+  "ending_opening_vital_soul": {
+    "n0": "heart.worried",
+    "n1": "vital.worried",
+    "n2": "will.determined",
+    "n3": "mind.thinking",
+    "n4": "spark.worried",
+    "n5": "vital.happy",
+    "n6": ""
+  },
+  "ending_survivor_emman": {
+    "n0": "emman.happy"
+  },
+  "ending_survivor_james": {
+    "n0": "james.happy"
+  },
+  "ending_survivor_janella": {
+    "n0": "janella.happy"
+  },
+  "ending_survivor_jhanell": {
+    "n0": "jhanell.happy"
+  },
+  "ending_survivor_lance": {
+    "n0": "lance.happy"
+  },
+  "ending_survivor_leynard": {
+    "n0": "leynard.sad"
+  },
+  "ending_survivor_renz": {
+    "n0": "renz.happy"
+  },
+  "ending_survivor_rjay": {
+    "n0": "rjay.happy"
+  },
+  "ending_survivor_stanly": {
+    "n0": "stanly.happy"
+  },
+  "ending_survivor_wilson": {
+    "n0": "wilson.happy"
+  },
+  "ending_survivor_yael": {
+    "n0": "yael.asleep"
+  },
+  "ending_survivor_yhuan": {
+    "n0": "yhuan.happy"
+  },
+  "guard_story_example": {
+    "hello": "",
+    "return": "",
+    "question": "",
+    "opened": "",
+    "rude": "",
+    "key": ""
+  },
+  "guide_introduction": {
+    "four": "",
+    "three": "",
+    "hello": "",
+    "welcome_back": "",
+    "question": "",
+    "road": "",
+    "party": "",
+    "goodbye": ""
+  }
+}

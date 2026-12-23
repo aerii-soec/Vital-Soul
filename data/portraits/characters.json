@@ -1,0 +1,289 @@
+{
+  "leynard": {
+    "name": "Leynard",
+    "speakers": [
+      "Leynard"
+    ],
+    "frames": "res://art/characters/monsters/leynard/leynard_sprite_frames.tres",
+    "extra": "wry"
+  },
+  "dummy": {
+    "name": "Dummy",
+    "speakers": [
+      "Dummy"
+    ],
+    "frames": "res://art/characters/monsters/dummy/dummy_sprite_frames.tres"
+  },
+  "wilson": {
+    "name": "Wilson",
+    "speakers": [
+      "Wilson"
+    ],
+    "frames": "res://art/characters/monsters/wilson/wilson_sprite_frames.tres",
+    "extra": "thinking"
+  },
+  "rjay": {
+    "name": "Rjay",
+    "speakers": [
+      "Rjay"
+    ],
+    "frames": "res://art/characters/monsters/rjay/rjay_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "emman": {
+    "name": "Emman",
+    "speakers": [
+      "Emman"
+    ],
+    "frames": "res://art/characters/monsters/emman/emman_sprite_frames.tres",
+    "extra": "playful"
+  },
+  "janella": {
+    "name": "Janella",
+    "speakers": [
+      "Janella"
+    ],
+    "frames": "res://art/characters/monsters/janella/janella_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "jhanell": {
+    "name": "Jhanell",
+    "speakers": [
+      "Jhanell"
+    ],
+    "frames": "res://art/characters/monsters/jhanell/jhanell_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "james": {
+    "name": "James",
+    "speakers": [
+      "James",
+      "James 1",
+      "James 2",
+      "James 3",
+      "James 4",
+      "James 5",
+      "James copy"
+    ],
+    "frames": "res://art/characters/monsters/james/james_sprite_frames.tres",
+    "extra": "smug"
+  },
+  "stanly": {
+    "name": "Stanly",
+    "speakers": [
+      "Stanly"
+    ],
+    "frames": "res://art/characters/monsters/stanly/stanly_sprite_frames.tres",
+    "extra": "smug"
+  },
+  "renz": {
+    "name": "Renz",
+    "speakers": [
+      "Renz"
+    ],
+    "frames": "res://art/characters/monsters/renz/renz_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "lance": {
+    "name": "Lance",
+    "speakers": [
+      "Lance"
+    ],
+    "frames": "res://art/characters/monsters/lance/lance_sprite_frames.tres",
+    "extra": "resolute"
+  },
+  "yael": {
+    "name": "Yael",
+    "speakers": [
+      "Yael",
+      "Yael, from the hollow"
+    ],
+    "frames": "res://art/characters/monsters/yael/yael_sprite_frames.tres",
+    "extra": "asleep"
+  },
+  "yhuan": {
+    "name": "Yhuan",
+    "speakers": [
+      "Yhuan"
+    ],
+    "frames": "res://art/characters/monsters/yhuan/yhuan_sprite_frames.tres",
+    "extra": "surprised"
+  },
+  "jherome": {
+    "name": "Jherome",
+    "speakers": [
+      "Jherome",
+      "Record of Jherome"
+    ],
+    "frames": "res://art/characters/monsters/jherome/jherome_sprite_frames.tres",
+    "extra": "resolute"
+  },
+  "nim": {
+    "name": "Nim",
+    "speakers": [
+      "Nim"
+    ],
+    "frames": "res://art/characters/monsters/nim/nim_sprite_frames.tres",
+    "extra": "shaken"
+  },
+  "vital": {
+    "name": "Vital",
+    "speakers": [
+      "Vital"
+    ],
+    "frames": "res://art/characters/monsters/vital/vital_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "will": {
+    "name": "Will",
+    "speakers": [
+      "Will"
+    ],
+    "frames": "res://art/characters/playable/will/will_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "heart": {
+    "name": "Heart",
+    "speakers": [
+      "Heart"
+    ],
+    "frames": "res://art/characters/playable/heart/heart_sprite_frames.tres",
+    "extra": "resolute"
+  },
+  "mind": {
+    "name": "Mind",
+    "speakers": [
+      "Mind"
+    ],
+    "frames": "res://art/characters/playable/mind/mind_sprite_frames.tres",
+    "extra": "thinking"
+  },
+  "spark": {
+    "name": "Spark",
+    "speakers": [
+      "Spark"
+    ],
+    "frames": "res://art/characters/playable/spark/spark_sprite_frames.tres",
+    "extra": "determined"
+  },
+  "nessa": {
+    "name": "Nessa",
+    "speakers": [
+      "Nessa"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres",
+    "extra": "wry"
+  },
+  "orrin": {
+    "name": "Orrin",
+    "speakers": [
+      "Hearthbeat worker",
+      "Orrin"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres",
+    "extra": "tired"
+  },
+  "tavi": {
+    "name": "Tavi",
+    "speakers": [
+      "Tavi"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres",
+    "extra": "sheepish"
+  },
+  "mara": {
+    "name": "Mara",
+    "speakers": [
+      "Mara"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres",
+    "extra": "firm"
+  },
+  "pella": {
+    "name": "Pella",
+    "speakers": [
+      "Pella"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "rook": {
+    "name": "Rook",
+    "speakers": [
+      "Rook"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres",
+    "extra": "flustered"
+  },
+  "iona": {
+    "name": "Iona",
+    "speakers": [
+      "Iona"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "attendant": {
+    "name": "Attendant",
+    "speakers": [
+      "Attendant"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "steward": {
+    "name": "Steward",
+    "speakers": [
+      "Steward"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "caretaker": {
+    "name": "Caretaker",
+    "speakers": [
+      "Caretaker",
+      "Local resident"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "shelter_keeper": {
+    "name": "Shelter caretaker",
+    "speakers": [
+      "Caretaker",
+      "Local resident"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "trial_keeper": {
+    "name": "Trial keeper",
+    "speakers": [
+      "Trial keeper"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "worker": {
+    "name": "Worker",
+    "speakers": [
+      "Worker"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "mason": {
+    "name": "Masonry crew",
+    "speakers": [
+      "Masonry crew"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "technician": {
+    "name": "Conduit technician",
+    "speakers": [
+      "Conduit technician"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  },
+  "repair_worker": {
+    "name": "Repair worker",
+    "speakers": [
+      "Repair worker"
+    ],
+    "frames": "res://art/characters/monsters/generic_residents/v3/worker_frames.tres"
+  }
+}

@@ -9,6 +9,9 @@ var _page_count := 0
 var _source := ""
 var _texts: Array[Dictionary] = []
 var _missing := {}
+var _reviewed := {}
+var _seen := {}
+var _assigned := 0
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -26,12 +29,59 @@ func collect(path: String) -> void:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path.path_join(file)))
 		for node in data.get("nodes", []):
 			if not node.has("text"): continue
-			var entry := {"text": node.text, "speaker": node.get("speaker",""), "choices": node.get("choices",[]), "id": path.path_join(file) + "/" + node.id}
+			var entry := {"text": node.text, "speaker": node.get("speaker",""), "choices": node.get("choices",[]),
+				"id": path.path_join(file) + "/" + node.id, "dialogue_id": data.id, "node_id": node.id}
 			_texts.append(entry)
 
-func fixture(speaker: String, text: String, choices := [], driver := true) -> void:
-	box._present({"active": true, "speaker": speaker, "text": text, "node_id": _source,
+func fixture(speaker: String, text: String, choices := [], driver := true, graph := "", beat := "") -> void:
+	box._present({"active": true, "speaker": speaker, "text": text, "dialogue_id": graph,
+		"node_id": beat if not beat.is_empty() else _source,
 		"choices": choices, "driver_peer": 1, "can_control": driver})
+
+func check_catalogue() -> void:
+	DialoguePortrait.load_catalogue()
+	var art := {}
+	var names := {}
+	for id: String in DialoguePortrait.characters:
+		_source = id
+		var info: Dictionary = DialoguePortrait.characters[id]
+		for alias in info.speakers: names[alias] = true
+		check(ResourceLoader.exists(info.frames, "SpriteFrames"), "Original sprite is missing")
+		var path := DialoguePortrait.DIRECTORY + id + ".png"
+		check(ResourceLoader.exists(path, "Texture2D"), "Missing portrait texture")
+		if not ResourceLoader.exists(path): continue
+		var sheet: Texture2D = load(path)
+		var image := sheet.get_image()
+		var side := sheet.get_height()
+		var poses := DialoguePortrait.expressions(id)
+		check(side == 56 and sheet.get_width() == side * poses.size(), "Wrong portrait strip dimensions")
+		for i in poses.size():
+			var tile := image.get_region(Rect2i(i * side, 0, side, side))
+			var key := hash(tile.get_data())
+			check(not art.has(key), "Duplicate portrait frame from " + str(art.get(key, "")))
+			check(tile.get_used_rect().has_area() and tile.detect_alpha() == Image.ALPHA_BIT, "Empty, soft or opaque " + poses[i])
+			art[key] = id + "." + poses[i]
+	for entry in _texts:
+		_source = entry.id
+		var graph: Dictionary = DialoguePortrait.cues.get(entry.dialogue_id, {})
+		check(graph.has(entry.node_id), "Entry has not been reviewed")
+		var cue: String = graph.get(entry.node_id, "")
+		_reviewed[entry.dialogue_id + "/" + entry.node_id] = true
+		if cue.is_empty():
+			check(not names.has(entry.speaker), "Speaker lacks expression")
+			continue
+		_assigned += 1
+		var id := cue.get_slice(".", 0)
+		var info: Dictionary = DialoguePortrait.characters.get(id, {})
+		check(not info.is_empty() and entry.speaker in info.get("speakers", []), "Unknown or mismatched speaker " + cue)
+		check(cue in art.values(), "No matching expression " + cue)
+		_seen[id] = true
+	check(_seen.size() == DialoguePortrait.characters.size(), "Unused or unknown speakers")
+	for graph: String in DialoguePortrait.cues:
+		for node: String in DialoguePortrait.cues[graph]:
+			_source = graph + "/" + node
+			check(_source in _reviewed, "Orphaned cue")
+	print("[UI] ", art.size(), " portraits, ", _seen.size(), " speakers, ", _assigned, " assignments, ", _reviewed.size(), " reviewed")
 
 func check_page() -> void:
 	var label: Label = box.label
@@ -44,6 +94,13 @@ func check_page() -> void:
 	check(body.get_rect().end.y < footer.position.y, "Footer overlaps body")
 	check(footer.get_rect().end.y <= panel.size.y, "Footer outside panel")
 	check(root.get_visible_rect().encloses(panel.get_global_rect()), "Panel fits viewport")
+	if box.portrait.visible:
+		var face: Rect2 = box.portrait.get_rect()
+		check(root.get_visible_rect().encloses(box.portrait.get_global_rect()), "Portrait in viewport")
+		check(face.size.x == face.size.y and face.position.y < 0 and face.end.y > 0, "Portrait overlap")
+		check(face.end.x + 20 <= box.speaker.position.x and face.end.y + 5 <= body.position.y, "Portrait clears header and body")
+		check(body.size.x == footer.size.x, "Portrait preserves body width")
+		check(box.portrait._sheets.size() <= DialoguePortrait.CACHE_SIZE, "Bounded texture cache")
 	if box.speaker.visible:
 		check(box.speaker.get_rect().end.y < body.position.y, "Name overlaps body")
 		check(box.speaker.get_minimum_size().y <= box.speaker.size.y, "Name clips")
@@ -70,7 +127,11 @@ func check_pages(text: String) -> void:
 func corpus() -> void:
 	for entry in _texts:
 		_source = entry.id
-		fixture(entry.speaker, entry.text, entry.choices, false)
+		fixture(entry.speaker, entry.text, entry.choices, false, entry.dialogue_id, entry.node_id)
+		var cue: String = DialoguePortrait.cues.get(entry.dialogue_id, {}).get(entry.node_id, "")
+		check(box.portrait.visible == (not cue.is_empty()), "Portrait visibility")
+		if not cue.is_empty():
+			check(box.portrait.actor + "." + box.portrait.expression == cue, "Incorrect expression " + cue)
 		for c in entry.text + entry.speaker:
 			if c not in ["\n", "\r", "\t"] and not box.label.get_theme_font("font").has_char(c.unicode_at(0)): _missing[c] = true
 		check_pages(entry.text)
@@ -126,10 +187,11 @@ func inputs() -> void:
 	var msg := (EXAMPLE + " ").repeat(7)
 	var options := [{"id": "yes", "text": "Go on."}, {"id": "no", "text": "Wait."}]
 	Input.action_press("interact")
-	fixture("Traveler", msg, options)
+	fixture("Leynard", msg, options, true, "first_beat_town_leynard", "before")
 	await settle(8)
 	var frame: Rect2 = box.panel.get_global_rect()
-	var point := frame.get_center()
+	var point: Vector2 = box.portrait.get_global_rect().position + Vector2(22, 14)
+	check(not frame.has_point(point) and box.portrait.visible, "Test the exposed top half of the frame")
 	var line_count: int = box.label.get_line_count()
 	var page_text: String = box.label.text
 	check(box._release_gate and box._typing, "Open while holding Interact")
@@ -174,6 +236,7 @@ func inputs() -> void:
 	pad.pressed = false
 	root.push_input(pad, true)
 	check(box._pages.index == 2 and box._typing, "Controller advances once")
+	check(box.portrait.actor == "leynard" and box.portrait.expression == "worried", "Stable through three pages")
 	check(box.continue_button._key == "A", "Mapped gamepad prompt")
 	await settle(8)
 	var anchor: int = box._pages.starts[box._pages.index] + int(box._characters)
@@ -205,6 +268,30 @@ func inputs() -> void:
 	box._present({"active": false})
 	await settle()
 	check(not box._typing and box._reveal.is_stopped() and not box.is_processing_input(), "Closing releases timer and input")
+	check(not box.portrait.visible and box.portrait.actor.is_empty() and box.portrait._fade == null, "No stale portrait on close")
+
+func switches() -> void:
+	_source = "speaker transitions"
+	const ID := "first_beat_leynard_after_battle"
+	for item in [["peace0", "Leynard", "happy"], ["peace1", "Leynard", "sad"], ["common", "Mara", "firm"],
+			["fight1", "Leynard", "angry"], ["death_line", "Mara", "sad"]]:
+		fixture(item[1], "Translated line", [], true, ID, item[0])
+		check(box.portrait.actor == item[1].to_lower() and box.portrait.expression == item[2], "Immediate speaker change")
+	var before: Rect2 = box.panel.get_rect()
+	fixture("Record", "An unsigned page.")
+	check(not box.portrait.visible and box.panel.get_rect() == before, "Record hides portrait without moving panel")
+	fixture("", "An empty road.", [], true, ID, "peace0")
+	check(not box.portrait.visible and box.body.position.y < 14, "Narration clears header")
+	DialoguePortrait.cues["test"] = {"absent": "leynard.missing", "unknown": "nobody.happy"}
+	fixture("Leynard", "New text", [], true, "test", "absent")
+	check(box.portrait.actor == "leynard" and box.portrait.expression == "neutral", "Same actor fallback")
+	fixture("Nobody", "New text", [], true, "test", "unknown")
+	check(not box.portrait.visible, "Unknown speaker has no substitute")
+	DialoguePortrait.cues.erase("test")
+	box._present({"active": false})
+	fixture("Leynard", EXAMPLE, [], true, "first_beat_town_leynard", "before")
+	check(box.portrait.visible and box.portrait.expression == "worried", "Reopen restores active face")
+	box._present({"active": false})
 
 func _run() -> void:
 	root.borderless = true
@@ -212,12 +299,13 @@ func _run() -> void:
 	root.add_child(box)
 	collect("res://data/dialogue")
 	check(not _texts.is_empty(), "Found dialogue corpus")
+	check_catalogue()
 	await settle()
 	for physical in [Vector2i(1280, 720), Vector2i(800, 360), Vector2i(1024, 768)]:
 		root.size = physical
 		await settle()
 		_source = "warmup"
-		fixture("Leynard", EXAMPLE)
+		fixture("Leynard", EXAMPLE, [], true, "first_beat_town_leynard", "before")
 		await settle()
 		check(box.label.get_line_count() == 2 and box._pages.last(), "Original Leynard line fits")
 		await corpus()
@@ -230,6 +318,7 @@ func _run() -> void:
 		check_pages(msg)
 	box._present({"active": false})
 	await inputs()
+	switches()
 	box.queue_free()
 	await settle()
 	print("PASS" if not failures else "FAIL", ": ", _entries, " dialogue entries, ", _page_count, " pages, ", checks, " checks, ", failures, " failures")

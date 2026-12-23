@@ -8,6 +8,7 @@ const GAP := 6
 @onready var center: Control = $Root/SafeArea/Center
 @onready var panel: PanelContainer = $Root/SafeArea/Center/Panel
 @onready var contents: Control = $Root/SafeArea/Center/Panel/Contents
+@onready var portrait: DialoguePortrait = contents.get_node("Portrait")
 @onready var speaker: Label = contents.get_node("Speaker")
 @onready var body: Control = contents.get_node("Body")
 @onready var label: Label = body.get_node("Text")
@@ -57,6 +58,7 @@ func _present(view: Dictionary) -> void:
 	_new_entry = opening or view.get("session_id") != _view.get("session_id") or view.get("node_id") != _view.get("node_id") or view.get("text") != _view.get("text")
 	_view = view
 	overlay.visible = view.get("active", false)
+	portrait.present(view)
 	_release_gate = true
 	_cancel_tap()
 	set_process(overlay.visible)
@@ -108,10 +110,16 @@ func _resize() -> void:
 	var spacing := label.get_theme_constant("line_spacing")
 	var head := 0.0
 	if speaker.visible:
-		speaker.position = Vector2(EDGE + 17, 9)
-		speaker.size = Vector2(inner - 34, line)
-		head = speaker.get_minimum_size().y + GAP
-		speaker.size.y = head - GAP
+		var side := minf(DialoguePortrait.FRAME, clampf(floorf(inner / 6), 48, 64))
+		portrait.size = Vector2.ONE * side
+		portrait.position = Vector2(EDGE + 1, -roundf(side * 0.54))
+		var indent := side + 11 if portrait.visible else 0.0
+		speaker.position = Vector2(EDGE + indent + 17, 9)
+		speaker.size = Vector2(inner - indent - 34, line)
+		speaker.size.y = speaker.get_minimum_size().y
+		# A fixed header slot prevents the panel jumping on speaker change.
+		# The body below the overlap keeps its full measured width.
+		head = maxf(speaker.size.y, portrait.get_rect().end.y - speaker.position.y) + GAP
 	var foot := 24.0 if _view.choices.is_empty() else 44.0
 	foot = maxf(foot, MidnightUI.fit_choices(choices, inner))
 	var required := 16 + head + line * 2 + spacing + GAP + foot
@@ -139,7 +147,7 @@ func _header() -> void:
 	var y := roundf(speaker.position.y + speaker.get_line_height() * 0.5)
 	var start := speaker.position.x + MidnightUI.text_width(speaker.text) + 9
 	var end := contents.size.x - EDGE - 5
-	MidnightUI.diamond(contents, Vector2(EDGE + 5, y), 5, MidnightUI.GOLD)
+	MidnightUI.diamond(contents, Vector2(speaker.position.x - 12, y), 5, MidnightUI.GOLD)
 	if end - start > 12: contents.draw_rect(Rect2(start, y, end - start - 8, 1), MidnightUI.RULE)
 	MidnightUI.diamond(contents, Vector2(end, y), 4, MidnightUI.RULE)
 
@@ -239,6 +247,7 @@ func _input(event: InputEvent) -> void:
 func _pointer(event: InputEvent) -> void:
 	var point: Vector2 = event.position
 	var inside := panel.get_global_rect().has_point(point)
+	if portrait.visible and portrait.get_global_rect().has_point(point): inside = true
 	var mouse := event is InputEventMouseButton or event is InputEventMouseMotion
 	var finger: int = -1 if mouse else event.index
 	if event is InputEventMouseMotion or event is InputEventScreenDrag:
