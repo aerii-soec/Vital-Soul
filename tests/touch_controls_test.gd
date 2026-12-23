@@ -31,6 +31,7 @@ func run_checks() -> void:
 	root.add_child(main)
 	main.open_offline_test_room()
 	var overlay: CanvasLayer = main.get_node("TouchControls")
+	var runtime: CanvasLayer = main.get_node("MobileRuntime")
 	var player: CharacterBody2D = main.get_node("World/TestRoom/Player")
 	await process_frame
 	await physics_frame
@@ -56,13 +57,25 @@ func run_checks() -> void:
 	touch(1, overlay.interact_button.position, false)
 	await process_frame
 	check(not Input.is_action_pressed("interact"), "Interact action stuck after release")
-	for button in [overlay.action_button, overlay.pause_button]:
-		touch(2, button.position, true)
-		await process_frame
-		check(Input.is_action_pressed(button.action), "Button did not trigger " + button.action)
-		touch(2, button.position, false)
-		await process_frame
-		check(not Input.is_action_pressed(button.action), "Button did not release " + button.action)
+	touch(2, overlay.action_button.position, true)
+	await process_frame
+	check(Input.is_action_pressed("action"), "Button did not trigger action")
+	touch(2, overlay.action_button.position, false)
+	await process_frame
+	check(not Input.is_action_pressed("action"), "Button did not release action")
+	# Opening the local pause menu releases all held actions and fingers.
+	var menu: Button = main.get_node("NetworkPanel/Root/SafeArea/Layout/Top/Menu")
+	check(menu.is_visible_in_tree() and not overlay.pause_button.visible, "The HUD owns the menu action")
+	menu.pressed.emit()
+	await process_frame
+	check(paused and runtime.root.visible, "Menu opens the solo pause screen")
+	check(not Input.is_action_pressed("pause"), "Menu clears held Pause")
+	check(overlay.get_movement_vector().is_zero_approx(), "Pause releases movement")
+	touch(0, center, false)
+	runtime.resume_button.pressed.emit()
+	await process_frame
+	check(not paused and overlay.controls.visible, "Resume restores exploration controls")
+	touch(0, center, true)
 	drag(0, center + Vector2(100, -100))
 	await process_frame
 	check(is_equal_approx(overlay.get_movement_vector().length(), 1.0), "Diagonal joystick not clamped")
@@ -95,6 +108,10 @@ func run_checks() -> void:
 	root.focus_exited.emit()
 	check(overlay.get_movement_vector().is_zero_approx(), "Focus loss left joystick active")
 	touch(0, center, false)
+	root.focus_entered.emit()
+	check(runtime.root.visible, "Interrupted game waits for resume")
+	runtime.resume_button.pressed.emit()
+	await process_frame
 	# Cancellation must also release the joystick.
 	touch(4, center + Vector2(30, 0), true)
 	var canceled := InputEventScreenTouch.new()

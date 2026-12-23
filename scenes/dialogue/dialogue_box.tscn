@@ -1,10 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_box.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
-
-[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="3_theme"]
-[ext_resource type="Texture2D" path="res://ui/themes/icons/dropdown.svg" id="4_advance"]
+[ext_resource type="Script" path="res://scripts/dialogue/continue_prompt.gd" id="3"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 layer = 60
@@ -12,13 +10,10 @@ script = ExtResource("1")
 
 [node name="Root" type="Control" parent="."]
 visible = false
-layout_mode = 3
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("3_theme")
 mouse_filter = 2
 
 [node name="Shade" type="ColorRect" parent="Root"]
@@ -35,76 +30,55 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("2")
-padding = 12
+padding = 10
 
-[node name="Center" type="MarginContainer" parent="Root/SafeArea"]
+[node name="Center" type="Control" parent="Root/SafeArea"]
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="Root/SafeArea/Center"]
-layout_mode = 2
-theme_type_variation = &"DialoguePanel"
-size_flags_horizontal = 4
-size_flags_vertical = 8
+layout_mode = 0
+mouse_filter = 0
 
-[node name="Margin" type="MarginContainer" parent="Root/SafeArea/Center/Panel"]
+[node name="Contents" type="Control" parent="Root/SafeArea/Center/Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-mouse_filter = 1
+mouse_filter = 2
 
-[node name="Contents" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 4
-mouse_filter = 1
-
-[node name="Speaker" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Contents"]
-layout_mode = 2
+[node name="Speaker" type="Label" parent="Root/SafeArea/Center/Panel/Contents"]
+layout_mode = 0
+mouse_filter = 2
 autowrap_mode = 3
-theme_override_font_sizes/font_size = 14
-theme_type_variation = &"SectionHeader"
-mouse_filter = 1
 
-[node name="Scroll" type="ScrollContainer" parent="Root/SafeArea/Center/Panel/Margin/Contents"]
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-follow_focus = true
+[node name="Body" type="Control" parent="Root/SafeArea/Center/Panel/Contents"]
+layout_mode = 0
+mouse_filter = 2
 
-[node name="Body" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Contents/Scroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Text" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Contents/Scroll/Body"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
+[node name="Text" type="Label" parent="Root/SafeArea/Center/Panel/Contents/Body"]
+layout_mode = 0
+theme_override_constants/line_spacing = 4
+mouse_filter = 2
 autowrap_mode = 3
-mouse_filter = 1
+visible_characters_behavior = 1
 
-[node name="Choices" type="VBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Contents/Scroll/Body"]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="Footer" type="Control" parent="Root/SafeArea/Center/Panel/Contents"]
+layout_mode = 0
+mouse_filter = 2
 
-[node name="Footer" type="HBoxContainer" parent="Root/SafeArea/Center/Panel/Margin/Contents"]
-layout_mode = 2
-mouse_filter = 1
+[node name="Choices" type="HBoxContainer" parent="Root/SafeArea/Center/Panel/Contents/Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 5
+mouse_filter = 2
 
-[node name="Hint" type="Label" parent="Root/SafeArea/Center/Panel/Margin/Contents/Footer"]
-layout_mode = 2
-autowrap_mode = 3
-theme_override_font_sizes/font_size = 11
-theme_type_variation = &"SecondaryLabel"
-size_flags_horizontal = 3
-mouse_filter = 1
-
-[node name="Continue" type="Button" parent="Root/SafeArea/Center/Panel/Margin/Contents/Footer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-custom_minimum_size = Vector2(44, 32)
-text = ""
-icon = ExtResource("4_advance")
-theme_type_variation = &"AdvanceButton"
+[node name="Continue" type="Button" parent="Root/SafeArea/Center/Panel/Contents/Footer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"Prompt"
+script = ExtResource("3")
 

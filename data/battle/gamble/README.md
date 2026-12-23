@@ -6,8 +6,9 @@ HEART / SHIELD / BLADE / SPARK / STAR / SKULL order. Defaults sum to 100:
 
 symbols contains each base, pair and named triple effect definition. Keep
 all six IDs. Optional icons can map these same IDs to Texture2D resources;
-missing icons deliberately use readable uppercase text, not emoji. No images
-or sound assets are required for startup.
+otherwise the battle UI uses the six symbols in
+`ui/themes/icons/midnight_reels.png`. Each reel keeps its uppercase label.
+The seventh tile is the ready state.
 
 Gamble sound slots are optional null AudioStreams in audio/audio_library.tres.
 Assign gamble_spin, gamble_reel_stop, gamble_positive, gamble_negative,

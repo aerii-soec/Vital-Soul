@@ -10,15 +10,25 @@ in licenses/GODOT_ENGINE.txt, taken from the installed engine's own license data
 Official license information: https://godotengine.org/license/
 The Credits page separately shows Engine.get_license_text(),
 Engine.get_copyright_info() and Engine.get_license_info() from the actual runtime.
-This includes the engine's bundled third-party components and fallback fonts;
-no separate external font file or addon directory was found in this inspection.
+This includes the engine's bundled third-party components and fallback fonts.
 
 The engine component notices in licenses/GODOT_COMPONENTS.txt reflect the
 installed authoring engine. The runtime Credits list reflects the engine used
 by a particular build; custom export-template maintainers must retain the
 notices for their actual template components too.
 
+## Departure Mono
+
+Battle and dialogue use Departure Mono for compact readouts. Copyright
+2022–2024 Helena Zhang (helenazhang.com). The unmodified regular font from
+[release 1.500](https://github.com/rektdeckard/departure-mono/releases/tag/v1.500)
+is distributed under the SIL Open Font License 1.1. See
+[the included license](ui/fonts/DepartureMono-LICENSE.txt).
+
 ## Project art, audio and code provenance
+
+- The location backdrops in `art/environment/battle/` are original generated
+  environment illustrations. Characters and game UI are rendered separately.
 
 - art/environment/sources/chapter4/README.md explicitly records generated source
   art and reproduction data. docs/ENVIRONMENT_ART_ASSETS.md records other

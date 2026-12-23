@@ -585,7 +585,7 @@ func _publish() -> void:
 	_install_view({"active": model.phase != BattleModel.Phase.IDLE, "version": _version,
 		"battle_id": battle_id, "phase": model.phase, "phase_name": BattleModel.PHASE_NAMES[model.phase],
 		"turn": model.turn, "enemy": enemy.display_name, "enemy_path": enemy.resource_path, "enemy_health": model.enemy_health, "enemy_hit_serial":model.enemy_hit_serial,
-		"defend_hint": _defend_hint(),
+		"defend_hint": _defend_hint(), "enemy_max_health": model.enemy_max_health,
 		"final_attack_pending": model.final_attack_pending, "final_attack_active": model.final_attack_active,"final_attack_completed":model.final_attack_completed,
 		"final_hp_cap":model.current_hp_cap, "members": members, "log": model.log.duplicate(), "outcome": model.outcome,
 		"momentum": _momentum.snapshot(model,attack_state,_elapsed), "audience": _audience.snapshot(model,attack_state,_elapsed), "remaining": maxf(0, _duration() - _elapsed), "attack": attack_state.duplicate(true), "act_options":

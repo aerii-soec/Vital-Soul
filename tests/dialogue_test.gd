@@ -58,7 +58,7 @@ func run_checks() -> void:
 	await physics_frame
 	await physics_frame
 	manager.event_requested.connect(func(event: String, _id: String, scope: String) -> void: events.append(scope + ":" + event))
-	var player: PlayerController = main.get_node("World/TestRoom/Player")
+	var player: Node = main.get_node("World/TestRoom/Player")
 	player.position = Vector2(320, 136)
 	player.last_facing_direction = Vector2.UP
 	player._update_facing_visuals()
@@ -82,8 +82,11 @@ func run_checks() -> void:
 	await tick()
 	# Actual tap on text advances the UI once.
 	var tap := InputEventScreenTouch.new()
+	tap.position = main.get_node("DialogueBox").panel.get_global_rect().get_center()
 	tap.pressed = true
-	main.get_node("DialogueBox")._on_text_input(tap)
+	root.push_input(tap, true)
+	tap.pressed = false
+	root.push_input(tap, true)
 	check(manager.shared_view.node_id == "question", "Tap continues to choices")
 	await tick()
 	var box: Node = main.get_node("DialogueBox")
@@ -104,22 +107,37 @@ func run_checks() -> void:
 	Input.action_press("interact")
 	manager.request_step()
 	check(not manager.shared_view.active and manager.story_variables.get("met_guide", false), "Shared completion publishes story variables")
-	check(events == ["shared:guide_conversation_finished"], "Completion event fires once")
+	check(events == ["shared:guide_conversation_finished", "shared:start_choice_test"], "Authored completion events fire once, in order")
 	await tick()
 	interactor.try_interact()
 	check(not manager.shared_view.active and player.input_source.is_input_blocked(), "Held Interact cannot reopen dialogue")
 	Input.action_release("interact")
 	await tick()
+	# The guide now opens three debug choices and one last line before returning control.
+	if OS.is_debug_build():
+		var choice: Node = root.get_node("ChoiceManager")
+		for answer in ["take", "forest", "open"]:
+			check(choice.is_choice_active(), "Guide choice ready " + answer)
+			choice.submit(answer)
+			await tick()
+		check(manager.shared_view.get("node_id") == "complete", "Guide sequence returns to dialogue")
+		box._advance()
+		await tick()
 	check(not player.input_source.is_input_blocked(), "Gameplay resumes after release")
 	check(manager.start_private("res://data/dialogue/guide.json"), "Private session can start")
 	check(manager.current_view().scope == "private" and manager.current_view().node_id == "hello", "Private variables isolated from shared story")
 	await tick()
 	manager.request_step("", true)
-	check(events.size() == 1, "Cancelled dialogue does not emit completion event")
+	check(events.size() == 2, "Cancelled dialogue does not emit completion event")
 	await tick()
 	check(manager.start_shared("res://data/dialogue/guide.json"), "Shared repeat starts")
 	check(manager.shared_view.node_id == "welcome_back", "Shared repeat uses authoritative variable")
 	main.return_to_menu()
 	check(not manager.current_view().active and not manager.story_variables.has("met_guide"), "Returning to menu clears dialogue and session variables")
+	# Release the active looping stream before stopping the dummy audio driver.
+	for player_node in root.get_node("AudioManager").get_children():
+		if player_node is AudioStreamPlayer: player_node.stop()
+	await process_frame
+	await tick()
 	print("PASS: dialogue graph, NPC/UI, touch sizing, locks, scope and events" if failures == 0 else "FAIL: dialogue tests")
 	quit(0 if failures == 0 else 1)

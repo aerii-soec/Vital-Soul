@@ -5,6 +5,7 @@ extends MarginContainer
 
 @export var padding: int = 12
 @export var avoid_keyboard: bool = false
+@export var mirror_side_insets: bool = false
 signal safe_area_changed
 var _last_safe := Rect2()
 var _refresh: Timer
@@ -46,6 +47,9 @@ func _update_margins() -> void:
 	_last_safe = safe
 	var viewport_size := get_viewport_rect().size
 	var insets := Vector4(maxf(0, safe.position.x), maxf(0, safe.position.y), maxf(0, viewport_size.x - safe.end.x), maxf(0, viewport_size.y - safe.end.y))
+	if mirror_side_insets:
+		insets.x = maxf(insets.x, insets.z)
+		insets.z = insets.x
 	for entry in [["left", insets.x], ["top", insets.y], ["right", insets.z], ["bottom", insets.w]]:
 		add_theme_constant_override("margin_" + entry[0], padding + int(ceil(entry[1])))
 	safe_area_changed.emit()

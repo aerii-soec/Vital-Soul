@@ -11,8 +11,10 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/gamble_overlay.tscn" id="gamble"]
 
+[ext_resource type="Script" path="res://scripts/battle/battle_backdrop.gd" id="backdrop"]
+
 [sub_resource type="SceneReplicationConfig" id="SoulState"]
-properties/0/path = NodePath(".:frame")
+properties/0/path = NodePath(".:snapshot")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
@@ -37,17 +39,27 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.035294, 0.043137, 0.070588, 1)
+color = Color(0.03137, 0.03529, 0.07059, 1)
+texture_filter = 1
+
+[node name="Backdrop" type="Control" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("backdrop")
 
 [node name="SafeArea" type="MarginContainer" parent="Screen" unique_id=1581334692]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 script = ExtResource("4")
+padding = 8
 
 [node name="Layout" parent="Screen/SafeArea" unique_id=1667136623 instance=ExtResource("5")]
 layout_mode = 2

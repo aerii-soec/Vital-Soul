@@ -115,7 +115,6 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 	var bar := Rect2(rect.position+Vector2(4,rect.size.y-5),Vector2(rect.size.x-8,3))
 	canvas.draw_rect(bar,Color("382b4a"))
 	canvas.draw_rect(Rect2(bar.position,Vector2(bar.size.x*meter/100,3)),Color("f2c3fa") if meter>=75 else Color("b48bda"))
-	label(canvas,rect.position+Vector2(4,-5),"CONVERGENCE %d%% - %s" % [roundi(meter),BattleNim.meter_label(meter)],9)
 	return chamber
 func silhouette(canvas: Control, rect: Rect2, opacity: float) -> void:
 	var center := rect.position+rect.size*0.5

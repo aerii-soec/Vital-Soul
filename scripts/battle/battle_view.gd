@@ -4,7 +4,9 @@ extends CanvasLayer
 @onready var arena: Control = $Screen/SafeArea/Layout/BattleArena
 @onready var portrait: Control = $Screen/SafeArea/Layout/EnemyPresentation
 @onready var ui: Control = $Screen/SafeArea/Layout/BattleUI
-@onready var joystick: Control = $Screen/SafeArea/Layout/BattleArena/Joystick
+@onready var layout: Control = $Screen/SafeArea/Layout
+@onready var joystick: Control = $Screen/SafeArea/Layout/TouchRoot/Joystick
+@onready var backdrop: Control = $Screen/Backdrop
 var _local_health: int = -1
 var _health_battle: int = -1
 var _audio_battle: int = -1
@@ -14,7 +16,7 @@ var _local_phased := false
 var _void_audio_cue := ""
 var _creator_mode := 0
 var _creator_parries := 0
-var _creator_control_label: Label
+@onready var _hint: Label = $Screen/SafeArea/Layout/BattleUI/Controls/Hint
 var _joystick_swapped := false
 var _joystick_target := Vector2.INF
 var _joystick_tween: Tween
@@ -24,61 +26,45 @@ var _nim_break_serial := 0
 var _nim_stage := ""
 func _ready() -> void:
 	add_to_group("battle_mobile_view")
-	_creator_control_label = Label.new()
-	_creator_control_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_creator_control_label.add_theme_font_size_override("font_size",11)
-	_creator_control_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_creator_control_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_creator_control_label.z_index = 10
-	arena.add_child(_creator_control_label)
+	_hint.add_theme_color_override("font_color", MidnightUI.GOLD)
 	SaveManager.setting_changed.connect(_setting_changed)
 	controller.state_changed.connect(_present)
 	controller.positions_changed.connect(_positions)
 	get_tree().root.focus_exited.connect(reset_dodge_touch)
 	_present(controller.view)
+	layout.layout_changed.connect(_on_layout_changed)
 	joystick.visibility_changed.connect(_layout_touch)
-	arena.resized.connect(_layout_touch)
-	ui.minimum_size_changed.connect(_fit_portrait)
-	$Screen/SafeArea.safe_area_changed.connect(_fit_portrait)
-	$Screen.resized.connect(_fit_portrait)
-	_fit_portrait()
-	_layout_touch()
-
-func _fit_portrait() -> void:
-	# Preserve the arena minimum and the full touch targets when the battle log wraps.
-	var safe: MarginContainer = $Screen/SafeArea
-	var margins := safe.get_theme_constant("margin_top") + safe.get_theme_constant("margin_bottom")
-	var spacing: int = 2 * $Screen/SafeArea/Layout.get_theme_constant("separation")
-	portrait.fit_space($Screen.size.y - margins - spacing - ui.get_combined_minimum_size().y - arena.get_combined_minimum_size().y)
+	layout.arrange()
 
 func _setting_changed(key: String, _value: Variant) -> void:
 	if key.begins_with("mobile_control_"): _layout_touch()
 
+func _on_layout_changed() -> void:
+	if not is_node_ready(): return
+	backdrop.align_stage(arena.global_position.y - backdrop.global_position.y)
+	_layout_touch()
+
 func _layout_touch(animate: bool = false) -> void:
 	if not is_node_ready(): return
 	joystick.modulate.a = float(SaveManager.get_setting("mobile_control_opacity", 0.75))
-	var extent := minf(96.0 * float(SaveManager.get_setting("mobile_control_size", 1.0)), maxf(56, arena.size.y - 8))
-	joystick.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	joystick.size = Vector2.ONE * extent
-	var original_right: bool = SaveManager.get_setting("mobile_control_side","left") == "right"
-	var right: bool = not original_right if _joystick_swapped else original_right
-	var target := Vector2(maxf(4,arena.size.x - extent - 4) if right else 4,maxf(4,arena.size.y - extent - 4))
-	var corrupt := bool(controller.view.get("attack",{}).get("params",{}).get("genocide",false))
-	# Reserve both sides throughout corruption-enabled attacks so swapping never shifts Souls.
-	arena.touch_reserved_width = (extent + 16) * (2 if corrupt else 1) if joystick.visible else 0.0
-	arena.touch_reserved_left = (extent + 16 if corrupt or not original_right else 0.0) if joystick.visible else 0.0
-	if target != _joystick_target:
-		_joystick_target = target
+	var requested := 96.0 * float(SaveManager.get_setting("mobile_control_size", 1.0))
+	var right: bool = SaveManager.get_setting("mobile_control_side","left") == "right"
+	var bounds: Rect2 = layout.stick_rect(requested, right != _joystick_swapped)
+	if bounds.position != _joystick_target or bounds.size != joystick.size:
+		_joystick_target = bounds.position
 		if _joystick_tween != null: _joystick_tween.kill()
 		joystick.reset()
+		joystick.position = bounds.position
+		joystick.size = bounds.size
 		if animate and joystick.visible:
-			_joystick_tween = create_tween().set_parallel(true)
-			_joystick_tween.tween_property(joystick,"position",target,0.25).set_trans(Tween.TRANS_QUAD)
+			# A corrupted control swap switches sides immediately. Moving the
+			# joystick through the playfield would hide the incoming projectiles.
+			var opacity := joystick.modulate.a
 			joystick.modulate.a *= 0.4
-			_joystick_tween.tween_property(joystick,"modulate:a",float(SaveManager.get_setting("mobile_control_opacity",0.75)),0.25)
-		else: joystick.position = target
-	_creator_control_label.size.x = arena.size.x
-	arena._on_resize()
+			_joystick_tween = create_tween()
+			_joystick_tween.tween_property(joystick, "modulate:a", opacity, 0.25)
+	arena.touch_overlay = Rect2(bounds.position - arena.position, bounds.size) if joystick.visible else Rect2()
+
 func _present(state: Dictionary) -> void:
 	if int(state.get("phase",0)) != BattleModel.Phase.DODGE:
 		_void_audio_cue = ""
@@ -102,6 +88,8 @@ func _present(state: Dictionary) -> void:
 	var active := bool(state.get("active", false))
 	if $Screen.visible != active:
 		get_tree().call_group("room_pixel_effects", "set_visible", not active)
+		var world := get_parent()
+		backdrop.present(world.current_room if active and "current_room" in world else null)
 	$Screen.visible = active
 	arena.set_battle_visible($Screen.visible)
 	ui.present(state)
@@ -147,7 +135,6 @@ func _present(state: Dictionary) -> void:
 		if overlay.debug_show_controls: debug = true
 	joystick.debug_mouse_enabled = debug
 	joystick.visible = int(state.phase) == BattleModel.Phase.DODGE and participating and (debug or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available())
-	_layout_touch()
 	for gate in get_tree().get_nodes_in_group("local_input_gate"):
 		if gate.blocks_input(): joystick.reset()
 	_positions(controller.soul_frame)
@@ -168,12 +155,14 @@ func _positions(frame: Dictionary) -> void:
 		int(frame.turn) ==
 		int(controller.view.turn)
 	):
-		_apply_creator_controls(frame.get("creator_controls",{}).get(str(multiplayer.get_unique_id()),{}),frame.get("personal_arenas",[]))
-		if BattleNim.enabled(controller.view.get("attack",{})): ui.present_nim_frame(controller.view.attack,float(frame.get("attack_elapsed",0)))
+		var hint := _apply_creator_controls(frame.get("creator_controls",{}).get(str(multiplayer.get_unique_id()),{}),frame.get("personal_arenas",[]))
 		if controller.view.get("enemy_state",{}).get("route_variant","") == "pacifist":
 			var component := BattleJherome.component(controller.view.get("attack",{}),float(frame.get("attack_elapsed",0)))
-			_creator_control_label.text = BattleJherome.MERCY.cue(String(component.pattern),float(component.time),component.params)
+			hint = BattleJherome.MERCY.cue(String(component.pattern),float(component.time),component.params)
 		if BattleNim.enabled(controller.view.get("attack",{})):
+			ui.present_nim_frame(controller.view.attack, float(frame.get("attack_elapsed", 0)))
+			var meter := clampf(float(frame.get("nim", {}).get("convergence", 0)), 0, 100)
+			hint = "CONVERGENCE %d%% - %s" % [roundi(meter), BattleNim.meter_label(meter)]
 			if _nim_audio_id!=int(frame.battle_id):
 				_nim_audio_id=int(frame.battle_id)
 				_nim_break_serial=int(frame.get("nim",{}).get("break_serial",0))
@@ -184,6 +173,10 @@ func _positions(frame: Dictionary) -> void:
 			var step:=String(BattleNim.stage(controller.view.attack,float(frame.get("attack_elapsed",0))).get("name",""))
 			if step!=_nim_stage and not step.is_empty(): AudioManager.play_event(&"pulse_warning")
 			_nim_stage=step
+		# Keep live control warnings clear of arena borders, portraits and vitals.
+		if _hint.text != hint:
+			_hint.text = hint
+			_hint.visible = not hint.is_empty()
 		arena.apply_nim_frame(frame.get("nim",{}),frame.get("personal_arenas",[]),frame.get("invulnerable_peers",[]))
 		arena.apply_vital_frame(frame.get("vital",{}))
 		arena.apply_hit_protection(frame.get("invulnerable_peers",[]))
@@ -237,24 +230,26 @@ func get_dodge_touch_vector() -> Vector2:
 func reset_dodge_touch() -> void:
 	if is_node_ready(): joystick.reset()
 
-func _apply_creator_controls(control: Dictionary, personal: Array) -> void:
+func _apply_creator_controls(control: Dictionary, personal: Array) -> String:
 	for member in controller.view.get("members",[]):
 		if int(member.peer_id) == multiplayer.get_unique_id() and int(member.health) <= 0: control = {}
 	if NetworkManager.is_disconnecting: control = {}
-	if not is_instance_valid(_creator_control_label): return
-	_creator_control_label.text = String(control.get("label",""))
+	var hint := String(control.get("label",""))
 	for state in personal:
 		if int(state.peer_id) == multiplayer.get_unique_id() and int(state.mode) == 4 and control.get("inverted",false):
-			_creator_control_label.text = "INVERTED JUMP: PRESS WITH GRAVITY"
+			hint = "INVERTED JUMP: PRESS WITH GRAVITY"
 	var swapped := bool(control.get("swap",false))
 	if swapped != _joystick_swapped:
 		_joystick_swapped = swapped
 		_layout_touch(true)
+	return hint
+
 func _clear_creator_controls() -> void:
-	if is_instance_valid(_creator_control_label): _creator_control_label.text = ""
+	if is_instance_valid(_hint):
+		_hint.hide()
+		_hint.text = ""
 	if _joystick_tween != null: _joystick_tween.kill()
-	_joystick_swapped = false
-	_joystick_target = Vector2.INF
-	if is_node_ready() and is_instance_valid(joystick):
-		joystick.reset()
+	if _joystick_swapped:
+		_joystick_swapped = false
 		_layout_touch()
+	reset_dodge_touch()

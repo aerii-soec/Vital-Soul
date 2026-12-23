@@ -8,10 +8,8 @@ var _hit_offset := Vector2.ZERO
 var _hit_serial := -1
 var _hit_queue := 0
 var _hit_time := 0.0
-var _portrait_height := 48.0
 var _frame_height := 0.0
 var _requested_scale := 1.0
-var _space := 78.0
 
 @onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
 @onready var _charge := preload("res://scripts/battle/enemy_charge.gd").new()
@@ -134,17 +132,10 @@ func present(definition: BattleEnemyDefinition, friendly: bool) -> void:
 		for i in range(frames.get_frame_count(animation)):
 			var texture := frames.get_frame_texture(animation, i)
 			if texture != null: _frame_height = maxf(_frame_height, texture.get_height())
-	_portrait_height = 48 if _custom_visual == null else clampf(_frame_height + 8, 64, 78)
-	if definition != null and definition.enemy_id == &"nim": _portrait_height = 64
-	fit_space(_space)
+	_layout_visual()
 	visual.animation = animation
 	visual.sprite_frames = frames
 	queue_redraw()
-
-func fit_space(available: float) -> void:
-	_space = maxf(48, available)
-	custom_minimum_size.y = minf(_space, _portrait_height)
-	_layout_visual()
 
 func _layout_visual() -> void:
 	# Fit unusually tall source cells (including Wilson's) without editing any frames.
@@ -152,14 +143,24 @@ func _layout_visual() -> void:
 	var available := size.y + (8 if _custom_visual != null else 4)
 	var scale_ratio := minf(_requested_scale, available / maxf(_frame_height, 1))
 	visual.scale = Vector2(scale_ratio, scale_ratio * (0.82 if _nim_exhausted else 1.0))
-	_charge.position = (size * 0.5 + _presentation_offset).round()
-	_fight.position = _charge.position + _hit_offset + visual.sprite_offset * visual.scale
-	visual.position = Vector2(size.x * 0.5,size.y - 4.0) if is_instance_valid(_custom_visual) else size * 0.5
+	var feet := size.y - 4.0
+	var half_height := minf(feet / 2, _frame_height * scale_ratio * 0.5)
+	var center := Vector2(size.x * 0.5, feet - half_height)
+	var offset: Vector2 = visual.sprite_offset * visual.scale
+	visual.position = Vector2(center.x, feet) if is_instance_valid(_custom_visual) else center - Vector2(0, offset.y)
+	if _frame_height == 0: visual.position = size * 0.5
+	_charge.position = ((center if _frame_height > 0 else size * 0.5) + _presentation_offset).round()
+	_fight.position = _charge.position + _hit_offset + Vector2(offset.x, 0)
 	visual.position += _presentation_offset + _hit_offset + Vector2(0,6 if _nim_exhausted else 0)
 	queue_redraw()
 
 func _draw() -> void:
 	draw_set_transform(_presentation_offset + _hit_offset)
+	if is_node_ready() and visual.visible and not is_instance_valid(_custom_visual) and visual.has_art():
+		var base := Vector2(size.x * 0.5, size.y - 4).round()
+		var width := roundf(clampf(_frame_height * visual.scale.y * 0.36, 8, 24))
+		draw_rect(Rect2(base - Vector2(width, 1), Vector2(width * 2, 2)), Color(MidnightUI.INK, 0.65))
+		draw_rect(Rect2(base - Vector2(width - 4, 2), Vector2(width * 2 - 8, 4)), Color(MidnightUI.INK, 0.42))
 	if is_node_ready() and (visual.has_art() or (visual.has_method("has_presentation") and visual.has_presentation())): return
 	var center := size * 0.5
 	draw_rect(Rect2(center + Vector2(-15, -15), Vector2(30, 30)), Color(0.65, 0.7, 0.75))

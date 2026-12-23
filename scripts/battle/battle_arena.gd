@@ -13,8 +13,7 @@ var _nim := BattleNimPresentation.new()
 var _vital := BattleVitalPresentation.new()
 var _timeline := BattleAttackPatterns.Timeline.new()
 var _active_hazard_count: int = 0
-var touch_reserved_width: float = 0.0
-var touch_reserved_left: float = 0.0
+var touch_overlay := Rect2() # Obscures decorative flank marks only.
 var _presentation_offset := Vector2.ZERO
 var _last_layout := Rect2()
 var _audience: Dictionary = {}
@@ -40,27 +39,39 @@ func set_presentation_offset(offset: Vector2) -> void:
 
 func _on_resize() -> void:
 	var rect := _arena_rect()
+	_layout_souls()
 	if _last_layout != rect:
 		_last_layout = rect
-		for soul in souls.get_children(): soul.clear_trail()
-	_layout_souls()
+		# A viewport change is a new projection, not a movement command.
+		for soul in souls.get_children():
+			soul.clear_trail()
+			soul.position = soul.destination
 	queue_redraw()
 
 func set_battle_visible(enabled: bool) -> void:
 	set_process(enabled and not _attack.is_empty())
 	for soul in souls.get_children(): soul.set_process(enabled and soul.is_visible_in_tree() and soul.needs_motion())
+func _extent(logical: Vector2) -> Vector2:
+	return logical * maxf(0.01, minf((size.x - 8) / logical.x, (size.y - 8) / logical.y))
+
+func max_extent() -> Vector2:
+	return _extent(BattleModel.ARENA_SIZE).max(_extent(BattleArenaMorph.ENVELOPE.size))
+
+func _uses_morph(component: Dictionary) -> bool:
+	# Creator trials replace the morph envelope with a personal arena.
+	return BattleLance.enabled(_attack) and component.get("pattern", "") != "creator_trials"
+
 func _arena_rect() -> Rect2:
-	var available := Vector2(maxf(1, size.x - touch_reserved_width), size.y)
-	var scale_factor := maxf(0.01, minf((available.x - 8) / BattleModel.ARENA_SIZE.x, (available.y - 8) / BattleModel.ARENA_SIZE.y))
+	var scale_factor := _extent(BattleModel.ARENA_SIZE).x / BattleModel.ARENA_SIZE.x
 	var creator_component := BattleJherome.component(_attack,_visual_attack_elapsed()) if BattleJherome.enabled(_attack) else {}
-	if BattleLance.enabled(_attack) and creator_component.get("pattern","") != "creator_trials":
-		scale_factor = maxf(0.01,minf((available.x - 8) / BattleArenaMorph.ENVELOPE.size.x,(available.y - 8) / BattleArenaMorph.ENVELOPE.size.y))
+	if _uses_morph(creator_component):
+		scale_factor = _extent(BattleArenaMorph.ENVELOPE.size).x / BattleArenaMorph.ENVELOPE.size.x
 	var extent := BattleModel.ARENA_SIZE * scale_factor
-	var origin := Vector2(touch_reserved_left,0) + (available - extent) * 0.5
+	var origin := (size - extent) * 0.5
 	if creator_component.get("pattern","") == "creator_racetrack" and _positions.has(str(multiplayer.get_unique_id())):
 		var local: Vector2 = _positions[str(multiplayer.get_unique_id())]
 		origin += ((Vector2(130,56) - local) * 0.08).clamp(Vector2(-4,-3),Vector2(4,3)) * scale_factor
-	return Rect2(origin.round(),extent)
+	return Rect2(origin, extent)
 func present(members: Array, hp_cap: int = 0) -> void:
 	var wanted: Array[String] = []
 	for member in members:
@@ -134,24 +145,34 @@ func _draw() -> void:
 	draw_set_transform(_presentation_offset)
 	var rect := _arena_rect()
 
-	if BattleLance.enabled(_attack):
+	var component := BattleJherome.component(_attack, _visual_attack_elapsed()) if BattleJherome.enabled(_attack) else {}
+	var morph := _uses_morph(component)
+	if morph:
 		var geometry := _morph_geometry()
 		var boundary := _screen_polygon(geometry.polygon,rect)
-		draw_colored_polygon(boundary,Color("090b12"))
+		draw_colored_polygon(boundary, MidnightUI.ARENA)
 		boundary.append(boundary[0])
-		draw_polyline(boundary,Color("edb771") if geometry.moving or geometry.warning else Color("9a9aa2"),2)
+		draw_polyline(boundary,MidnightUI.GOLD if geometry.moving or geometry.warning else MidnightUI.CREAM,2)
 		if geometry.moving or geometry.warning:
 			for index in range(0,8,2):
 				var edge: Vector2 = boundary[index]
 				draw_polyline(PackedVector2Array([edge + Vector2(-5,-3),edge,edge + Vector2(4,5),edge + Vector2(8,2)]),Color("b77654"),1)
 	else:
-		draw_rect(rect,Color("090b12"))
-		draw_rect(rect,Color("9a9aa2"),false,2)
+		draw_rect(rect.grow(3), Color(MidnightUI.INK, 0.85))
+		draw_rect(rect, MidnightUI.ARENA)
+		draw_rect(rect.grow(1), MidnightUI.CREAM, false, 2)
+		for x in [-1, 1]:
+			for y in [-1, 1]:
+				var inward := Vector2(-x, -y)
+				var corner := rect.get_center() - inward * (rect.size * 0.5 - Vector2.ONE * 4)
+				draw_rect(Rect2(corner - Vector2.ONE, Vector2(3, 3)), MidnightUI.GOLD)
+				draw_rect(Rect2(corner + Vector2(-x * 4 - 1, 0), Vector2(3, 1)), MidnightUI.GOLD)
+				draw_rect(Rect2(corner + Vector2(0, -y * 4 - 1), Vector2(1, 3)), MidnightUI.GOLD)
 
 	_draw_soul_links(rect)
 	_draw_flow(rect)
 	_draw_resonance(rect)
-	_draw_attack(rect)
+	_draw_attack(rect, morph)
 func set_attack(packet: Dictionary) -> void:
 	if BattleIllusions.enabled(packet): illusions.ensure_copies()
 	if packet.is_empty():
@@ -174,8 +195,7 @@ func set_attack(packet: Dictionary) -> void:
 	set_process(is_visible_in_tree())
 	_attack_elapsed = 0.0
 	_attack_sync_time_msec = Time.get_ticks_msec()
-
-	queue_redraw()
+	_on_resize()
 
 
 func sync_attack_elapsed(elapsed: float) -> void:
@@ -208,8 +228,7 @@ func clear_attack() -> void:
 	set_process(false)
 	_attack_elapsed = 0.0
 	_attack_sync_time_msec = 0
-
-	queue_redraw()
+	_on_resize()
 
 
 func _visual_attack_elapsed() -> float:
@@ -241,16 +260,21 @@ func _to_screen(logical_position: Vector2) -> Vector2:
 		logical_position *
 		(rect.size / BattleModel.ARENA_SIZE)
 	)
-func _draw_attack(rect: Rect2) -> void:
+func _draw_attack(rect: Rect2, morph: bool) -> void:
 	if _attack.is_empty(): return
 	var elapsed := _visual_attack_elapsed()
 	_effects.begin(_attack, elapsed, fx_theme, _presentation_offset)
 	var occupied := rect
-	if BattleLance.enabled(_attack):
+	if morph:
 		var envelope := BattleArenaMorph.ENVELOPE
 		var axis := rect.size / BattleModel.ARENA_SIZE
 		occupied = Rect2(rect.position + envelope.position * axis, envelope.size * axis)
-	_effects.draw_flanks(self, occupied, touch_reserved_left, size.x - touch_reserved_width + touch_reserved_left)
+	var left := 0.0
+	var right := size.x
+	if touch_overlay.has_area() and touch_overlay.intersects(Rect2(Vector2.ZERO, size)):
+		if touch_overlay.end.x < occupied.position.x: left = touch_overlay.end.x
+		elif touch_overlay.position.x > occupied.end.x: right = touch_overlay.position.x
+	_effects.draw_flanks(self, occupied, left, right)
 	if BattleVital.enabled(_attack):
 		var chamber:=_vital.draw(self,rect,_attack,elapsed,_timeline,_positions,_effects)
 		_active_hazard_count=_vital.hazard_count

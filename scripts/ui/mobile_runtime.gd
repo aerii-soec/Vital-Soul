@@ -156,6 +156,12 @@ func _has_world() -> bool:
 
 func open_menu() -> void:
 	if root.visible: return
+	var in_battle := get_tree().get_nodes_in_group("battle_input").any(func(view: Node) -> bool: return view.is_active())
+	_shell.theme = MidnightUI.skin() if in_battle else null
+	title.add_theme_font_size_override("font_size", MidnightUI.TYPE if in_battle else 22)
+	_subtitle.theme_type_variation = &"Detail" if in_battle else &"SecondaryLabel"
+	if in_battle: title.add_theme_color_override("font_color", MidnightUI.GOLD)
+	else: title.remove_theme_color_override("font_color")
 	var focus := get_viewport().gui_get_focus_owner()
 	_focus_before = weakref(focus) if focus != null else null
 	if focus != null: focus.release_focus()

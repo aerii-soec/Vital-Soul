@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c7yp7rape5rpc"
+path="res://.godot/imported/midnight.fnt-8a4e7cf33208ebf60a4f61329ec525d2.fontdata"
+
+[deps]
+
+source_file="res://ui/fonts/midnight.fnt"
+dest_files=["res://.godot/imported/midnight.fnt-8a4e7cf33208ebf60a4f61329ec525d2.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
