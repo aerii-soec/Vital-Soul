@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://du1qt4abo1h3y"]
 
-[ext_resource type="AudioStream" uid="uid://b4twke47lb2mj" path="res://audio/music/battle/Vital_Soul_Wilson_Battle_Critical_Resonance_Loop.ogg" id="5_1upnt"]
+[ext_resource type="AudioStream" uid="uid://b68lcqj2wxuhg" path="res://audio/music/battle/Vital_Soul_Wilson_Battle_Critical_Resonance_Loop.mp3" id="5_havgd"]
 [ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
 [ext_resource type="SpriteFrames" uid="uid://7ndicpjiboad" path="res://art/characters/monsters/wilson/wilson_sprite_frames.tres" id="art"]
 [ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
@@ -243,7 +243,7 @@ require_final_before_spare = true
 battle_sprite_frames = ExtResource("art")
 battle_friendly_frames = ExtResource("art")
 battle_animation = &"idle_down"
-battle_music = ExtResource("5_1upnt")
+battle_music = ExtResource("5_havgd")
 initial_state = {
 "calm": false,
 "device": false,

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_control.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/art/pulse_instrument.gd" id="visual"]
 [ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="hit"]
 [ext_resource type="Texture2D" path="res://art/environment/props/v3/coupling.png" id="art"]
 [sub_resource type="CircleShape2D" id="Reach"]
@@ -19,9 +20,8 @@ shape = SubResource("Reach")
 position = Vector2(0, -18)
 texture_filter = 1
 texture = ExtResource("art")
-[node name="Indicator" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-8, -16, 8, -16, 8, -10, -8, -10)
-color = Color(0.7, 1, 0.85, 1)
+[node name="Indicator" type="Node2D" parent="."]
+script = ExtResource("visual")
 [node name="Label" type="Label" parent="."]
 offset_left = -58.0
 offset_top = 8.0

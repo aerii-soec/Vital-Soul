@@ -27,4 +27,27 @@ func _hide_message() -> void:
 func _fit() -> void:
 	var safe: MarginContainer = $Root/SafeArea
 	var width := safe.size.x - safe.get_theme_constant("margin_left") - safe.get_theme_constant("margin_right")
+	var world := get_tree().get_first_node_in_group("active_game_world")
+	var explore: bool = is_instance_valid(world) and "battle" in world and not world.battle.controller.is_active()
+	$Root/SafeArea/Stack/TopSpace.visible = not explore
+	$Root/SafeArea/Stack.alignment = BoxContainer.ALIGNMENT_END if explore else BoxContainer.ALIGNMENT_BEGIN
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if explore else Control.SIZE_SHRINK_END
+	if explore:
+		panel.custom_minimum_size.x = minf(278, maxf(0, width - 250))
+		panel.add_theme_stylebox_override("panel", MidnightUI.skin().get_stylebox("status", "PanelContainer"))
+		message_label.add_theme_font_override("font", MidnightUI.SMALL)
+		message_label.add_theme_font_size_override("font_size", MidnightUI.DETAIL)
+		message_label.add_theme_color_override("font_color", MidnightUI.PAPER)
+		message_label.add_theme_constant_override("line_spacing", 0)
+		message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		message_label.custom_minimum_size.y = 34
+		message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		return
+	panel.remove_theme_stylebox_override("panel")
+	message_label.remove_theme_font_override("font")
+	message_label.remove_theme_font_size_override("font_size")
+	message_label.remove_theme_color_override("font_color")
+	message_label.remove_theme_constant_override("line_spacing")
+	message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	message_label.custom_minimum_size.y = 0
 	panel.custom_minimum_size.x = minf(180 if message_label.text.length() < 25 else 260, maxf(0, width))

@@ -10,5 +10,5 @@ completion_key = "rjay_relay_synchronized"
 signal_light_key = "rjay_signal_light"
 target = Vector3i(0, 0, 0)
 sequences = Array[PackedInt32Array]([PackedInt32Array(0, 2, 1), PackedInt32Array(3, 0, 2, 1), PackedInt32Array(1, 3, 0, 2, 1)])
-instructions = "Replay the reference; then enter it on A?D.
+instructions = "Replay the reference; then enter it on A to D.
 A mismatch repeats this round. Reference states A:Free, B:Rail, C:Phase, D:Orbit."

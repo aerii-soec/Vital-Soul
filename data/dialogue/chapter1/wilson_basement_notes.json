@@ -2,27 +2,27 @@
   "id": "first_beat_wilson_basement_notes",
   "start": "line0",
   "nodes": [
-    {
-      "id": "line0",
-      "speaker": "Backup ledger",
-      "text": "A: failed reference match. B: same result. C: isolated from A and B. Same result.",
-      "next": "line1"
-    },
-    {
-      "id": "line1",
-      "speaker": "Loose diagnostic sheet",
-      "text": "The expected timing model works on ordinary sources. It does not explain the service-feed incident.",
-      "next": "line2"
-    },
-    {
-      "id": "line2",
-      "speaker": "Pinned reminder",
-      "text": "Do not diagnose frightened people as defective equipment. Verify the instrument first.",
-      "next": "end"
-    },
-    {
-      "id": "end",
-      "type": "end"
-    }
+	{
+	  "id": "line0",
+	  "speaker": "Backup ledger",
+	  "text": "A: failed reference match. B: same result. C: isolated from A and B. Same result.",
+	  "next": "line1"
+	},
+	{
+	  "id": "line1",
+	  "speaker": "Loose diagnostic sheet",
+	  "text": "The expected timing model works on ordinary sources. It does not explain the service-feed incident.",
+	  "next": "line2"
+	},
+	{
+	  "id": "line2",
+	  "speaker": "Pinned reminder",
+	  "text": "Do not diagnose frightened people as defective equipment. Verify the instrument first.",
+	  "next": "end"
+	},
+	{
+	  "id": "end",
+	  "type": "end"
+	}
   ]
 }

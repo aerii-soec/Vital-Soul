@@ -2,51 +2,51 @@
   "id": "first_beat_wilson_containment",
   "start": "line0",
   "nodes": [
-    {
-      "id": "line0",
-      "speaker": "Wilson",
-      "text": "Please remain on the marks. I am switching on a low containment field so the signal cannot spread into the workshop.",
-      "next": "line1"
-    },
-    {
-      "id": "line1",
-      "speaker": "Diagnostic terminal",
-      "text": "FIELD ENABLED. CONTROL RESPONSE: UNEXPECTED.",
-      "next": "line2"
-    },
-    {
-      "id": "line2",
-      "speaker": "Wilson",
-      "text": "No. That setting limits output. It does not increase it.",
-      "next": "line3"
-    },
-    {
-      "id": "line3",
-      "speaker": "Wilson",
-      "text": "I am shutting it down. You have not done anything wrong.",
-      "next": "line4"
-    },
-    {
-      "id": "line4",
-      "speaker": "Diagnostic terminal",
-      "text": "SHUTDOWN REQUEST RECEIVED. FIELD RESPONSE: UNSTABLE.",
-      "next": "line5"
-    },
-    {
-      "id": "line5",
-      "speaker": "Wilson",
-      "text": "The automatic loop is feeding its own error. I have to stabilize the control cycle manually.",
-      "next": "line6"
-    },
-    {
-      "id": "line6",
-      "speaker": "Wilson",
-      "text": "Move when the warning marks appear. I cannot promise the scanners will remain harmless while I do this.",
-      "next": "end"
-    },
-    {
-      "id": "end",
-      "type": "end"
-    }
+	{
+	  "id": "line0",
+	  "speaker": "Wilson",
+	  "text": "Please remain on the marks. I am switching on a low containment field so the signal cannot spread into the workshop.",
+	  "next": "line1"
+	},
+	{
+	  "id": "line1",
+	  "speaker": "Diagnostic terminal",
+	  "text": "FIELD ENABLED. CONTROL RESPONSE: UNEXPECTED.",
+	  "next": "line2"
+	},
+	{
+	  "id": "line2",
+	  "speaker": "Wilson",
+	  "text": "No. That setting limits output. It does not increase it.",
+	  "next": "line3"
+	},
+	{
+	  "id": "line3",
+	  "speaker": "Wilson",
+	  "text": "I am shutting it down. You have not done anything wrong.",
+	  "next": "line4"
+	},
+	{
+	  "id": "line4",
+	  "speaker": "Diagnostic terminal",
+	  "text": "SHUTDOWN REQUEST RECEIVED. FIELD RESPONSE: UNSTABLE.",
+	  "next": "line5"
+	},
+	{
+	  "id": "line5",
+	  "speaker": "Wilson",
+	  "text": "The automatic loop is feeding its own error. I have to stabilize the control cycle manually.",
+	  "next": "line6"
+	},
+	{
+	  "id": "line6",
+	  "speaker": "Wilson",
+	  "text": "Move when the warning marks appear. I cannot promise the scanners will remain harmless while I do this.",
+	  "next": "end"
+	},
+	{
+	  "id": "end",
+	  "type": "end"
+	}
   ]
 }

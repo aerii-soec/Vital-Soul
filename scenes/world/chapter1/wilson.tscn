@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2hxe1q21ywx7"]
 
-[ext_resource type="SpriteFrames" path="res://art/characters/monsters/wilson/wilson_sprite_frames.tres" id="art"]
+[ext_resource type="SpriteFrames" uid="uid://7ndicpjiboad" path="res://art/characters/monsters/wilson/wilson_sprite_frames.tres" id="art"]
 [ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
 [ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
 [ext_resource type="Script" uid="uid://bowypgrepmlfn" path="res://scripts/chapter1/wilson_interactable.gd" id="script"]

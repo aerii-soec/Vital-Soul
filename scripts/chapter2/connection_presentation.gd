@@ -30,4 +30,7 @@ func _draw() -> void:
 		var offset := int(StoryManager.get_global(beat_keys[index],0))
 		for beat in range(4):
 			var active := (_step + offset) % 4 == beat
-			draw_rect(Rect2(133 + index * 140 + beat * 18,146,14,8),brass if active else Color("544951"))
+			var x := 143 + index * 140 + beat * 18
+			Art.place(self, Art.CRYSTAL, x, 154, 13, 15, Color.WHITE if active else Color("51455e"))
+			if active:
+				Art.light(self, Vector2(x, 146), 21, 22, Color(brass, 0.8))

@@ -6,6 +6,6 @@ kind = 1
 state_keys = PackedStringArray("wilson_signal_round", "wilson_signal_progress")
 completion_key = "wilson_route_signal_calibrated"
 target = Vector3i(0, 0, 0)
-instructions = "Replay the reference; then enter it on A?D.\nA mismatch repeats this round. One person can operate all controls."
+instructions = "Replay the reference; then enter it on A to D.\nA mismatch repeats this round. One person can operate all controls."
 signal_light_key = "wilson_signal_light"
 sequences = Array[PackedInt32Array]([PackedInt32Array(0, 2, 1), PackedInt32Array(3, 0, 2, 1), PackedInt32Array(1, 3, 0, 2, 1)])

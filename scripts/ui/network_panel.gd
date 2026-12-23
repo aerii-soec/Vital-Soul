@@ -43,6 +43,11 @@ func _refresh_controls() -> void:
 	_room_instance = room.get_instance_id()
 	var source := room.get_node_or_null("RoomTitle") as Label
 	location_label.text = source.text if source != null else String(room.room_id).capitalize()
+	# Pulse rooms include the same location in their persistent puzzle plaque.
+	if room.has_node("Objects/Puzzle/PuzzlePlaque"):
+		location_expiry.stop()
+		location_panel.hide()
+		return
 	_fit_location()
 	location_panel.show()
 	location_expiry.start()

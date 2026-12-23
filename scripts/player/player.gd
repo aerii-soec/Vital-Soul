@@ -24,6 +24,14 @@ func _ready() -> void:
 	animated_sprite.character_frames = PlayableCharacters.frames_for(character_id)
 	set_physics_process(not external_movement_driver)
 	name_label.text = display_name
+	# Keep network names above the tallest frame, including the taller
+	# production sprites. A single offline player needs no identity tag.
+	name_label.visible = external_movement_driver or display_name != "Player"
+	var frame := animated_sprite.sprite_frames.get_frame_texture(&"idle_down", 0)
+	if frame:
+		name_label.position.y = -frame.get_height() - name_label.size.y - 1
+	name_label.add_theme_color_override("font_outline_color", Color("080912"))
+	name_label.add_theme_constant_override("outline_size", 3)
 	_update_facing_visuals()
 	update_animation(false)
 

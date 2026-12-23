@@ -1,4 +1,4 @@
-[gd_resource type="GradientTexture2D" format=3]
+[gd_resource type="GradientTexture2D" format=3 uid="uid://chp54tpwhpnru"]
 
 [sub_resource type="Gradient" id="Radial"]
 offsets = PackedFloat32Array(0, 0.24, 0.48, 0.72, 1)
@@ -6,8 +6,6 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.77, 1, 1, 1, 0.37, 1, 1, 1, 0.0
 
 [resource]
 gradient = SubResource("Radial")
-width = 64
-height = 64
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
