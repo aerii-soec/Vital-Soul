@@ -63,5 +63,10 @@ func run_checks() -> void:
 	dialogue.reset()
 	main.return_to_menu()
 	check(story.get_global("chapter") == 1 and not story.get_player(identity, "talked_to_guard"), "Campaign reset restores defaults")
+	# Let the dummy mixer release the looping track before the tree exits.
+	for player in root.get_node("AudioManager").get_children():
+		if player is AudioStreamPlayer: player.stop()
+	await process_frame
+	await create_timer(0.22).timeout
 	print("PASS: StoryManager types, scopes, signals, atomic writes, conditions and dialogue integration" if failures == 0 else "FAIL: story tests")
 	quit(0 if failures == 0 else 1)

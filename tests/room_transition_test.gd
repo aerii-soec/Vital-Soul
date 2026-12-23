@@ -74,5 +74,10 @@ func run_checks() -> void:
 	check(completed == ["Hall", "Lookout", "Hall", "TestRoom", "Hall"], "Completion signals fire once for each loaded room")
 	main.return_to_menu()
 	check(main.get_node("World").get_child_count() == 0, "Return during/after transitions cleans up World")
+	# Let the dummy mixer release the looping track before the tree exits.
+	for voice in root.get_node("AudioManager").get_children():
+		if voice is AudioStreamPlayer: voice.stop()
+	await process_frame
+	await create_timer(0.22).timeout
 	print("PASS: room exits, markers, fade, persistent Player/story, round trip and input guards" if failures == 0 else "FAIL: room transition tests")
 	quit(0 if failures == 0 else 1)

@@ -27,7 +27,9 @@ func _ready() -> void:
 	# A bounded pool keeps layered attacks from cutting off dialogue/UI effects.
 	for index in range(4): _attack_voices.append(_player("AttackEffect%d" % index, "SFX"))
 	DialogueManager.presentation_changed.connect(_dialogue_changed)
-	get_tree().node_added.connect(_attach_ui.call_deferred)
+	# Choice buttons can be replaced in the same frame. Connect while the
+	# button is alive so no deferred callback receives a freed node.
+	get_tree().node_added.connect(_attach_ui)
 	get_tree().root.focus_exited.connect(stop_effects)
 
 func _player(node_name: String, bus: String) -> AudioStreamPlayer:
