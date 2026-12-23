@@ -5,13 +5,13 @@
     {
       "id": "n0",
       "speaker": "Renz",
-      "text": "I put the medal back on the bench. I am not promising I like looking at it.",
+      "text": "I put the medal back on the bench. Face up. I still hate looking at it.",
       "next": "n1"
     },
     {
       "id": "n1",
       "speaker": "Renz",
-      "text": "I am trying to leave it there.",
+      "text": "I keep reaching to put it away. So far, it's still there.",
       "next": "end"
     },
     {

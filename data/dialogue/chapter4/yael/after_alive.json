@@ -5,7 +5,7 @@
     {
       "id": "n0",
       "speaker": "Yael",
-      "text": "Never doing that again. Too much effort.",
+      "text": "Never doing that again. That was at least a week's worth of awake.",
       "next": "n1"
     },
     {
@@ -17,7 +17,7 @@
     {
       "id": "n2",
       "speaker": "Yael",
-      "text": "Good. Efficient.",
+      "text": "...I was working? In my sleep? Good. Efficient.",
       "next": "n3"
     },
     {
@@ -29,7 +29,7 @@
     {
       "id": "n4",
       "speaker": "Yael",
-      "text": "Read quietly. If you need a portal later... that sounds easier than walking.",
+      "text": "Read quietly. If you need a portal later... I could manage a portal. Walking's a bit much.",
       "next": "end"
     },
     {

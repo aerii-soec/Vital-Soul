@@ -29,13 +29,13 @@
 	{
 	  "id": "n4",
 	  "speaker": "Leynard",
-	  "text": "You look like you've lost something. Your luggage? Your afternoon?",
+	  "text": "You look like you've lost something. A bag? Your way? Hang on, I've got a map...",
 	  "next": "n5"
 	},
 	{
 	  "id": "n5",
 	  "speaker": "Leynard",
-	  "text": "Your memory. Right. That is a much worse thing to misplace.",
+	  "text": "Your memory? Oh. I'll put the map away. That must be terrifying.",
 	  "next": "n6"
 	},
 	{
@@ -47,7 +47,7 @@
 	{
 	  "id": "n7",
 	  "speaker": "Leynard",
-	  "text": "Usually the walls hum. Lately they cough. Ancient architecture should not cough.",
+	  "text": "The walls used to hum. Now they cough. Yesterday I caught myself saying 'bless you.'",
 	  "next": "n8"
 	},
 	{

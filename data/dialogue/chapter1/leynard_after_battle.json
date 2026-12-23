@@ -16,19 +16,19 @@
 	{
 	  "id": "peace0",
 	  "speaker": "Leynard",
-	  "text": "You had openings. You kept talking instead. Even when I made it difficult.",
+	  "text": "You saw the gaps in my guard. You could've hit me. You kept talking. Even when I made it hard.",
 	  "next": "peace1"
 	},
 	{
 	  "id": "peace1",
 	  "speaker": "Leynard",
-	  "text": "I still cannot explain the machines. But treating you like a locked door was not going to explain them either.",
+	  "text": "I still don't understand those machines. I was scared, and I made you prove you deserved to get past me. I'm sorry.",
 	  "next": "common"
 	},
 	{
 	  "id": "fight0",
 	  "speaker": "Leynard",
-	  "text": "Enough. I am still standing; I would prefer to stay that way.",
+	  "text": "Enough. Give me a second. I'd like to finish this conversation on my feet.",
 	  "next": "fight1"
 	},
 	{
@@ -73,7 +73,7 @@
 	{
 	  "id": "death_line",
 	  "speaker": "Mara",
-	  "text": "Leynard is gone. Please give us a moment. The lamps are steady, but that does not make this right.",
+	  "text": "Leynard's gone. Give us a moment, please. I keep turning to tell him the lamps are steady.",
 	  "next": "end"
 	}
   ]

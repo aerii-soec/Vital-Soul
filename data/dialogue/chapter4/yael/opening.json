@@ -17,13 +17,13 @@
     {
       "id": "n2",
       "speaker": "Heart",
-      "text": "That water is still falling. Just... very slowly.",
+      "text": "Look at that drop of water. It's still falling. I've been watching the same drop this whole time.",
       "next": "n3"
     },
     {
       "id": "n3",
       "speaker": "Spark",
-      "text": "Somehow this is worse than the shaking.",
+      "text": "I take it back. I liked the shaking better.",
       "next": "n4"
     },
     {

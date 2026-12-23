@@ -28,7 +28,7 @@
     {
       "id": "fear_many",
       "speaker": "Jherome",
-      "text": "More than half the voices that could have answered you are gone. I have read their names.",
+      "text": "More than half the voices that might have answered you are gone. I read their names aloud. It took a long time.",
       "next": "n2"
     },
     {
@@ -64,7 +64,7 @@
     {
       "id": "n6",
       "speaker": "Jherome",
-      "text": "Yes. Some omissions were cowardice. Others kept a wounded world standing.",
+      "text": "Yes. Some of those omissions kept a wounded world standing. Some... I was afraid to put my name to.",
       "next": "n7"
     },
     {

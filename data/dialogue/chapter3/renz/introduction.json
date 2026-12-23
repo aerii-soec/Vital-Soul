@@ -5,7 +5,7 @@
     {
       "id": "n0",
       "speaker": "Trial keeper",
-      "text": "That target was reinforced this morning. The first strike was already enough.",
+      "text": "I reinforced that target this morning. He broke it on the first swing.",
       "next": "n1"
     },
     {
@@ -17,7 +17,7 @@
     {
       "id": "n2",
       "speaker": "Spark",
-      "text": "Does every training day end like this?",
+      "text": "Do you go through a whole target every morning?",
       "next": "n3"
     },
     {
@@ -29,7 +29,7 @@
     {
       "id": "n4",
       "speaker": "Mind",
-      "text": "We followed the mechanisms. We need the separate assessment record.",
+      "text": "The mechanisms let us through. We're here for the separate assessment record.",
       "next": "n5"
     },
     {

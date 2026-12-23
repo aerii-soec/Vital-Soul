@@ -5,13 +5,13 @@
     {
       "id": "n0",
       "speaker": "James",
-      "text": "Enough copies. You earned a record that I have not touched.",
+      "text": "All right. Just the one James now. You've earned a record I haven't laid a paw on.",
       "next": "n1"
     },
     {
       "id": "n1",
       "speaker": "James",
-      "text": "It is sealed in the next room. Check it against the official sheet. Do not take my word for it.",
+      "text": "It's sealed in the next room. Compare it with the official sheet. Don't take my word for it. Even I don't.",
       "next": "end"
     },
     {

@@ -11,7 +11,7 @@
     {
       "id": "n1",
       "speaker": "Trial keeper",
-      "text": "I left a second-place medal on his bench once. He moved it where he would not have to see it.",
+      "text": "I left a second-place medal on his bench once. He tucked it away where he wouldn't have to see it.",
       "next": "n2"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "n3",
       "speaker": "Trial keeper",
-      "text": "He calls it preparing.",
+      "text": "He calls it preparing. Sometimes the preparation snores.",
       "next": "end"
     },
     {

@@ -5,13 +5,13 @@
     {
       "id": "n0",
       "speaker": "Yhuan",
-      "text": "I can move a little. Please... leave the chair there.",
+      "text": "I can move a little. Leave the chair there, please. I want to try reaching it.",
       "next": "n1"
     },
     {
       "id": "n1",
       "speaker": "Heart",
-      "text": "We will.",
+      "text": "Of course. Right where it is.",
       "next": "end"
     },
     {

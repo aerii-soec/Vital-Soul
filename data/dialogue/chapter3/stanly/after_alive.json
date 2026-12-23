@@ -11,13 +11,13 @@
     {
       "id": "n1",
       "speaker": "Heart",
-      "text": "We are still here.",
+      "text": "We're still here, Stanly.",
       "next": "n2"
     },
     {
       "id": "n2",
       "speaker": "Stanly",
-      "text": "I know. I am trying to answer without making that into a line.",
+      "text": "I know. Give me a moment. I'm trying to say thank you without taking a bow.",
       "next": "n3"
     },
     {

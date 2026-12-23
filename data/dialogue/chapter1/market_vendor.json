@@ -11,13 +11,13 @@
     {
       "id": "line1",
       "speaker": "Pella",
-      "text": "Leynard always asks how the oven is doing before he asks about lunch.",
+      "text": "Leynard always asks how the oven's doing before he asks about lunch. I swear it perks up.",
       "next": "line2"
     },
     {
       "id": "line2",
       "speaker": "Pella",
-      "text": "We saved his order because he keeps getting called away. I would rather it was warm when he finally sits down.",
+      "text": "He keeps getting called away. I've warmed his bun twice. Third time, I'm taking it out to him.",
       "next": "end"
     },
     {

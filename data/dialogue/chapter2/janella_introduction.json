@@ -5,7 +5,7 @@
     {
       "id": "hello",
       "speaker": "Janella",
-      "text": "Give me a moment. This little relay has been humming at the flowers all morning. You must be the visitors the old receivers keep noticing.",
+      "text": "One moment. This relay's been humming to the flowers all morning. Oh! You're the visitors it keeps telling me about.",
       "next": "several"
     },
     {
@@ -164,7 +164,7 @@
     {
       "id": "welcome",
       "speaker": "Janella",
-      "text": "You let people finish speaking. That is a useful beginning.",
+      "text": "You waited for me to finish. Do you know how rare that is? Thank you.",
       "next": "history"
     },
     {
@@ -176,7 +176,7 @@
     {
       "id": "friend",
       "speaker": "Janella",
-      "text": "She is my best friend. I know when she is ready to talk and when a visitor is about to rush into a room they cannot leave unchanged.",
+      "text": "Jhanell's my best friend. I know that look she gets when she's about to say something she can't take back.",
       "next": "court"
     },
     {

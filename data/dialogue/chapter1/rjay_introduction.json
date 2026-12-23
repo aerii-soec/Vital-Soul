@@ -11,7 +11,7 @@
     {
       "id": "line1",
       "speaker": "Rjay",
-      "text": "Wilson?s map points here because the old Relay answered the workshop scan. I checked the access record. Several times.",
+      "text": "Wilson's map points here because the old Relay answered his scan. I checked the access log. Then I checked my check.",
       "next": "line2"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "line3",
       "speaker": "Rjay",
-      "text": "I am trying to keep that signal out of town. That part is deliberate. Most of the impressive-looking lights are also deliberate.",
+      "text": "Keeping that signal out of town? Deliberate. All those impressive lights? Mostly deliberate.",
       "next": "end"
     },
     {

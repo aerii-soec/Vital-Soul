@@ -11,7 +11,7 @@
     {
       "id": "n1",
       "speaker": "Heart",
-      "text": "You fought well.",
+      "text": "You fought beautifully, Renz.",
       "next": "n2"
     },
     {
@@ -23,13 +23,13 @@
     {
       "id": "n3",
       "speaker": "Will",
-      "text": "It is what we saw. Losing did not change it.",
+      "text": "I was in there with you, Renz. I know what I saw.",
       "next": "n4"
     },
     {
       "id": "n4",
       "speaker": "Renz",
-      "text": "I do not know what to do with that yet.",
+      "text": "...I had a speech ready for when I won. I don't know what to say to that.",
       "next": "n5"
     },
     {

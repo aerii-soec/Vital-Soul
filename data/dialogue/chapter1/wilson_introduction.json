@@ -5,7 +5,7 @@
     {
       "id": "line0",
       "speaker": "Wilson",
-      "text": "Please leave the tools where they are. Not because I think you will steal them. Because I know exactly where they are now.",
+      "text": "Please leave the tools where they are. I know it looks like a heap. It's an alphabetical heap.",
       "next": "line1"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "line3",
       "speaker": "Wilson",
-      "text": "That could still be a sensor fault. I have three independent sensors. I would like to start with the least alarming explanation.",
+      "text": "It could be a faulty sensor. I have three independent sensors. I'd very much like them all to be faulty.",
       "next": "line4"
     },
     {
@@ -50,7 +50,7 @@
     {
       "id": "alternate0",
       "speaker": "Wilson",
-      "text": "Mara?s report included what happened to Leynard. I read it more than once.",
+      "text": "Mara's report said what happened to Leynard. I read it twice. Then I went back and read his name.",
       "next": "alternate1"
     },
     {

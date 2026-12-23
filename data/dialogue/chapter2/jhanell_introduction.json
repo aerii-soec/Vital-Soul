@@ -28,13 +28,13 @@
     {
       "id": "friend",
       "speaker": "Janella",
-      "text": "I brought the visitors. Yes, I told them to wait while you finished the stones.",
+      "text": "I brought the visitors. And yes, Jhanell, I made them wait until you finished with the stones.",
       "next": "familiar"
     },
     {
       "id": "familiar",
       "speaker": "Jhanell",
-      "text": "You know where I keep the spare lamp. Sit down, Janella. Let them ask for themselves.",
+      "text": "You know where the spare lamp is, Janella. Come sit beside me. Let them ask for themselves.",
       "next": "history"
     },
     {

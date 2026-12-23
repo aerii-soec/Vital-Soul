@@ -5,13 +5,13 @@
     {
       "id": "line0",
       "speaker": "Pella",
-      "text": "Your usual is waiting, Leynard. Your new friends can have a taste, if they like.",
+      "text": "Your usual, Leynard. And I've got enough for your friends, if they're hungry.",
       "next": "line1"
     },
     {
       "id": "line1",
       "speaker": "Leynard",
-      "text": "Pella makes hearth buns. Warm enough to rescue a bad morning; cool enough that you do not have to pretend you meant to drop one.",
+      "text": "Pella's hearth buns. Give them a minute to cool. I once caught one on a tusk and had to pretend it was a trick.",
       "next": "line2"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "line3",
       "speaker": "Leynard",
-      "text": "You feed half this street. Checking on you seemed sensible.",
+      "text": "You feed half this street, Pella. You think we'd let you worry about that oven alone?",
       "next": "line4"
     },
     {

@@ -17,13 +17,13 @@
     {
       "id": "n2",
       "speaker": "Yhuan",
-      "text": "I did not wait for anything to pull.",
+      "text": "I didn't wait for a pull. I just... wanted to.",
       "next": "n3"
     },
     {
       "id": "n3",
       "speaker": "Will",
-      "text": "We can sit here for a moment.",
+      "text": "We can sit a while. There's no hurry.",
       "next": "n4"
     },
     {
@@ -35,7 +35,7 @@
     {
       "id": "n5",
       "speaker": "Heart",
-      "text": "Yes.",
+      "text": "Yes. I'm right here.",
       "next": "end"
     },
     {

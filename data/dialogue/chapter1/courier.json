@@ -11,13 +11,13 @@
     {
       "id": "line1",
       "speaker": "Tavi",
-      "text": "The lift inside town paused halfway up yesterday. I finished the route by stairs.",
+      "text": "Yesterday the lift stopped halfway up. Just me, two sacks of flour and that awful whistling.",
       "next": "line2"
     },
     {
       "id": "line2",
       "speaker": "Tavi",
-      "text": "If anyone asks, I chose the exercise.",
+      "text": "I took the stairs. If anyone asks, I chose the exercise.",
       "next": "line3"
     },
     {

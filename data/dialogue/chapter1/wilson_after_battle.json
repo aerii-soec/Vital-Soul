@@ -5,19 +5,19 @@
     {
       "id": "line0",
       "speaker": "Wilson",
-      "text": "The field is off. I checked the output directly. This time the reading agrees.",
+      "text": "Field's off. I checked the output by hand. It agrees. Oh, thank goodness.",
       "next": "line1"
     },
     {
       "id": "line1",
       "speaker": "Wilson",
-      "text": "You gave me time to explain the device. I could finally hear the assumption I was protecting.",
+      "text": "You let me talk through the whole device. Halfway through I heard myself say 'obviously.' That's where I went wrong.",
       "next": "line2"
     },
     {
       "id": "line2",
       "speaker": "Wilson",
-      "text": "I am sorry. Being careful should have included asking whether you felt safe.",
+      "text": "I asked three machines if it was safe. I never asked you. I'm sorry.",
       "next": "end"
     },
     {

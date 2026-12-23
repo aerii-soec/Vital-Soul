@@ -17,7 +17,7 @@
     {
       "id": "line2",
       "speaker": "Iona",
-      "text": "Leynard! The north lamp is steady again. Thank you for fetching the replacement.",
+      "text": "Leynard! The north lamp's steady again. I can see my keyhole on the first try. Thank you!",
       "next": "line3"
     },
     {

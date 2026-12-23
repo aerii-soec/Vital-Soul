@@ -5,13 +5,13 @@
     {
       "id": "n0",
       "speaker": "Lance",
-      "text": "...Still standing. Fine. Take the other load.",
+      "text": "...Still standing. All right. Take the other end. On three.",
       "next": "n1"
     },
     {
       "id": "n1",
       "speaker": "Heart",
-      "text": "We will. You do not have to call every broken support your own failure.",
+      "text": "I've got it. A brace can break without it being your fault, Lance.",
       "next": "n2"
     },
     {

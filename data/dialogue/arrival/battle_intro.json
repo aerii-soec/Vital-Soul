@@ -5,7 +5,7 @@
     {
       "id": "n0",
       "speaker": "Leynard",
-      "text": "There it goes. The dummy thinks you're intruders.",
+      "text": "There it goes. The dummy thinks we're intruders. I live here and I'm an intruder.",
       "next": "n1"
     },
     {
@@ -17,7 +17,7 @@
     {
       "id": "n2",
       "speaker": "Leynard",
-      "text": "FIGHT if you mean it. ACT if you have something to say. A compliment or a joke might soften it up.",
+      "text": "FIGHT if you mean it. Or try ACT. It likes compliments, and its taste in jokes is dreadful.",
       "next": "n3"
     },
     {

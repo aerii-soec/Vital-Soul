@@ -17,7 +17,7 @@
     {
       "id": "n2",
       "speaker": "James",
-      "text": "I am over here. Already holding it. Saves everybody an introduction.",
+      "text": "Over here. Book in paw. Very embarrassing for the other fellow.",
       "next": "n3"
     },
     {
@@ -35,7 +35,7 @@
     {
       "id": "n5",
       "speaker": "James",
-      "text": "I wanted to see whether you would check. Someone edited this place before I ever learned that trick.",
+      "text": "I wanted to see if you'd check. I wish somebody had checked before me. This place was edited long before I learned how.",
       "next": "end"
     },
     {

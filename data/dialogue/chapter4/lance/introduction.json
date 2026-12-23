@@ -17,13 +17,13 @@
     {
       "id": "n2",
       "speaker": "Lance",
-      "text": "It was supposed to stay fixed. I reset that lock twice.",
+      "text": "I reset that lock twice. Both times I heard it catch. I told them it was safe.",
       "next": "n3"
     },
     {
       "id": "n3",
       "speaker": "Heart",
-      "text": "We can take some of the work.",
+      "text": "Give me a job. Even if it's just holding one end.",
       "next": "n4"
     },
     {

@@ -11,7 +11,7 @@
     {
       "id": "n1",
       "speaker": "Vital",
-      "text": "Wait. If this finishes... what happens to you?",
+      "text": "Wait. I can feel myself coming back. What happens to you when it finishes?",
       "next": "n2"
     },
     {
@@ -29,7 +29,7 @@
     {
       "id": "n4",
       "speaker": "Vital",
-      "text": "Then don't. Resist. I will help you.",
+      "text": "Then hold on to your names. Push back. I'll push with you.",
       "next": "end"
     },
     {

@@ -11,13 +11,13 @@
     {
       "id": "line1",
       "speaker": "Iona",
-      "text": "Leynard cleared a fallen beam last week. Then he stayed to hold it while the repair crew found their tools.",
+      "text": "Leynard held up a fallen beam last week while the crew found their tools. Asked if anyone fancied a game of cards.",
       "next": "line2"
     },
     {
       "id": "line2",
       "speaker": "Iona",
-      "text": "He makes it sound like nothing. It was not nothing to the people under that roof.",
+      "text": "He'll tell you it weighed nothing. Ask the people under that roof how much it weighed.",
       "next": "end"
     },
     {
