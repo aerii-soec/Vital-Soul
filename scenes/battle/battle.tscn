@@ -1,43 +1,61 @@
-[gd_scene load_steps=8 format=3]
-[ext_resource type="Script" path="res://scripts/battle/battle_controller.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/battle/battle_view.gd" id="2"]
-[ext_resource type="Resource" path="res://data/enemies/dummy.tres" id="3"]
-[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/battle/battle_layout.tscn" id="5"]
-[ext_resource type="Script" path="res://scripts/battle/soul_state_transport.gd" id="6"]
+[gd_scene format=3 uid="uid://ble5tumxflylk"]
+
+[ext_resource type="Script" uid="uid://71mjahh3ohus" path="res://scripts/battle/battle_controller.gd" id="1"]
+[ext_resource type="Script" uid="uid://b131f7g1chwwj" path="res://scripts/battle/battle_view.gd" id="2"]
+[ext_resource type="Resource" uid="uid://ky2i3ihyf1by" path="res://data/enemies/dummy.tres" id="3"]
+[ext_resource type="Script" uid="uid://bgpoa73vvqhf" path="res://scripts/ui/mobile_safe_area.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://b1j7hcakwet7d" path="res://scenes/battle/battle_layout.tscn" id="5"]
+[ext_resource type="Script" uid="uid://beg4i4qishe7i" path="res://scripts/battle/soul_state_transport.gd" id="6"]
+[ext_resource type="Script" uid="uid://pykjtoh6x62j" path="res://scripts/audio/emman_attack_audio.gd" id="7"]
+[ext_resource type="Script" uid="uid://c3i1e6j2lhqe8" path="res://scripts/battle/battle_screen_shake.gd" id="8"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/gamble_overlay.tscn" id="gamble"]
+
 [sub_resource type="SceneReplicationConfig" id="SoulState"]
 properties/0/path = NodePath(".:frame")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="Battle" type="CanvasLayer"]
+[node name="Battle" type="CanvasLayer" unique_id=1216081967]
 layer = 50
 script = ExtResource("2")
 
-[node name="Controller" type="Node" parent="."]
+[node name="Controller" type="Node" parent="." unique_id=25580040]
 script = ExtResource("1")
 enemy = ExtResource("3")
 
-[node name="SoulState" type="Node" parent="Controller"]
+[node name="SoulState" type="Node" parent="Controller" unique_id=436687534]
 script = ExtResource("6")
 
-[node name="SoulSynchronizer" type="MultiplayerSynchronizer" parent="Controller/SoulState"]
-public_visibility = false
-replication_config = SubResource("SoulState")
+[node name="SoulSynchronizer" type="MultiplayerSynchronizer" parent="Controller/SoulState" unique_id=654803155]
 replication_interval = 0.05
+replication_config = SubResource("SoulState")
+public_visibility = false
 
-[node name="Screen" type="ColorRect" parent="."]
+[node name="Screen" type="ColorRect" parent="." unique_id=2071066358]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.035, 0.045, 0.065, 1)
+color = Color(0.035294, 0.043137, 0.070588, 1)
 
-[node name="SafeArea" type="MarginContainer" parent="Screen"]
-anchors_preset = 15
+[node name="SafeArea" type="MarginContainer" parent="Screen" unique_id=1581334692]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 script = ExtResource("4")
-padding = 12
 
-[node name="Layout" parent="Screen/SafeArea" instance=ExtResource("5")]
+[node name="Layout" parent="Screen/SafeArea" unique_id=1667136623 instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="EmmanAttackAudio" type="Node" parent="." unique_id=1201214533]
+script = ExtResource("7")
+
+[node name="BattleScreenShake" type="Node" parent="." unique_id=370802901]
+script = ExtResource("8")
+
+[node name="GambleOverlay" parent="Screen" instance=ExtResource("gamble")]

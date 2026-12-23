@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 					_sent_once = true
 	if multiplayer.is_server():
 		_since_input += delta
-		for flow in get_tree().get_nodes_in_group("arrival_flow"):
+		for flow in get_tree().get_nodes_in_group("arrival_flow") + get_tree().get_nodes_in_group("world_sequence_input"):
 			if flow.blocks_input(): _movement = Vector2.ZERO
 		for battle in get_tree().get_nodes_in_group("battle_input"):
 			if battle.is_active(): _movement = Vector2.ZERO

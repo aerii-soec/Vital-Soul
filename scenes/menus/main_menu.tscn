@@ -1,209 +1,365 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://4a6l4vfs6xfa"]
 
-[ext_resource type="Script" path="res://scripts/menus/main_menu.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+[ext_resource type="Script" uid="uid://cm57ci61l7pew" path="res://scripts/menus/main_menu.gd" id="1"]
+[ext_resource type="Script" uid="uid://bgpoa73vvqhf" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="3"]
+[ext_resource type="Theme" uid="uid://b5uvlte3ej3io" path="res://ui/themes/vital_retro_theme.tres" id="4_theme"]
+[ext_resource type="Script" uid="uid://dbtcd4f2jd6wj" path="res://scripts/ui/retro_menu_layout.gd" id="5_layout"]
+[ext_resource type="Script" uid="uid://c13odnuofyu06" path="res://scripts/ui/retro_button.gd" id="6_button"]
+[ext_resource type="Texture2D" uid="uid://bsrvxiyi83rnh" path="res://ui/themes/icons/soul_emblem.svg" id="7_emblem"]
+[ext_resource type="Script" uid="uid://bvue6o8a8qaj2" path="res://scripts/ui/credits_page.gd" id="credits_script"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1331798647]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_theme")
 script = ExtResource("1")
 
-[node name="SafeArea" type="MarginContainer" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=38470041]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035294, 0.043137, 0.070588, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1316984012]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 script = ExtResource("2")
 avoid_keyboard = true
 
-[node name="Center" type="ScrollContainer" parent="SafeArea"]
+[node name="Center" type="ScrollContainer" parent="SafeArea" unique_id=1499666602]
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
-horizontal_scroll_mode = 0
+size_flags_horizontal = 4
+theme_type_variation = &"MenuPanelScroll"
 follow_focus = true
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+script = ExtResource("5_layout")
 
-[node name="Pages" type="VBoxContainer" parent="SafeArea/Center"]
-custom_minimum_size = Vector2(280, 0)
+[node name="Pages" type="VBoxContainer" parent="SafeArea/Center" unique_id=1821013541]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 8
+alignment = 1
 
-[node name="Menu" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+[node name="Menu" type="VBoxContainer" parent="SafeArea/Center/Pages" unique_id=1067855436]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="SafeArea/Center/Pages/Menu"]
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Menu" unique_id=955628253]
 layout_mode = 2
+theme_type_variation = &"TitleLabel"
 text = "VITAL SOUL"
-theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
-[node name="Play" type="Button" parent="SafeArea/Center/Pages/Menu"]
+[node name="Sigil" type="TextureRect" parent="SafeArea/Center/Pages/Menu" unique_id=810852235]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_emblem")
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="SafeArea/Center/Pages/Menu" unique_id=2101579679]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "THE ARRIVAL"
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="SafeArea/Center/Pages/Menu" unique_id=1579836220]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 text = "Multiplayer"
+script = ExtResource("6_button")
 
-[node name="Settings" type="Button" parent="SafeArea/Center/Pages/Menu"]
+[node name="Settings" type="Button" parent="SafeArea/Center/Pages/Menu" unique_id=931921804]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 text = "Settings"
+script = ExtResource("6_button")
 
-[node name="Quit" type="Button" parent="SafeArea/Center/Pages/Menu"]
+[node name="Credits" type="Button" parent="SafeArea/Center/Pages/Menu" unique_id=1053484536]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Quit"
+theme_type_variation = &"QuietButton"
+text = "Credits / About"
+script = ExtResource("6_button")
 
-[node name="Play" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+[node name="Quit" type="Button" parent="SafeArea/Center/Pages/Menu" unique_id=591428028]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"QuietButton"
+text = "Quit"
+script = ExtResource("6_button")
+
+[node name="Play" type="VBoxContainer" parent="SafeArea/Center/Pages" unique_id=1728930792]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="SafeArea/Center/Pages/Play"]
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Play" unique_id=460644298]
 layout_mode = 2
+theme_type_variation = &"ScreenTitle"
 text = "Local / IP Multiplayer"
-theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
-[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Play"]
+[node name="Divider" type="HSeparator" parent="SafeArea/Center/Pages/Play" unique_id=1115264989]
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="SafeArea/Center/Pages/Play" unique_id=983868004]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "PLAYER NAME"
+
+[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Play" unique_id=737936201]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Player"
 placeholder_text = "Your name"
 max_length = 20
 
-[node name="Address" type="HBoxContainer" parent="SafeArea/Center/Pages/Play"]
+[node name="AddressLabel" type="Label" parent="SafeArea/Center/Pages/Play" unique_id=993752069]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "HOST ADDRESS / PORT"
+
+[node name="Address" type="HBoxContainer" parent="SafeArea/Center/Pages/Play" unique_id=170766496]
 layout_mode = 2
 
-[node name="IP" type="LineEdit" parent="SafeArea/Center/Pages/Play/Address"]
+[node name="IP" type="LineEdit" parent="SafeArea/Center/Pages/Play/Address" unique_id=912559290]
 custom_minimum_size = Vector2(230, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "127.0.0.1"
 placeholder_text = "Host IP (Join Game)"
 
-[node name="Port" type="SpinBox" parent="SafeArea/Center/Pages/Play/Address"]
+[node name="Port" type="SpinBox" parent="SafeArea/Center/Pages/Play/Address" unique_id=493742149]
 custom_minimum_size = Vector2(125, 44)
 layout_mode = 2
 min_value = 1024.0
 max_value = 65535.0
 value = 7000.0
 
-[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Play"]
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Play" unique_id=1829612221]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Host" type="Button" parent="SafeArea/Center/Pages/Play/Buttons"]
+[node name="Host" type="Button" parent="SafeArea/Center/Pages/Play/Buttons" unique_id=684692158]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
 text = "Host Game"
+script = ExtResource("6_button")
 
-[node name="Join" type="Button" parent="SafeArea/Center/Pages/Play/Buttons"]
+[node name="Join" type="Button" parent="SafeArea/Center/Pages/Play/Buttons" unique_id=1731652610]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
 text = "Join Game"
+script = ExtResource("6_button")
 
-[node name="Back" type="Button" parent="SafeArea/Center/Pages/Play"]
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Play" unique_id=902895609]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 text = "Back"
+script = ExtResource("6_button")
 
-[node name="Internet" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+[node name="Internet" type="VBoxContainer" parent="SafeArea/Center/Pages" unique_id=1737413337]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="SafeArea/Center/Pages/Internet"]
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Internet" unique_id=1405227432]
 layout_mode = 2
+theme_type_variation = &"ScreenTitle"
 text = "Multiplayer"
-theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
-[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Internet"]
+[node name="Divider" type="HSeparator" parent="SafeArea/Center/Pages/Internet" unique_id=605000539]
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="SafeArea/Center/Pages/Internet" unique_id=1358078548]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "PLAYER NAME"
+
+[node name="Name" type="LineEdit" parent="SafeArea/Center/Pages/Internet" unique_id=1423331402]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 placeholder_text = "Your name"
 max_length = 20
 
-[node name="RoomCode" type="LineEdit" parent="SafeArea/Center/Pages/Internet"]
+[node name="CodeLabel" type="Label" parent="SafeArea/Center/Pages/Internet" unique_id=1717270327]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "ROOM CODE"
+
+[node name="RoomCode" type="LineEdit" parent="SafeArea/Center/Pages/Internet" unique_id=862634273]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-placeholder_text = "Room code to join (e.g. AB7KQ)"
+theme_override_font_sizes/font_size = 20
+placeholder_text = "AB7KQ"
+alignment = 1
 max_length = 32
-theme_override_font_sizes/font_size = 18
 
-[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Internet"]
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Pages/Internet" unique_id=853134387]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Host" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons"]
+[node name="Host" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons" unique_id=178029834]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
 text = "Host Game"
+script = ExtResource("6_button")
 
-[node name="Join" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons"]
+[node name="Join" type="Button" parent="SafeArea/Center/Pages/Internet/Buttons" unique_id=509372777]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
 text = "Join Game"
+script = ExtResource("6_button")
 
-[node name="Local" type="Button" parent="SafeArea/Center/Pages/Internet"]
+[node name="AdvancedDivider" type="HSeparator" parent="SafeArea/Center/Pages/Internet" unique_id=1657873285]
+layout_mode = 2
+
+[node name="AdvancedLabel" type="Label" parent="SafeArea/Center/Pages/Internet" unique_id=687571161]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "ADVANCED"
+
+[node name="Local" type="Button" parent="SafeArea/Center/Pages/Internet" unique_id=1236140571]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 text = "Local / IP Multiplayer"
+script = ExtResource("6_button")
 
-[node name="Back" type="Button" parent="SafeArea/Center/Pages/Internet"]
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Internet" unique_id=175464317]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 text = "Back"
+script = ExtResource("6_button")
 
-[node name="Settings" type="VBoxContainer" parent="SafeArea/Center/Pages"]
+[node name="Settings" type="VBoxContainer" parent="SafeArea/Center/Pages" unique_id=1015997853]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="SafeArea/Center/Pages/Settings"]
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Settings" unique_id=522854448]
 layout_mode = 2
+theme_type_variation = &"ScreenTitle"
 text = "Settings"
-theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
-[node name="Preferences" parent="SafeArea/Center/Pages/Settings" instance=ExtResource("3")]
+[node name="Preferences" parent="SafeArea/Center/Pages/Settings" unique_id=1430966032 instance=ExtResource("3")]
+layout_mode = 2
+embedded = true
 
-[node name="DebugTouch" type="CheckButton" parent="SafeArea/Center/Pages/Settings"]
+[node name="DevelopmentDivider" type="HSeparator" parent="SafeArea/Center/Pages/Settings" unique_id=2005921212]
+layout_mode = 2
+
+[node name="DevelopmentLabel" type="Label" parent="SafeArea/Center/Pages/Settings" unique_id=908611097]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "DEVELOPMENT"
+
+[node name="DebugTouch" type="CheckButton" parent="SafeArea/Center/Pages/Settings" unique_id=1542767743]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Show touch controls on desktop"
-theme_override_font_sizes/font_size = 14
 
-[node name="DebugPerformance" type="CheckButton" parent="SafeArea/Center/Pages/Settings"]
+[node name="DebugPerformance" type="CheckButton" parent="SafeArea/Center/Pages/Settings" unique_id=480451119]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "Show performance overlay (development)"
-theme_override_font_sizes/font_size = 14
 
-[node name="Help" type="Label" parent="SafeArea/Center/Pages/Settings"]
+[node name="Help" type="Label" parent="SafeArea/Center/Pages/Settings" unique_id=780512266]
 layout_mode = 2
-text = "Keyboard: WASD / arrow keys\nGamepad: left stick / D-pad\nMouse can test enabled touch controls."
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 14
+text = "Keyboard: WASD / arrow keys
+Gamepad: left stick / D-pad
+Mouse can test enabled touch controls."
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Back" type="Button" parent="SafeArea/Center/Pages/Settings"]
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Settings" unique_id=1654760389]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 text = "Back"
+script = ExtResource("6_button")
 
-[node name="Status" type="Label" parent="SafeArea/Center/Pages"]
+[node name="Status" type="Label" parent="SafeArea/Center/Pages" unique_id=1747266135]
+visible = false
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-autowrap_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Credits" type="VBoxContainer" parent="SafeArea/Center/Pages" unique_id=1347883334]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("credits_script")
+
+[node name="Title" type="Label" parent="SafeArea/Center/Pages/Credits" unique_id=1589022297]
+layout_mode = 2
+theme_type_variation = &"ScreenTitle"
+text = "CREDITS / ABOUT"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="SafeArea/Center/Pages/Credits" unique_id=1722808477]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"QuietButton"
+text = "Back"
+script = ExtResource("6_button")
+
+[node name="Ownership" type="Label" parent="SafeArea/Center/Pages/Credits" unique_id=1336579441]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ThirdPartyHeading" type="Label" parent="SafeArea/Center/Pages/Credits" unique_id=1282419124]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "THIRD-PARTY ACKNOWLEDGEMENTS"
+
+[node name="ProjectNotices" type="Label" parent="SafeArea/Center/Pages/Credits" unique_id=1604908891]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+autowrap_mode = 3
+
+[node name="EngineNotices" type="Label" parent="SafeArea/Center/Pages/Credits" unique_id=663432319]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+autowrap_mode = 3

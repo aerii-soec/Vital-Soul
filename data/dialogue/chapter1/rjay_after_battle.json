@@ -1,0 +1,45 @@
+{
+  "id": "first_beat_rjay_after_battle",
+  "start": "killed_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Rjay",
+      "text": "The override is off. You stayed with the circuit, and I stopped pretending I could do every part alone.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Rjay",
+      "text": "I can steady the feed from here. The archive is finally responding.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "killed_check",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "killed0",
+      "else": "line0"
+    },
+    {
+      "id": "killed0",
+      "speaker": "Relay terminal",
+      "text": "OVERRIDE RELEASED. OPERATOR RESPONSE: NONE.",
+      "next": "killed1"
+    },
+    {
+      "id": "killed1",
+      "speaker": "Relay terminal",
+      "text": "The Relay settles without Rjay at the controls. Emergency reference retained.",
+      "next": "end"
+    }
+  ]
+}

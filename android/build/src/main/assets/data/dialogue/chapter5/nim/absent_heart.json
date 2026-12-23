@@ -1,0 +1,16 @@
+{
+  "id": "nim_absent_heart",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Heart",
+      "text": "I understand what it might cost. I cannot offer the others in exchange for him.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

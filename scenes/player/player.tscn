@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://cgh5mwlw86dmu" path="res://scripts/interaction/player_interactor.gd" id="4_interactor"]
 [ext_resource type="Script" uid="uid://dfhewpyh5tdu4" path="res://scripts/art/player_art_sprite.gd" id="5_art"]
 
+[ext_resource type="PackedScene" path="res://scenes/art/ground_shadow.tscn" id="ground_shadow"]
+
 [sub_resource type="RectangleShape2D" id="BodyShape"]
 size = Vector2(10, 8)
 
@@ -65,3 +67,6 @@ horizontal_alignment = 1
 
 [node name="Interactor" type="Node" parent="." unique_id=420763403]
 script = ExtResource("4_interactor")
+
+[node name="GroundShadow" parent="AnimatedSprite2D" instance=ExtResource("ground_shadow")]
+shadow_size = Vector2(12, 4)

@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_jhanell",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jhanell",
+      "text": "Come in. There's room.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

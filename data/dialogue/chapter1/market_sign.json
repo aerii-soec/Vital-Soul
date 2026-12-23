@@ -1,0 +1,16 @@
+{
+  "id": "first_beat_market_sign",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Market sign",
+      "text": "Square to the west. Regulator yard to the east. Please return borrowed bowls to the stall.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

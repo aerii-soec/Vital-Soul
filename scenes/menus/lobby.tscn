@@ -1,7 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/menus/lobby.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/ui/retro_menu_layout.gd" id="4_layout"]
+[ext_resource type="Script" path="res://scripts/ui/retro_button.gd" id="5_button"]
 
 [node name="Lobby" type="Control"]
 layout_mode = 3
@@ -11,6 +15,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+theme = ExtResource("3_theme")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.035294, 0.043137, 0.070588, 1)
+mouse_filter = 2
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -21,73 +33,96 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2")
 
-[node name="Contents" type="VBoxContainer" parent="SafeArea"]
+[node name="Panel" type="ScrollContainer" parent="SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"MenuPanelScroll"
+horizontal_scroll_mode = 0
+follow_focus = true
+script = ExtResource("4_layout")
+preferred_width = 560
+
+[node name="Contents" type="VBoxContainer" parent="SafeArea/Panel"]
 layout_mode = 2
 theme_override_constants/separation = 8
+size_flags_vertical = 3
+size_flags_horizontal = 3
 
-[node name="Header" type="HBoxContainer" parent="SafeArea/Contents"]
+[node name="Header" type="HBoxContainer" parent="SafeArea/Panel/Contents"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="SafeArea/Contents/Header"]
+[node name="Title" type="Label" parent="SafeArea/Panel/Contents/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Lobby"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 
-[node name="CopyCode" type="Button" parent="SafeArea/Contents/Header"]
+[node name="CopyCode" type="Button" parent="SafeArea/Panel/Contents/Header"]
 visible = false
 custom_minimum_size = Vector2(100, 44)
 layout_mode = 2
 text = "Copy code"
+script = ExtResource("5_button")
+theme_type_variation = &"QuietButton"
 
-[node name="Count" type="Label" parent="SafeArea/Contents/Header"]
+[node name="Count" type="Label" parent="SafeArea/Panel/Contents/Header"]
 layout_mode = 2
 text = "0 / 4 players"
 theme_override_font_sizes/font_size = 14
+theme_type_variation = &"SecondaryLabel"
 
-[node name="Status" type="Label" parent="SafeArea/Contents"]
+[node name="Status" type="Label" parent="SafeArea/Panel/Contents"]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 autowrap_mode = 2
 theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SecondaryLabel"
 
-[node name="RosterScroll" type="ScrollContainer" parent="SafeArea/Contents"]
+[node name="RosterScroll" type="ScrollContainer" parent="SafeArea/Panel/Contents"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Players" type="VBoxContainer" parent="SafeArea/Contents/RosterScroll"]
+[node name="Players" type="VBoxContainer" parent="SafeArea/Panel/Contents/RosterScroll"]
 custom_minimum_size = Vector2(0, 172)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="Hint" type="Label" parent="SafeArea/Contents"]
+[node name="Hint" type="Label" parent="SafeArea/Panel/Contents"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 autowrap_mode = 2
 theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SecondaryLabel"
 
-[node name="Buttons" type="HBoxContainer" parent="SafeArea/Contents"]
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Panel/Contents"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Back" type="Button" parent="SafeArea/Contents/Buttons"]
+[node name="Back" type="Button" parent="SafeArea/Panel/Contents/Buttons"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Return to Menu"
+script = ExtResource("5_button")
+theme_type_variation = &"QuietButton"
 
-[node name="Ready" type="Button" parent="SafeArea/Contents/Buttons"]
+[node name="Ready" type="Button" parent="SafeArea/Panel/Contents/Buttons"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Ready"
+script = ExtResource("5_button")
+theme_type_variation = &"PrimaryButton"
 
-[node name="Start" type="Button" parent="SafeArea/Contents/Buttons"]
+[node name="Start" type="Button" parent="SafeArea/Panel/Contents/Buttons"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Start Game"
+script = ExtResource("5_button")
+theme_type_variation = &"PrimaryButton"
+

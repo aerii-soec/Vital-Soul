@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+kind = 8
+state_keys = PackedStringArray("jhanell_roots_a","jhanell_roots_b","jhanell_roots_c")
+completion_key = "jhanell_puzzle_1_complete"
+target = Vector3i(1,3,2)
+cycle_size = 4
+control_labels = PackedStringArray("OAK ROOT","PETAL ROOT","BELL ROOT")
+value_labels = PackedStringArray("UNLINKED","OAK","BELL","PETAL")
+auxiliary_keys = PackedStringArray()
+instructions = "Match each root to the same carved motif on a monument.\nSeparate monuments may answer through the same old root."
+completed_text = "MATCHING NETWORKS RESTORED / ROOTWAY OPEN"
+incomplete_text = "MATCH THE CARVINGS AND STORED RESPONSES"

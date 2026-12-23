@@ -1,0 +1,22 @@
+{
+  "id": "yhuan_cylinder",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "The cylinder has four symbol slots: I, II, a blank spacer, IV. The loose teeth fit only those shapes.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Spark",
+      "text": "The small lights repeat the same order. No sound is needed to read this box.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "masks_statue_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Archive seal",
+      "text": "Three fragments return to their original slots. An archive route opens. The central name stays unreadable.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

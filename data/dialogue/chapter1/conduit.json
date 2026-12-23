@@ -1,0 +1,40 @@
+{
+  "id": "first_beat_conduit",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "",
+      "text": "The metal hums beneath your palm.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "",
+      "text": "A rhythm starts. Stops. Finds its place again.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "",
+      "text": "Someone has tied fresh copper around the oldest fracture.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "That repair is new. The station crew used to come out only once a season.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "",
+      "text": "A little brass plate reads: LOWBEAT REACH / WESTERN FEED.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

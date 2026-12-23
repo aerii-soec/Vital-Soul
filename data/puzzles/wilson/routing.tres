@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+kind = 0
+state_keys = PackedStringArray("wilson_relay_a", "wilson_relay_b", "wilson_relay_c")
+completion_key = "wilson_route_power_restored"
+target = Vector3i(2, 1, 2)
+instructions = "Follow the marked conduit bends from SOURCE to GATE.\nInteract cycles OFF / SOUTH / EAST. Match the marked route."

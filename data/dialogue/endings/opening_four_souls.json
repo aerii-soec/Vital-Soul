@@ -1,0 +1,58 @@
+{
+  "id": "ending_opening_four_souls",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Vital",
+      "text": "All right. Nobody has to explain a no.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "Will the world be okay?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Vital",
+      "text": "I don't know. I wish I could give you a better answer.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Will",
+      "text": "Then we'll help it as ourselves.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mind",
+      "text": "We'll have to keep working. This doesn't fix everything.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Spark",
+      "text": "Okay. Tomorrow, then.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Vital",
+      "text": "Tomorrow belongs to you.",
+      "next": "n7"
+    },
+    {
+      "id": "n7",
+      "speaker": "",
+      "text": "His light loosens, then fades. The four children remain. Somewhere below them, the Pulse misses a beat, then keeps going.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

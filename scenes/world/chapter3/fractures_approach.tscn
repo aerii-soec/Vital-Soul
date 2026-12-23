@@ -1,0 +1,272 @@
+[gd_scene format=3]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="resident"]
+[ext_resource type="Script" path="res://scripts/chapter3/evidence.gd" id="evidence"]
+[ext_resource type="Script" path="res://scripts/world/memory_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://scripts/world/memory_anchor.gd" id="anchor"]
+[ext_resource type="Script" path="res://scripts/art/iron_trial_environment.gd" id="architecture"]
+[ext_resource type="Script" path="res://scripts/world/trial_echoes.gd" id="echoes"]
+[ext_resource type="Script" path="res://scripts/world/investigation_interactable.gd" id="investigation"]
+[ext_resource type="Script" path="res://scripts/chapter3/trial_component.gd" id="component"]
+[ext_resource type="Script" path="res://scripts/world/trial_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://scripts/art/trial_ram_visual.gd" id="ram"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/renz.tscn" id="renz"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/ruin_column.png" id="ruin_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/broken_column.png" id="broken_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/stone_stack.png" id="stone_stack"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/notice.png" id="notice"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/wall_pier.png" id="wall_pier"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/fracture_exit.tscn" id="chapter4_exit"]
+[sub_resource type="RectangleShape2D" id="PropShape"]
+size = Vector2(24,10)
+[sub_resource type="RectangleShape2D" id="BridgeGap"]
+size = Vector2(80,60)
+[sub_resource type="RectangleShape2D" id="TargetShape"]
+size = Vector2(36,12)
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Chapter4Route:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+properties/2/path = NodePath("Objects/EnterFractureLine:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+[node name="FracturesApproach" instance=ExtResource("room")]
+background_music = ExtResource("music")
+room_id = &"FracturesApproach"
+
+[node name="MemoryLayer" type="Node2D" parent="."]
+script = ExtResource("layer")
+present_path = NodePath("../Objects/Present")
+memory_path = NodePath("../Objects/Memory")
+
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65,245)
+interaction_id = &"fractures_approach_back"
+script = ExtResource("gate")
+display_name = "Back"
+destination_room = &"TrialArchive"
+destination_entry = &"east_entry"
+required_flag = ""
+
+[node name="Chapter4Route" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(320,165)
+interaction_id = &"fractures_approach_chapter4route"
+script = ExtResource("evidence")
+display_name = "Chapter4Route"
+dialogue_file = "res://data/dialogue/chapter3/renz/chapter4_boundary.json"
+required_layer = -1
+
+[node name="Present" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="Architecture" type="Node2D" parent="Objects/Present"]
+z_index = -18
+script = ExtResource("architecture")
+kind = 6
+memory = false
+gate_flag = ""
+
+[node name="WestReinforcement" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(112,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="EastReinforcement" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(528,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="WestLamp" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(160,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="EastLamp" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(480,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="MemorialBench" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(170,292)
+texture_filter = 1
+texture = ExtResource("bench")
+offset = Vector2(0,-13.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="BrokenSpan" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(342,128)
+texture_filter = 1
+texture = ExtResource("broken_column")
+offset = Vector2(0,-10.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="StackedStone" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(410,126)
+texture_filter = 1
+texture = ExtResource("stone_stack")
+offset = Vector2(0,-8.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="Memory" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+visible = false
+
+[node name="Architecture" type="Node2D" parent="Objects/Memory"]
+z_index = -18
+script = ExtResource("architecture")
+kind = 6
+memory = true
+gate_flag = ""
+
+[node name="WestReinforcement" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(112,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+
+[node name="EastReinforcement" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(528,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+
+[node name="WestLamp" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(160,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+
+[node name="EastLamp" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(480,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+
+[node name="MemorialBench" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(170,292)
+texture_filter = 1
+texture = ExtResource("bench")
+offset = Vector2(0,-13.0)
+
+[node name="BrokenSpan" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(342,128)
+texture_filter = 1
+texture = ExtResource("broken_column")
+offset = Vector2(0,-10.0)
+
+[node name="StackedStone" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(410,126)
+texture_filter = 1
+texture = ExtResource("stone_stack")
+offset = Vector2(0,-8.0)
+
+[node name="PropSolid0" type="StaticBody2D" parent="Objects"]
+position = Vector2(112,118)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid0"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid1" type="StaticBody2D" parent="Objects"]
+position = Vector2(528,118)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid1"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid2" type="StaticBody2D" parent="Objects"]
+position = Vector2(160,150)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid2"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid3" type="StaticBody2D" parent="Objects"]
+position = Vector2(480,150)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid3"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid4" type="StaticBody2D" parent="Objects"]
+position = Vector2(170,292)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid4"]
+shape = SubResource("PropShape")
+
+
+[node name="west_entry" type="Marker2D" parent="Entries"]
+position = Vector2(120,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries"]
+position = Vector2(520,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="north_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320,142)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="south_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320,278)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="default" type="Marker2D" parent="Entries" index="0"]
+position = Vector2(310,260)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="."]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(262,250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(300,250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(338,250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(376,250)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="EnterFractureLine" parent="Objects" instance=ExtResource("chapter4_exit")]
+position = Vector2(575,245)
+interaction_id = &"fractures_approach_enter_chapter4"
+display_name = "Fracture Line"
+destination_room = &"FractureLine"
+destination_entry = &"west_entry"
+required_flag = "chapter_3_complete"
+additional_flags = PackedStringArray("chapter_4_unlocked")

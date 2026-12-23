@@ -1,0 +1,310 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://1mp7e5uvwo7e"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_oj8s0"]
+[ext_resource type="AudioStream" uid="uid://djf70nvrigfw5" path="res://audio/music/battle/jhanell/Vital_Soul_Jhanell_Battle_Threads_That_Bind_Loop.ogg" id="5_5hbij"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://bwmcmdjm4thv2" path="res://art/characters/monsters/jhanell/jhanell_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/jhanell.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/jhanell_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"truth"
+display_name = "Ask the Truth"
+response = "Jhanell: \"I will not let a missing name decide who you are. Tell me who is asking first.\""
+response_variants = Array[Dictionary]([{
+"required_state": {
+"janella_outcome": "killed"
+},
+"text": "Jhanell: \"You killed Janella. An answer will not absolve that. You may still tell me who is asking.\""
+}, {
+"required_state": {
+"prior_losses": 3
+},
+"text": "Jhanell: \"Too many doors along your road will never open again. Are you searching for an answer, or removing everyone who could give it? Begin with your own name.\""
+}, {
+"required_state": {
+"prior_losses": 4
+},
+"text": "Jhanell: \"Too many doors along your road will never open again. Are you searching for an answer, or removing everyone who could give it? Begin with your own name.\""
+}, {
+"required_state": {
+"prior_losses": 5
+},
+"text": "Jhanell: \"Too many doors along your road will never open again. Are you searching for an answer, or removing everyone who could give it? Begin with your own name.\""
+}])
+set_state = {
+"asked": true,
+"mood": "testing"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"name"
+display_name = "Name Yourself"
+response = "{character}: \"That is who I am now.\" Jhanell hears this voice separately from the others."
+required_state = {
+"asked": true
+}
+set_state = {
+"mood": "listening",
+"named": true
+}
+affirms_identity = true
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"reach"
+display_name = "Reach Out"
+response = "You accept the connection without asking anyone to disappear into it. Jhanell listens."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"janella_outcome": "killed"
+},
+"text": "Jhanell: \"Acknowledging a bond is not repairing what you broke. I hear your understanding. I have not forgiven you.\""
+}])
+required_state = {
+"named": true
+}
+set_state = {
+"mood": "understanding",
+"reached": true
+}
+requires_named_party = true
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"apart"
+display_name = "Stand Apart"
+response = "Connected, but each choice remains your own. Jhanell: \"Stay together. Stay yourselves.\""
+response_variants = Array[Dictionary]([{
+"required_state": {
+"janella_outcome": "killed"
+},
+"text": "Jhanell: \"You can still choose restraint. Show me that choice without demanding forgiveness.\""
+}])
+required_state = {
+"reached": true
+}
+set_state = {
+"final_trial": true,
+"mood": "final_trial"
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You choose to end the trial. Jhanell lowers the sanctuary field. She will answer now."
+required_state = {
+"final_survived": true,
+"final_trial": true
+}
+set_state = {
+"mood": "accepting"
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"mothers_thread"
+display_name = "Mother's Thread / Old Bond"
+duration = 14.0
+parameters = {
+"count": 7,
+"interval": 1.5,
+"link_distance": 172.0,
+"link_shifts": 2,
+"speed": 76.0,
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"shared_burden"
+display_name = "Shared Burden / Old Bond"
+duration = 14.0
+parameters = {
+"count": 3,
+"echo_delay": 0.85,
+"link_distance": 168.0,
+"radius": 12.0,
+"secondary_count": 2,
+"target_times": [0.6, 3.8, 7.0, 10.2],
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"separate_paths"
+display_name = "Separate Paths / Old Bond"
+duration = 14.0
+parameters = {
+"count": 1,
+"lane_width": 48.0,
+"link_distance": 170.0,
+"moving_paths": true,
+"start_delay": 0.2,
+"warning_time": 1.5
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"memory_bloom"
+display_name = "Memory Bloom / Old Bond"
+duration = 14.0
+parameters = {
+"count": 4,
+"echo_count": 2,
+"echo_delay": 1.6,
+"interval": 2.7,
+"link_distance": 168.0,
+"speed": 31.0,
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"gather_release"
+display_name = "Gather / Release / Old Bond"
+duration = 14.0
+parameters = {
+"command_seconds": 2.8,
+"count": 2,
+"link_distance": 184.0,
+"radius": 12.0,
+"target_times": [2.8, 8.4],
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"mothers_thread"
+display_name = "Mother's Thread"
+duration = 14.0
+parameters = {
+"count": 20,
+"interval": 0.4,
+"link_distance": 80.0,
+"link_shifts": 0,
+"speed": 190.0,
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"shared_burden"
+display_name = "Shared Burden"
+duration = 14.0
+parameters = {
+"count": 20,
+"echo_delay": 0.85,
+"link_distance": 50.0,
+"radius": 12.0,
+"secondary_count": 1,
+"target_times": [0.7, 4.2, 7.7],
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"separate_paths"
+display_name = "Separate Paths"
+duration = 14.0
+parameters = {
+"count": 1,
+"lane_width": 48.0,
+"link_distance": 170.0,
+"moving_paths": true,
+"start_delay": 0.2,
+"warning_time": 1.5
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"memory_bloom"
+display_name = "Memory Bloom"
+duration = 14.0
+parameters = {
+"count": 3,
+"echo_count": 1,
+"echo_delay": 1.6,
+"interval": 3.2,
+"link_distance": 168.0,
+"speed": 31.0,
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"gather_release"
+display_name = "Gather / Release"
+duration = 14.0
+parameters = {
+"command_seconds": 3.6,
+"count": 2,
+"link_distance": 80.0,
+"radius": 12.0,
+"target_times": [3.6, 10.8],
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "The First Bond"
+duration = 62.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"jhanell"
+display_name = "Jhanell"
+health = 42
+health_per_extra_player = 15
+encounter_text = "Ask the Truth. Each living Soul must Name Yourself. Reach Out, Stand Apart, survive The First Bond, then explicitly Spare."
+hit_grace = 1.0
+defend_hits = 1
+story_state_bindings = {
+"janella_outcome": "janella_boss_outcome",
+"prior_losses": "jhanell_prior_losses"
+}
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "jhanell_boss_outcome"
+completion_story_key = "jhanell_boss_complete"
+death_text = "Jhanell lowers one hand toward the memorial. The last thread goes quiet. She does not move again."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "Jhanell: Stay together. Stay yourselves."
+final_test_state = {
+"final_trial": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_5hbij")
+initial_state = {
+"asked": false,
+"final_survived": false,
+"final_trial": false,
+"janella_outcome": "",
+"mood": "watching",
+"named": false,
+"prior_losses": 0,
+"reached": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])

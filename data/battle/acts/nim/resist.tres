@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"resist"
+display_name = "RESIST"
+response = "Together does not mean the same. Four Souls hold their ground without becoming one."
+required_state = {
+"peace_step": 3,
+"convergence_survived": true
+}
+set_state = {
+"peace_step": 4,
+"peace_stage": "FINAL_DESPERATION"
+}
+makes_spareable = false
+makes_friendly = false

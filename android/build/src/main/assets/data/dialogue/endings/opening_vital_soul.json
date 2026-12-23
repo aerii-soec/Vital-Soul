@@ -1,0 +1,52 @@
+{
+  "id": "ending_opening_vital_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Heart",
+      "text": "Wait. I can hear all of you at once.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Vital",
+      "text": "The Pulse is still trying to put us back. No. You have lives of your own.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "Then we stay us. And we don't leave you here.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Mind",
+      "text": "Five people. We already made the connection. Let it hold that way.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Spark",
+      "text": "I'm still here. You're all still here, right?",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Vital",
+      "text": "Yes. I'm here too.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "",
+      "text": "The pull eases. Five separate lights settle into a steady rhythm.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

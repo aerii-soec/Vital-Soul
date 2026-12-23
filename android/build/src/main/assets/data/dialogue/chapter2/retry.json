@@ -1,0 +1,16 @@
+{
+  "id": "connections_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Emman",
+      "text": "The isolator caught that attempt. No extra output. We can bring the channels down together.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

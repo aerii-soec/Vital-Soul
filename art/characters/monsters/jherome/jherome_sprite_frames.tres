@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://7402fmqjb6k5"]
+
+[ext_resource type="Texture2D" uid="uid://cha7v0gg5sugg" path="res://art/characters/monsters/jherome/Jherome_Eternal_Scribe_70x70 (1).png" id="1_1hewu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2e5l"]
+atlas = ExtResource("1_1hewu")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j02f8"]
+atlas = ExtResource("1_1hewu")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2pb0"]
+atlas = ExtResource("1_1hewu")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1ngx"]
+atlas = ExtResource("1_1hewu")
+region = Rect2(210, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rk4l"]
+atlas = ExtResource("1_1hewu")
+region = Rect2(280, 0, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2e5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j02f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2pb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1ngx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rk4l")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"explain"
+display_name = "EXPLAIN"
+response = "We want to understand and stop the Pulse from collapsing. We are not offering ourselves as a repair."
+required_state = {
+"peace_step": 0
+}
+set_state = {
+"peace_step": 1,
+"peace_stage": "LISTENING"
+}
+makes_spareable = false
+makes_friendly = false

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+puzzle_id = "masks_copies"
+progress_key = "masks_copies_progress"
+answer_key = "masks_copies_answer"
+completion_key = "masks_real_james_complete"
+required_evidence = PackedStringArray("masks_shadow_evidence","masks_footprint_evidence")
+steps = [{"prompt": "Which James has both a physical shadow and footprints?", "options": [{"id": "james_1", "text": "James 1"}, {"id": "james_2", "text": "James 2"}, {"id": "james_3", "text": "James 3"}, {"id": "james_4", "text": "James 4"}, {"id": "james_5", "text": "James 5"}], "answer": "james_3"}]
+success_dialogue = "res://data/dialogue/chapter3/copies_solved.json"
+wrong_dialogue = "res://data/dialogue/chapter3/copies_wrong.json"

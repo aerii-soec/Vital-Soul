@@ -1,0 +1,52 @@
+{
+  "id": "jherome_meeting_genocide",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jherome",
+      "text": "So this is what remained.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jherome",
+      "text": "Twelve voices. Now none. The Hearthbeat is quiet. The sanctuary has no mother.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "You know why we came.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Jherome",
+      "text": "I am the Creator. I knew Vital before your search had a name. That does not make this door yours.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mind",
+      "text": "The Pulse is still waiting.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Jherome",
+      "text": "And you would restore one life with hands that have erased so many. You have not earned an answer.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Jherome",
+      "text": "We will begin with the terms. I will be writing them.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

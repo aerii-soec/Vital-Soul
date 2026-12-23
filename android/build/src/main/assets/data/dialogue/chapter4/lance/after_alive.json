@@ -1,0 +1,28 @@
+{
+  "id": "lance_after_alive",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Lance",
+      "text": "...Still standing. Fine. Take the other load.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "We will. You do not have to call every broken support your own failure.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Lance",
+      "text": "I did not say I was done. The analysis chamber is open.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

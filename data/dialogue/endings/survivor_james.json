@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_james",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "James",
+      "text": "No trick this time. I just wanted to see it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

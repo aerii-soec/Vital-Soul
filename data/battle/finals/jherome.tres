@@ -1,0 +1,237 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://csn8qceoc8jfr"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+minimum_duration = 180.0
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 0.65,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.95,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "creator_racetrack"
+}],
+"id": "race",
+"mode": 0,
+"phase": "SURPRISE COMBO - REVISED DRAFT",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 2.0,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.7,
+"radius": 3.5,
+"speed": 330,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "creator_trials"
+}],
+"id": "trials",
+"mode": 0,
+"phase": "SURPRISE COMBO - REVISED DRAFT",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 62
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 1.1,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.95,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "inkstroke_barrage"
+}],
+"id": "inkstroke_barrage",
+"mode": 0,
+"phase": "INKSTROKE BARRAGE",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 1.1,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.95,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "unfinished_manuscript"
+}],
+"id": "unfinished_manuscript",
+"mode": 0,
+"phase": "UNFINISHED MANUSCRIPT",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 2.0,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 1.05,
+"radius": 3.5,
+"speed": 330,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "corrupted_paragraph"
+}],
+"id": "corrupted_paragraph",
+"mode": 0,
+"phase": "CORRUPTED PARAGRAPH",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 2.0,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.7,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "authors_decree"
+}],
+"id": "authors_decree",
+"mode": 0,
+"phase": "AUTHOR'S DECREE",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 1.1,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.95,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "redacted_reality"
+}],
+"id": "redacted_reality",
+"mode": 0,
+"phase": "REDACTED REALITY",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 2.0,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 0.7,
+"radius": 3.5,
+"speed": 379,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+},
+"pattern": "echoes_of_the_written"
+}],
+"id": "echoes_of_the_written",
+"mode": 0,
+"phase": "ECHOES OF THE WRITTEN",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 15
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_fan": 3,
+"aim_interval": 2.0,
+"count": 16,
+"echo_delay": 1.05,
+"hard": true,
+"interval": 1.45,
+"radius": 3.5,
+"speed": 218,
+"start_delay": 0.3,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 1.0
+},
+"pattern": "the_final_sentence"
+}],
+"id": "sentence",
+"mode": 0,
+"phase": "THE FINAL SENTENCE",
+"safe_route": "Follow the previewed route; each rule change clears earlier hazards. Golden period leaves a warned upper arc gap.",
+"seconds": 35
+}])
+climax = Array[String](["race", "trials", "inkstroke_barrage", "unfinished_manuscript", "corrupted_paragraph", "authors_decree", "redacted_reality", "echoes_of_the_written", "sentence"])
+defend_hits = 2
+arena_morph_theme = true
+creator_theme = true

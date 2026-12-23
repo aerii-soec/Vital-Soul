@@ -179,6 +179,7 @@ func _present(view: Dictionary) -> void:
 				else "… Waiting"
 			]
 
+			if participant.has("answer"): label.text = "%s  %s" % [participant.name, participant.answer]
 			vote_status_box.add_child(
 				label
 			)

@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ciup8chxbk6cj"]
+
+[ext_resource type="Texture2D" uid="uid://dbctqj3dhwcny" path="res://art/characters/monsters/yael/yael.png" id="1_wvv6g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7lvq"]
+atlas = ExtResource("1_wvv6g")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk1h4"]
+atlas = ExtResource("1_wvv6g")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jstxl"]
+atlas = ExtResource("1_wvv6g")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8jui"]
+atlas = ExtResource("1_wvv6g")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvok1"]
+atlas = ExtResource("1_wvv6g")
+region = Rect2(70, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7lvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk1h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jstxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8jui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvok1")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 2.0
+}]

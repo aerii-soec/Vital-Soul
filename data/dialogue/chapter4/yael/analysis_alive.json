@@ -1,0 +1,28 @@
+{
+  "id": "yael_analysis_alive",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yael, from the hollow",
+      "text": "...It is missing a condition.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Spark",
+      "text": "You can read that from over there?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Yael",
+      "text": "Standing up would not improve the letters.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

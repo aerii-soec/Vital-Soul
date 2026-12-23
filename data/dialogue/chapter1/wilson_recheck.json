@@ -1,0 +1,40 @@
+{
+  "id": "first_beat_wilson_recheck",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Wilson",
+      "text": "The lower scanner has its own reference supply. It cannot inherit the upstairs calibration error.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Diagnostic terminal",
+      "text": "REFERENCE VALID. SIGNATURE RELATION: OVERLAPPING. SOURCE CLASSIFICATION: UNKNOWN.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Wilson",
+      "text": "I checked the independent supply twice. I am checking it a third time because the alternative is considerably worse.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Diagnostic terminal",
+      "text": "REFERENCE VALID. RELATION MODEL: INCONSISTENT.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Wilson",
+      "text": "The model assumes separate sources stay separate. The readings disagree. I do not know what that means yet.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

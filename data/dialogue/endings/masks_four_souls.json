@@ -1,0 +1,16 @@
+{
+  "id": "ending_masks_four_souls",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "A board covers the broken paving. The detour is still open.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

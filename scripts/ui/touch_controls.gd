@@ -8,6 +8,7 @@ extends CanvasLayer
 		if is_node_ready():
 			_refresh_visibility()
 
+@export var show_pause_button: bool = true
 @onready var controls: Control = $Controls
 @onready var joystick: Control = $Controls/Joystick
 @onready var interact_button: TouchScreenButton = $Controls/Interact
@@ -52,6 +53,7 @@ func _check_safe_area() -> void:
 	if MobileSafeArea.viewport_safe_rect(get_viewport()) != _last_safe: _layout_controls()
 
 func _refresh_visibility() -> void:
+	pause_button.visible = show_pause_button
 	var debug_enabled := debug_show_controls or (not Engine.is_editor_hint() and "--touch-controls" in OS.get_cmdline_user_args())
 	controls.visible = gameplay_enabled and (debug_enabled or (not Engine.is_editor_hint() and (OS.has_feature("mobile") or DisplayServer.is_touchscreen_available())))
 	joystick.debug_mouse_enabled = debug_enabled
@@ -71,6 +73,10 @@ func _layout_controls() -> void:
 	joystick.position = Vector2(safe.position.x + margin, safe.end.y - margin - joystick.size.y)
 	interact_button.position = Vector2(safe.end.x - margin - 28.0 * factor, safe.end.y - margin - 28.0 * factor)
 	action_button.position = interact_button.position + Vector2(-68.0 * factor, 0.0)
+	if SaveManager.get_setting("mobile_control_side","left") == "right":
+		joystick.position.x = safe.end.x - margin - joystick.size.x
+		interact_button.position.x = safe.position.x + margin + 28.0 * factor
+		action_button.position = interact_button.position + Vector2(68.0 * factor,0)
 	var pause_radius := 24.0 * pause_button.scale.x
 	pause_button.position = Vector2(safe.end.x - margin - pause_radius, safe.position.y + margin + pause_radius)
 
@@ -85,7 +91,7 @@ func release_controls() -> void:
 	# Hiding releases TouchScreenButton's captured fingers and action state.
 	for button in [interact_button, action_button, pause_button]:
 		button.hide()
-		button.show()
+		if button != pause_button or show_pause_button: button.show()
 
 func _exit_tree() -> void:
 	if is_node_ready():
@@ -102,6 +108,7 @@ func _input(event: InputEvent) -> void:
 			_release_mouse_button()
 		else:
 			for button in [interact_button, action_button, pause_button]:
+				if not button.is_visible_in_tree(): continue
 				var local: Vector2 = button.get_global_transform_with_canvas().affine_inverse() * event.position
 				var circle := button.shape as CircleShape2D
 				if local.length() <= circle.radius:

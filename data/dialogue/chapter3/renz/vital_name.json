@@ -1,0 +1,16 @@
+{
+  "id": "renz_vital_name",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Original trial registry",
+      "text": "SUBJECT: VITAL.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

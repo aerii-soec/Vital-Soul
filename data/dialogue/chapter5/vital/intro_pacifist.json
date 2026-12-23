@@ -1,0 +1,40 @@
+{
+  "id": "vital_intro_pacifist",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "The recovery channels begin drawing four colors into one. Names fade along the old walls.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Vital",
+      "text": "Wait. If this finishes... what happens to you?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "",
+      "text": "Vital pulls against the current. The four colors return.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Vital",
+      "text": "Nim told you not to become one?",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Vital",
+      "text": "Then don't. Resist. I will help you.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

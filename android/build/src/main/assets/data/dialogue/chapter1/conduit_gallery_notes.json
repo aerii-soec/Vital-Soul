@@ -1,0 +1,28 @@
+{
+  "id": "first_beat_conduit_gallery_notes",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Conduit diagram",
+      "text": "Source > A EAST > B SOUTH > C EAST > Relay gate.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Conduit diagram",
+      "text": "A rail carries a signature along one axis. The visible track tells you which movement component is accepted.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Safety note",
+      "text": "Packet marks warn before their channels energize. Follow the track toward an unmarked interval; do not try to push through a live packet.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

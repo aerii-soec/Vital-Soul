@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c46sug1vij54w" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
 
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/shard_frames.tres" id="default_art"]
 [sub_resource type="CircleShape2D" id="Reach"]
 radius = 18.0
 
@@ -24,3 +25,4 @@ shape = SubResource("Reach")
 
 [node name="Visual" parent="." unique_id=1266762236 instance=ExtResource("art_visual")]
 placeholder = 5
+sprite_frames = ExtResource("default_art")

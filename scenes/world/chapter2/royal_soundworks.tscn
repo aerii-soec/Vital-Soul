@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://30w5hprosatx"]
+
+[ext_resource type="AudioStream" uid="uid://655jbqil6oep" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_ok8x6"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/pulse_puzzle_control.tscn" id="control"]
+[ext_resource type="Resource" path="res://data/puzzles/emman/mixer.tres" id="definition"]
+[ext_resource type="Script" uid="uid://c5wpf6kmkxfn" path="res://scripts/chapter2/connection_presentation.gd" id="dressing"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" uid="uid://dvfdw2uocc6ae" path="res://scripts/chapter1/pulse_puzzle_controller.gd" id="puzzle"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Puzzle/Panel0:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Puzzle/Panel1:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Puzzle/Panel2:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Puzzle/Reset:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+
+[node name="RoyalSoundworks" unique_id=1047469090 instance=ExtResource("room")]
+room_id = &"RoyalSoundworks"
+background_music = ExtResource("2_ok8x6")
+
+[node name="Floor" parent="." index="0"]
+color = Color(0.18, 0.14, 0.16, 1)
+
+[node name="WallVisual" parent="." index="1"]
+default_color = Color(0.39, 0.32, 0.28, 1)
+
+[node name="Back" parent="Objects" index="0" unique_id=1299542632 instance=ExtResource("exit")]
+position = Vector2(64, 180)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Finish the visible calibration before continuing."
+destination_room = &"HarmonyPlaza"
+destination_entry = &"east_entry"
+interaction_id = &"royal_soundworks_back"
+display_name = "HarmonyPlaza"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=718281784]
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 12
+text = "< RETURN"
+
+[node name="Forward" parent="Objects" index="1" unique_id=1769357385 instance=ExtResource("exit")]
+position = Vector2(574, 180)
+script = ExtResource("gate")
+required_flag = "emman_mixer_stable"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Finish the visible calibration before continuing."
+destination_room = &"BeatHall"
+destination_entry = &"west_entry"
+interaction_id = &"royal_soundworks_forward"
+display_name = "BeatHall"
+
+[node name="Label" type="Label" parent="Objects/Forward" index="1" unique_id=1009475360]
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 12
+text = "< RETURN"
+
+[node name="Notes" parent="Objects" index="2" unique_id=2122872572 instance=ExtResource("inspect")]
+position = Vector2(80, 112)
+dialogue_file = "res://data/dialogue/chapter2/soundworks_notes.json"
+interaction_id = &"royal_soundworks_notes"
+display_name = "REFERENCE"
+
+[node name="Label" type="Label" parent="Objects/Notes" index="2" unique_id=233766590]
+offset_left = -52.0
+offset_top = -32.0
+offset_right = 52.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 12
+text = "REFERENCE"
+horizontal_alignment = 1
+
+[node name="Puzzle" type="Node2D" parent="Objects" index="3" unique_id=1850832546]
+y_sort_enabled = true
+script = ExtResource("puzzle")
+definition = ExtResource("definition")
+
+[node name="Panel0" parent="Objects/Puzzle" index="0" unique_id=55882884 instance=ExtResource("control")]
+position = Vector2(170, 200)
+interaction_id = &"royal_soundworks_panel0"
+display_name = "Channel 1"
+
+[node name="Panel1" parent="Objects/Puzzle" index="1" unique_id=961617771 instance=ExtResource("control")]
+position = Vector2(310, 200)
+channel = 1
+interaction_id = &"royal_soundworks_panel1"
+display_name = "Channel 2"
+
+[node name="Panel2" parent="Objects/Puzzle" index="2" unique_id=70204204 instance=ExtResource("control")]
+position = Vector2(450, 200)
+channel = 2
+interaction_id = &"royal_soundworks_panel2"
+display_name = "Channel 3"
+
+[node name="Reset" parent="Objects/Puzzle" index="3" unique_id=1492961445 instance=ExtResource("control")]
+position = Vector2(95, 265)
+operation = 2
+interaction_id = &"royal_soundworks_reset"
+display_name = "Reset mixer"
+
+[node name="Instructions" type="Label" parent="Objects/Puzzle" index="4" unique_id=514650525]
+z_index = 6
+offset_left = 130.0
+offset_top = 105.0
+offset_right = 500.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Objects/Puzzle" index="5" unique_id=1303926137]
+z_index = 6
+offset_left = 135.0
+offset_top = 245.0
+offset_right = 515.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1775959878]
+position = Vector2(135, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=253138028]
+position = Vector2(470, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="DistrictPresentation" type="Node2D" parent="." index="8" unique_id=1672512969]
+z_index = -15
+script = ExtResource("dressing")
+district_room = 2
+
+[node name="RoomTitle" type="Label" parent="." index="9" unique_id=86347061]
+z_index = 5
+offset_left = 220.0
+offset_top = 55.0
+offset_right = 430.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 14
+text = "Royal Soundworks"
+horizontal_alignment = 1

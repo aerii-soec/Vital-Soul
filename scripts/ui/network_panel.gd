@@ -1,111 +1,55 @@
 extends CanvasLayer
-
-signal return_to_menu
-
-
-@onready var save_button: Button = $SaveGame
-@onready var load_button: Button = $LoadGame
-@onready var status_label: Label = $SaveStatus
+## Exploration presentation only. Save/Load/Return use the existing local menu.
+signal return_to_menu # Retained composition API; HUD now opens the local menu.
+@onready var location_panel: PanelContainer = $Root/SafeArea/Layout/Top/Location
+@onready var location_label: Label = $Root/SafeArea/Layout/Top/Location/Label
+@onready var location_expiry: Timer = $LocationExpiry
 var _controls_timer: Timer
-
-
+var _room_instance: int = 0
 func _ready() -> void:
 	_controls_timer = Timer.new()
 	_controls_timer.wait_time = 0.25
 	_controls_timer.timeout.connect(_refresh_controls)
 	add_child(_controls_timer)
 	visibility_changed.connect(_sync_visibility)
+	$Root/SafeArea/Layout/Top/Menu.pressed.connect(func() -> void: get_tree().call_group("local_input_gate", "open_menu"))
+	location_expiry.timeout.connect(location_panel.hide)
+	SaveManager.campaign_loaded.connect(_loaded)
+	get_viewport().size_changed.connect(_fit_location)
+	$Root/SafeArea.safe_area_changed.connect(_fit_location.call_deferred)
 	_sync_visibility()
-	$ReturnToMenu.pressed.connect(
-		func() -> void:
-			if OS.has_feature("mobile"): get_tree().call_group("local_input_gate", "open_menu")
-			else: return_to_menu.emit()
-	)
-	if OS.has_feature("mobile"):
-		$ReturnToMenu.text = "Menu"
-		$ReturnToMenu.size = Vector2(64, 44)
-		get_viewport().size_changed.connect(_layout_mobile)
-		_controls_timer.timeout.connect(_layout_mobile)
-		_layout_mobile()
-
-	save_button.pressed.connect(
-		_save_pressed
-	)
-
-	load_button.pressed.connect(
-		_load_pressed
-	)
-
-	SaveManager.campaign_saved.connect(
-		_on_campaign_saved
-	)
-
-	SaveManager.campaign_loaded.connect(
-		_on_campaign_loaded
-	)
-
-	SaveManager.save_failed.connect(
-		_on_save_failed
-	)
-
-
 func _sync_visibility() -> void:
 	if visible:
 		_refresh_controls()
 		_controls_timer.start()
-	else: _controls_timer.stop()
-
+	else:
+		_controls_timer.stop()
+		location_expiry.stop()
+		location_panel.hide()
+		_room_instance = 0
+func _loaded() -> void:
+	_room_instance = 0
+	if visible: _refresh_controls()
 func _refresh_controls() -> void:
-	load_button.disabled = SaveManager.is_loading_campaign() or DialogueManager.shared_view.get("active", false) or ChoiceManager.is_choice_active()
-	var can_control_save := (
-		not NetworkManager.is_session_active()
-		or multiplayer.is_server()
-	)
-	can_control_save = can_control_save and not OS.has_feature("mobile") # Available inside local menu.
+	var room: RoomController
+	var world := get_tree().get_first_node_in_group("active_game_world")
+	if is_instance_valid(world): room = world.get("current_room")
+	else:
+		var navigation := get_tree().get_first_node_in_group("gameplay_navigation")
+		if navigation != null:
+			var container := navigation.get_node("World")
+			if container.get_child_count() > 0 and container.get_child(0) is RoomController: room = container.get_child(0)
+	if not is_instance_valid(room) or room.get_instance_id() == _room_instance: return
+	_room_instance = room.get_instance_id()
+	var source := room.get_node_or_null("RoomTitle") as Label
+	location_label.text = source.text if source != null else String(room.room_id).capitalize()
+	_fit_location()
+	location_panel.show()
+	location_expiry.start()
 
-	save_button.visible = can_control_save
-	load_button.visible = can_control_save
-	status_label.visible = can_control_save
-
-	save_button.disabled = (
-		not SaveManager.can_save_campaign()
-	)
-
-func _layout_mobile() -> void:
-	$ReturnToMenu.position = MobileSafeArea.viewport_safe_rect(get_viewport()).position + Vector2(16, 16)
-
-
-func _save_pressed() -> void:
-	status_label.text = "Saving..."
-
-	if not SaveManager.save_campaign():
-		return
-
-
-func _load_pressed() -> void:
-	status_label.text = "Loading..."
-
-	load_button.disabled = true
-
-	var success := await SaveManager.load_campaign()
-
-	load_button.disabled = false
-
-	if not success:
-		return
-
-
-func _on_campaign_saved() -> void:
-	status_label.text = "Game saved."
-	_refresh_controls()
-
-
-func _on_campaign_loaded() -> void:
-	status_label.text = "Game loaded."
-	_refresh_controls()
-
-
-func _on_save_failed(
-	message: String
-) -> void:
-	status_label.text = message
+func _fit_location() -> void:
+	var safe: MarginContainer = $Root/SafeArea
+	var available := safe.size.x - safe.get_theme_constant("margin_left") - safe.get_theme_constant("margin_right") - 100
+	var font := location_label.get_theme_font("font")
+	var text_width := font.get_string_size(location_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, location_label.get_theme_font_size("font_size")).x
+	location_panel.custom_minimum_size.x = maxf(0, minf(text_width + 20, available))

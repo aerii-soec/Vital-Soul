@@ -1,0 +1,516 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://bukfdknpye2rh"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+minimum_duration = 75.0
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "TALL",
+"count": 9,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.3,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}],
+"id": "prison_a",
+"mode": 0,
+"phase": "STRING PRISON",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "NARROW_VERTICAL",
+"count": 9,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.3,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}],
+"id": "prison_b",
+"mode": 0,
+"phase": "STRING PRISON",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_LEFT",
+"count": 16,
+"interval": 1.25,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "porcelain_tears"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_LEFT",
+"count": 16,
+"interval": 1.25,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "forgotten_audience"
+}],
+"id": "memories",
+"mode": 0,
+"phase": "SHATTERED MEMORIES",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 24
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "DIAMOND",
+"count": 8,
+"interval": 1.0,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "broken_music_box"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "DIAMOND",
+"count": 16,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.3,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}],
+"id": "dance",
+"mode": 0,
+"phase": "FORCED DANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 12
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "LARGE",
+"count": 8,
+"heartbreak": true,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "empty_stage"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "LARGE",
+"count": 8,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "porcelain_tears"
+}, {
+"modes": [0],
+"offset": 0.64,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "LARGE",
+"count": 8,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "desperate_grasp"
+}],
+"id": "heartbreak",
+"mode": 0,
+"phase": "HEARTBREAK",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 12
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 5,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.1,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "porcelain_tears"
+}],
+"id": "mix0",
+"mode": 0,
+"phase": "RANDOM FINAL PERFORMANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 3.6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "desperate_grasp"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "empty_stage"
+}],
+"id": "mix1",
+"mode": 0,
+"phase": "RANDOM FINAL PERFORMANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 3.6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "forgotten_audience"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "broken_music_box"
+}],
+"id": "mix2",
+"mode": 0,
+"phase": "RANDOM FINAL PERFORMANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 3.6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "porcelain_tears"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "forgotten_audience"
+}, {
+"modes": [0],
+"offset": 0.64,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SHIFT_RIGHT",
+"count": 5,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.1,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}],
+"id": "mix3",
+"mode": 0,
+"phase": "RANDOM FINAL PERFORMANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 3.6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "empty_stage"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "desperate_grasp"
+}, {
+"modes": [0],
+"offset": 0.64,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 3,
+"interval": 1.3,
+"speed": 175,
+"start_delay": 0.1,
+"warning_time": 1.0
+},
+"pattern": "broken_music_box"
+}],
+"id": "mix4",
+"mode": 0,
+"phase": "RANDOM FINAL PERFORMANCE",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 3.6
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 5,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "empty_stage"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 5,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "broken_music_box"
+}, {
+"modes": [0],
+"offset": 0.64,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 13,
+"interval": 0.85,
+"speed": 175,
+"start_delay": 0.3,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.0
+},
+"pattern": "puppets_lament"
+}],
+"id": "all_six_a",
+"mode": 0,
+"phase": "ALL SIX",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 9
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 5,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "porcelain_tears"
+}, {
+"modes": [0],
+"offset": 0.42,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 5,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "forgotten_audience"
+}, {
+"modes": [0],
+"offset": 0.64,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "SMALL",
+"count": 5,
+"interval": 1.5,
+"speed": 175,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "desperate_grasp"
+}],
+"id": "all_six_b",
+"mode": 0,
+"phase": "ALL SIX",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 9
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.2,
+"params": {
+"aim_interval": 2.7,
+"arena_preset": "STANDARD",
+"count": 1,
+"ending": true,
+"interval": 1.0,
+"speed": 45,
+"start_delay": 0.3,
+"string_columns": 10,
+"string_gap": 32.0,
+"string_rows": 6,
+"warning_time": 1.8
+},
+"pattern": "puppets_lament"
+}],
+"id": "last_string",
+"mode": 0,
+"phase": "THE LAST STRING",
+"safe_route": "Follow the warned blue opening; leave marked positions before solid outlines.",
+"seconds": 6
+}])
+stages = Array[Dictionary]([{
+"count": 4,
+"name": "STRING PRISON",
+"pool": ["prison_a", "prison_b"],
+"seconds": 6.0
+}, {
+"count": 1,
+"fixed": "memories",
+"name": "SHATTERED MEMORIES",
+"seconds": 24.0
+}, {
+"count": 1,
+"fixed": "dance",
+"name": "FORCED DANCE",
+"seconds": 12.0
+}, {
+"count": 1,
+"fixed": "heartbreak",
+"name": "HEARTBREAK",
+"seconds": 12.0
+}, {
+"count": 5,
+"name": "RANDOM FINAL PERFORMANCE",
+"pool": ["mix0", "mix1", "mix2", "mix3", "mix4"],
+"seconds": 3.6
+}])
+climax = Array[String](["all_six_a", "all_six_b", "last_string"])
+defend_hits = 2
+arena_morph_theme = true
+puppet_theme = true

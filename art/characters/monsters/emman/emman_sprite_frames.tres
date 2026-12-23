@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c6u1dwkulikaf"]
+
+[ext_resource type="Texture2D" uid="uid://doaeecc3kp56" path="res://art/characters/monsters/emman/emman.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Frame0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="Frame1"]
+atlas = ExtResource("sheet")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="Frame2"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="Frame3"]
+atlas = ExtResource("sheet")
+region = Rect2(70, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -1,0 +1,269 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://4k76gmxs7qaw"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_msx2h"]
+[ext_resource type="AudioStream" uid="uid://bsean8vvn358k" path="res://audio/music/battle/janella/Vital_Soul_Janella_Battle_Dont_Ruin_My_Vibe_Loop.ogg" id="5_krcmk"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://bg0e7p1siu0k5" path="res://art/characters/monsters/janella/janella_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/janella.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/janella_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"ask"
+display_name = "Ask Her"
+response = "Jhanell knows the older records. Janella asks whether an answer would make you less yourselves."
+set_state = {
+"asked": true,
+"mood": "watching"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"still"
+display_name = "Stay Still"
+response = "You let a moment settle without grabbing at it. Each voice remains distinct. Janella listens."
+required_state = {
+"asked": true
+}
+set_state = {
+"mood": "curious",
+"settled": true
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"open"
+display_name = "Open Up"
+response = "You admit that VITAL frightens you. Janella stops treating the question lightly. Fear deserves an honest answer."
+required_state = {
+"settled": true
+}
+set_state = {
+"mood": "serious",
+"opened": true
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"let_go"
+display_name = "Let Go"
+response = "You release the need to control every answer, not your identities. Janella: \"Good. Hold on to each other through the uncertainty.\""
+required_state = {
+"opened": true
+}
+set_state = {
+"final_test": true,
+"mood": "final_test"
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You choose to end the test. Janella switches off the connection field and stays to talk."
+required_state = {
+"final_survived": true,
+"final_test": true
+}
+set_state = {
+"mood": "understanding"
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"gentle_current"
+display_name = "Gentle Current / Deep Flow"
+duration = 12.0
+parameters = {
+"count": 6,
+"flow_changes": 3,
+"flow_strength": 22.0,
+"interval": 1.6,
+"speed": 62.0,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"ripple_path"
+display_name = "Ripple Path / Deep Flow"
+duration = 12.0
+parameters = {
+"count": 4,
+"flow_changes": 2,
+"flow_strength": 20.0,
+"interval": 2.45,
+"speed": 35.0,
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"drift_orbs"
+display_name = "Drift Orbs / Deep Flow"
+duration = 12.0
+parameters = {
+"count": 8,
+"curve": 1.0,
+"flow_changes": 3,
+"flow_strength": 26.0,
+"interval": 1.15,
+"speed": 48.0,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"undertow"
+display_name = "Undertow / Deep Flow"
+duration = 12.0
+parameters = {
+"count": 3,
+"flow_changes": 3,
+"flow_strength": 34,
+"interval": 3.2,
+"speed": 40.0,
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"still_point"
+display_name = "Still Point / Deep Flow"
+duration = 12.0
+parameters = {
+"count": 3,
+"flow_changes": 3,
+"flow_strength": 24.0,
+"interval": 2.65,
+"speed": 40.0,
+"start_delay": 1.2,
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"gentle_current"
+display_name = "Gentle Current"
+duration = 10.0
+parameters = {
+"count": 6,
+"flow_changes": 0,
+"flow_strength": 18.0,
+"interval": 1.6,
+"speed": 62.0,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"ripple_path"
+display_name = "Ripple Path"
+duration = 10.0
+parameters = {
+"count": 3,
+"flow_changes": 1,
+"flow_strength": 16.0,
+"interval": 2.7,
+"speed": 35.0,
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"drift_orbs"
+display_name = "Drift Orbs"
+duration = 10.0
+parameters = {
+"count": 7,
+"curve": 0.65,
+"flow_changes": 2,
+"flow_strength": 22.0,
+"interval": 1.4,
+"speed": 48.0,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"undertow"
+display_name = "Undertow"
+duration = 10.0
+parameters = {
+"count": 3,
+"flow_changes": 2,
+"flow_strength": 30.0,
+"interval": 3.2,
+"speed": 40.0,
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"still_point"
+display_name = "Still Point"
+duration = 10.0
+parameters = {
+"count": 3,
+"flow_changes": 2,
+"flow_strength": 20.0,
+"interval": 3.0,
+"speed": 40.0,
+"start_delay": 1.2,
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Deep Current"
+duration = 57.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"janella"
+display_name = "Janella"
+health = 38
+health_per_extra_player = 15
+encounter_text = "Ask Her, Stay Still, Open Up, then Let Go. Trust does not mean losing yourself. Survive Deep Current before Spare."
+hit_grace = 1.0
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "janella_boss_outcome"
+completion_story_key = "janella_boss_complete"
+death_text = "Janella's hand slips from the field control. The current stops. She does not rise."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "Janella: Good. Now keep hold of yourselves."
+final_test_state = {
+"final_test": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_krcmk")
+initial_state = {
+"asked": false,
+"final_survived": false,
+"final_test": false,
+"mood": "relaxed",
+"opened": false,
+"settled": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])

@@ -1,5 +1,6 @@
 extends Node
 ## Arrival-specific sequencing. Existing managers retain all rules and authority.
+signal campaign_ready
 const DATA := "res://data/dialogue/arrival/"
 var startup_pending: bool = true
 var _connected: bool = false
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_bind.call_deferred()
 
 func _bind() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	world.rooms.child_entered_tree.connect(func(_room: Node) -> void: _schedule())
 	world.players.child_entered_tree.connect(func(_player: Node) -> void: _schedule())
 	world.transitions.transition_finished.connect(_entered)
@@ -35,7 +37,7 @@ func _bind() -> void:
 	_schedule()
 
 func blocks_input() -> bool:
-	return startup_pending or SaveManager.is_loading_campaign() or bool(StoryManager.get_global("arrival_demo_complete"))
+	return startup_pending or SaveManager.is_loading_campaign() or _debug_slice_end()
 
 func _schedule() -> void:
 	if _scheduled or not is_inside_tree(): return
@@ -44,6 +46,7 @@ func _schedule() -> void:
 
 func _reconcile() -> void:
 	_scheduled = false
+	if not is_inside_tree() or is_queued_for_deletion() or not is_instance_valid(world): return
 	if not _connected or not is_instance_valid(world.current_room): return
 	if not world.offline_mode and not NetworkManager.simulation_started: return
 	var dialogue_active: bool = DialogueManager.shared_view.get("active", false)
@@ -53,7 +56,7 @@ func _reconcile() -> void:
 		return
 	if SaveManager.is_loading_campaign(): return
 	var complete := bool(StoryManager.get_global("arrival_demo_complete"))
-	overlay.present_end(complete and not dialogue_active)
+	overlay.present_end(_debug_slice_end() and not dialogue_active)
 	get_tree().call_group("gameplay_navigation", "refresh_gameplay_controls")
 	if not multiplayer.is_server() or NetworkManager.is_disconnecting: return
 	recalculate_resonance()
@@ -68,8 +71,11 @@ func _reconcile() -> void:
 				_prophecy_attempted = true
 				start_dialogue(DATA + "prophecy.json", 1)
 
-func choose_campaign(load_saved: bool) -> void:
+func choose_campaign(load_saved: bool, confirmed_new: bool = false) -> void:
 	if not multiplayer.is_server() or not startup_pending or SaveManager.is_loading_campaign(): return
+	if not load_saved and not confirmed_new:
+		overlay.request_new_confirmation()
+		return
 	if load_saved:
 		overlay.set_status("Loading campaign...")
 		if not await SaveManager.load_campaign(): return
@@ -87,9 +93,11 @@ func choose_campaign(load_saved: bool) -> void:
 func _release_start() -> void:
 	startup_pending = false
 	overlay.dismiss()
+	campaign_ready.emit()
 	_schedule()
 
 func _peer_ready(peer_id: int) -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	if multiplayer.is_server() and peer_id != 1 and not startup_pending:
 		_release_start.rpc_id(peer_id)
 	_schedule()
@@ -117,6 +125,7 @@ func start_dialogue(path: String, driver: int) -> bool:
 	return true
 
 func _event(event_name: String, _dialogue_id: String, scope: String) -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	if not multiplayer.is_server() or scope != "shared" or startup_pending: return
 	if event_name == "arrival_vote":
 		if not StoryManager.get_global("arrival_resonance_complete") or not String(StoryManager.get_global("arrival_party_decision")).is_empty(): return
@@ -125,20 +134,23 @@ func _event(event_name: String, _dialogue_id: String, scope: String) -> void:
 		ChoiceManager.start_majority("arrival_party", vote.prompt, vote.options, "arrival_party_decision")
 	elif event_name == "arrival_battle":
 		if world.current_room.room_id != &"ArrivalSanctum" or StoryManager.get_global("arrival_dummy_done"): return
+		world.battle.controller.enemy = preload("res://data/enemies/dummy.tres")
 		if world.battle.controller.begin(): _arrival_battle_id = world.battle.controller.battle_id
 	elif event_name == "arrival_end":
 		_schedule()
 		SaveManager.request_autosave()
 
 func _choice_resolved(choice_id: String, _mode: String, _result: String, _player_id: String) -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	if choice_id != "arrival_party" or not multiplayer.is_server(): return
 	if _driver not in world.loaded_peer_ids(): _driver = 1
 	start_dialogue(DATA + "party_response.json", _driver)
 
 func _battle_finished(id: int, outcome: String) -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
 	if not multiplayer.is_server() or id != _arrival_battle_id: return
 	_arrival_battle_id = -1
-	if outcome not in ["peaceful", "victory"]: return # Defeat permits a fresh attempt.
+	if outcome not in ["peaceful", "victory", "killed"]: return # Defeat permits a fresh attempt.
 	StoryManager.update_variables({"arrival_dummy_done": true, "arrival_dummy_outcome": outcome})
 	_prophecy_attempted = false
 	_schedule() # END still active; state_changed(IDLE) resumes after Continue.
@@ -157,3 +169,6 @@ func recalculate_resonance() -> void:
 	if not peers.is_empty() and answered == peers.size() and not StoryManager.get_global("arrival_resonance_complete"):
 		StoryManager.set_global("arrival_resonance_complete", true)
 
+
+func _debug_slice_end() -> bool:
+	return OS.is_debug_build() and "--arrival-slice-end" in OS.get_cmdline_user_args() and bool(StoryManager.get_global("arrival_demo_complete"))

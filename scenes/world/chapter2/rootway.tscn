@@ -1,0 +1,323 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" path="res://scripts/chapter2/sanctuary_presentation.gd" id="dressing"]
+[ext_resource type="Script" path="res://scripts/chapter2/archive_record.gd" id="record"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/janella.tscn" id="janella"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="resident"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/tablet_frames.tres" id="tablet_frames"]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/rootway_tiles.tscn" id="tiles"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/tree.png" id="tree"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bush.png" id="bush"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/basin.png" id="basin"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/stone_stack.png" id="stone_stack"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/ruin_column.png" id="ruin_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/tablet.png" id="tablet"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/mural.png" id="mural"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/broken_column.png" id="broken_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/house.png" id="house"]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_controller.gd" id="puzzle"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/pulse_puzzle_control.tscn" id="control"]
+[ext_resource type="Resource" path="res://data/puzzles/jhanell/roots.tres" id="definition"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Puzzle/Panel0:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Puzzle/Panel1:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Puzzle/Panel2:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Puzzle/Reset:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+
+[node name="Rootway" instance=ExtResource("room")]
+room_id = &"Rootway"
+background_music = ExtResource("music")
+
+[node name="Floor" parent="." index="0"]
+color = Color(0.14,0.17,0.13,1)
+[node name="WallVisual" parent="." index="1"]
+default_color = Color(0.28,0.33,0.23,1)
+
+[node name="EnvironmentTiles" parent="." instance=ExtResource("tiles")]
+
+[node name="SanctuaryPresentation" type="Node2D" parent="."]
+z_index = -12
+script = ExtResource("dressing")
+
+[node name="RoomTitle" type="Label" parent="."]
+z_index = 5
+offset_left = 190.0
+offset_top = 57.0
+offset_right = 450.0
+offset_bottom = 80.0
+text = "Rootway"
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(64,180)
+script = ExtResource("gate")
+interaction_id = &"rootway_back"
+display_name = "SanctuaryApproach"
+required_flag = ""
+blocked_message = "Restore the nearby memorial relationship or finish the sanctuary conversation first."
+destination_room = &"SanctuaryApproach"
+destination_entry = &"east_entry"
+
+[node name="Label" type="Label" parent="Objects/Back"]
+offset_left = -34.0
+offset_top = -30.0
+offset_right = 34.0
+offset_bottom = -10.0
+text = "< RETURN"
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(574,180)
+script = ExtResource("gate")
+interaction_id = &"rootway_forward"
+display_name = "MemoryGarden"
+required_flag = "jhanell_puzzle_1_complete"
+blocked_message = "Restore the nearby memorial relationship or finish the sanctuary conversation first."
+destination_room = &"MemoryGarden"
+destination_entry = &"west_entry"
+
+[node name="Label" type="Label" parent="Objects/Forward"]
+offset_left = -34.0
+offset_top = -30.0
+offset_right = 34.0
+offset_bottom = -10.0
+text = "CONTINUE >"
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Notes" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(83,120)
+interaction_id = &"rootway_notes"
+display_name = "Shelter inscription"
+dialogue_file = "res://data/dialogue/chapter2/jhanell_root_notes.json"
+[node name="Visual" parent="Objects/Notes" index="1"]
+sprite_frames = ExtResource("tablet_frames")
+placeholder = 4
+
+[node name="Puzzle" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+script = ExtResource("puzzle")
+definition = ExtResource("definition")
+
+[node name="Panel0" parent="Objects/Puzzle" instance=ExtResource("control")]
+position = Vector2(170,205)
+channel = 0
+interaction_id = &"rootway_panel0"
+display_name = "Connect matching root"
+interaction_prompt = "Remember"
+
+[node name="Art" parent="Objects/Puzzle/Panel0" index="1"]
+texture = ExtResource("tablet")
+
+[node name="Label" parent="Objects/Puzzle/Panel0" index="3"]
+offset_left = -68.0
+offset_right = 68.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Monument0" type="Label" parent="Objects/Puzzle"]
+z_index = 6
+offset_left = 135.0
+offset_right = 205.0
+offset_top = 137.0
+offset_bottom = 157.0
+text = "BELL"
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Panel1" parent="Objects/Puzzle" instance=ExtResource("control")]
+position = Vector2(310,205)
+channel = 1
+interaction_id = &"rootway_panel1"
+display_name = "Connect matching root"
+interaction_prompt = "Remember"
+
+[node name="Art" parent="Objects/Puzzle/Panel1" index="1"]
+texture = ExtResource("tablet")
+
+[node name="Label" parent="Objects/Puzzle/Panel1" index="3"]
+offset_left = -68.0
+offset_right = 68.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Monument1" type="Label" parent="Objects/Puzzle"]
+z_index = 6
+offset_left = 275.0
+offset_right = 345.0
+offset_top = 137.0
+offset_bottom = 157.0
+text = "PETAL"
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Panel2" parent="Objects/Puzzle" instance=ExtResource("control")]
+position = Vector2(450,205)
+channel = 2
+interaction_id = &"rootway_panel2"
+display_name = "Connect matching root"
+interaction_prompt = "Remember"
+
+[node name="Art" parent="Objects/Puzzle/Panel2" index="1"]
+texture = ExtResource("tablet")
+
+[node name="Label" parent="Objects/Puzzle/Panel2" index="3"]
+offset_left = -68.0
+offset_right = 68.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Monument2" type="Label" parent="Objects/Puzzle"]
+z_index = 6
+offset_left = 415.0
+offset_right = 485.0
+offset_top = 137.0
+offset_bottom = 157.0
+text = "OAK"
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Reset" parent="Objects/Puzzle" instance=ExtResource("control")]
+position = Vector2(90,273)
+operation = 2
+interaction_id = &"rootway_reset"
+display_name = "Reset incomplete memorial"
+
+[node name="Art" parent="Objects/Puzzle/Reset" index="1"]
+texture = ExtResource("stone_stack")
+
+[node name="Instructions" type="Label" parent="Objects/Puzzle"]
+z_index = 6
+offset_left = 119.0
+offset_top = 92.0
+offset_right = 535.0
+offset_bottom = 134.0
+autowrap_mode = 3
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="Status" type="Label" parent="Objects/Puzzle"]
+z_index = 6
+offset_left = 119.0
+offset_top = 246.0
+offset_right = 535.0
+offset_bottom = 301.0
+autowrap_mode = 3
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="SceneryTreeLeft" type="Sprite2D" parent="Objects"]
+position = Vector2(65,98)
+texture_filter = 1
+texture = ExtResource("tree")
+offset = Vector2(0, -30.0)
+
+[node name="SceneryTreeRight" type="Sprite2D" parent="Objects"]
+position = Vector2(585,112)
+texture_filter = 1
+texture = ExtResource("tree")
+offset = Vector2(0, -30.0)
+
+[node name="SceneryBushA" type="Sprite2D" parent="Objects"]
+position = Vector2(210,85)
+texture_filter = 1
+texture = ExtResource("bush")
+offset = Vector2(0, -10.0)
+
+[node name="SceneryBushB" type="Sprite2D" parent="Objects"]
+position = Vector2(522,287)
+texture_filter = 1
+texture = ExtResource("bush")
+offset = Vector2(0, -10.0)
+
+[node name="SceneryBench" type="Sprite2D" parent="Objects"]
+position = Vector2(245,286)
+texture_filter = 1
+texture = ExtResource("bench")
+offset = Vector2(0, -13.0)
+
+[node name="SceneryMemorialA" type="Sprite2D" parent="Objects"]
+position = Vector2(132,149)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0, -42.0)
+
+[node name="SceneryMemorialB" type="Sprite2D" parent="Objects"]
+position = Vector2(506,143)
+texture_filter = 1
+texture = ExtResource("stone_stack")
+offset = Vector2(0, -8.0)
+
+[node name="SceneryBasin" type="Sprite2D" parent="Objects"]
+position = Vector2(480,96)
+texture_filter = 1
+texture = ExtResource("basin")
+offset = Vector2(0, -13.0)
+
+[node name="SceneryOldStone" type="Sprite2D" parent="Objects"]
+position = Vector2(350,104)
+texture_filter = 1
+texture = ExtResource("broken_column")
+offset = Vector2(0, -10.0)
+
+[node name="SceneryTable" type="Sprite2D" parent="Objects"]
+position = Vector2(355,139)
+texture_filter = 1
+texture = ExtResource("tablet")
+offset = Vector2(0, -20.0)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries"]
+position = Vector2(135,270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="east_entry" type="Marker2D" parent="Entries"]
+position = Vector2(470,270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="CinematicMarkers" type="Node2D" parent="."]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(262,250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(300,250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(338,250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(376,250)

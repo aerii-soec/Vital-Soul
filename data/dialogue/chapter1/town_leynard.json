@@ -1,0 +1,39 @@
+{
+  "id": "first_beat_town_leynard",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "after",
+      "else": "before"
+    },
+    {
+      "id": "before",
+      "speaker": "Leynard",
+      "text": "A town is not just where people sleep. It is all the small things they expect to still be there tomorrow.",
+      "next": "before2"
+    },
+    {
+      "id": "before2",
+      "speaker": "Leynard",
+      "text": "Pella has a table if you want a break. When you are ready, we can check the regulator yard.",
+      "next": "end"
+    },
+    {
+      "id": "after",
+      "speaker": "Leynard",
+      "text": "I am taking a moment before I carry anything else. Wilson is the next person you need to see.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

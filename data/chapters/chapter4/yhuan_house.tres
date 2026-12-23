@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+puzzle_id = "yhuan_house"
+progress_key = "yhuan_house_progress"
+answer_key = "yhuan_house_answer"
+completion_key = "yhuan_house_complete"
+required_evidence = PackedStringArray("yhuan_meal_evidence", "yhuan_luggage_evidence", "yhuan_message_evidence")
+steps = Array[Dictionary]([{"prompt": "What happened before the luggage tracks crossed the stains?", "options": [{"id": "meal", "text": "The shared meal ended"}, {"id": "lamp", "text": "The last lamp died"}, {"id": "clock", "text": "The clock stopped"}], "answer": "meal"}, {"prompt": "What happened after the meal, but before the final note?", "options": [{"id": "luggage", "text": "The packed luggage left"}, {"id": "arrive", "text": "Everyone arrived together"}, {"id": "vanish", "text": "Everyone vanished at once"}], "answer": "luggage"}, {"prompt": "Whose footprints remained over the outgoing tracks?", "options": [{"id": "yhuan", "text": "Yhuan remained last"}, {"id": "none", "text": "No one remained"}, {"id": "visitor", "text": "An unknown attacker"}], "answer": "yhuan"}])
+success_dialogue = "res://data/dialogue/chapter4/yhuan/house_done.json"
+wrong_dialogue = "res://data/dialogue/chapter4/yhuan/wrong.json"

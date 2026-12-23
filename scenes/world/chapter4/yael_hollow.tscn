@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dv4q4f168apmh"]
+
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://dl3t3rspfl8u5" path="res://scripts/art/dormancy_environment.gd" id="environment"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="AudioStream" uid="uid://48xf6ldr730t" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" uid="uid://cu236xbf0bu2b" path="res://scenes/world/chapter4/yael.tscn" id="yael"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Yael:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="YaelHollow" unique_id=859591934 instance=ExtResource("room")]
+room_id = &"YaelHollow"
+background_music = ExtResource("music")
+
+[node name="Environment" type="Node2D" parent="Objects" index="0" unique_id=9149179]
+z_index = -18
+texture_filter = 1
+script = ExtResource("environment")
+kind = 5
+
+[node name="Back" parent="Objects" index="1" unique_id=922644034 instance=ExtResource("exit")]
+position = Vector2(65, 245)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The dormant mechanism has not settled yet. Read the nearby instructions."
+destination_room = &"QuietGravity"
+destination_entry = &"east_entry"
+interaction_id = &"yael_hollow_back"
+display_name = "QuietGravity"
+
+[node name="Forward" parent="Objects" index="2" unique_id=1548278506 instance=ExtResource("exit")]
+position = Vector2(575, 245)
+script = ExtResource("gate")
+required_flag = "yael_node_open"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The dormant mechanism has not settled yet. Read the nearby instructions."
+destination_room = &"DormantNode"
+destination_entry = &"west_entry"
+interaction_id = &"yael_hollow_forward"
+display_name = "DormantNode"
+
+[node name="Notes" parent="Objects" index="3" unique_id=837194762 instance=ExtResource("inspect")]
+position = Vector2(155, 264)
+dialogue_file = "res://data/dialogue/chapter4/yael/quiet.json"
+interaction_id = &"yael_hollow_notes"
+display_name = "Maintenance record"
+
+[node name="Yael" parent="Objects" index="4" unique_id=25284842 instance=ExtResource("yael")]
+position = Vector2(320, 145)
+scale = Vector2(2, 2)
+interaction_id = &"yael_hollow_yael"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=601111747]
+position = Vector2(115, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=551421142]
+position = Vector2(520, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="8" unique_id=616437180]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=544432815]
+position = Vector2(230, 245)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=547380393]
+position = Vector2(272, 245)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1250432076]
+position = Vector2(314, 245)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=871831139]
+position = Vector2(356, 245)

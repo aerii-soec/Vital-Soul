@@ -1,0 +1,22 @@
+{
+  "id": "connections_janella_echo_notes",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Crossing plaque",
+      "text": "Raise LEFT to FULL. Its response reaches MIRROR two seconds later. TRIM must rest at HALF. Echoes stay latched; you can work alone.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Spark",
+      "text": "A delay is still an answer. We just have to leave time for it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

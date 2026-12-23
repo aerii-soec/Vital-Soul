@@ -1,4 +1,40 @@
-[gd_resource type="Resource" script_class="GameAudioLibrary" load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/audio/audio_library.gd" id="1"]
+[gd_resource type="Resource" script_class="GameAudioLibrary" format=3 uid="uid://c7iefltm3lcdg"]
+
+[ext_resource type="Script" uid="uid://ct867mjl4raat" path="res://scripts/audio/audio_library.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cloth45aviu0m" path="res://audio/music/world/Vital_Soul_The_Arrival_Loop.ogg" id="2_arrival"]
+
+[sub_resource type="Resource" id="Resource_n6fec"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_bass_drop.wav"
+
+[sub_resource type="Resource" id="Resource_ai8j6"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_eight_track_grid.wav"
+
+[sub_resource type="Resource" id="Resource_a22k1"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_finale_finish.wav"
+
+[sub_resource type="Resource" id="Resource_vdqyl"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_finale_start.wav"
+
+[sub_resource type="Resource" id="Resource_v1ftp"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_spotlight.wav"
+
+[sub_resource type="Resource" id="Resource_wy15s"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_tentacle_mix.wav"
+
+[sub_resource type="Resource" id="Resource_wppay"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_warning.wav"
+
+[sub_resource type="Resource" id="Resource_gkxuj"]
+metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_waveform.wav"
+
 [resource]
 script = ExtResource("1")
+emman_bass_drop = SubResource("Resource_n6fec")
+emman_waveform = SubResource("Resource_gkxuj")
+emman_spotlight = SubResource("Resource_v1ftp")
+emman_tentacle_mix = SubResource("Resource_wy15s")
+emman_eight_track_grid = SubResource("Resource_ai8j6")
+emman_warning = SubResource("Resource_wppay")
+emman_finale_start = SubResource("Resource_vdqyl")
+emman_finale_finish = SubResource("Resource_a22k1")
+menu_music = ExtResource("2_arrival")

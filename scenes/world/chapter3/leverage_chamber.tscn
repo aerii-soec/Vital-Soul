@@ -1,0 +1,359 @@
+[gd_scene format=3]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="resident"]
+[ext_resource type="Script" path="res://scripts/chapter3/evidence.gd" id="evidence"]
+[ext_resource type="Script" path="res://scripts/world/memory_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://scripts/world/memory_anchor.gd" id="anchor"]
+[ext_resource type="Script" path="res://scripts/art/iron_trial_environment.gd" id="architecture"]
+[ext_resource type="Script" path="res://scripts/world/trial_echoes.gd" id="echoes"]
+[ext_resource type="Script" path="res://scripts/world/investigation_interactable.gd" id="investigation"]
+[ext_resource type="Script" path="res://scripts/chapter3/trial_component.gd" id="component"]
+[ext_resource type="Script" path="res://scripts/world/trial_structure.gd" id="structure"]
+[ext_resource type="Script" path="res://scripts/art/trial_ram_visual.gd" id="ram"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/renz.tscn" id="renz"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/ruin_column.png" id="ruin_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/broken_column.png" id="broken_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/stone_stack.png" id="stone_stack"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/lamp.png" id="lamp"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/notice.png" id="notice"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/wall_pier.png" id="wall_pier"]
+[sub_resource type="RectangleShape2D" id="PropShape"]
+size = Vector2(24,10)
+[sub_resource type="RectangleShape2D" id="BridgeGap"]
+size = Vector2(80,60)
+[sub_resource type="RectangleShape2D" id="TargetShape"]
+size = Vector2(36,12)
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Forward:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/MemoryAnchor:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/ChallengePlaque:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/WeightA:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/WeightB:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Ramp:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath("Objects/SupportingPin:revision")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+properties/8/path = NodePath("Objects/ReleaseMass:revision")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+
+[node name="LeverageChamber" instance=ExtResource("room")]
+background_music = ExtResource("music")
+room_id = &"LeverageChamber"
+
+[node name="MemoryLayer" type="Node2D" parent="."]
+script = ExtResource("layer")
+present_path = NodePath("../Objects/Present")
+memory_path = NodePath("../Objects/Memory")
+
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65,245)
+interaction_id = &"leverage_chamber_back"
+script = ExtResource("gate")
+display_name = "Back"
+destination_room = &"IronhornRoad"
+destination_entry = &"east_entry"
+required_flag = ""
+
+[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(575,245)
+interaction_id = &"leverage_chamber_forward"
+script = ExtResource("gate")
+display_name = "ImpactCorridor"
+destination_room = &"ImpactCorridor"
+destination_entry = &"west_entry"
+required_flag = "renz_puzzle_1_complete"
+blocked_message = "Complete this chamber's trial before entering the next gate."
+
+[node name="MemoryAnchor" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(84,280)
+interaction_id = &"leverage_chamber_memoryanchor"
+script = ExtResource("anchor")
+display_name = "Memory Anchor"
+interaction_prompt = "Shift Present / Memory"
+discovered_key = "renz_anchor_leverage"
+
+[node name="Marker" parent="Objects/MemoryAnchor"]
+visible = false
+[node name="Present" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="Architecture" type="Node2D" parent="Objects/Present"]
+z_index = -18
+script = ExtResource("architecture")
+kind = 1
+memory = false
+gate_flag = "renz_puzzle_1_complete"
+
+[node name="WestReinforcement" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(112,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="EastReinforcement" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(528,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="WestLamp" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(160,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="EastLamp" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(480,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="MemorialBench" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(170,292)
+texture_filter = 1
+texture = ExtResource("bench")
+offset = Vector2(0,-13.0)
+modulate = Color(0.72,0.69,0.65,1)
+
+[node name="Memory" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+visible = false
+
+[node name="Architecture" type="Node2D" parent="Objects/Memory"]
+z_index = -18
+script = ExtResource("architecture")
+kind = 1
+memory = true
+gate_flag = "renz_puzzle_1_complete"
+
+[node name="WestReinforcement" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(112,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+
+[node name="EastReinforcement" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(528,118)
+texture_filter = 1
+texture = ExtResource("ruin_column")
+offset = Vector2(0,-42.0)
+
+[node name="WestLamp" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(160,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+
+[node name="EastLamp" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(480,150)
+texture_filter = 1
+texture = ExtResource("lamp")
+offset = Vector2(0,-32.0)
+
+[node name="MemorialBench" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(170,292)
+texture_filter = 1
+texture = ExtResource("bench")
+offset = Vector2(0,-13.0)
+
+[node name="PropSolid0" type="StaticBody2D" parent="Objects"]
+position = Vector2(112,118)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid0"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid1" type="StaticBody2D" parent="Objects"]
+position = Vector2(528,118)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid1"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid2" type="StaticBody2D" parent="Objects"]
+position = Vector2(160,150)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid2"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid3" type="StaticBody2D" parent="Objects"]
+position = Vector2(480,150)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid3"]
+shape = SubResource("PropShape")
+
+[node name="PropSolid4" type="StaticBody2D" parent="Objects"]
+position = Vector2(170,292)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid4"]
+shape = SubResource("PropShape")
+
+[node name="Spectators0" type="Node2D" parent="Objects/Memory"]
+position = Vector2(180,230)
+script = ExtResource("echoes")
+
+[node name="Spectators1" type="Node2D" parent="Objects/Memory"]
+position = Vector2(436,230)
+script = ExtResource("echoes")
+
+[node name="ChallengePlaque" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(215,118)
+interaction_id = &"leverage_chamber_challengeplaque"
+script = ExtResource("evidence")
+display_name = "ChallengePlaque"
+dialogue_file = "res://data/dialogue/chapter3/renz/leverage_note.json"
+required_layer = -1
+
+[node name="Bridge" type="Node2D" parent="Objects"]
+position = Vector2(320,200)
+script = ExtResource("structure")
+completion_key = "renz_puzzle_1_complete"
+collider_path = NodePath("Body/Shape")
+ram_target = false
+training_target = false
+
+[node name="Body" type="StaticBody2D" parent="Objects/Bridge"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Bridge/Body"]
+shape = SubResource("BridgeGap")
+
+[node name="WeightA" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(150,185)
+interaction_id = &"leverage_chamber_weighta"
+script = ExtResource("component")
+display_name = "WeightA"
+interaction_prompt = "Operate WeightA"
+mechanism = 0
+state_key = "renz_weight_a"
+labels = PackedStringArray("Parked","Short arm","Long arm")
+snap_positions = Array[Vector2]([Vector2(0,0),Vector2(48,0),Vector2(96,0)])
+
+[node name="Marker" parent="Objects/WeightA"]
+visible = false
+[node name="WeightB" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(480,185)
+interaction_id = &"leverage_chamber_weightb"
+script = ExtResource("component")
+display_name = "WeightB"
+interaction_prompt = "Operate WeightB"
+mechanism = 0
+state_key = "renz_weight_b"
+labels = PackedStringArray("Parked","Short arm","Long arm")
+snap_positions = Array[Vector2]([Vector2(0,0),Vector2(-40,0),Vector2(-80,0)])
+
+[node name="Marker" parent="Objects/WeightB"]
+visible = false
+[node name="Ramp" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(245,248)
+interaction_id = &"leverage_chamber_ramp"
+script = ExtResource("component")
+display_name = "Ramp"
+interaction_prompt = "Operate Ramp"
+mechanism = 1
+state_key = "renz_ramp"
+labels = PackedStringArray("Raised","Lowered")
+
+[node name="Marker" parent="Objects/Ramp"]
+visible = false
+[node name="SupportingPin" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(395,248)
+interaction_id = &"leverage_chamber_supportingpin"
+script = ExtResource("component")
+display_name = "SupportingPin"
+interaction_prompt = "Operate SupportingPin"
+mechanism = 2
+state_key = "renz_brace_pin"
+labels = PackedStringArray("Locked","Withdrawn")
+
+[node name="Marker" parent="Objects/SupportingPin"]
+visible = false
+[node name="ReleaseMass" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(320,268)
+interaction_id = &"leverage_chamber_releasemass"
+script = ExtResource("component")
+display_name = "ReleaseMass"
+interaction_prompt = "Operate ReleaseMass"
+mechanism = 3
+state_key = ""
+labels = PackedStringArray("Release")
+
+[node name="Marker" parent="Objects/ReleaseMass"]
+visible = false
+
+[node name="west_entry" type="Marker2D" parent="Entries"]
+position = Vector2(120,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries"]
+position = Vector2(520,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="north_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320,142)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="south_entry" type="Marker2D" parent="Entries"]
+position = Vector2(320,278)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="default" type="Marker2D" parent="Entries" index="0"]
+position = Vector2(310,260)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="."]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(262,250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(300,250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(338,250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(376,250)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")

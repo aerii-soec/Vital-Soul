@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://16crggx3svkl"]
+
+[ext_resource type="Script" uid="uid://b1ud8laldh270" path="res://scripts/art/ground_shadow.gd" id="1"]
+
+[node name="GroundShadow" type="Node2D" unique_id=874852385]
+show_behind_parent = true
+position = Vector2(0, -2)
+scale = Vector2(1.9117395, 1.626377)
+script = ExtResource("1")

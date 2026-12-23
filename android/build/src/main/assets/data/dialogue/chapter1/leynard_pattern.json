@@ -1,0 +1,63 @@
+{
+	"id": "first_beat_leynard_pattern",
+	"start": "line0",
+	"nodes": [
+		{
+			"id": "line0",
+			"speaker": "Leynard",
+			"text": "The ruin stones. Then the lamp beside the road. Now this.",
+			"next": "line1"
+		},
+		{
+			"id": "line1",
+			"speaker": "Leynard",
+			"text": "Every time you get close, something old starts answering. I hoped that was a coincidence.",
+			"next": "count"
+		},
+		{
+			"id": "count",
+			"type": "branch",
+			"when": {
+				"key": "player_count",
+				"op": "==",
+				"value": 4.0
+			},
+			"next": "four",
+			"else": "other"
+		},
+		{
+			"id": "four",
+			"speaker": "Leynard",
+			"text": "All four of you, and the whole yard has found one rhythm. That old wall did not prepare us for this.",
+			"next": "common"
+		},
+		{
+			"id": "other",
+			"speaker": "Leynard",
+			"text": "However many of you there are, the machines are hearing something we cannot.",
+			"next": "common"
+		},
+		{
+			"id": "common",
+			"speaker": "Leynard",
+			"text": "I saw how surprised you were. I do not think you did this on purpose.",
+			"next": "line2"
+		},
+		{
+			"id": "line2",
+			"speaker": "Leynard",
+			"text": "But Pella works under those lamps. Rook uses that road. I cannot gamble with them while I work out what this means.",
+			"next": "line3"
+		},
+		{
+			"id": "line3",
+			"speaker": "Leynard",
+			"text": "I was supposed to make this town feel safe for you. Now I need to keep it safe for everybody.",
+			"next": "end"
+		},
+		{
+			"id": "end",
+			"type": "end"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cov8htaraurli"]
+
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="base"]
+[ext_resource type="SpriteFrames" uid="uid://7402fmqjb6k5" path="res://art/characters/monsters/jherome/jherome_sprite_frames.tres" id="frames"]
+[ext_resource type="Script" uid="uid://b3v8kepaur6mu" path="res://scripts/art/jherome_visual.gd" id="visual"]
+
+[node name="JheromeVisual" unique_id=1886350193 instance=ExtResource("base")]
+script = ExtResource("visual")
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+visible = true
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+frame_progress = 0.022870265
+offset = Vector2(0, -33)

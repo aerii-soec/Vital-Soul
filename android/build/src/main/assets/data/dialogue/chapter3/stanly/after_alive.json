@@ -1,0 +1,34 @@
+{
+  "id": "stanly_after_alive",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Stanly",
+      "text": "...There is no one left to applaud.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "We are still here.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Stanly",
+      "text": "I know. I am trying to answer without making that into a line.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Stanly",
+      "text": "The theatre remembers what the ledgers forgot. The private box is open. I do not know the whole story, but I kept its witness.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

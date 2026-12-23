@@ -1,0 +1,40 @@
+{
+  "id": "first_beat_gate_arrival",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Leynard",
+      "text": "There. Hearthbeat. You can tell by the lamps and the person arguing with a delivery cart.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Leynard",
+      "text": "That is not a special event. He does that every morning.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Nessa",
+      "text": "Leynard! If you are bringing travelers, send them to the notice board before they follow your stomach.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "My stomach knows the roads. But the notice board knows the opening hours.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Leynard",
+      "text": "Stay a while. We can ask about the station after you have had a chance to breathe.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

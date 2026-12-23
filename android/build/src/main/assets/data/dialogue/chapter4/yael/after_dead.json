@@ -1,0 +1,34 @@
+{
+  "id": "yael_after_dead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Heart",
+      "text": "The floating stones are settling.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "The node has entered a safe hold. We can still read its suspended recovery routine.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "Then we finish what we came to do.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Spark",
+      "text": "It is quiet again. Different quiet.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 [ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="2"]
 [node name="Preferences" type="ScrollContainer"]
 custom_minimum_size = Vector2(280, 180)
 size_flags_horizontal = 3
@@ -7,3 +8,4 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 script = ExtResource("1")
+theme = ExtResource("2")

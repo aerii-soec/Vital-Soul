@@ -1,0 +1,338 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://ckmrklmlwx222"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_sn0yn"]
+[ext_resource type="AudioStream" uid="uid://btysh6206ueds" path="res://audio/music/battle/renz/Renz_Iron_Will_Shattered_Horns_Trimmed.ogg" id="5_mse1y"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://bv2q3tsqhcgmx" path="res://art/characters/monsters/renz/renz_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/renz.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/renz_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"challenge"
+display_name = "Challenge Him"
+response = "Renz accepts immediately. His stance sharpens; he puts more force into the next trial."
+set_state = {
+"challenged": true,
+"persona": "competing"
+}
+add_state = {
+"momentum": 12
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"respect"
+display_name = "Respect Him"
+response = "You acknowledge the strength he earned. He stops mistaking your questions for contempt."
+response_variants = Array[Dictionary]([{
+"add_state": {
+"momentum": -6
+},
+"required_state": {
+"staggered_once": true
+},
+"text": "You acknowledge his effort after the collision. Renz accepts the respect without demanding another impact."
+}])
+required_state = {
+"challenged": true
+}
+set_state = {
+"persona": "overextending",
+"respected": true
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"question"
+display_name = "Question Him"
+response = "He snaps: I train because I can. Do you need another answer?"
+response_variants = Array[Dictionary]([{
+"add_state": {
+"momentum": -10
+},
+"required_state": {
+"respected": true
+},
+"set_state": {
+"persona": "defensive",
+"questioned": true
+},
+"text": "Why do you need to prove it again? Renz looks toward the discarded medal. He has no immediate answer."
+}])
+add_state = {
+"momentum": 6
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"champion"
+display_name = "Mention the Champion"
+response = "You cite the defeat and the cheering witnesses. Renz rejects the comparison, then cannot explain the applause."
+required_state = {
+"evidence": true,
+"questioned": true
+}
+set_state = {
+"champion_mentioned": true,
+"persona": "exposed"
+}
+add_state = {
+"momentum": -12
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"strong"
+display_name = "Call Him Strong"
+response = "He accepts the praise, then resets his stance as though it has already worn out."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"praise_count": 2
+},
+"text": "He asks you to say it again. For a moment it sounds less like pride than a question he cannot put down."
+}])
+add_state = {
+"momentum": 4,
+"praise_count": 1
+}
+
+[sub_resource type="Resource" id="act5"]
+script = ExtResource("act")
+act_id = &"enough"
+display_name = "Call Him Enough"
+response = "Your strength is real. Losing this does not take it, or your worth, away. He answers quietly: If I stop... No. One more trial."
+required_state = {
+"champion_mentioned": true,
+"respected": true
+}
+set_state = {
+"afraid": true,
+"final_test": true,
+"persona": "final_test"
+}
+
+[sub_resource type="Resource" id="act6"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You lower your guard. Renz stays standing, but does not demand another victory."
+required_state = {
+"final_survived": true
+}
+makes_spareable = true
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"iron_rush"
+display_name = "IRON RUSH"
+duration = 14.0
+parameters = {
+"count": 4,
+"hard": true,
+"interval": 3.0,
+"radius": 15,
+"speed": 310,
+"thickness": 6,
+"warning_time": 0.95
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"groundbreaker"
+display_name = "GROUNDBREAKER"
+duration = 14.0
+parameters = {
+"count": 6,
+"hard": true,
+"interval": 2.1,
+"radius": 15,
+"speed": 310,
+"thickness": 6,
+"warning_time": 0.95
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"relentless_combo"
+display_name = "RELENTLESS COMBO"
+duration = 14.0
+parameters = {
+"count": 3,
+"hard": true,
+"interval": 4.4,
+"radius": 15,
+"speed": 310,
+"thickness": 6,
+"warning_time": 0.95
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"horn_lock"
+display_name = "HORN LOCK"
+duration = 14.0
+parameters = {
+"count": 3,
+"hard": true,
+"interval": 4.0,
+"radius": 15,
+"speed": 310,
+"thickness": 6,
+"warning_time": 0.95
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"breaking_line"
+display_name = "BREAKING LINE"
+duration = 14.0
+parameters = {
+"count": 3,
+"hard": true,
+"interval": 4.6,
+"radius": 15,
+"speed": 310,
+"thickness": 6,
+"warning_time": 0.95
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"iron_rush"
+display_name = "IRON RUSH"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 0.8,
+"radius": 15,
+"speed": 270,
+"thickness": 6,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"groundbreaker"
+display_name = "GROUNDBREAKER"
+duration = 14.0
+parameters = {
+"count": 6,
+"hard": false,
+"interval": 2.1,
+"radius": 15,
+"speed": 270,
+"thickness": 6,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"relentless_combo"
+display_name = "RELENTLESS COMBO"
+duration = 14.0
+parameters = {
+"count": 6,
+"hard": false,
+"interval": 0.9,
+"radius": 15,
+"speed": 270,
+"thickness": 6,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"horn_lock"
+display_name = "HORN LOCK"
+duration = 14.0
+parameters = {
+"count": 6,
+"hard": false,
+"interval": 0.9,
+"radius": 15,
+"speed": 270,
+"thickness": 6,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"breaking_line"
+display_name = "BREAKING LINE"
+duration = 14.0
+parameters = {
+"count": 9,
+"hard": false,
+"interval": 0.9,
+"radius": 15,
+"speed": 270,
+"thickness": 6,
+"warning_time": 1.05
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "LAST STAND"
+duration = 72.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"renz"
+display_name = "Renz"
+health = 52
+health_per_extra_player = 15
+encounter_text = "Charges lock their line before moving. Bait them toward marked reinforced plates. Action toggles BRACE: slower movement, less shockwave push, contact still hurts."
+hit_grace = 0.8
+defend_hits = 1
+story_state_bindings = {
+"evidence": "renz_puzzle_3_complete"
+}
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+lethal_fight = true
+outcome_story_key = "renz_boss_outcome"
+completion_story_key = "renz_boss_complete"
+death_text = "Renz falls. The trial waits for another impact that does not come."
+aggressive_threshold = 0.7
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "Renz: I'm not done. LAST STAND."
+final_test_state = {
+"final_test": true
+}
+after_final_state = {
+"final_survived": true,
+"momentum": 0,
+"persona": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.025
+attack_speed_multiplier_cap = 1.18
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_mse1y")
+initial_state = {
+"afraid": false,
+"challenged": false,
+"champion_mentioned": false,
+"evidence": false,
+"final_survived": false,
+"final_test": false,
+"momentum": 35.0,
+"persona": "proving",
+"praise_count": 0,
+"questioned": false,
+"respected": false,
+"staggered_once": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4"), SubResource("act5"), SubResource("act6")])

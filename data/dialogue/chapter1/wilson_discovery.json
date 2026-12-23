@@ -1,0 +1,69 @@
+{
+  "id": "first_beat_wilson_discovery",
+  "start": "alternate_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Diagnostic terminal",
+      "text": "PARTIAL ANALYSIS COMPLETE. RESONANCE RELATIONSHIP: NON-INDEPENDENT.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Diagnostic terminal",
+      "text": "ORIGIN TRACE: INCOMPLETE. LEGACY RELAY RESPONSE DETECTED.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Diagnostic terminal",
+      "text": "LOCATION: LEGACY RESONANCE OBSERVATORY. RECENT ACCESS RECORD: RJAY.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Wilson",
+      "text": "Non-independent is a description of the readings, not a history of you. The observatory has an older reference system.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Wilson",
+      "text": "Rjay has been checking that relay. Take the service-path map from the terminal. Ask what the old system recorded.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "alternate_check",
+      "type": "branch",
+      "when": {
+        "key": "global.wilson_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "alternate0",
+      "else": "line0"
+    },
+    {
+      "id": "alternate0",
+      "speaker": "Diagnostic terminal",
+      "text": "PARTIAL ANALYSIS COMPLETE. RELATIONSHIP: NON-INDEPENDENT. ORIGIN TRACE: INCOMPLETE.",
+      "next": "alternate1"
+    },
+    {
+      "id": "alternate1",
+      "speaker": "Diagnostic terminal",
+      "text": "LEGACY RELAY RESPONSE DETECTED. LOCATION: LEGACY RESONANCE OBSERVATORY.",
+      "next": "alternate2"
+    },
+    {
+      "id": "alternate2",
+      "speaker": "Diagnostic terminal",
+      "text": "RECENT ACCESS RECORD: RJAY. SERVICE-PATH MAP SAVED. Follow the old relay maintenance route.",
+      "next": "end"
+    }
+  ]
+}

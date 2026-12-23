@@ -1,35 +1,53 @@
-[gd_scene format=3 uid="uid://cp03jm8knmmwr"]
-
-[ext_resource type="Script" uid="uid://t4q5irhsvjai" path="res://scripts/ui/network_panel.gd" id="1"]
-
-[node name="NetworkPanel" type="CanvasLayer" unique_id=1111726956]
+[gd_scene load_steps=5 format=3 uid="uid://cp03jm8knmmwr"]
+[ext_resource type="Script" path="res://scripts/ui/network_panel.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/retro_button.gd" id="4"]
+[node name="NetworkPanel" type="CanvasLayer"]
 layer = 20
 visible = false
 script = ExtResource("1")
-
-[node name="ReturnToMenu" type="Button" parent="." unique_id=2002509071]
-offset_right = 160.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 14
-text = "Return to Menu"
-
-[node name="SaveGame" type="Button" parent="." unique_id=418327974]
-offset_left = 168.0
-offset_right = 328.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 14
-text = "Save"
-
-[node name="LoadGame" type="Button" parent="." unique_id=1990936240]
-offset_top = 52.0
-offset_right = 160.0
-offset_bottom = 96.0
-theme_override_font_sizes/font_size = 14
-text = "Load"
-
-[node name="SaveStatus" type="Label" parent="." unique_id=921211443]
-offset_left = 168.0
-offset_top = 52.0
-offset_right = 328.0
-offset_bottom = 96.0
-theme_override_font_sizes/font_size = 12
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("3")
+[node name="SafeArea" type="MarginContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2")
+[node name="Layout" type="VBoxContainer" parent="Root/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+[node name="Top" type="HBoxContainer" parent="Root/SafeArea/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+[node name="Location" type="PanelContainer" parent="Root/SafeArea/Layout/Top"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"CompactPanel"
+[node name="Label" type="Label" parent="Root/SafeArea/Layout/Top/Location"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+mouse_filter = 2
+text_overrun_behavior = 3
+clip_text = true
+[node name="Space" type="Control" parent="Root/SafeArea/Layout/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+[node name="Menu" type="Button" parent="Root/SafeArea/Layout/Top"]
+custom_minimum_size = Vector2(76, 44)
+layout_mode = 2
+text = "MENU"
+theme_type_variation = &"QuietButton"
+script = ExtResource("4")
+[node name="LocationExpiry" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true

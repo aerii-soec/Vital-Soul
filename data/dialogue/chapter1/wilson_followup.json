@@ -1,0 +1,28 @@
+{
+  "id": "first_beat_wilson_followup",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Wilson",
+      "text": "I am comparing the surviving readings. I no longer trust the independence assumption.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Wilson",
+      "text": "The Legacy Resonance Observatory may have a better reference. Rjay has been checking the old relay there.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Wilson",
+      "text": "You do not need to stand still for another scan. I should have asked what you needed before arranging what I needed.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

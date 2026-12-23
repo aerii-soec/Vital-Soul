@@ -1,0 +1,40 @@
+{
+  "id": "yael_opening",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "The trace falls almost silent here. The machinery is intact.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "Then why has the whole basin stopped?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "That water is still falling. Just... very slowly.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Spark",
+      "text": "Somehow this is worse than the shaking.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mind",
+      "text": "Dormancy, not destruction. The same network is failing in a different way.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

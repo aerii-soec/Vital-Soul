@@ -1,0 +1,327 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://c5qs66hxd172f"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "fox_pack"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 248.4,
+"warning_time": 0.9
+},
+"pattern": "vanishing_act"
+}],
+"id": "pack_vanish",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "fox_pack"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 3,
+"hard": true,
+"interval": 1.35,
+"speed": 205.2,
+"warning_time": 0.9,
+"zigzag": true
+},
+"pattern": "false_memory"
+}],
+"id": "pack_memory",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 3,
+"hard": true,
+"interval": 1.35,
+"speed": 205.2,
+"warning_time": 0.9,
+"zigzag": true
+},
+"pattern": "false_memory"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 232.2,
+"warning_time": 0.9
+},
+"pattern": "copycat"
+}],
+"id": "memory_copy",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 3,
+"hard": true,
+"interval": 1.35,
+"speed": 205.2,
+"warning_time": 0.9,
+"zigzag": true
+},
+"pattern": "false_memory"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "memory_maze"
+}],
+"id": "memory_maze",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "memory_maze"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 232.2,
+"warning_time": 0.9
+},
+"pattern": "copycat"
+}],
+"id": "maze_copy",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "memory_maze"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 248.4,
+"warning_time": 0.9
+},
+"pattern": "vanishing_act"
+}],
+"id": "maze_vanish",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"speed": 232.2,
+"warning_time": 0.9
+},
+"pattern": "copycat"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"hard": true,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 248.4,
+"warning_time": 0.9
+},
+"pattern": "vanishing_act"
+}],
+"id": "copy_vanish",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "fox_pack"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 3,
+"interval": 1.35,
+"speed": 205.2,
+"warning_time": 0.9,
+"zigzag": true
+},
+"pattern": "false_memory"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"interval": 0.702,
+"preserve_decoys": true,
+"speed": 248.4,
+"warning_time": 0.9
+},
+"pattern": "vanishing_act"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"interval": 0.702,
+"speed": 205.2,
+"warning_time": 0.9
+},
+"pattern": "memory_maze"
+}, {
+"modes": [0],
+"offset": 0,
+"params": {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"interval": 0.702,
+"speed": 232.2,
+"warning_time": 0.9
+},
+"pattern": "copycat"
+}],
+"id": "all_five",
+"mode": 0,
+"safe_route": "Read real markers and follow the moving maze opening; toggle Focus off to reposition. Disrupt anchors to clear decoys.",
+"seconds": 10
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"copies": 6,
+"count": 16,
+"interval": 0.54,
+"preserve_decoys": true,
+"speed": 288.0,
+"warning_time": 0.9
+},
+"pattern": "fox_pack"
+}],
+"id": "honest",
+"mode": 0,
+"safe_route": "Use Focus to distinguish real shots from decoys; move between warned lanes.",
+"seconds": 7
+}])
+stages = Array[Dictionary]([{
+"count": 2,
+"pool": ["pack_vanish", "pack_memory"],
+"seconds": 5.5
+}, {
+"count": 2,
+"pool": ["memory_copy", "memory_maze"],
+"seconds": 5.5
+}, {
+"count": 2,
+"pool": ["maze_copy", "maze_vanish"],
+"seconds": 5.5
+}, {
+"count": 3,
+"pool": ["pack_vanish", "pack_memory", "memory_copy", "memory_maze", "maze_copy", "maze_vanish", "copy_vanish"],
+"seconds": 4.0
+}])
+climax = Array[String](["all_five", "honest"])
+illusion_theme = true

@@ -1,0 +1,28 @@
+{
+  "id": "lance_hold_note",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Stabilizer task",
+      "text": "Service Foundation, Flow and Relay. Each interaction restores 40, capped at 100. Pulse cycles wear one station down every five seconds.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Task instructions",
+      "text": "Keep all three above zero for 150 ACTIVE seconds. At zero the timer pauses until repaired; progress is retained. Solo can service every station. A party can divide them.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "We can hold this section. Start at any station.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

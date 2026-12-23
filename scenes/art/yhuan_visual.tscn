@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/art/yhuan_visual.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/yhuan/yhuan_sprite_frames.tres" id="frames"]
+[node name="YhuanVisual" instance=ExtResource("base")]
+script = ExtResource("script")
+sprite_frames = ExtResource("frames")
+animation = &"idle"

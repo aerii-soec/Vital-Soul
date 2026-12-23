@@ -1,0 +1,22 @@
+{
+  "id": "masks_stanly_lead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Route marker",
+      "text": "The private-box record belongs to the old Grand Theatre. Stanly kept the memories of its patrons beyond this gate.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "We have proof the record was altered. We have a lead. We do not have the whole history.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arrival_hall_arch",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "The arch is built from stones older than the hall around it.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "Every seam points toward the sealed gate.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {}
+    }
+  ],
+  "on_finish": []
+}

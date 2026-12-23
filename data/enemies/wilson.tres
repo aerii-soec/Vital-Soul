@@ -1,0 +1,256 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://du1qt4abo1h3y"]
+
+[ext_resource type="AudioStream" uid="uid://b4twke47lb2mj" path="res://audio/music/battle/Vital_Soul_Wilson_Battle_Critical_Resonance_Loop.ogg" id="5_1upnt"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://7ndicpjiboad" path="res://art/characters/monsters/wilson/wilson_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="combo"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://dbtf73l5k3w2y" path="res://data/battle/finals/wilson.tres" id="final_sequence"]
+
+[sub_resource type="Resource" id="combo0"]
+script = ExtResource("combo")
+combination_id = &"space_to_think"
+required_acts = Array[StringName]([&"wait", &"device"])
+response = "A question with room to answer lets Wilson follow his own technical reasoning."
+set_state = {
+"mood": "uncertain"
+}
+
+[sub_resource type="Resource" id="combo1"]
+script = ExtResource("combo")
+combination_id = &"steady_promise"
+required_acts = Array[StringName]([&"reassure", &"wait"])
+response = "You offer reassurance, then let it stand without demanding another answer."
+required_state = {
+"calm": true
+}
+set_state = {
+"mood": "calming"
+}
+
+[sub_resource type="Resource" id="combo2"]
+script = ExtResource("combo")
+combination_id = &"measured_explanation"
+required_acts = Array[StringName]([&"device", &"explain"])
+response = "The admission and the device model meet: the unexplained reading is evidence, not intent."
+set_state = {
+"mood": "analyzing"
+}
+
+[sub_resource type="Resource" id="combo3"]
+script = ExtResource("combo")
+combination_id = &"overlapping_voices"
+required_acts = Array[StringName]([&"explain", &"explain", &"explain"])
+response = "Wilson presses a hand to the console. \"One voice, please. I heard the first part. Let me finish it.\" No progress is lost."
+set_state = {
+"mood": "overwhelmed"
+}
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"explain"
+display_name = "Explain"
+response = "You explain that you do not know why the instruments react. Wilson records the admission instead of inventing an answer."
+set_state = {
+"explained": true,
+"mood": "uncertain"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"wait"
+display_name = "Wait"
+response = "You leave a quiet gap. Wilson steadies his breathing and finishes a thought."
+set_state = {
+"mood": "listening",
+"waited": true
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"device"
+display_name = "Ask Device"
+response = "Wilson describes the independent reference supply. He hears himself say that a valid reference cannot guarantee a valid model."
+set_state = {
+"device": true,
+"mood": "analyzing"
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"reassure"
+display_name = "Reassure"
+response = "You offer cooperation after hearing his explanation. Wilson stops treating the control loop as a reason to stop listening."
+required_state = {
+"device": true,
+"explained": true,
+"waited": true
+}
+set_state = {
+"calm": true,
+"mood": "calming"
+}
+makes_spareable = true
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You give Wilson room to shut the field down. He chooses to stop the diagnostic loop."
+required_state = {
+"calm": true,
+"final_survived": true
+}
+set_state = {
+"mood": "spareable"
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"scanline"
+display_name = "Scanline / High Load"
+duration = 12.0
+parameters = {
+"count": 4,
+"interval": 2.7,
+"sweep_time": 1.8,
+"warning_time": 1.15
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"calibration_grid"
+display_name = "Calibration Grid / High Load"
+duration = 12.0
+parameters = {
+"count": 5,
+"danger_count": 5,
+"hold_time": 0.7,
+"interval": 2.1,
+"warning_time": 1.3
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"loose_components"
+display_name = "Loose Components / High Load"
+duration = 12.0
+parameters = {
+"count": 16,
+"interval": 0.5,
+"radius": 4.5,
+"speed": 84.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"diagnostic_sweep"
+display_name = "Diagnostic Sweep / High Load"
+duration = 12.0
+parameters = {
+"radius": 18.0,
+"target_times": [0.0, 1.8, 3.6, 5.4, 7.2],
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"scanline"
+display_name = "Scanline"
+duration = 11.0
+parameters = {
+"count": 3,
+"interval": 3.1,
+"sweep_time": 2.0,
+"warning_time": 1.15
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"calibration_grid"
+display_name = "Calibration Grid"
+duration = 10.5
+parameters = {
+"count": 4,
+"danger_count": 4,
+"hold_time": 0.7,
+"interval": 2.4,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"loose_components"
+display_name = "Loose Components"
+duration = 10.5
+parameters = {
+"count": 12,
+"interval": 0.6,
+"radius": 4.5,
+"speed": 78.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"diagnostic_sweep"
+display_name = "Diagnostic Sweep"
+duration = 10.0
+parameters = {
+"radius": 17.0,
+"target_times": [0.0, 2.0, 4.0, 6.0],
+"warning_time": 1.25
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Full System Diagnostic"
+duration = 49.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"wilson"
+display_name = "Wilson"
+health = 28
+health_per_extra_player = 15
+encounter_text = "Explain what you know, ask about the device, give Wilson time, then reassure him."
+hit_grace = 1.0
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "wilson_boss_outcome"
+completion_story_key = "wilson_boss_complete"
+death_text = "Wilson releases the console. The field dims. He does not answer the terminal."
+aggressive_threshold = 0.6
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3")])
+final_attack_threshold = 0.25
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("final_sequence")
+final_attack_text = "Wilson: \"Running everything. Stay clear of the marks.\""
+final_test_state = {
+"calm": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_animation = &"idle_down"
+battle_music = ExtResource("5_1upnt")
+initial_state = {
+"calm": false,
+"device": false,
+"explained": false,
+"final_survived": false,
+"mood": "overwhelmed",
+"waited": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])
+act_combinations = Array[ExtResource("combo")]([SubResource("combo0"), SubResource("combo1"), SubResource("combo2"), SubResource("combo3")])

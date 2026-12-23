@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_lance",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Lance",
+      "text": "This section is safe. Send the next crew.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

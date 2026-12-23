@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_sd34u"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="Bench"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/pulse_puzzle_control.tscn" id="control"]
+[ext_resource type="Resource" path="res://data/puzzles/rjay/sync.tres" id="definition"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="exit_script"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/gate_closed.png" id="gate_closed"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/gate.png" id="gate_open"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_controller.gd" id="puzzle_script"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/coupling.png" id="SpareParts"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/sync_court_tiles.tscn" id="tiles"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/crates.png" id="Tools"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Forward:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Notes:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Puzzle/Panel0:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Puzzle/Panel1:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Puzzle/Panel2:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Puzzle/Panel3:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath("Objects/Puzzle/Reset:revision")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+properties/8/path = NodePath("Objects/Puzzle/Replay:revision")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+
+[node name="SyncCourt" unique_id=1379352423 instance=ExtResource("room")]
+room_id = &"SyncCourt"
+background_music = ExtResource("2_sd34u")
+
+[node name="Floor" parent="." index="0"]
+visible = false
+
+[node name="WallVisual" parent="." index="1"]
+visible = false
+
+[node name="Tools" type="Sprite2D" parent="Objects" index="0" unique_id=1314203238]
+texture_filter = 1
+position = Vector2(130, 115)
+texture = ExtResource("Tools")
+
+[node name="Bench" type="Sprite2D" parent="Objects" index="1" unique_id=186403368]
+texture_filter = 1
+position = Vector2(510, 125)
+texture = ExtResource("Bench")
+
+[node name="SpareParts" type="Sprite2D" parent="Objects" index="2" unique_id=1672515657]
+texture_filter = 1
+position = Vector2(525, 285)
+texture = ExtResource("SpareParts")
+
+[node name="Back" parent="Objects" index="3" unique_id=1264301614 instance=ExtResource("exit")]
+position = Vector2(72, 175)
+script = ExtResource("exit_script")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"ConduitGallery"
+destination_entry = &"east_entry"
+interaction_id = &"sync_court_back"
+display_name = "Return"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=1222253797]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = 35.0
+theme_override_font_sizes/font_size = 12
+text = "RETURN"
+
+[node name="Forward" parent="Objects" index="4" unique_id=1852807696 instance=ExtResource("exit")]
+position = Vector2(568, 175)
+script = ExtResource("exit_script")
+required_flag = "rjay_relay_synchronized"
+additional_flags = []
+closed_texture = ExtResource("gate_closed")
+open_texture = ExtResource("gate_open")
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"LegacySoulRelay"
+destination_entry = &"west_entry"
+interaction_id = &"sync_court_forward"
+display_name = "Service access"
+
+[node name="Visual" type="Sprite2D" parent="Objects/Forward" index="1" unique_id=705612778]
+texture_filter = 1
+texture = ExtResource("gate_closed")
+
+[node name="Label" type="Label" parent="Objects/Forward" index="2" unique_id=1062972874]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = 35.0
+theme_override_font_sizes/font_size = 12
+text = "ACCESS >"
+
+[node name="Notes" parent="Objects" index="5" unique_id=1642933876 instance=ExtResource("inspect")]
+position = Vector2(82, 152)
+dialogue_file = "res://data/dialogue/chapter1/sync_court_notes.json"
+interaction_id = &"sync_court_notes"
+display_name = "Maintenance notes"
+
+[node name="Puzzle" type="Node2D" parent="Objects" index="6" unique_id=96794015]
+y_sort_enabled = true
+script = ExtResource("puzzle_script")
+definition = ExtResource("definition")
+
+[node name="Status" type="Label" parent="Objects/Puzzle" index="0" unique_id=580793125]
+offset_left = 110.0
+offset_top = 72.0
+offset_right = 530.0
+offset_bottom = 124.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="Objects/Puzzle" index="1" unique_id=1766234814]
+offset_left = 110.0
+offset_top = 126.0
+offset_right = 530.0
+offset_bottom = 160.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Panel0" parent="Objects/Puzzle" index="2" unique_id=44320998 instance=ExtResource("control")]
+position = Vector2(140, 210)
+interaction_id = &"sync_court_panel0"
+display_name = "A panel"
+
+[node name="Panel1" parent="Objects/Puzzle" index="3" unique_id=830508042 instance=ExtResource("control")]
+position = Vector2(260, 210)
+channel = 1
+interaction_id = &"sync_court_panel1"
+display_name = "B panel"
+
+[node name="Panel2" parent="Objects/Puzzle" index="4" unique_id=836891809 instance=ExtResource("control")]
+position = Vector2(380, 210)
+channel = 2
+interaction_id = &"sync_court_panel2"
+display_name = "C panel"
+
+[node name="Panel3" parent="Objects/Puzzle" index="5" unique_id=1572146289 instance=ExtResource("control")]
+position = Vector2(500, 210)
+channel = 3
+interaction_id = &"sync_court_panel3"
+display_name = "D panel"
+
+[node name="Reset" parent="Objects/Puzzle" index="6" unique_id=70940426 instance=ExtResource("control")]
+position = Vector2(170, 280)
+operation = 2
+interaction_id = &"sync_court_reset"
+display_name = "Reset panel"
+
+[node name="Replay" parent="Objects/Puzzle" index="7" unique_id=1581308846 instance=ExtResource("control")]
+position = Vector2(310, 280)
+operation = 1
+interaction_id = &"sync_court_replay"
+display_name = "Replay reference"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1875968728]
+position = Vector2(180, 180)
+script = ExtResource("entry")
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=1866187453]
+position = Vector2(470, 180)
+script = ExtResource("entry")
+
+[node name="EnvironmentTiles" parent="." index="8" unique_id=557864801 instance=ExtResource("tiles")]
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="9" unique_id=743330213]
+
+[node name="Scan" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=966084072]
+position = Vector2(350, 160)
+
+[node name="Containment" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=264606516]
+position = Vector2(350, 185)
+
+[node name="Rest" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1033715016]
+position = Vector2(360, 180)
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1485022013]
+position = Vector2(260, 242)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="4" unique_id=777840936]
+position = Vector2(296, 242)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="5" unique_id=973902291]
+position = Vector2(332, 242)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="6" unique_id=1681646500]
+position = Vector2(368, 242)

@@ -1,0 +1,160 @@
+{
+  "id": "nim_truth",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "Jherome created Vital. At first he believed a creation was something he could define, guide, and control.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "Vital became a person. He had thoughts Jherome had not written, feelings he had not assigned, and desires that belonged to him alone.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Nim",
+      "text": "I was there. I knew them both. This is not something I pieced together from an archive. I lived it.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Nim",
+      "text": "Vital became deeply linked to the Great Pulse. As his existence grew unstable, there was a real danger of losing him. That instability could also reach the Pulse.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Nim",
+      "text": "Jherome was afraid of what Vital might become, of what could happen to the Pulse, and of losing control. He did not simply hate Vital. Fear made control look like care.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Nim",
+      "text": "He believed drastic intervention was necessary. I refused to let Vital collapse, disappear, or be erased. I helped split him instead.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Nim",
+      "text": "That choice was mine as well. Jherome did not control every decision I made. I cannot place my responsibility in his hands.",
+      "next": "n7"
+    },
+    {
+      "id": "n7",
+      "speaker": "Nim",
+      "text": "Will. Heart. Mind. Spark. You are the four separated aspects of Vital. You were Vital.",
+      "next": "n8"
+    },
+    {
+      "id": "n8",
+      "speaker": "Heart",
+      "text": "Then... we are him?",
+      "next": "n9"
+    },
+    {
+      "id": "n9",
+      "speaker": "Mind",
+      "text": "We were. That does not make everything since then unreal.",
+      "next": "n10"
+    },
+    {
+      "id": "n10",
+      "speaker": "Nim",
+      "text": "It does not. After the split, the four aspects became four genuine individuals. You are not temporary copies, damaged leftovers, or lives that matter less.",
+      "next": "n11"
+    },
+    {
+      "id": "n11",
+      "speaker": "Will",
+      "text": "My name is still Will.",
+      "next": "n12"
+    },
+    {
+      "id": "n12",
+      "speaker": "Spark",
+      "text": "And mine is Spark. Whatever we came from, those names are ours.",
+      "next": "n13"
+    },
+    {
+      "id": "n13",
+      "speaker": "Nim",
+      "text": "Old archives, relay devices, and Pulse mechanisms recognized you because each of you carries a distinct part of Vital's original resonance. Together, your resonance matches his.",
+      "next": "n14"
+    },
+    {
+      "id": "n14",
+      "speaker": "Nim",
+      "text": "The Great Pulse's older recovery systems were built around Vital's signature. When he stopped existing as one unified person, those systems began waiting for his return.",
+      "next": "n15"
+    },
+    {
+      "id": "n15",
+      "speaker": "Mind",
+      "text": "Required signature: Vital. Pulse state: Waiting. It was waiting for the person we used to be.",
+      "next": "n16"
+    },
+    {
+      "id": "n16",
+      "speaker": "Nim",
+      "text": "Yes. The Pulse appears to need Vital. But where there was one person, there are now four people.",
+      "next": "n17"
+    },
+    {
+      "id": "n17",
+      "speaker": "Nim",
+      "text": "The known method of restoring him is recombination. It carries a severe risk that Will, Heart, Mind, and Spark would lose their separate identities. One person could return while four disappear.",
+      "next": "n18"
+    },
+    {
+      "id": "n18",
+      "speaker": "Heart",
+      "text": "Could. You do not know that it has to happen.",
+      "next": "n19"
+    },
+    {
+      "id": "n19",
+      "speaker": "Nim",
+      "text": "I do not know with certainty. I will not call a risk a certainty, and I will not call it safe because I need hope.",
+      "next": "n20"
+    },
+    {
+      "id": "n20",
+      "speaker": "Nim",
+      "text": "I saved Vital from being completely lost. I also helped create four lives who may now feel they must sacrifice themselves to restore him. That is my guilt.",
+      "next": "n21"
+    },
+    {
+      "id": "n21",
+      "speaker": "Nim",
+      "text": "The four were never meaningless to me. I chose to preserve him; I did not understand that I was also beginning you.",
+      "next": "n22"
+    },
+    {
+      "id": "n22",
+      "speaker": "Will",
+      "text": "Then nobody gets to call this a repair and leave us out of the decision.",
+      "next": "n23"
+    },
+    {
+      "id": "n23",
+      "speaker": "Spark",
+      "text": "Not even us. Not just because a machine is waiting.",
+      "next": "n24"
+    },
+    {
+      "id": "n24",
+      "speaker": "Nim",
+      "text": "I can tell you what happened. What it felt like to be Vital is his story to tell, not mine.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

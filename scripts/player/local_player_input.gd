@@ -16,7 +16,7 @@ func wants_interaction() -> bool:
 func is_input_blocked() -> bool:
 	for gate in get_tree().get_nodes_in_group("local_input_gate"):
 		if gate.blocks_input(): return true
-	for flow in get_tree().get_nodes_in_group("arrival_flow"):
+	for flow in get_tree().get_nodes_in_group("arrival_flow") + get_tree().get_nodes_in_group("world_sequence_input"):
 		if flow.blocks_input(): return true
 	for battle in get_tree().get_nodes_in_group("battle_input"):
 		if battle.blocks_world_input(): return true

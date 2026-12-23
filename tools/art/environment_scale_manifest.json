@@ -1,0 +1,237 @@
+{
+  "props": [
+    {
+      "name": "ruin_column",
+      "size": [
+        40,
+        88
+      ]
+    },
+    {
+      "name": "broken_column",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "name": "tablet",
+      "size": [
+        36,
+        44
+      ]
+    },
+    {
+      "name": "basin",
+      "size": [
+        56,
+        30
+      ]
+    },
+    {
+      "name": "pedestal",
+      "size": [
+        48,
+        40
+      ]
+    },
+    {
+      "name": "gate",
+      "size": [
+        80,
+        96
+      ]
+    },
+    {
+      "name": "gate_closed",
+      "size": [
+        80,
+        96
+      ]
+    },
+    {
+      "name": "mural",
+      "size": [
+        128,
+        56
+      ]
+    },
+    {
+      "name": "tree",
+      "size": [
+        48,
+        64
+      ]
+    },
+    {
+      "name": "bush",
+      "size": [
+        32,
+        24
+      ]
+    },
+    {
+      "name": "bench",
+      "size": [
+        64,
+        30
+      ]
+    },
+    {
+      "name": "sign",
+      "size": [
+        32,
+        36
+      ]
+    },
+    {
+      "name": "workshop",
+      "size": [
+        112,
+        112
+      ]
+    },
+    {
+      "name": "house",
+      "size": [
+        112,
+        112
+      ]
+    },
+    {
+      "name": "stall",
+      "size": [
+        68,
+        64
+      ]
+    },
+    {
+      "name": "crates",
+      "size": [
+        72,
+        32
+      ]
+    },
+    {
+      "name": "notice",
+      "size": [
+        36,
+        48
+      ]
+    },
+    {
+      "name": "mat",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "name": "timber_brace",
+      "size": [
+        14,
+        64
+      ]
+    },
+    {
+      "name": "coupling",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "conduit",
+      "size": [
+        48,
+        20
+      ]
+    },
+    {
+      "name": "shard",
+      "size": [
+        24,
+        32
+      ]
+    },
+    {
+      "name": "fence",
+      "size": [
+        90,
+        24
+      ]
+    },
+    {
+      "name": "mural_covered",
+      "size": [
+        128,
+        56
+      ]
+    },
+    {
+      "name": "rubble",
+      "size": [
+        64,
+        16
+      ]
+    },
+    {
+      "name": "lamp",
+      "size": [
+        20,
+        68
+      ]
+    },
+    {
+      "name": "lamp_weak",
+      "size": [
+        20,
+        68
+      ]
+    },
+    {
+      "name": "lamp_active",
+      "size": [
+        20,
+        68
+      ]
+    },
+    {
+      "name": "lamp_warm",
+      "size": [
+        20,
+        68
+      ]
+    },
+    {
+      "name": "wall_pier",
+      "size": [
+        16,
+        48
+      ]
+    },
+    {
+      "name": "distant_house",
+      "size": [
+        28,
+        18
+      ]
+    },
+    {
+      "name": "stone_stack",
+      "size": [
+        36,
+        20
+      ]
+    }
+  ],
+  "scene_changes": [
+    "scenes/world/arrival_hall.tscn",
+    "scenes/world/arrival_sanctum.tscn",
+    "scenes/world/arrival_wake.tscn",
+    "scenes/world/chapter1/hearthbeat_gate.tscn",
+    "scenes/world/chapter1/hearthbeat_road.tscn",
+    "scenes/world/chapter1/pulsewake_exterior.tscn",
+    "scenes/world/chapter1/chapter_resident.tscn"
+  ]
+}

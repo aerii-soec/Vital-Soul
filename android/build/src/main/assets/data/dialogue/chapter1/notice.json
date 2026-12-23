@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_notice",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "",
+      "text": "REPORT UNUSUAL PULSE FLUCTUATIONS TO THE LOCAL STATION.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "",
+      "text": "Underneath, in smaller handwriting: Define unusual.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "",
+      "text": "A reply has been pinned below: More unusual than Tuesday.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "",
+      "text": "The bottom of the notice lists a repair shift, a missing toolbox, and a potluck.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

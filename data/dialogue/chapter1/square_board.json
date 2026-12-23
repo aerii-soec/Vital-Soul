@@ -1,0 +1,22 @@
+{
+  "id": "first_beat_square_board",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Hearthbeat board",
+      "text": "Repair crew: north lamps, Thursday. Market deliveries: use the wide street. Lost scarf: ask Pella.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Hearthbeat board",
+      "text": "If a Pulse lamp flickers, tell a worker. Please do not shake it. Yes, this notice was necessary.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

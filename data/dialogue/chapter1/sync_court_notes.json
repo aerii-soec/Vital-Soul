@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_sync_court_notes",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Synchronization manual",
+      "text": "A: FREE. B: RAIL. C: PHASE. D: ORBIT. Replay sends a reference, then waits for input.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Synchronization manual",
+      "text": "Round references: A C B; D A C B; B D A C B. A mismatch keeps the accepted earlier rounds.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Phase reference",
+      "text": "Inside a phase field, filled hazards strike SOLID signatures; hollow hazards strike PHASED signatures. Action toggles only your own signature.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Orbit reference",
+      "text": "Left/right moves around the anchor. Up/down selects the inner or outer neighboring ring. Warned rings must be left before they energize.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

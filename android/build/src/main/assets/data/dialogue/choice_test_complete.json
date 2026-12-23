@@ -1,0 +1,16 @@
+{
+  "id": "choice_test_complete",
+  "start": "complete",
+  "nodes": [
+	{
+	  "id": "complete",
+	  "speaker": "Guide",
+	  "text": "Interesting. You made one choice alone, one as a group, and one together.",
+	  "next": "end"
+	},
+	{
+	  "id": "end",
+	  "type": "end"
+	}
+  ]
+}

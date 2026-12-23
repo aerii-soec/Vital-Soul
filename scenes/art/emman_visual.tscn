@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/chapter2/emman_visual.gd" id="script"]
+[node name="EmmanVisual" instance=ExtResource("base")]
+script = ExtResource("script")
+placeholder = 4

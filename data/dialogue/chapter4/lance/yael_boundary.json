@@ -1,0 +1,22 @@
+{
+  "id": "lance_yael_boundary",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Boundary terminal",
+      "text": "YAEL REGION APPROACH. Weak incoming Pulse. The next district remains beyond this checkpoint.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "We have a route and a name. We have not entered its story yet.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

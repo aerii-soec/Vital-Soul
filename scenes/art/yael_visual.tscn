@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/art/yael_visual.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/yael/yael_sprite_frames.tres" id="frames"]
+[node name="YaelVisual" instance=ExtResource("base")]
+script = ExtResource("script")
+placeholder = 4
+sprite_frames = ExtResource("frames")
+animation = &"idle"

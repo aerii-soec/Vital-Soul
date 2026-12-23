@@ -1,0 +1,52 @@
+{
+  "id": "masks_real_record",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Official copy",
+      "text": "SUBJECT TRANSFER COMPLETED VOLUNTARILY.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Sealed original",
+      "text": "TRANSFER ORDERED FOLLOWING INSTABILITY EVENT. PRIMARY ARCHITECT: [obscured]. SECONDARY AUTHORIZATION: [obscured]. SUBJECT: [V-].",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Physical seal",
+      "text": "The original was locked before the public copy was produced. The replacement sheet covers its compulsory-transfer wording with different ink.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Party",
+      "text": "This was deliberate. Someone changed the account, not just the spelling.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Margin",
+      "text": "A surviving personal source is recorded under STANLY. No address appears on the public version.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Party",
+      "text": "Two unknown figures and one central subject. We still do not know their names, who separated us, or why.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "masks_record_recovered": true,
+        "masks_history_altered": true,
+        "masks_two_figures_seen": true,
+        "stanly_route_unlocked": true
+      }
+    }
+  ]
+}

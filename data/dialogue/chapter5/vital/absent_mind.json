@@ -1,0 +1,16 @@
+{
+  "id": "vital_absent_mind",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "One unanswered voice cannot mean agreement.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+puzzle_id = "renz_champion"
+progress_key = "renz_champion_progress"
+answer_key = "renz_champion_answer"
+completion_key = "renz_puzzle_3_complete"
+required_evidence = PackedStringArray("renz_plaque_evidence","renz_trophy_evidence","renz_result_evidence","renz_crowd_evidence")
+steps = [{"prompt": "What does the original result board record?", "options": [{"id": "defeat", "text": "The champion lost"}, {"id": "victory", "text": "The champion was undefeated"}], "answer": "defeat"}, {"prompt": "How did the crowd and judges treat the defeated champion?", "options": [{"id": "honored", "text": "Still honored and respected"}, {"id": "rejected", "text": "Rejected as worthless"}], "answer": "honored"}]
+success_dialogue = "res://data/dialogue/chapter3/renz/champion_solved.json"
+wrong_dialogue = "res://data/dialogue/chapter3/renz/champion_wrong.json"

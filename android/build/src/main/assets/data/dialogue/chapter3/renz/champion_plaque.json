@@ -1,0 +1,25 @@
+{
+  "id": "renz_champion_plaque",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Official monument",
+      "text": "UNDEFEATED. Every loss has been cut away from the nameplate.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The inscription is newer than the statue.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "renz_plaque_evidence": true
+      }
+    }
+  ]
+}

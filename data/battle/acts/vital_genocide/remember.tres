@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"remember"
+display_name = "REMEMBER"
+response = "I already see those memories. I will not call them mine."
+required_state = {}
+set_state = {}
+add_state = {}

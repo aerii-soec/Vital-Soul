@@ -1,45 +1,650 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3 uid="uid://cq4uf0ahf38o3"]
+
 [ext_resource type="PackedScene" path="res://scenes/world/network_world.tscn" id="1"]
-[ext_resource type="Script" path="res://scripts/world/room_definition.gd" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/world/arrival_wake.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/world/arrival_hall.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/world/arrival_sanctum.tscn" id="5"]
+[ext_resource type="Script" uid="uid://ekfs3o7pjhaf" path="res://scripts/world/room_definition.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bege4cuxqnmvn" path="res://scenes/world/arrival_wake.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cgksbx5xcsjoq" path="res://scenes/world/arrival_hall.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://btqqmwoveb4kb" path="res://scenes/world/arrival_sanctum.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/world/sync_test_room.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/world/hall.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/world/lookout.tscn" id="8"]
-[ext_resource type="Script" path="res://scripts/arrival/arrival_director.gd" id="9"]
+[ext_resource type="Script" uid="uid://dlpaexq47g6wm" path="res://scripts/arrival/arrival_director.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/ui/arrival_overlay.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://4nlv6ns6kmk2" path="res://scenes/world/chapter1/pulsewake_exterior.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://b4mkgngtiuxao" path="res://scenes/world/chapter1/hearthbeat_road.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://l4gbmjtc36h" path="res://scenes/world/chapter1/hearthbeat_gate.tscn" id="13"]
+[ext_resource type="Script" uid="uid://day15mpl74gdj" path="res://scripts/chapter1/chapter_director.gd" id="14"]
+[ext_resource type="Script" uid="uid://dhsh1fho2js8w" path="res://scripts/cutscenes/cutscene_director.gd" id="cinematic"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/conduit_gallery.tscn" id="conduit_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/legacy_soul_relay.tscn" id="legacy_soul_relay"]
+[ext_resource type="Script" uid="uid://58k6rnkpn6lv" path="res://scripts/chapter1/leynard_arc.gd" id="leynard_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/maintenance_junction.tscn" id="maintenance_junction"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/pulseworks_lane.tscn" id="pulseworks_lane"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/relay_approach.tscn" id="relay_approach"]
+[ext_resource type="Script" path="res://scripts/chapter1/rjay_arc.gd" id="rjay_arc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chapter_title.tscn" id="rjay_completion"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/sync_court.tscn" id="sync_court"]
+[ext_resource type="PackedScene" uid="uid://bshrynpmrti3t" path="res://scenes/world/chapter1/hearthbeat_market.tscn" id="town_market"]
+[ext_resource type="PackedScene" uid="uid://dp3w2rjgdl72p" path="res://scenes/world/chapter1/hearthbeat_regulator.tscn" id="town_regulator"]
+[ext_resource type="PackedScene" uid="uid://cjone6vhuvgb8" path="res://scenes/world/chapter1/hearthbeat_square.tscn" id="town_square"]
+[ext_resource type="Script" uid="uid://chxtb7cfgxcvp" path="res://scripts/chapter1/wilson_arc.gd" id="wilson_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/wilson_basement.tscn" id="wilson_basement"]
+[ext_resource type="PackedScene" uid="uid://c7b6pqtat67y2" path="res://scenes/world/chapter1/wilson_workshop.tscn" id="wilson_workshop"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/resonance_avenue.tscn" id="resonance_avenue"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/harmony_plaza.tscn" id="harmony_plaza"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/royal_soundworks.tscn" id="royal_soundworks"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/beat_hall.tscn" id="beat_hall"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/pulse_stage.tscn" id="pulse_stage"]
+[ext_resource type="Script" path="res://scripts/chapter2/emman_arc.gd" id="emman_arc"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/connection_path.tscn" id="connection_path"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/stillwater_crossing.tscn" id="stillwater_crossing"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/linked_gardens.tscn" id="linked_gardens"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/quiet_relay.tscn" id="quiet_relay"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/stillwater_court.tscn" id="stillwater_court"]
+[ext_resource type="Script" path="res://scripts/chapter2/janella_arc.gd" id="janella_arc"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/sanctuary_approach.tscn" id="sanctuary_approach"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/rootway.tscn" id="rootway"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/memory_garden.tscn" id="memory_garden"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/soul_hall.tscn" id="soul_hall"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter2/root_sanctuary.tscn" id="root_sanctuary"]
+[ext_resource type="Script" path="res://scripts/chapter2/jhanell_arc.gd" id="jhanell_arc"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/old_quarter.tscn" id="old_quarter"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/faceless_plaza.tscn" id="faceless_plaza"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/old_archive.tscn" id="old_archive"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/echo_gallery.tscn" id="echo_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/veiled_stage.tscn" id="veiled_stage"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/sealed_record.tscn" id="sealed_record"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/stanly_approach.tscn" id="stanly_approach"]
+[ext_resource type="Script" path="res://scripts/chapter3/james_arc.gd" id="james_arc"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/theatre_district.tscn" id="theatre_district"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/grand_foyer.tscn" id="grand_foyer"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/dressing_hall.tscn" id="dressing_hall"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/rehearsal_hall.tscn" id="rehearsal_hall"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/mirror_gallery.tscn" id="mirror_gallery"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/grand_theatre.tscn" id="grand_theatre"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/private_box.tscn" id="private_box"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/renz_approach.tscn" id="renz_approach"]
+[ext_resource type="Script" path="res://scripts/chapter3/stanly_arc.gd" id="stanly_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/ironhorn_road.tscn" id="ironhorn_road"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/leverage_chamber.tscn" id="leverage_chamber"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/impact_corridor.tscn" id="impact_corridor"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/champion_memorial.tscn" id="champion_memorial"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/renz_court.tscn" id="renz_court"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/trial_archive.tscn" id="trial_archive"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/fractures_approach.tscn" id="fractures_approach"]
+[ext_resource type="Script" path="res://scripts/chapter3/renz_arc.gd" id="renz_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/fracture_line.tscn" id="c4_FractureLine"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/fracture_bridge.tscn" id="c4_FractureBridge"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/emergency_hub.tscn" id="c4_EmergencyHub"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/main_repair_road.tscn" id="c4_MainRepairRoad"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/service_conduit.tscn" id="c4_ServiceConduit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/old_scaffold.tscn" id="c4_OldScaffold"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/stabilizer_yard.tscn" id="c4_StabilizerYard"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/lance_court.tscn" id="c4_LanceCourt"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/pulse_analysis.tscn" id="c4_PulseAnalysis"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yael_approach.tscn" id="c4_YaelApproach"]
+[ext_resource type="Script" path="res://scripts/chapter4/lance_arc.gd" id="lance_arc"]
+[ext_resource type="Script" path="res://scripts/chapter4/fracture_region.gd" id="fracture_region"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/stillfall_basin.tscn" id="yael_StillfallBasin"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/deferred_causeway.tscn" id="yael_DeferredCauseway"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/gravity_garden.tscn" id="yael_GravityGarden"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/rest_station.tscn" id="yael_RestStation"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/quiet_gravity.tscn" id="yael_QuietGravity"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yael_hollow.tscn" id="yael_YaelHollow"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/dormant_node.tscn" id="yael_DormantNode"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yhuan_approach.tscn" id="yael_YhuanApproach"]
+[ext_resource type="Script" path="res://scripts/chapter4/yael_arc.gd" id="yael_arc"]
+[ext_resource type="Script" path="res://scripts/chapter4/dormancy_region.gd" id="dormancy_region"]
+
+[ext_resource type="Script" path="res://scripts/chapter4/yhuan_arc.gd" id="yhuan_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/lastlight_district.tscn" id="yhuan_LastlightDistrict"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/stopped_clockwork.tscn" id="yhuan_StoppedClockwork"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/empty_house.tscn" id="yhuan_EmptyHouse"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/last_music_box.tscn" id="yhuan_LastMusicBox"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/stillstring_walk.tscn" id="yhuan_StillstringWalk"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/hollow_stage.tscn" id="yhuan_HollowStage"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/waiting_pulse.tscn" id="yhuan_WaitingPulse"]
+[ext_resource type="Script" path="res://scripts/chapter5/jherome_arc.gd" id="jherome_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/ancient_approach.tscn" id="c5_AncientApproach"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/creators_passage.tscn" id="c5_CreatorsPassage"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/origin_hall.tscn" id="c5_OriginHall"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/jherome_chamber.tscn" id="c5_JheromeChamber"]
+[ext_resource type="Script" path="res://scripts/chapter5/nim_arc.gd" id="nim_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/nim_observation.tscn" id="c5_NimObservation"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/nim_chamber.tscn" id="c5_NimChamber"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/vital_threshold.tscn" id="c5_VitalThreshold"]
+
+[ext_resource type="Script" path="res://scripts/chapter5/vital_arc.gd" id="vital_arc"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/pulse_heart.tscn" id="pulse_heart"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/campaign_ending.tscn" id="campaign_ending"]
 [sub_resource type="Resource" id="Wake"]
 script = ExtResource("2")
 room_id = &"ArrivalWake"
 scene = ExtResource("3")
+
 [sub_resource type="Resource" id="Hall"]
 script = ExtResource("2")
 room_id = &"ArrivalHall"
 scene = ExtResource("4")
+
 [sub_resource type="Resource" id="Sanctum"]
 script = ExtResource("2")
 room_id = &"ArrivalSanctum"
 scene = ExtResource("5")
+
 [sub_resource type="Resource" id="DevTest"]
 script = ExtResource("2")
 room_id = &"TestRoom"
 scene = ExtResource("6")
+
 [sub_resource type="Resource" id="DevHall"]
 script = ExtResource("2")
 room_id = &"Hall"
 scene = ExtResource("7")
+
 [sub_resource type="Resource" id="DevLookout"]
 script = ExtResource("2")
 room_id = &"Lookout"
 scene = ExtResource("8")
 
-[node name="ArrivalWorld" instance=ExtResource("1")]
-initial_room_id = &"ArrivalWake"
-room_scene = ExtResource("3")
-room_definitions = Array[ExtResource("2")]([SubResource("Wake"), SubResource("Hall"), SubResource("Sanctum"), SubResource("DevTest"), SubResource("DevHall"), SubResource("DevLookout")])
+[sub_resource type="Resource" id="Exterior"]
+script = ExtResource("2")
+room_id = &"PulsewakeExterior"
+scene = ExtResource("11")
 
-[node name="ArrivalDirector" type="Node" parent="."]
+[sub_resource type="Resource" id="Road"]
+script = ExtResource("2")
+room_id = &"HearthbeatRoad"
+scene = ExtResource("12")
+
+[sub_resource type="Resource" id="Gate"]
+script = ExtResource("2")
+room_id = &"HearthbeatGate"
+scene = ExtResource("13")
+
+[sub_resource type="Resource" id="TownSquare"]
+script = ExtResource("2")
+room_id = &"HearthbeatSquare"
+scene = ExtResource("town_square")
+
+[sub_resource type="Resource" id="TownMarket"]
+script = ExtResource("2")
+room_id = &"HearthbeatMarket"
+scene = ExtResource("town_market")
+
+[sub_resource type="Resource" id="TownRegulator"]
+script = ExtResource("2")
+room_id = &"HearthbeatRegulator"
+scene = ExtResource("town_regulator")
+
+[sub_resource type="Resource" id="PulseworksLane"]
+script = ExtResource("2")
+room_id = &"PulseworksLane"
+scene = ExtResource("pulseworks_lane")
+
+[sub_resource type="Resource" id="MaintenanceJunction"]
+script = ExtResource("2")
+room_id = &"MaintenanceJunction"
+scene = ExtResource("maintenance_junction")
+
+[sub_resource type="Resource" id="WilsonWorkshop"]
+script = ExtResource("2")
+room_id = &"WilsonWorkshop"
+scene = ExtResource("wilson_workshop")
+
+[sub_resource type="Resource" id="WilsonBasement"]
+script = ExtResource("2")
+room_id = &"WilsonBasement"
+scene = ExtResource("wilson_basement")
+
+[sub_resource type="Resource" id="RelayApproach"]
+script = ExtResource("2")
+room_id = &"RelayApproach"
+scene = ExtResource("relay_approach")
+
+[sub_resource type="Resource" id="ConduitGallery"]
+script = ExtResource("2")
+room_id = &"ConduitGallery"
+scene = ExtResource("conduit_gallery")
+
+[sub_resource type="Resource" id="SyncCourt"]
+script = ExtResource("2")
+room_id = &"SyncCourt"
+scene = ExtResource("sync_court")
+
+[sub_resource type="Resource" id="LegacySoulRelay"]
+script = ExtResource("2")
+room_id = &"LegacySoulRelay"
+scene = ExtResource("legacy_soul_relay")
+
+[sub_resource type="Resource" id="ResonanceAvenue"]
+script = ExtResource("2")
+room_id = &"ResonanceAvenue"
+scene = ExtResource("resonance_avenue")
+
+[sub_resource type="Resource" id="HarmonyPlaza"]
+script = ExtResource("2")
+room_id = &"HarmonyPlaza"
+scene = ExtResource("harmony_plaza")
+
+[sub_resource type="Resource" id="RoyalSoundworks"]
+script = ExtResource("2")
+room_id = &"RoyalSoundworks"
+scene = ExtResource("royal_soundworks")
+
+[sub_resource type="Resource" id="BeatHall"]
+script = ExtResource("2")
+room_id = &"BeatHall"
+scene = ExtResource("beat_hall")
+
+[sub_resource type="Resource" id="PulseStage"]
+script = ExtResource("2")
+room_id = &"PulseStage"
+scene = ExtResource("pulse_stage")
+
+[sub_resource type="Resource" id="ConnectionPath"]
+script = ExtResource("2")
+room_id = &"ConnectionPath"
+scene = ExtResource("connection_path")
+
+[sub_resource type="Resource" id="StillwaterCrossing"]
+script = ExtResource("2")
+room_id = &"StillwaterCrossing"
+scene = ExtResource("stillwater_crossing")
+
+[sub_resource type="Resource" id="LinkedGardens"]
+script = ExtResource("2")
+room_id = &"LinkedGardens"
+scene = ExtResource("linked_gardens")
+
+[sub_resource type="Resource" id="QuietRelay"]
+script = ExtResource("2")
+room_id = &"QuietRelay"
+scene = ExtResource("quiet_relay")
+
+[sub_resource type="Resource" id="StillwaterCourt"]
+script = ExtResource("2")
+room_id = &"StillwaterCourt"
+scene = ExtResource("stillwater_court")
+
+[sub_resource type="Resource" id="SanctuaryApproach"]
+script = ExtResource("2")
+room_id = &"SanctuaryApproach"
+scene = ExtResource("sanctuary_approach")
+
+[sub_resource type="Resource" id="Rootway"]
+script = ExtResource("2")
+room_id = &"Rootway"
+scene = ExtResource("rootway")
+
+[sub_resource type="Resource" id="MemoryGarden"]
+script = ExtResource("2")
+room_id = &"MemoryGarden"
+scene = ExtResource("memory_garden")
+
+[sub_resource type="Resource" id="SoulHall"]
+script = ExtResource("2")
+room_id = &"SoulHall"
+scene = ExtResource("soul_hall")
+
+[sub_resource type="Resource" id="RootSanctuary"]
+script = ExtResource("2")
+room_id = &"RootSanctuary"
+scene = ExtResource("root_sanctuary")
+
+[sub_resource type="Resource" id="OldQuarter"]
+script = ExtResource("2")
+room_id = &"OldQuarter"
+scene = ExtResource("old_quarter")
+
+[sub_resource type="Resource" id="FacelessPlaza"]
+script = ExtResource("2")
+room_id = &"FacelessPlaza"
+scene = ExtResource("faceless_plaza")
+
+[sub_resource type="Resource" id="OldArchive"]
+script = ExtResource("2")
+room_id = &"OldArchive"
+scene = ExtResource("old_archive")
+
+[sub_resource type="Resource" id="EchoGallery"]
+script = ExtResource("2")
+room_id = &"EchoGallery"
+scene = ExtResource("echo_gallery")
+
+[sub_resource type="Resource" id="VeiledStage"]
+script = ExtResource("2")
+room_id = &"VeiledStage"
+scene = ExtResource("veiled_stage")
+
+[sub_resource type="Resource" id="SealedRecord"]
+script = ExtResource("2")
+room_id = &"SealedRecord"
+scene = ExtResource("sealed_record")
+
+[sub_resource type="Resource" id="StanlyApproach"]
+script = ExtResource("2")
+room_id = &"StanlyApproach"
+scene = ExtResource("stanly_approach")
+
+[sub_resource type="Resource" id="TheatreDistrict"]
+script = ExtResource("2")
+room_id = &"TheatreDistrict"
+scene = ExtResource("theatre_district")
+
+[sub_resource type="Resource" id="GrandFoyer"]
+script = ExtResource("2")
+room_id = &"GrandFoyer"
+scene = ExtResource("grand_foyer")
+
+[sub_resource type="Resource" id="DressingHall"]
+script = ExtResource("2")
+room_id = &"DressingHall"
+scene = ExtResource("dressing_hall")
+
+[sub_resource type="Resource" id="RehearsalHall"]
+script = ExtResource("2")
+room_id = &"RehearsalHall"
+scene = ExtResource("rehearsal_hall")
+
+[sub_resource type="Resource" id="MirrorGallery"]
+script = ExtResource("2")
+room_id = &"MirrorGallery"
+scene = ExtResource("mirror_gallery")
+
+[sub_resource type="Resource" id="GrandTheatre"]
+script = ExtResource("2")
+room_id = &"GrandTheatre"
+scene = ExtResource("grand_theatre")
+
+[sub_resource type="Resource" id="PrivateBox"]
+script = ExtResource("2")
+room_id = &"PrivateBox"
+scene = ExtResource("private_box")
+
+[sub_resource type="Resource" id="RenzApproach"]
+script = ExtResource("2")
+room_id = &"RenzApproach"
+scene = ExtResource("renz_approach")
+
+[sub_resource type="Resource" id="IronhornRoad"]
+script = ExtResource("2")
+room_id = &"IronhornRoad"
+scene = ExtResource("ironhorn_road")
+
+[sub_resource type="Resource" id="LeverageChamber"]
+script = ExtResource("2")
+room_id = &"LeverageChamber"
+scene = ExtResource("leverage_chamber")
+
+[sub_resource type="Resource" id="ImpactCorridor"]
+script = ExtResource("2")
+room_id = &"ImpactCorridor"
+scene = ExtResource("impact_corridor")
+
+[sub_resource type="Resource" id="ChampionMemorial"]
+script = ExtResource("2")
+room_id = &"ChampionMemorial"
+scene = ExtResource("champion_memorial")
+
+[sub_resource type="Resource" id="RenzCourt"]
+script = ExtResource("2")
+room_id = &"RenzCourt"
+scene = ExtResource("renz_court")
+
+[sub_resource type="Resource" id="TrialArchive"]
+script = ExtResource("2")
+room_id = &"TrialArchive"
+scene = ExtResource("trial_archive")
+
+[sub_resource type="Resource" id="FracturesApproach"]
+script = ExtResource("2")
+room_id = &"FracturesApproach"
+scene = ExtResource("fractures_approach")
+
+[sub_resource type="Resource" id="RoomC4FractureLine"]
+script = ExtResource("2")
+room_id = &"FractureLine"
+scene = ExtResource("c4_FractureLine")
+[sub_resource type="Resource" id="RoomC4FractureBridge"]
+script = ExtResource("2")
+room_id = &"FractureBridge"
+scene = ExtResource("c4_FractureBridge")
+[sub_resource type="Resource" id="RoomC4EmergencyHub"]
+script = ExtResource("2")
+room_id = &"EmergencyHub"
+scene = ExtResource("c4_EmergencyHub")
+[sub_resource type="Resource" id="RoomC4MainRepairRoad"]
+script = ExtResource("2")
+room_id = &"MainRepairRoad"
+scene = ExtResource("c4_MainRepairRoad")
+[sub_resource type="Resource" id="RoomC4ServiceConduit"]
+script = ExtResource("2")
+room_id = &"ServiceConduit"
+scene = ExtResource("c4_ServiceConduit")
+[sub_resource type="Resource" id="RoomC4OldScaffold"]
+script = ExtResource("2")
+room_id = &"OldScaffold"
+scene = ExtResource("c4_OldScaffold")
+[sub_resource type="Resource" id="RoomC4StabilizerYard"]
+script = ExtResource("2")
+room_id = &"StabilizerYard"
+scene = ExtResource("c4_StabilizerYard")
+[sub_resource type="Resource" id="RoomC4LanceCourt"]
+script = ExtResource("2")
+room_id = &"LanceCourt"
+scene = ExtResource("c4_LanceCourt")
+[sub_resource type="Resource" id="RoomC4PulseAnalysis"]
+script = ExtResource("2")
+room_id = &"PulseAnalysis"
+scene = ExtResource("c4_PulseAnalysis")
+[sub_resource type="Resource" id="RoomC4YaelApproach"]
+script = ExtResource("2")
+room_id = &"YaelApproach"
+scene = ExtResource("c4_YaelApproach")
+[sub_resource type="Resource" id="RoomStillfallBasin"]
+script = ExtResource("2")
+room_id = &"StillfallBasin"
+scene = ExtResource("yael_StillfallBasin")
+
+[sub_resource type="Resource" id="RoomDeferredCauseway"]
+script = ExtResource("2")
+room_id = &"DeferredCauseway"
+scene = ExtResource("yael_DeferredCauseway")
+
+[sub_resource type="Resource" id="RoomGravityGarden"]
+script = ExtResource("2")
+room_id = &"GravityGarden"
+scene = ExtResource("yael_GravityGarden")
+
+[sub_resource type="Resource" id="RoomRestStation"]
+script = ExtResource("2")
+room_id = &"RestStation"
+scene = ExtResource("yael_RestStation")
+
+[sub_resource type="Resource" id="RoomQuietGravity"]
+script = ExtResource("2")
+room_id = &"QuietGravity"
+scene = ExtResource("yael_QuietGravity")
+
+[sub_resource type="Resource" id="RoomYaelHollow"]
+script = ExtResource("2")
+room_id = &"YaelHollow"
+scene = ExtResource("yael_YaelHollow")
+
+[sub_resource type="Resource" id="RoomDormantNode"]
+script = ExtResource("2")
+room_id = &"DormantNode"
+scene = ExtResource("yael_DormantNode")
+
+[sub_resource type="Resource" id="RoomYhuanApproach"]
+script = ExtResource("2")
+room_id = &"YhuanApproach"
+scene = ExtResource("yael_YhuanApproach")
+
+[sub_resource type="Resource" id="RoomLastlightDistrict"]
+script = ExtResource("2")
+room_id = &"LastlightDistrict"
+scene = ExtResource("yhuan_LastlightDistrict")
+[sub_resource type="Resource" id="RoomStoppedClockwork"]
+script = ExtResource("2")
+room_id = &"StoppedClockwork"
+scene = ExtResource("yhuan_StoppedClockwork")
+[sub_resource type="Resource" id="RoomEmptyHouse"]
+script = ExtResource("2")
+room_id = &"EmptyHouse"
+scene = ExtResource("yhuan_EmptyHouse")
+[sub_resource type="Resource" id="RoomLastMusicBox"]
+script = ExtResource("2")
+room_id = &"LastMusicBox"
+scene = ExtResource("yhuan_LastMusicBox")
+[sub_resource type="Resource" id="RoomStillstringWalk"]
+script = ExtResource("2")
+room_id = &"StillstringWalk"
+scene = ExtResource("yhuan_StillstringWalk")
+[sub_resource type="Resource" id="RoomHollowStage"]
+script = ExtResource("2")
+room_id = &"HollowStage"
+scene = ExtResource("yhuan_HollowStage")
+[sub_resource type="Resource" id="RoomWaitingPulse"]
+script = ExtResource("2")
+room_id = &"WaitingPulse"
+scene = ExtResource("yhuan_WaitingPulse")
+[sub_resource type="Resource" id="RoomAncientApproach"]
+script = ExtResource("2")
+room_id = &"AncientApproach"
+scene = ExtResource("c5_AncientApproach")
+[sub_resource type="Resource" id="RoomCreatorsPassage"]
+script = ExtResource("2")
+room_id = &"CreatorsPassage"
+scene = ExtResource("c5_CreatorsPassage")
+[sub_resource type="Resource" id="RoomOriginHall"]
+script = ExtResource("2")
+room_id = &"OriginHall"
+scene = ExtResource("c5_OriginHall")
+[sub_resource type="Resource" id="RoomJheromeChamber"]
+script = ExtResource("2")
+room_id = &"JheromeChamber"
+scene = ExtResource("c5_JheromeChamber")
+[sub_resource type="Resource" id="RoomNimObservation"]
+script = ExtResource("2")
+room_id = &"NimObservation"
+scene = ExtResource("c5_NimObservation")
+[sub_resource type="Resource" id="RoomNimChamber"]
+script = ExtResource("2")
+room_id = &"NimChamber"
+scene = ExtResource("c5_NimChamber")
+[sub_resource type="Resource" id="RoomVitalThreshold"]
+script = ExtResource("2")
+room_id = &"VitalThreshold"
+scene = ExtResource("c5_VitalThreshold")
+[sub_resource type="Resource" id="RoomPulseHeart"]
+script = ExtResource("2")
+room_id = &"PulseHeart"
+scene = ExtResource("pulse_heart")
+
+[node name="ArrivalWorld" unique_id=181612911 instance=ExtResource("1")]
+room_scene = ExtResource("3")
+initial_room_id = &"ArrivalWake"
+room_definitions = Array[ExtResource("2")]([SubResource("Wake"), SubResource("Hall"), SubResource("Sanctum"), SubResource("DevTest"), SubResource("DevHall"), SubResource("DevLookout"), SubResource("Exterior"), SubResource("Road"), SubResource("Gate"), SubResource("TownSquare"), SubResource("TownMarket"), SubResource("TownRegulator"), SubResource("PulseworksLane"), SubResource("MaintenanceJunction"), SubResource("WilsonWorkshop"), SubResource("WilsonBasement"), SubResource("RelayApproach"), SubResource("ConduitGallery"), SubResource("SyncCourt"), SubResource("LegacySoulRelay"), SubResource("ResonanceAvenue"), SubResource("HarmonyPlaza"), SubResource("RoyalSoundworks"), SubResource("BeatHall"), SubResource("PulseStage"),SubResource("ConnectionPath"),SubResource("StillwaterCrossing"),SubResource("LinkedGardens"),SubResource("QuietRelay"),SubResource("StillwaterCourt"),SubResource("SanctuaryApproach"),SubResource("Rootway"),SubResource("MemoryGarden"),SubResource("SoulHall"),SubResource("RootSanctuary"),SubResource("OldQuarter"),SubResource("FacelessPlaza"),SubResource("OldArchive"),SubResource("EchoGallery"),SubResource("VeiledStage"),SubResource("SealedRecord"),SubResource("StanlyApproach"),SubResource("TheatreDistrict"),SubResource("GrandFoyer"),SubResource("DressingHall"),SubResource("RehearsalHall"),SubResource("MirrorGallery"),SubResource("GrandTheatre"),SubResource("PrivateBox"),SubResource("RenzApproach"),SubResource("IronhornRoad"),SubResource("LeverageChamber"),SubResource("ImpactCorridor"),SubResource("ChampionMemorial"),SubResource("RenzCourt"),SubResource("TrialArchive"),SubResource("FracturesApproach"), SubResource("RoomC4FractureLine"), SubResource("RoomC4FractureBridge"), SubResource("RoomC4EmergencyHub"), SubResource("RoomC4MainRepairRoad"), SubResource("RoomC4ServiceConduit"), SubResource("RoomC4OldScaffold"), SubResource("RoomC4StabilizerYard"), SubResource("RoomC4LanceCourt"), SubResource("RoomC4PulseAnalysis"), SubResource("RoomC4YaelApproach"), SubResource("RoomStillfallBasin"), SubResource("RoomDeferredCauseway"), SubResource("RoomGravityGarden"), SubResource("RoomRestStation"), SubResource("RoomQuietGravity"), SubResource("RoomYaelHollow"), SubResource("RoomDormantNode"), SubResource("RoomYhuanApproach"), SubResource("RoomLastlightDistrict"), SubResource("RoomStoppedClockwork"), SubResource("RoomEmptyHouse"), SubResource("RoomLastMusicBox"), SubResource("RoomStillstringWalk"), SubResource("RoomHollowStage"), SubResource("RoomWaitingPulse"), SubResource("RoomAncientApproach"), SubResource("RoomCreatorsPassage"), SubResource("RoomOriginHall"), SubResource("RoomJheromeChamber"), SubResource("RoomNimObservation"), SubResource("RoomNimChamber"), SubResource("RoomVitalThreshold"),SubResource("RoomPulseHeart")])
+
+[node name="ArrivalDirector" type="Node" parent="." index="6" unique_id=137260643]
 script = ExtResource("9")
-[node name="Overlay" parent="ArrivalDirector" instance=ExtResource("10")]
+
+[node name="Overlay" parent="ArrivalDirector" index="0" unique_id=1963000544 instance=ExtResource("10")]
+
+[node name="ChapterDirector" type="Node" parent="." index="7" unique_id=696976581]
+script = ExtResource("14")
+
+[node name="Title" parent="ChapterDirector" index="0" unique_id=623316486 instance=ExtResource("rjay_completion")]
+
+[node name="CutsceneDirector" type="Node" parent="." index="8" unique_id=1703312098]
+script = ExtResource("cinematic")
+
+[node name="LeynardArc" type="Node" parent="." index="9" unique_id=1612256976]
+script = ExtResource("leynard_arc")
+
+[node name="WilsonArc" type="Node" parent="." index="10" unique_id=1105577143]
+script = ExtResource("wilson_arc")
+
+[node name="RjayArc" type="Node" parent="." index="11" unique_id=1282534098]
+script = ExtResource("rjay_arc")
+
+[node name="CompletionTitle" parent="RjayArc" index="0" unique_id=1924151072 instance=ExtResource("rjay_completion")]
+
+[node name="EmmanArc" type="Node" parent="."]
+script = ExtResource("emman_arc")
+
+[node name="Title" parent="EmmanArc" instance=ExtResource("rjay_completion")]
+
+[node name="Title" parent="EmmanArc/Title/Root/SafeArea/Caption" index="1"]
+text = "CONNECTIONS"
+
+[node name="JanellaArc" type="Node" parent="."]
+script = ExtResource("janella_arc")
+
+[node name="JhanellArc" type="Node" parent="."]
+script = ExtResource("jhanell_arc")
+
+[node name="CompletionTitle" parent="JhanellArc" instance=ExtResource("rjay_completion")]
+
+[node name="Title" parent="JhanellArc/CompletionTitle/Root/SafeArea/Caption" index="1"]
+text = "CONNECTIONS"
+
+[node name="JamesArc" type="Node" parent="."]
+script = ExtResource("james_arc")
+
+[node name="Title" parent="JamesArc" instance=ExtResource("rjay_completion")]
+
+[node name="Title" parent="JamesArc/Title/Root/SafeArea/Caption" index="1"]
+text = "MASKS"
+
+[node name="StanlyArc" type="Node" parent="."]
+script = ExtResource("stanly_arc")
+
+[node name="RenzArc" type="Node" parent="."]
+script = ExtResource("renz_arc")
+
+[node name="CompletionTitle" parent="RenzArc" instance=ExtResource("rjay_completion")]
+
+[node name="Title" parent="RenzArc/CompletionTitle/Root/SafeArea/Caption" index="1"]
+text = "MASKS"
+
+[node name="LanceArc" type="Node" parent="."]
+script = ExtResource("lance_arc")
+[node name="Title" parent="LanceArc" instance=ExtResource("rjay_completion")]
+[node name="Title" parent="LanceArc/Title/Root/SafeArea/Caption" index="1"]
+text = "FRACTURES"
+[node name="FractureRegion" type="Node" parent="."]
+script = ExtResource("fracture_region")
+
+[node name="YaelArc" type="Node" parent="."]
+script = ExtResource("yael_arc")
+[node name="DormancyRegion" type="Node" parent="."]
+script = ExtResource("dormancy_region")
+
+[node name="YhuanArc" type="Node" parent="."]
+script = ExtResource("yhuan_arc")
+[node name="Title" parent="YhuanArc" instance=ExtResource("rjay_completion")]
+[node name="Title" parent="YhuanArc/Title/Root/SafeArea/Caption" index="1"]
+text = "FRACTURES"
+
+[node name="JheromeArc" type="Node" parent="."]
+script = ExtResource("jherome_arc")
+[node name="Title" parent="JheromeArc" instance=ExtResource("rjay_completion")]
+[node name="Title" parent="JheromeArc/Title/Root/SafeArea/Caption" index="1"]
+text = "VITAL"
+
+[node name="NimArc" type="Node" parent="."]
+script = ExtResource("nim_arc")
+
+[node name="VitalArc" type="Node" parent="."]
+script = ExtResource("vital_arc")
+
+[node name="CampaignEnding" parent="." instance=ExtResource("campaign_ending")]

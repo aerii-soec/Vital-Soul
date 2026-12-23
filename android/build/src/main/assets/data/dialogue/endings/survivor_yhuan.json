@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_yhuan",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yhuan",
+      "text": "I can move it myself. Slowly.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

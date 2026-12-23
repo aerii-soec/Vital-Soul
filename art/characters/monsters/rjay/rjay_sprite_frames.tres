@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bgltqdhvyxm5v"]
+
+[ext_resource type="Texture2D" uid="uid://bper08jhhm7ni" path="res://art/characters/monsters/rjay/rjaysh.png" id="1_3333f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceki1"]
+atlas = ExtResource("1_3333f")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hw7t"]
+atlas = ExtResource("1_3333f")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb7iy"]
+atlas = ExtResource("1_3333f")
+region = Rect2(0, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceki1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hw7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb7iy")
+}],
+"loop": 2,
+"name": &"idle_down",
+"speed": 5.0
+}]

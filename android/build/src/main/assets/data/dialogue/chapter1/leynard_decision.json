@@ -1,0 +1,62 @@
+{
+	"id": "first_beat_leynard_decision",
+	"start": "line0",
+	"nodes": [
+		{
+			"id": "line0",
+			"type": "branch",
+			"when": {
+				"key": "global.leynard_confrontation_response",
+				"op": "==",
+				"value": "help"
+			},
+			"next": "help",
+			"else": "check_move"
+		},
+		{
+			"id": "help",
+			"speaker": "Leynard",
+			"text": "I want to help. First I have to stop the next machine from answering before anybody is ready.",
+			"next": "common"
+		},
+		{
+			"id": "check_move",
+			"type": "branch",
+			"when": {
+				"key": "global.leynard_confrontation_response",
+				"op": "==",
+				"value": "move"
+			},
+			"next": "move",
+			"else": "gentle"
+		},
+		{
+			"id": "move",
+			"speaker": "Leynard",
+			"text": "I cannot do that. Not while the town behind me is waiting for another warning.",
+			"next": "common"
+		},
+		{
+			"id": "gentle",
+			"speaker": "Leynard",
+			"text": "I believe you. Being frightened is not the same thing as being dangerous. But we still need to stop and understand this.",
+			"next": "common"
+		},
+		{
+			"id": "common",
+			"speaker": "Leynard",
+			"text": "Until we have an answer, you cannot go farther through the service road. I will stand here if I have to.",
+			"next": "line1"
+		},
+		{
+			"id": "line1",
+			"speaker": "Leynard",
+			"text": "I do not want to hurt you. If you can show me another way to keep these people safe, I am listening.",
+			"next": "end"
+		},
+		{
+			"id": "end",
+			"type": "end"
+		}
+	]
+}

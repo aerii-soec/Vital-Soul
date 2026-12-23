@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://pg2kagfebejf"]
+
+[ext_resource type="Texture2D" uid="uid://j2k01acyebjw" path="res://art/characters/monsters/vital/Vital_Pulseborn_70x70 (1).png" id="art"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("art")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("art")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("art")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("art")
+region = Rect2(210, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("art")
+region = Rect2(280, 0, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f4")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 1.0
+}]

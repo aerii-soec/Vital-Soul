@@ -1,9 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 [ext_resource type="Script" path="res://scripts/arrival/arrival_dummy.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
 [ext_resource type="SpriteFrames" path="res://art/characters/monsters/dummy/dummy_sprite_frames.tres" id="art_idle"]
 [ext_resource type="SpriteFrames" path="res://art/characters/monsters/dummy/dummy_completed_sprite_frames.tres" id="art_completed"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="PackedScene" path="res://scenes/art/ground_shadow.tscn" id="ground_shadow"]
+
 [sub_resource type="CircleShape2D" id="Reach"]
 radius = 18.0
 
@@ -25,3 +28,9 @@ shape = SubResource("Reach")
 placeholder = 3
 sprite_frames = ExtResource("art_idle")
 completed_frames = ExtResource("art_completed")
+
+[node name="OutcomePresence" type="Node" parent="."]
+script = ExtResource("presence")
+outcome_story_key = "arrival_dummy_outcome"
+
+[node name="GroundShadow" parent="Visual" instance=ExtResource("ground_shadow")]

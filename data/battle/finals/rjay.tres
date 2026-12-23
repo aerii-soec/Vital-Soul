@@ -1,0 +1,407 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://c7no5opyo8kjn"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="sequence"]
+
+[resource]
+script = ExtResource("sequence")
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0, 2],
+"offset": 0.3,
+"params": {
+"count": 3,
+"interval": 1.37,
+"speed": 43.2,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "resonance_rings"
+}],
+"id": "rings",
+"line": "Free current. Read the ring openings.",
+"mode": 0,
+"safe_route": "Read the marked lanes; keep a clear escape corridor.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [1],
+"offset": 0.3,
+"params": {
+"warning_time": 1.0,
+"wave_times": [0.4, 1.35, 2.3]
+},
+"pattern": "relay_rail"
+}],
+"id": "rail",
+"line": "Follow the track. Watch the packet marks.",
+"mode": 1,
+"safe_route": "Read the marked lanes; keep a clear escape corridor.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 2,
+"interval": 1.9,
+"speed": 260.0,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "phase_break"
+}],
+"id": "phase",
+"line": "Filled hits solid. Hollow hits phased. Use Action.",
+"mode": 2,
+"safe_route": "Seeded warned wall directions; paired walls share one signature. Opposite groups are separated beyond wall lifetime. Phase/Echo pairs preserve solid first wave and delayed opposite group.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [3],
+"offset": 0.3,
+"params": {
+"count": 2,
+"extra_arc": false,
+"interval": 1.8,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "orbital_interference"
+}],
+"id": "orbit",
+"line": "Change rings when the anchor warns.",
+"mode": 3,
+"safe_route": "Read the marked lanes; keep a clear escape corridor.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "echo",
+"line": "The cross returns. Leave its footprint.",
+"mode": 0,
+"safe_route": "Read the marked lanes; keep a clear escape corridor.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0, 2],
+"offset": 0.3,
+"params": {
+"count": 3,
+"interval": 1.37,
+"speed": 43.2,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "resonance_rings"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "ring_echo",
+"line": "",
+"mode": 0,
+"safe_route": "Free movement: ring opening and isolated cross leave lateral escape space.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [1],
+"offset": 0.3,
+"params": {
+"warning_time": 1.0,
+"wave_times": [0.4, 1.35, 2.3]
+},
+"pattern": "relay_rail"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "rail_echo",
+"line": "",
+"mode": 1,
+"safe_route": "Packets occupy short track sections; one cross has a marked narrow intersection.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 2,
+"interval": 2.4,
+"speed": 260.0,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "phase_break"
+}, {
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"phase_kind_override": 0,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "phase_echo",
+"line": "Read signatures. The returning cross is solid.",
+"mode": 2,
+"safe_route": "Seeded warned wall directions; paired walls share one signature. Opposite groups are separated beyond wall lifetime. Phase/Echo pairs preserve solid first wave and delayed opposite group.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [3],
+"offset": 0.3,
+"params": {
+"count": 2,
+"extra_arc": false,
+"interval": 1.8,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "orbital_interference"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "orbit_echo",
+"line": "",
+"mode": 3,
+"safe_route": "Only one unsafe orbit at a time; short cross intersects a limited arc. Two rings remain available.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0, 2],
+"offset": 0.3,
+"params": {
+"count": 4,
+"interval": 1.08,
+"speed": 43.2,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "resonance_rings"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "surge_ring_echo",
+"line": "",
+"mode": 0,
+"safe_route": "Free movement: ring opening and isolated cross leave lateral escape space.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [1],
+"offset": 0.3,
+"params": {
+"warning_time": 1.0,
+"wave_times": [0.4, 1.35, 2.3, 3.25]
+},
+"pattern": "relay_rail"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "surge_rail_echo",
+"line": "",
+"mode": 1,
+"safe_route": "Packets occupy short track sections; one cross has a marked narrow intersection.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 2,
+"interval": 2.4,
+"speed": 260.0,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "phase_break"
+}, {
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"phase_kind_override": 0,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "surge_phase_echo",
+"line": "Read signatures. The returning cross is solid.",
+"mode": 2,
+"safe_route": "Seeded warned wall directions; paired walls share one signature. Opposite groups are separated beyond wall lifetime. Phase/Echo pairs preserve solid first wave and delayed opposite group.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [3],
+"offset": 0.3,
+"params": {
+"count": 3,
+"extra_arc": false,
+"interval": 1.8,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "orbital_interference"
+}, {
+"modes": [0, 1, 2, 3],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "surge_orbit_echo",
+"line": "",
+"mode": 3,
+"safe_route": "Only one unsafe orbit at a time; short cross intersects a limited arc. Two rings remain available.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0, 2],
+"offset": 0.3,
+"params": {
+"count": 3,
+"interval": 1.37,
+"speed": 43.2,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "resonance_rings"
+}],
+"id": "climax_free",
+"mode": 0,
+"safe_route": "Free segment: single warned ring with a broad opening.",
+"seconds": 3.0
+}, {
+"attacks": [{
+"modes": [1],
+"offset": 0.3,
+"params": {
+"warning_time": 1.0,
+"wave_times": [0.4, 1.35, 2.3]
+},
+"pattern": "relay_rail"
+}],
+"id": "climax_rail",
+"line": "Relay override: follow the track.",
+"mode": 1,
+"safe_route": "Rail segment: short marked packets; reset safely before warning.",
+"seconds": 3.0
+}, {
+"attacks": [{
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 2,
+"interval": 1.9,
+"speed": 260.0,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "phase_break"
+}, {
+"modes": [2],
+"offset": 0.3,
+"params": {
+"count": 1,
+"interval": 3.5,
+"phase_kind_override": 0,
+"start_delay": 0.3,
+"warning_time": 1.0
+},
+"pattern": "echo_cross"
+}],
+"id": "climax_phase",
+"line": "Override: match the signature.",
+"mode": 2,
+"safe_route": "Seeded warned wall directions; paired walls share one signature. Opposite groups are separated beyond wall lifetime. Phase/Echo pairs preserve solid first wave and delayed opposite group.",
+"seconds": 4.0
+}, {
+"attacks": [{
+"modes": [3],
+"offset": 0.3,
+"params": {
+"count": 2,
+"extra_arc": false,
+"interval": 1.8,
+"start_delay": 0.4,
+"warning_time": 1.0
+},
+"pattern": "orbital_interference"
+}],
+"id": "climax_orbit",
+"line": "Anchor holds. Finish the circuit.",
+"mode": 3,
+"safe_route": "Orbit segment: one unsafe ring, small rotating arc, two free rings.",
+"seconds": 5.0
+}])
+stages = Array[Dictionary]([{
+"count": 4,
+"pool": ["rings", "rail", "phase", "orbit", "echo"],
+"seconds": 3.0
+}, {
+"count": 3,
+"pool": ["ring_echo", "rail_echo", "phase_echo", "orbit_echo"],
+"seconds": 4.0
+}, {
+"count": 3,
+"pool": ["surge_ring_echo", "surge_rail_echo", "surge_phase_echo", "surge_orbit_echo"],
+"seconds": 5.0
+}])
+climax = Array[String](["climax_free", "climax_rail", "climax_phase", "climax_orbit"])
+flow_theme = null

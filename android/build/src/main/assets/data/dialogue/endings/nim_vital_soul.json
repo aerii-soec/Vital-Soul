@@ -1,0 +1,28 @@
+{
+  "id": "ending_nim_vital_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "I kept counting. Four. Then five. I thought if I stopped...",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Vital",
+      "text": "You can stop counting.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Nim",
+      "text": "Not yet. But I can try.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

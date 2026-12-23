@@ -26,7 +26,7 @@ func run_checks() -> void:
 		check(not model.choose(99, 0) and not model.choose(1, 99), "Invalid participant/command rejected")
 		for member in model.members: check(model.choose(member.peer_id, BattleModel.Command.FIGHT), "Each participant chooses once")
 		check(not model.choose(1, BattleModel.Command.ACT) and model.commands_ready(), "Duplicate command cannot replace choice")
-		model.resolve_actions()
+		model.resolve_actions(enemy)
 		check(model.enemy_health == 6 - count, "Fight damage resolved by model")
 		model.phase = BattleModel.Phase.DODGE
 		var before: Vector2 = model.members[0].position
@@ -37,28 +37,13 @@ func run_checks() -> void:
 		check(model.hit(1) and not model.hit(1), "Damage invulnerability prevents duplicate hits")
 		model.next_turn()
 		model.phase = BattleModel.Phase.COMMAND_SELECTION
-		check(model.choose(1, BattleModel.Command.ITEM), "Injured participant can choose item")
-		for member in model.members:
-			if member.peer_id != 1: model.choose(member.peer_id, BattleModel.Command.ACT)
-		model.resolve_actions()
-		check(model.members[0].health == 3 and model.members[0].items == 0, "Practice item heals one and consumes stock")
-		model.next_turn()
-		model.phase = BattleModel.Phase.COMMAND_SELECTION
 		for member in model.members: model.choose(member.peer_id, BattleModel.Command.DEFEND)
-		model.resolve_actions()
+		model.resolve_actions(enemy)
 		model.phase = BattleModel.Phase.DODGE
 		check(model.hit(1) and model.members[0].health == 3, "Defend protects for current dodge phase")
 		model.next_turn()
 		check(not model.members[0].defending, "Defense resets next turn")
-	var practice := BattleModel.new()
-	practice.initialize([{"peer_id": 1, "player_id": "local", "name": "Player", "slot": 0}], enemy)
-	practice.phase = BattleModel.Phase.COMMAND_SELECTION
-	check(practice.choose(1, BattleModel.Command.ITEM), "Practice ITEM can be tested at full health")
-	practice.resolve_actions()
-	check(practice.members[0].health == 3 and practice.members[0].items == 0, "Item never exceeds maximum health")
-	practice.next_turn()
-	practice.phase = BattleModel.Phase.COMMAND_SELECTION
-	check(not practice.choose(1, BattleModel.Command.ITEM), "Empty item stock rejected")
+	# Step 26 removed the retired practice-bandage/inventory cases.
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	main.open_room_transition_test()
@@ -90,7 +75,7 @@ func run_checks() -> void:
 	var layout_state: Dictionary = controller.view.duplicate(true)
 	layout_state.members.clear()
 	for slot in range(4):
-		layout_state.members.append({"peer_id": slot + 1, "name": "LongPlayerName1234567", "health": 3, "items": 1, "command": -1})
+		layout_state.members.append({"peer_id": slot + 1, "name": "LongPlayerName1234567", "health": 3, "command": -1})
 	ui.present(layout_state)
 	for viewport_size in [Vector2i(640, 360), Vector2i(800, 360), Vector2i(640, 480)]:
 		root.content_scale_size = viewport_size
@@ -110,15 +95,7 @@ func run_checks() -> void:
 	check(controller.model.members[0].position.x > 70 and player.position == start_position, "Only battle Soul moves; world avatar frozen")
 	check(controller.apply_hit(1) and controller.model.members[0].health == 2, "Host-only hit hook")
 	await wait_phase(controller, BattleModel.Phase.COMMAND_SELECTION)
-	controller.submit_command(BattleModel.Command.ITEM)
-	await wait_phase(controller, BattleModel.Phase.DODGE)
-	check(controller.model.members[0].health == 3 and controller.model.members[0].items == 0, "Real controller resolves ITEM")
-	await wait_phase(controller, BattleModel.Phase.COMMAND_SELECTION)
-	controller.submit_command(BattleModel.Command.DEFEND)
-	await wait_phase(controller, BattleModel.Phase.DODGE)
-	controller.apply_hit(1)
-	check(controller.model.members[0].health == 3, "Real controller resolves DEFEND")
-	await wait_phase(controller, BattleModel.Phase.COMMAND_SELECTION)
+	# The visible fourth command is now Mercy; timeout guard remains model-only.
 	# Shorten the practice target for the final victory while leaving rules intact.
 	controller.model.enemy_health = 1
 	controller.submit_command(BattleModel.Command.FIGHT)

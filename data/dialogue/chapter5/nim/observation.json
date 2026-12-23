@@ -1,0 +1,22 @@
+{
+  "id": "nim_observation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Record",
+      "text": "Two chairs face the old observation glass. One notebook has been corrected in a precise hand. The other leaves space beside every answer.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Record",
+      "text": "A note: Ask him what he wants before deciding what he is.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

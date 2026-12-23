@@ -1,0 +1,39 @@
+{
+  "id": "connections_after_battle",
+  "start": "outcome",
+  "nodes": [
+    {
+      "id": "outcome",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "dead",
+      "else": "alive"
+    },
+    {
+      "id": "dead",
+      "speaker": "Attendant",
+      "text": "The booth is empty. Please leave the controls. The independent recorder is still finishing its analysis.",
+      "next": "end"
+    },
+    {
+      "id": "alive",
+      "speaker": "Emman",
+      "text": "Distinct voices. A reference beneath them I cannot separate. I should have stopped when you asked.",
+      "next": "alive2"
+    },
+    {
+      "id": "alive2",
+      "speaker": "Emman",
+      "text": "No more output. Let the recorder finish quietly.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

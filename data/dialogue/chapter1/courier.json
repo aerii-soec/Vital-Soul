@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_courier",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Tavi",
+      "text": "Two sacks of flour, four brass fittings, one parcel that whistles. A very ordinary delivery.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Tavi",
+      "text": "The lift inside town paused halfway up yesterday. I finished the route by stairs.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Tavi",
+      "text": "If anyone asks, I chose the exercise.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Tavi",
+      "text": "Hearthbeat has room for travelers. Ask at the board; somebody always needs a hand.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

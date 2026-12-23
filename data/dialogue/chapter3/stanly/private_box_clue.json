@@ -1,0 +1,25 @@
+{
+  "id": "stanly_private_box_clue",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Private box memory",
+      "text": "Two indistinct figures sit together above the stage. The same two marks repeat in the recovered archive.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The names are unresolved. A third place is reserved, empty; its label is missing.",
+      "next": "end",
+      "set": {
+        "stanly_box_evidence": true
+      }
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+kind = 4
+state_keys = PackedStringArray("emman_layer_a","emman_layer_b","emman_layer_c")
+completion_key = "emman_layers_stable"
+target = Vector3i(2,1,2)
+control_labels = PackedStringArray("RHYTHM","HARMONY","RESONANCE")
+value_labels = PackedStringArray("OFF","SOFT","FULL")
+cycle_size = 3
+instructions = "Recipe: RHYTHM FULL / HARMONY SOFT / RESONANCE FULL. No damage for mistakes."
+completed_text = "STABLE MIX / ROUTE OPEN"
+incomplete_text = "LAYER MIX / READ THE RECIPE"

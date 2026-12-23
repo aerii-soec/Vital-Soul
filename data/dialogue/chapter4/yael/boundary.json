@@ -1,0 +1,16 @@
+{
+  "id": "yael_boundary",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Route marker",
+      "text": "YHUAN TRACE ? activity approaching zero. The onward route is recorded. The next arc begins beyond this checkpoint.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

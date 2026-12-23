@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bwmcmdjm4thv2"]
+
+[ext_resource type="Texture2D" uid="uid://clmnsxopi7ej" path="res://art/characters/monsters/jhanell/jha.png" id="1_jac6g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3ikv"]
+atlas = ExtResource("1_jac6g")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp4di"]
+atlas = ExtResource("1_jac6g")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8dhr"]
+atlas = ExtResource("1_jac6g")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjrqx"]
+atlas = ExtResource("1_jac6g")
+region = Rect2(70, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3ikv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp4di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8dhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjrqx")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -5,6 +5,375 @@ signal state_changed(revision: int)
 signal campaign_reset
 
 const GLOBAL_DEFAULTS: Dictionary = {
+	"vital_met": false,
+	"vital_route_variant": "",
+	"vital_battle_complete": false,
+	"vital_boss_outcome": "",
+	"vital_neutral_choice": "",
+	"campaign_ending": "",
+	"great_pulse_final_state": "",
+	"true_ending_complete": false,
+	"chapter_5_complete": false,
+	"game_complete": false,
+	"vital_ending_presented": false,
+	"campaign_completed": false,
+	"campaign_completed_at": 0,
+	"ending_checkpoint": "",
+	"ending_beat": 0,
+	"vital_consent_will": "",
+	"vital_consent_will_source": "",
+	"vital_consent_heart": "",
+	"vital_consent_heart_source": "",
+	"vital_consent_mind": "",
+	"vital_consent_mind_source": "",
+	"vital_consent_spark": "",
+	"vital_consent_spark_source": "",
+
+	"chapter_5_started": false,
+	"chapter_5_title_seen": false,
+	"jherome_route_started": false,
+	"jherome_route_variant": "",
+	"jherome_met": false,
+	"jherome_surprise_combo_seen": false,
+	"jherome_act_destroyed_seen": false,
+	"jherome_creator_truth_seen": false,
+	"jherome_boss_complete": false,
+	"jherome_boss_outcome": "",
+	"jherome_records_seen": false,
+	"nim_route_unlocked": false,
+	"nim_choice_will": "",
+	"nim_choice_will_source": "",
+	"nim_choice_heart": "",
+	"nim_choice_heart_source": "",
+	"nim_choice_mind": "",
+	"nim_choice_mind_source": "",
+	"nim_choice_spark": "",
+	"nim_choice_spark_source": "",
+	"nim_met": false,
+	"nim_route_variant": "",
+	"nim_truth_revealed": false,
+	"vital_origin_revealed": false,
+	"protagonists_are_vital_revealed": false,
+	"vital_split_truth_revealed": false,
+	"vital_recombination_risk_revealed": false,
+	"nim_neutral_battle_unlocked": false,
+	"nim_neutral_battle_started": false,
+	"nim_individual_choice_complete": false,
+	"nim_encounter_complete": false,
+	"nim_boss_complete": false,
+	"nim_boss_outcome": "",
+	"vital_route_unlocked": false,
+
+	"campaign_route": "pending",
+	"killed_boss_count": 0,
+	"yhuan_route_started": false,
+	"yhuan_met": false,
+	"yhuan_confrontation_seen": false,
+	"yhuan_boss_complete": false,
+	"yhuan_boss_outcome": "",
+	"yhuan_post_battle_seen": false,
+	"yhuan_pulse_open": false,
+	"yhuan_dropout_bypassed": false,
+	"yhuan_recovery_attempt": 0,
+	"yhuan_fracture_state": 0,
+	"fractures_pulse_waiting_for_vital": false,
+	"chapter_4_complete": false,
+	"chapter_4_completion_seen": false,
+	"chapter_5_unlocked": false,
+	"yhuan_clock_progress": 0,
+	"yhuan_clock_answer": "",
+	"yhuan_clock_complete": false,
+	"yhuan_house_progress": 0,
+	"yhuan_house_answer": "",
+	"yhuan_house_complete": false,
+	"yhuan_music_progress": 0,
+	"yhuan_music_answer": "",
+	"yhuan_music_complete": false,
+	"yhuan_clock_evidence": false,
+	"yhuan_meal_evidence": false,
+	"yhuan_luggage_evidence": false,
+	"yhuan_message_evidence": false,
+	"yhuan_cylinder_evidence": false,
+
+	"yael_route_started": false,
+	"yael_puzzle_1_complete": false,
+	"yael_puzzle_2_complete": false,
+	"yael_puzzle_3_complete": false,
+	"yael_met": false,
+	"yael_confrontation_seen": false,
+	"yael_boss_complete": false,
+	"yael_post_battle_seen": false,
+	"yael_node_open": false,
+	"yael_dormant_analysis": false,
+	"fractures_vital_required_signature_discovered": false,
+	"yael_portal_help_available": false,
+	"yhuan_route_unlocked": false,
+	"yael_boss_outcome": "",
+	"yael_dormant_clock": 0,
+	"yael_fracture_state": 0,
+	"yael_platform_mask": 0,
+	"yael_gravity_direction": 0,
+	"yael_gravity_pending": 0,
+	"yael_gravity_due": 0,
+	"yael_gravity_docked": 0,
+	"yael_rest_active": -1,
+	"yael_rest_used_mask": 0,
+	"yael_restored_mask": 0,
+	"yael_rest_power": 0,
+	"yael_platform_due_0": 0,
+	"yael_platform_due_1": 0,
+	"yael_platform_due_2": 0,
+	"yael_platform_due_3": 0,
+	"yael_fatigue_0": 0,
+	"yael_fatigue_1": 0,
+	"yael_fatigue_2": 0,
+
+	"chapter_4_started": false,
+	"chapter_4_title_seen": false,
+	"lance_bridge_complete": false,
+	"lance_bridge_cycle_held": false,
+	"lance_routing_complete": false,
+	"lance_hold_started": false,
+	"lance_hold_complete": false,
+	"lance_met": false,
+	"lance_confrontation_seen": false,
+	"lance_boss_complete": false,
+	"lance_post_battle_seen": false,
+	"lance_analysis_open": false,
+	"lance_regional_analysis": false,
+	"lance_vital_query_seen": false,
+	"yael_route_unlocked": false,
+	"lance_fracture_clock": 0,
+	"lance_fracture_state": 0,
+	"lance_bridge_anchors": 0,
+	"lance_hold_progress": 0,
+	"lance_foundation": 70,
+	"lance_flow": 70,
+	"lance_relay": 70,
+	"lance_power_route": "",
+	"lance_boss_outcome": "",
+	"renz_route_started": false,
+	"renz_puzzle_1_complete": false,
+	"renz_puzzle_2_complete": false,
+	"renz_puzzle_3_complete": false,
+	"renz_met": false,
+	"renz_confrontation_seen": false,
+	"renz_boss_complete": false,
+	"renz_post_battle_seen": false,
+	"renz_plaque_evidence": false,
+	"renz_trophy_evidence": false,
+	"renz_result_evidence": false,
+	"renz_crowd_evidence": false,
+	"renz_trial_archive_open": false,
+	"masks_vital_subject_discovered": false,
+	"masks_vital_individual_confirmed": false,
+	"masks_vital_erasure_confirmed": false,
+	"chapter_3_complete": false,
+	"chapter_3_completion_seen": false,
+	"chapter_4_unlocked": false,
+	"renz_anchor_road": false,
+	"renz_anchor_leverage": false,
+	"renz_anchor_impact": false,
+	"renz_anchor_memorial": false,
+	"renz_anchor_court": false,
+	"renz_anchor_archive": false,
+	"renz_weight_a": 0,
+	"renz_weight_b": 0,
+	"renz_ramp": 0,
+	"renz_brace_pin": 0,
+	"renz_deflector": 0,
+	"renz_ram_direction": 0,
+	"renz_champion_progress": 0,
+	"renz_boss_outcome": "",
+	"renz_champion_answer": "",
+	"stanly_route_started": false,
+	"stanly_puzzle_1_complete": false,
+	"stanly_puzzle_2_complete": false,
+	"stanly_puzzle_3_complete": false,
+	"stanly_met": false,
+	"stanly_confrontation_seen": false,
+	"stanly_boss_complete": false,
+	"stanly_post_battle_seen": false,
+	"stanly_poster_evidence": false,
+	"stanly_gaze_evidence": false,
+	"stanly_costume_evidence": false,
+	"stanly_program_evidence": false,
+	"stanly_seat_evidence": false,
+	"stanly_box_evidence": false,
+	"masks_jherome_name_discovered": false,
+	"masks_nim_name_discovered": false,
+	"masks_private_box_memory_seen": false,
+	"renz_route_unlocked": false,
+	"stanly_anchor_district": false,
+	"stanly_anchor_foyer": false,
+	"stanly_anchor_dressing": false,
+	"stanly_anchor_rehearsal": false,
+	"stanly_anchor_mirrors": false,
+	"stanly_anchor_theatre": false,
+	"stanly_anchor_box": false,
+	"stanly_gaze_progress": 0,
+	"stanly_show_progress": 0,
+	"stanly_lamp_angle": 0,
+	"stanly_mirror_angle": 0,
+	"stanly_reflector_angle": 0,
+	"stanly_curtain_position": 0,
+	"stanly_boss_outcome": "",
+	"stanly_gaze_answer": "",
+	"stanly_show_answer": "",
+	"masks_false_fragment_inserted": false,
+	"chapter_3_started": false,
+	"chapter_3_title_seen": false,
+	"masks_memory_active": false,
+	"masks_anchor_quarter": false,
+	"masks_anchor_plaza": false,
+	"masks_anchor_archive": false,
+	"masks_anchor_gallery": false,
+	"masks_present_plaque": false,
+	"masks_memory_plaque": false,
+	"masks_physical_hinges": false,
+	"masks_clock_evidence": false,
+	"masks_memory_fragments": false,
+	"masks_false_memory_exposed": false,
+	"masks_shadow_evidence": false,
+	"masks_footprint_evidence": false,
+	"masks_statue_complete": false,
+	"masks_night_complete": false,
+	"masks_real_james_complete": false,
+	"masks_statue_progress": 0,
+	"masks_night_progress": 0,
+	"masks_copies_progress": 0,
+	"masks_statue_answer": "",
+	"masks_night_answer": "",
+	"masks_copies_answer": "",
+	"james_false_introduction_seen": false,
+	"james_met": false,
+	"james_confrontation_seen": false,
+	"james_boss_complete": false,
+	"james_boss_outcome": "",
+	"james_post_battle_seen": false,
+	"masks_record_recovered": false,
+	"masks_history_altered": false,
+	"masks_two_figures_seen": false,
+	"stanly_route_unlocked": false,
+
+	"jhanell_route_started": false,
+	"jhanell_approach_seen": false,
+	"jhanell_puzzle_1_complete": false,
+	"jhanell_puzzle_2_complete": false,
+	"jhanell_puzzle_3_complete": false,
+	"jhanell_met": false,
+	"jhanell_confrontation_seen": false,
+	"jhanell_boss_complete": false,
+	"jhanell_post_battle_seen": false,
+	"connections_origin_truth_seen": false,
+	"chapter_2_complete": false,
+	"jhanell_boss_outcome": "",
+	"jhanell_prior_losses": 0,
+	"jhanell_identity_answer": "",
+	"jhanell_roots_a": 0,
+	"jhanell_roots_b": 0,
+	"jhanell_roots_c": 0,
+	"jhanell_memory_a": 0,
+	"jhanell_memory_b": 0,
+	"jhanell_memory_c": 0,
+	"jhanell_one_many_a": 0,
+	"jhanell_one_many_b": 0,
+	"jhanell_one_many_c": 0,
+	"jhanell_sample_a": "",
+	"jhanell_sample_b": "",
+	"jhanell_sample_c": "",
+	"jhanell_sample_count": 0,
+
+	"janella_shared_origin_answer": "",
+	"janella_route_started": false,
+	"janella_puzzle_1_complete": false,
+	"janella_puzzle_2_complete": false,
+	"janella_puzzle_3_complete": false,
+	"janella_met": false,
+	"janella_confrontation_seen": false,
+	"janella_boss_complete": false,
+	"janella_post_battle_seen": false,
+	"connections_singular_origin_clue_seen": false,
+	"jhanell_route_unlocked": false,
+	"janella_boss_outcome": "",
+	"janella_linked_a": 0,
+	"janella_linked_b": 0,
+	"janella_linked_c": 0,
+	"janella_echo_a": 0,
+	"janella_echo_b": 0,
+	"janella_echo_c": 0,
+	"janella_shared_a": 0,
+	"janella_shared_b": 0,
+	"janella_shared_c": 0,
+	"janella_echo_pending": -1,
+	"janella_sample_a": "",
+	"janella_sample_b": "",
+	"janella_sample_c": "",
+	"janella_sample_count": 0,
+
+	"chapter_2_started": false,
+	"chapter_2_title_seen": false,
+	"connections_lead_seen": false,
+	"emman_route_started": false,
+	"emman_beat_aligned": false,
+	"emman_layers_stable": false,
+	"emman_mixer_stable": false,
+	"emman_met": false,
+	"emman_confrontation_seen": false,
+	"emman_boss_complete": false,
+	"emman_post_battle_seen": false,
+	"connections_shared_root_discovered": false,
+	"janella_route_unlocked": false,
+	"emman_boss_outcome": "",
+	"emman_beat_a": 0,
+	"emman_beat_b": 0,
+	"emman_beat_c": 0,
+	"emman_layer_a": 0,
+	"emman_layer_b": 0,
+	"emman_layer_c": 0,
+	"emman_mixer_a": 0,
+	"emman_mixer_b": 0,
+	"emman_mixer_c": 0,
+
+	"rjay_route_seen": false,
+	"rjay_frequency_matched": false,
+	"rjay_rail_routed": false,
+	"rjay_relay_synchronized": false,
+	"rjay_confrontation_seen": false,
+	"rjay_boss_complete": false,
+	"rjay_boss_outcome": "",
+	"rjay_post_battle_seen": false,
+	"first_beat_vital_clue_seen": false,
+	"first_beat_pulse_restored": false,
+	"chapter_1_complete": false,
+	"rjay_frequency": 0,
+	"rjay_amplitude": 0,
+	"rjay_phase": 0,
+	"rjay_relay_a": 0,
+	"rjay_relay_b": 0,
+	"rjay_relay_c": 0,
+	"rjay_signal_round": 0,
+	"rjay_signal_progress": 0,
+	"rjay_signal_light": -1,
+	"wilson_route_started": false,
+	"wilson_route_power_restored": false,
+	"wilson_route_signal_calibrated": false,
+	"wilson_workshop_calibration_complete": false,
+	"wilson_scan_complete": false,
+	"wilson_confrontation_seen": false,
+	"wilson_boss_complete": false,
+	"wilson_boss_outcome": "",
+	"wilson_post_battle_seen": false,
+	"rjay_route_unlocked": false,
+	"wilson_relay_a": 0,
+	"wilson_relay_b": 0,
+	"wilson_relay_c": 0,
+	"wilson_signal_round": 0,
+	"wilson_signal_progress": 0,
+	"wilson_signal_light": -1,
+	"wilson_frequency": 0,
+	"wilson_amplitude": 0,
+	"wilson_phase": 0,
 	"met_mira": false,
 	"basement_open": false,
 	"chapter": 1,
@@ -19,9 +388,28 @@ const GLOBAL_DEFAULTS: Dictionary = {
 	"arrival_dummy_done": false,
 	"arrival_dummy_outcome": "",
 	"arrival_prophecy_seen": false,
-	"arrival_demo_complete": false
+	"arrival_demo_complete": false,
+	"chapter_1_started": false,
+	"chapter_1_title_seen": false,
+	"first_beat_ruins_exited": false,
+	"first_beat_leynard_route_started": false,
+	"first_beat_pulse_lamp_seen": false,
+	"first_beat_hearthbeat_arrived": false,
+	"hearthbeat_square_seen": false,
+	"hearthbeat_market_seen": false,
+	"leynard_food_shared": false,
+	"hearthbeat_regulator_event_seen": false,
+	"leynard_confrontation_seen": false,
+	"leynard_confrontation_response": "",
+	"leynard_boss_complete": false,
+	"leynard_boss_outcome": "",
+	"leynard_post_battle_seen": false,
+	"wilson_route_unlocked": false
 }
 const PLAYER_DEFAULTS: Dictionary = {
+	"nim_identity_choice": "",
+	"vital_identity_choice": "",
+	"jhanell_individual_echo": false,
 	"talked_to_guard": false,
 	"insulted_guard": false,
 	"stole_key": false,
@@ -29,7 +417,8 @@ const PLAYER_DEFAULTS: Dictionary = {
 
 	"choice_test_private": "",
 	"arrival_attuned": false,
-	"arrival_echo_choice": ""
+	"arrival_echo_choice": "",
+	"first_beat_first_impression": ""
 }
 var _globals: Dictionary = GLOBAL_DEFAULTS.duplicate()
 var _players: Dictionary = {}
@@ -86,6 +475,21 @@ func _valid_updates(writes: Dictionary, current: Dictionary) -> bool:
 
 func update_variables(global_writes: Dictionary, player_writes: Dictionary = {}, player_id: String = "") -> bool:
 	if not is_authoritative() or NetworkManager.is_disconnecting: return false
+	# Derived values cannot be authored by dialogue, joining profiles or stale saves.
+	if global_writes.has("campaign_route") or global_writes.has("killed_boss_count"): return false
+	# A completed encounter is a campaign fact, not a mutable combat meter.
+	# Reset/new campaign and validated restore use _replace instead.
+	for boss in CampaignRoutes.BOSSES + ["jherome", "nim", "vital"]:
+		var completed: String="vital_battle_complete" if boss=="vital" else boss+"_boss_complete"
+		var outcome: String=boss+"_boss_outcome"
+		if _globals.get(completed,false):
+			if global_writes.has(completed) and global_writes[completed]!=true: return false
+			if global_writes.has(outcome) and global_writes[outcome]!=_globals.get(outcome,""): return false
+	# Final identity decisions are immutable once the host has committed the ending.
+	if _globals.get("game_complete", false) and not String(_globals.get("campaign_ending", "")).is_empty():
+		for key in global_writes:
+			if key in ["campaign_ending", "vital_boss_outcome", "vital_neutral_choice", "game_complete"] or String(key).begins_with("vital_consent_") or String(key).ends_with("_boss_outcome") or String(key).ends_with("_boss_complete"):
+				if global_writes[key] != _globals.get(key): return false
 	if not player_writes.is_empty() and not _players.has(player_id): return false
 	if not _valid_updates(global_writes, _globals) or not _valid_updates(player_writes, _players.get(player_id, {})): return false
 	var next_globals := _globals.duplicate(true)
@@ -131,6 +535,12 @@ func _ensure_roster() -> void:
 		_broadcast()
 
 func _replace(globals: Dictionary, players: Dictionary, revision: int) -> void:
+	# Repair old saves whose chapter opening ran without updating its numeric value.
+	for chapter in range(2,6):
+		if globals.get("chapter_%d_started" % chapter,false): globals["chapter"]=maxi(int(globals.get("chapter",1)),chapter)
+	var classification := CampaignRoutes.classify(globals)
+	globals["campaign_route"] = classification.route
+	globals["killed_boss_count"] = classification.killed
 	var previous_globals := _globals
 	var previous_players := _players
 	_globals = globals
@@ -161,7 +571,9 @@ func _send_to_peer(peer_id: int) -> void:
 		var visible_players := _players.duplicate(true)
 		var recipient := player_id_for_peer(peer_id)
 		for identity in visible_players:
-			if identity != recipient: visible_players[identity].erase("arrival_echo_choice")
+			if identity != recipient:
+				visible_players[identity].erase("arrival_echo_choice")
+				visible_players[identity].erase("first_beat_first_impression")
 		_receive_story.rpc_id(peer_id, _revision, _globals, visible_players)
 
 @rpc("authority", "call_remote", "reliable")
@@ -185,6 +597,7 @@ func restore_snapshot(saved: Dictionary) -> bool:
 	if not saved_players is Dictionary:
 		return false
 
+	if not saved.has("global") or not saved.has("players"): return false
 	# Start from the CURRENT defaults.
 	# This means new flags added in future versions
 	# automatically receive their default value.
@@ -198,10 +611,9 @@ func restore_snapshot(saved: Dictionary) -> bool:
 		if not next_globals.has(key):
 			continue
 
-		var value = _normalize(saved_globals[key])
-
-		if not _valid_value(value):
+		if not _valid_value(saved_globals[key]):
 			continue
+		var value = _normalize(saved_globals[key])
 
 		if typeof(value) != typeof(next_globals[key]):
 			continue
@@ -232,10 +644,9 @@ func restore_snapshot(saved: Dictionary) -> bool:
 			if not values.has(key):
 				continue
 
-			var value = _normalize(saved_values[key])
-
-			if not _valid_value(value):
+			if not _valid_value(saved_values[key]):
 				continue
+			var value = _normalize(saved_values[key])
 
 			if typeof(value) != typeof(values[key]):
 				continue
@@ -244,6 +655,7 @@ func restore_snapshot(saved: Dictionary) -> bool:
 
 		next_players[player_id] = values
 
+	if next_globals.get("game_complete",false) and not preload("res://scripts/story/campaign_ending_resolver.gd").valid_saved(next_globals): return false
 	_replace(
 		next_globals,
 		next_players,

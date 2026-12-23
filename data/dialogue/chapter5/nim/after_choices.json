@@ -1,0 +1,28 @@
+{
+  "id": "nim_after_choices",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "Four voices. Even when the answers are uncertain, they are yours.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "Understanding the cost is not the same as choosing an ending.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Nim",
+      "text": "I know. If you can promise that no one will choose for the others... perhaps I can stop trying to choose for you.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

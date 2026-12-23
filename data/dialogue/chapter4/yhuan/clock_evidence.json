@@ -1,0 +1,28 @@
+{
+  "id": "yhuan_clock_evidence",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "The first gear drives the second. The third spins freely on a separate motor. It transfers no force.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "The actual break is the missing coupling between the second gear and the output shaft.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Spark",
+      "text": "Three automatic retries. Then DROPOUT. There is a manual bypass beside the recovery console.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

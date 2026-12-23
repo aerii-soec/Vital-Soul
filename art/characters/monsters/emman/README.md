@@ -1,0 +1,1 @@
+Emman custom idle: emman.png, 140x140 sheet, four 70x70 frames in row order. emman_sprite_frames.tres loops idle at 5 FPS and is assigned to world and battle/friendly presentations. Edit FPS/order in Godot SpriteFrames. The custom art is preserved unchanged. Future perform/talk/battle animations may be added; idle is currently used everywhere.

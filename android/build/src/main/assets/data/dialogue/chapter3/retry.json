@@ -1,0 +1,16 @@
+{
+  "id": "masks_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "James",
+      "text": "No new tricks in the rules. Focus reveals; it does not protect. Look, then move.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"share_memory"
+display_name = "SHARE MEMORY"
+response = "I can feel you meeting them. But I was not there."
+required_state = {"peace_step":1}
+set_state = {"peace_step":2}
+add_state = {"overlap":-10}

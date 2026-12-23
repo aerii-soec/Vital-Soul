@@ -1,0 +1,22 @@
+{
+  "id": "connections_masks_route_marker",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Archive index",
+      "text": "CHAPTER 2 RECORD COMPLETE\nNEXT INVESTIGATION: MASKS / OBSCURED PERSONAL HISTORIES",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Archive index",
+      "text": "The next route is not open in this chapter. Keep the record.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

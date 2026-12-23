@@ -1,0 +1,385 @@
+[gd_scene format=3 uid="uid://l4gbmjtc36h"]
+
+[ext_resource type="AudioStream" uid="uid://cgoj0ywauwwl8" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="2_ijoe5"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Texture2D" uid="uid://b3q6xjiysoj5l" path="res://art/environment/tilesets/v2/boundary_hedge.png" id="env_boundary"]
+[ext_resource type="Texture2D" uid="uid://b45p1ayfwxekj" path="res://art/environment/props/v3/crates.png" id="env_crates"]
+[ext_resource type="Texture2D" uid="uid://cpwf20r5odhi6" path="res://art/environment/props/v3/house.png" id="env_house"]
+[ext_resource type="Texture2D" uid="uid://c27ewqydoy6wb" path="res://art/environment/props/v3/lamp_warm.png" id="env_lamp_warm"]
+[ext_resource type="Texture2D" uid="uid://wwbdnvrh13gt" path="res://art/environment/props/v3/notice.png" id="env_notice"]
+[ext_resource type="Texture2D" uid="uid://b6l4fd0e1nbtb" path="res://art/environment/props/v3/sign.png" id="env_sign"]
+[ext_resource type="Texture2D" uid="uid://bjdonkj7wxq3x" path="res://art/environment/props/v3/stall.png" id="env_stall"]
+[ext_resource type="PackedScene" uid="uid://cndxqxurx70m0" path="res://scenes/art/environments/hearthbeat_gate_tiles.tscn" id="env_tiles"]
+[ext_resource type="Texture2D" uid="uid://07p0pno303x8" path="res://art/environment/tilesets/wood_grain.png" id="env_wood"]
+[ext_resource type="Texture2D" uid="uid://yjyxlf7fscgh" path="res://art/environment/props/v3/workshop.png" id="env_workshop"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://doy1n3uuaay2q" path="res://scripts/world/room_exit.gd" id="inner_exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_leynard.tscn" id="leynard"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="Texture2D" uid="uid://cl2nbhj0m6wyu" path="res://art/environment/props/v3/stone_stack.png" id="scale_stack"]
+
+[sub_resource type="RectangleShape2D" id="ShapeWorkshop"]
+size = Vector2(100, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeHome"]
+size = Vector2(100, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeStall"]
+size = Vector2(68, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeDeliveries"]
+size = Vector2(64, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeNewStoneStack"]
+size = Vector2(36, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeLampPost0"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeLampPost1"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="ShapeLampPost2"]
+size = Vector2(6, 10)
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Leynard:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Nessa:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Orrin:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Tavi:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/TownBoard:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/InnerStreet:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/RoadExit:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+
+[node name="HearthbeatGate" unique_id=301860647 instance=ExtResource("room")]
+room_id = &"HearthbeatGate"
+background_music = ExtResource("2_ijoe5")
+
+[node name="Floor" parent="." index="0"]
+color = Color(0.2, 0.21, 0.17, 1)
+
+[node name="WallVisual" parent="." index="1"]
+texture_repeat = 2
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("env_boundary")
+texture_mode = 1
+
+[node name="Workshop" type="Node2D" parent="Objects" index="0" unique_id=1584386009]
+position = Vector2(340, 110)
+
+[node name="Body" type="Polygon2D" parent="Objects/Workshop" index="0" unique_id=1268887734]
+visible = false
+color = Color(0.43, 0.31, 0.2, 1)
+polygon = PackedVector2Array(-46, -44, 46, -44, 46, 0, -46, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Workshop" index="1" unique_id=1953670331]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Workshop/Blocker" index="0" unique_id=1264153053]
+position = Vector2(0, -5)
+shape = SubResource("ShapeWorkshop")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Workshop" index="2" unique_id=2011535964]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("env_workshop")
+
+[node name="Home" type="Node2D" parent="Objects" index="1" unique_id=653975792]
+position = Vector2(469, 109)
+
+[node name="Body" type="Polygon2D" parent="Objects/Home" index="0" unique_id=1198153380]
+visible = false
+color = Color(0.43, 0.31, 0.2, 1)
+polygon = PackedVector2Array(-44, -40, 44, -40, 44, 0, -44, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Home" index="1" unique_id=292748185]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Home/Blocker" index="0" unique_id=1474530091]
+position = Vector2(0, -5)
+shape = SubResource("ShapeHome")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Home" index="2" unique_id=1698672621]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("env_house")
+
+[node name="Stall" type="Node2D" parent="Objects" index="2" unique_id=1749378009]
+position = Vector2(170, 166)
+
+[node name="Body" type="Polygon2D" parent="Objects/Stall" index="0" unique_id=1053900670]
+visible = false
+color = Color(0.43, 0.31, 0.2, 1)
+polygon = PackedVector2Array(-34, -28, 34, -28, 34, 0, -34, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Stall" index="1" unique_id=753486547]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Stall/Blocker" index="0" unique_id=333669634]
+position = Vector2(0, -5)
+shape = SubResource("ShapeStall")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Stall" index="2" unique_id=405878548]
+texture_filter = 1
+position = Vector2(0, -32)
+texture = ExtResource("env_stall")
+
+[node name="Deliveries" type="Node2D" parent="Objects" index="3" unique_id=1643352681]
+position = Vector2(484, 258)
+
+[node name="Body" type="Polygon2D" parent="Objects/Deliveries" index="0" unique_id=114900199]
+visible = false
+color = Color(0.43, 0.31, 0.2, 1)
+polygon = PackedVector2Array(-36, -24, 36, -24, 36, 0, -36, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Deliveries" index="1" unique_id=1965887464]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Deliveries/Blocker" index="0" unique_id=1217562849]
+position = Vector2(0, -5)
+shape = SubResource("ShapeDeliveries")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Deliveries" index="2" unique_id=1913378715]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("env_crates")
+
+[node name="NewStoneStack" type="Node2D" parent="Objects" index="4" unique_id=823924749]
+position = Vector2(351, 273)
+
+[node name="Body" type="Polygon2D" parent="Objects/NewStoneStack" index="0" unique_id=1528019415]
+visible = false
+color = Color(0.46, 0.48, 0.4, 1)
+polygon = PackedVector2Array(-18, -14, 18, -14, 18, 0, -18, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/NewStoneStack" index="1" unique_id=1587997763]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/NewStoneStack/Blocker" index="0" unique_id=1515264728]
+position = Vector2(0, -5)
+shape = SubResource("ShapeNewStoneStack")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/NewStoneStack" index="2" unique_id=484609361]
+texture_filter = 1
+position = Vector2(0, -10)
+texture = ExtResource("scale_stack")
+
+[node name="LampPost0" type="Node2D" parent="Objects" index="5" unique_id=450084261]
+position = Vector2(300, 197)
+
+[node name="Body" type="Polygon2D" parent="Objects/LampPost0" index="0" unique_id=2000574576]
+visible = false
+color = Color(0.65, 0.52, 0.29, 1)
+polygon = PackedVector2Array(-3, -44, 3, -44, 3, 0, -3, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampPost0" index="1" unique_id=92800569]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampPost0/Blocker" index="0" unique_id=411662207]
+position = Vector2(0, -5)
+shape = SubResource("ShapeLampPost0")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampPost0" index="2" unique_id=1952283604]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("env_lamp_warm")
+
+[node name="LampPost1" type="Node2D" parent="Objects" index="6" unique_id=465958475]
+position = Vector2(455, 197)
+
+[node name="Body" type="Polygon2D" parent="Objects/LampPost1" index="0" unique_id=382457420]
+visible = false
+color = Color(0.65, 0.52, 0.29, 1)
+polygon = PackedVector2Array(-3, -44, 3, -44, 3, 0, -3, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampPost1" index="1" unique_id=257590772]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampPost1/Blocker" index="0" unique_id=1063649379]
+position = Vector2(0, -5)
+shape = SubResource("ShapeLampPost1")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampPost1" index="2" unique_id=1379466825]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("env_lamp_warm")
+
+[node name="LampPost2" type="Node2D" parent="Objects" index="7" unique_id=1918226165]
+position = Vector2(564, 197)
+
+[node name="Body" type="Polygon2D" parent="Objects/LampPost2" index="0" unique_id=42589271]
+visible = false
+color = Color(0.65, 0.52, 0.29, 1)
+polygon = PackedVector2Array(-3, -44, 3, -44, 3, 0, -3, 0)
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampPost2" index="1" unique_id=148744558]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampPost2/Blocker" index="0" unique_id=702935114]
+position = Vector2(0, -5)
+shape = SubResource("ShapeLampPost2")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampPost2" index="2" unique_id=1360235034]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("env_lamp_warm")
+
+[node name="Leynard" parent="Objects" index="8" unique_id=1129030132 instance=ExtResource("leynard")]
+position = Vector2(242, 207)
+dialogue_file = "res://data/dialogue/chapter1/gate_guide.json"
+interaction_id = &"first_beat_leynard"
+display_name = "Leynard"
+interaction_prompt = "Talk to Leynard"
+
+[node name="Nessa" parent="Objects" index="9" unique_id=872948341 instance=ExtResource("npc")]
+position = Vector2(170, 193)
+dialogue_file = "res://data/dialogue/chapter1/food_stall.json"
+interaction_id = &"first_beat_nessa"
+display_name = "Nessa"
+interaction_prompt = "Talk to Nessa"
+
+[node name="Orrin" parent="Objects" index="10" unique_id=1295877057 instance=ExtResource("npc")]
+position = Vector2(351, 249)
+dialogue_file = "res://data/dialogue/chapter1/worker.json"
+interaction_id = &"first_beat_orrin"
+display_name = "Orrin"
+interaction_prompt = "Talk to Orrin"
+
+[node name="Tavi" parent="Objects" index="11" unique_id=1413430764 instance=ExtResource("npc")]
+position = Vector2(469, 226)
+dialogue_file = "res://data/dialogue/chapter1/courier.json"
+interaction_id = &"first_beat_tavi"
+display_name = "Tavi"
+interaction_prompt = "Talk to Tavi"
+
+[node name="TownBoard" parent="Objects" index="12" unique_id=1466243979 instance=ExtResource("inspect")]
+position = Vector2(415, 125)
+dialogue_file = "res://data/dialogue/chapter1/town_notice.json"
+interaction_id = &"first_beat_townboard"
+display_name = "Hearthbeat board"
+interaction_prompt = "Inspect Hearthbeat board"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/TownBoard" index="2" unique_id=1639371948]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("env_notice")
+
+[node name="InnerStreet" parent="Objects" index="13" unique_id=474911056 instance=ExtResource("inspect")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(556, 159)
+script = ExtResource("inner_exit")
+destination_room = &"HearthbeatSquare"
+destination_entry = &"gate_entry"
+interaction_id = &"first_beat_innerstreet"
+display_name = "Inner street"
+interaction_prompt = "Enter the square"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/InnerStreet" index="2" unique_id=1950864295]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("env_sign")
+
+[node name="RoadExit" parent="Objects" index="14" unique_id=873742709 instance=ExtResource("exit")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(80, 195)
+destination_room = &"HearthbeatRoad"
+destination_entry = &"town_side"
+interaction_id = &"first_beat_roadexit"
+display_name = "Hearthbeat road"
+interaction_prompt = "Hearthbeat road"
+
+[node name="Caption" type="Label" parent="Objects/RoadExit" index="1" unique_id=1239123667]
+offset_left = -64.0
+offset_top = -40.0
+offset_right = 64.0
+theme_override_font_sizes/font_size = 11
+text = "Hearthbeat road"
+horizontal_alignment = 1
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/RoadExit" index="2" unique_id=505420374]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("env_sign")
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="default" parent="Entries" index="0"]
+position = Vector2(145, 200)
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="road_entry" type="Marker2D" parent="Entries" index="3" unique_id=337170644]
+position = Vector2(145, 200)
+script = ExtResource("entry")
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="future_entry" type="Marker2D" parent="Entries" index="4" unique_id=1121390666]
+position = Vector2(510, 174)
+script = ExtResource("entry")
+facing = Vector2(-1, 0)
+party_spacing = 24.0
+
+[node name="RoomTitle" type="Label" parent="." index="8" unique_id=440695797]
+visible = false
+text = "HEARTHBEAT / WEST GATE"
+
+[node name="MaintainedStreet" type="Polygon2D" parent="." index="9" unique_id=751285422]
+visible = false
+z_index = -15
+color = Color(0.57, 0.51, 0.36, 1)
+polygon = PackedVector2Array(52, 210, 269, 211, 371, 142, 588, 142, 588, 184, 388, 183, 287, 253, 52, 253)
+
+[node name="TownTerrace" type="Polygon2D" parent="." index="10" unique_id=1132369419]
+visible = false
+z_index = -15
+color = Color(0.46, 0.48, 0.4, 1)
+polygon = PackedVector2Array(250, 60, 587, 60, 587, 128, 250, 128)
+
+[node name="WarmLamp0" type="Polygon2D" parent="." index="11" unique_id=64522847]
+visible = false
+z_index = -15
+color = Color(0.85, 0.66, 0.35, 1)
+polygon = PackedVector2Array(293, 146, 307, 146, 307, 156, 293, 156)
+
+[node name="WarmLamp1" type="Polygon2D" parent="." index="12" unique_id=2051021089]
+visible = false
+z_index = -15
+color = Color(0.85, 0.66, 0.35, 1)
+polygon = PackedVector2Array(448, 146, 462, 146, 462, 156, 448, 156)
+
+[node name="WarmLamp2" type="Polygon2D" parent="." index="13" unique_id=1334184334]
+visible = false
+z_index = -15
+color = Color(0.85, 0.66, 0.35, 1)
+polygon = PackedVector2Array(557, 146, 571, 146, 571, 156, 557, 156)
+
+[node name="WorkshopRoof" type="Polygon2D" parent="." index="14" unique_id=781554196]
+visible = false
+z_index = -15
+color = Color(0.4, 0.25, 0.2, 1)
+polygon = PackedVector2Array(288, 63, 390, 63, 390, 77, 288, 77)
+
+[node name="HomeRoof" type="Polygon2D" parent="." index="15" unique_id=412437959]
+visible = false
+z_index = -15
+color = Color(0.43, 0.29, 0.23, 1)
+polygon = PackedVector2Array(420, 65, 518, 65, 518, 79, 420, 79)
+
+[node name="RepairPipe" type="Polygon2D" parent="." index="16" unique_id=1874127859]
+z_index = -15
+texture_repeat = 2
+color = Color(0.75, 0.85, 0.82, 1)
+texture = ExtResource("env_wood")
+polygon = PackedVector2Array(259, 117, 581, 117, 581, 122, 259, 122)
+
+[node name="EnvironmentTiles" parent="." index="17" unique_id=590775008 instance=ExtResource("env_tiles")]

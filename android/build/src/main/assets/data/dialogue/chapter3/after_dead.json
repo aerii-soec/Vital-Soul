@@ -1,0 +1,22 @@
+{
+  "id": "masks_after_dead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "The copies have gone. The shelves and their dust remain.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Protected archive",
+      "text": "A sealed original lies behind the stage. James did not create the storage room. The record can still be recovered.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

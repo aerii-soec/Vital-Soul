@@ -1,0 +1,240 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://y50yuqge7ex7"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_3vl1m"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/ask_vital.tres" id="act_ask_vital"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/ask_why.tres" id="act_ask_why"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/listen.tres" id="act_listen"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/reach_out.tres" id="act_reach_out"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/remind_him.tres" id="act_remind_him"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act_script"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/spare.tres" id="act_spare"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/still_here.tres" id="act_still_here"]
+[ext_resource type="Resource" path="res://data/battle/acts/jherome_pacifist/we_chose_them.tres" id="act_we_chose_them"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/jherome_pacifist.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://7402fmqjb6k5" path="res://art/characters/monsters/jherome/jherome_sprite_frames.tres" id="frames"]
+[ext_resource type="AudioStream" uid="uid://cbwogaq32i2en" path="res://audio/music/battle/Jherome_The_One_Who_Wrote_Reality_Trimmed.ogg" id="music"]
+[ext_resource type="PackedScene" uid="uid://cov8htaraurli" path="res://scenes/art/jherome_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="peace0"]
+script = ExtResource("attack")
+pattern_id = &"inkstroke_barrage"
+display_name = "INKSTROKE BARRAGE"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"erased_gap": 56.0,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 1.9,
+"mercy": true,
+"radius": 3.5,
+"speed": 150,
+"start_delay": 0.5,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="peace1"]
+script = ExtResource("attack")
+pattern_id = &"unfinished_manuscript"
+display_name = "UNFINISHED MANUSCRIPT"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"book_burst_time": 2.1,
+"book_pieces": 2,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 1.9,
+"mercy": true,
+"page_fragments": 3,
+"page_split_time": 0.8,
+"radius": 3.5,
+"speed": 150,
+"start_delay": 0.5,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="peace2"]
+script = ExtResource("attack")
+pattern_id = &"corrupted_paragraph"
+display_name = "CORRUPTED PARAGRAPH"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 2.5,
+"mercy": true,
+"paragraph_columns": 3,
+"paragraph_delay": 0.6,
+"radius": 3.5,
+"speed": 150,
+"start_delay": 0.5,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="peace3"]
+script = ExtResource("attack")
+pattern_id = &"authors_decree"
+display_name = "AUTHORS DECREE"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 1.9,
+"mercy": true,
+"move_minimum": 1.0,
+"radius": 3.5,
+"reverse_pause": 0.85,
+"rule_period": 3.3,
+"rule_warning": 1.4,
+"speed": 150,
+"start_delay": 0.5,
+"still_deadzone": 12.0,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="peace4"]
+script = ExtResource("attack")
+pattern_id = &"redacted_reality"
+display_name = "REDACTED REALITY"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 1.9,
+"mercy": true,
+"radius": 3.5,
+"speed": 150,
+"start_delay": 0.5,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="peace5"]
+script = ExtResource("attack")
+pattern_id = &"echoes_of_the_written"
+display_name = "ECHOES OF THE WRITTEN"
+duration = 10.0
+parameters = {
+"aim_fan": 1,
+"aim_interval": 3.8,
+"count": 5,
+"echo_delay": 2.0,
+"echo_fan": 1,
+"echo_lifetime": 1.4,
+"echo_speed": 140,
+"event_interval": 1.6,
+"event_warning": 1.0,
+"hard": false,
+"interval": 1.9,
+"mercy": true,
+"radius": 3.5,
+"speed": 150,
+"start_delay": 0.5,
+"thickness": 3.0,
+"volley": 1,
+"warning_time": 1.4
+}
+
+[sub_resource type="Resource" id="final_attack"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "ONE FINAL TEST"
+duration = 74.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"jherome"
+display_name = "Jherome - The Creator"
+health = 100
+health_per_extra_player = 14
+encounter_text = "The Creator leaves the page open. He waits for your answer. ACT to speak."
+hit_grace = 0.8
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("peace0"), SubResource("peace1"), SubResource("peace2"), SubResource("peace3"), SubResource("peace4"), SubResource("peace5")])
+randomize_attacks = true
+outcome_story_key = "jherome_boss_outcome"
+completion_story_key = "jherome_boss_complete"
+aggressive_threshold = 0.7
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("peace0"), SubResource("peace1"), SubResource("peace2"), SubResource("peace3"), SubResource("peace4"), SubResource("peace5")])
+final_attack_threshold = 0.25
+battle_intro_dialogue = "res://data/dialogue/chapter5/jherome/meeting_pacifist.json"
+final_attack = SubResource("final_attack")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "One final test. This time, the page has room for your answer."
+final_test_state = {
+"peace_step": 6
+}
+after_final_state = {
+"final_survived": true
+}
+require_final_before_spare = true
+campaign_chapter = 5
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+attack_speed_multiplier_cap = 1.0
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("music")
+initial_state = {
+"act_command_disabled": false,
+"command_lock": false,
+"fight_turns": 0,
+"gentle_next": false,
+"opening_done": true,
+"peace_act_turn": -1,
+"peace_stage": "OBSERVING",
+"peace_step": 0
+}
+act_options = Array[ExtResource("act_script")]([ExtResource("act_listen"), ExtResource("act_ask_vital"), ExtResource("act_ask_why"), ExtResource("act_remind_him"), ExtResource("act_we_chose_them"), ExtResource("act_reach_out"), ExtResource("act_still_here"), ExtResource("act_spare")])

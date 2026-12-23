@@ -1,0 +1,132 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/gamble_overlay.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="safe"]
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/retro_button.gd" id="button"]
+[sub_resource type="StyleBoxFlat" id="ReelBox"]
+bg_color = Color(0.06,0.065,0.1,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47,0.42,0.53,1)
+
+[node name="GambleOverlay" type="Control"]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03,0.035,0.06,0.96)
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+padding = 12
+script = ExtResource("safe")
+[node name="Center" type="CenterContainer" parent="SafeArea"]
+layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="SafeArea/Center"]
+custom_minimum_size = Vector2(360,0)
+layout_mode = 2
+[node name="Content" type="VBoxContainer" parent="SafeArea/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+[node name="Title" type="Label" parent="SafeArea/Center/Panel/Content"]
+layout_mode = 2
+text = "GAMBLE"
+horizontal_alignment = 1
+theme_type_variation = &"ScreenTitle"
+[node name="Owner" type="Label" parent="SafeArea/Center/Panel/Content"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 12
+[node name="Reels" type="HBoxContainer" parent="SafeArea/Center/Panel/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+[node name="Reel0" type="PanelContainer" parent="SafeArea/Center/Panel/Content/Reels"]
+custom_minimum_size = Vector2(100,48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("ReelBox")
+[node name="Content" type="VBoxContainer" parent="SafeArea/Center/Panel/Content/Reels/Reel0"]
+layout_mode = 2
+alignment = 1
+[node name="Icon" type="TextureRect" parent="SafeArea/Center/Panel/Content/Reels/Reel0/Content"]
+visible = false
+custom_minimum_size = Vector2(0,16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+[node name="Label" type="Label" parent="SafeArea/Center/Panel/Content/Reels/Reel0/Content"]
+layout_mode = 2
+text = "?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+[node name="Reel1" type="PanelContainer" parent="SafeArea/Center/Panel/Content/Reels"]
+custom_minimum_size = Vector2(100,48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("ReelBox")
+[node name="Content" type="VBoxContainer" parent="SafeArea/Center/Panel/Content/Reels/Reel1"]
+layout_mode = 2
+alignment = 1
+[node name="Icon" type="TextureRect" parent="SafeArea/Center/Panel/Content/Reels/Reel1/Content"]
+visible = false
+custom_minimum_size = Vector2(0,16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+[node name="Label" type="Label" parent="SafeArea/Center/Panel/Content/Reels/Reel1/Content"]
+layout_mode = 2
+text = "?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+[node name="Reel2" type="PanelContainer" parent="SafeArea/Center/Panel/Content/Reels"]
+custom_minimum_size = Vector2(100,48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("ReelBox")
+[node name="Content" type="VBoxContainer" parent="SafeArea/Center/Panel/Content/Reels/Reel2"]
+layout_mode = 2
+alignment = 1
+[node name="Icon" type="TextureRect" parent="SafeArea/Center/Panel/Content/Reels/Reel2/Content"]
+visible = false
+custom_minimum_size = Vector2(0,16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+[node name="Label" type="Label" parent="SafeArea/Center/Panel/Content/Reels/Reel2/Content"]
+layout_mode = 2
+text = "?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+[node name="Outcome" type="Label" parent="SafeArea/Center/Panel/Content"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 17
+[node name="Effects" type="Label" parent="SafeArea/Center/Panel/Content"]
+custom_minimum_size = Vector2(0,72)
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 12
+[node name="Spin" type="Button" parent="SafeArea/Center/Panel/Content"]
+custom_minimum_size = Vector2(0,48)
+layout_mode = 2
+text = "SPIN"
+script = ExtResource("button")
+theme_type_variation = &"PrimaryButton"
+[node name="Cancel" type="Button" parent="SafeArea/Center/Panel/Content"]
+custom_minimum_size = Vector2(0,44)
+layout_mode = 2
+text = "Back"
+script = ExtResource("button")
+theme_type_variation = &"QuietButton"

@@ -1,0 +1,16 @@
+{
+  "id": "connections_avenue_notes",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Pylon plaque",
+      "text": "Each panel cycles visible offsets 0, 1, 2, 3. Set all three to 2. The timing blocks will pulse together. No timed tapping is required.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

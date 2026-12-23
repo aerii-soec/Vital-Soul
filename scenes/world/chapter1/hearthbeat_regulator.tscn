@@ -1,0 +1,325 @@
+[gd_scene format=3 uid="uid://dp3w2rjgdl72p"]
+
+[ext_resource type="AudioStream" uid="uid://cgoj0ywauwwl8" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="3_myj5j"]
+[ext_resource type="Texture2D" uid="uid://c28hermqiktxc" path="res://art/environment/props/v3/coupling.png" id="art_coupling"]
+[ext_resource type="Texture2D" uid="uid://b45p1ayfwxekj" path="res://art/environment/props/v3/crates.png" id="art_crates"]
+[ext_resource type="Texture2D" uid="uid://c22l6dm6t8sys" path="res://art/environment/props/v3/gate_closed.png" id="art_gate_closed"]
+[ext_resource type="Texture2D" uid="uid://drxmtc8bi2xrm" path="res://art/environment/props/v3/lamp.png" id="art_lamp"]
+[ext_resource type="Texture2D" uid="uid://be5bjvk3tm6yy" path="res://art/environment/props/v3/lamp_active.png" id="art_lamp_active"]
+[ext_resource type="Texture2D" uid="uid://wwbdnvrh13gt" path="res://art/environment/props/v3/notice.png" id="art_notice"]
+[ext_resource type="Texture2D" uid="uid://b6l4fd0e1nbtb" path="res://art/environment/props/v3/sign.png" id="art_sign"]
+[ext_resource type="Texture2D" uid="uid://bvoq52x5ctw5g" path="res://art/environment/props/v3/timber_brace.png" id="art_timber_brace"]
+[ext_resource type="Texture2D" uid="uid://yjyxlf7fscgh" path="res://art/environment/props/v3/workshop.png" id="art_workshop"]
+[ext_resource type="Texture2D" uid="uid://b3q6xjiysoj5l" path="res://art/environment/tilesets/v2/boundary_hedge.png" id="boundary"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" uid="uid://gkmf7mjjlwoj" path="res://scripts/chapter1/pulse_lamp_visual.gd" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_leynard.tscn" id="leynard"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="npc"]
+[ext_resource type="Script" uid="uid://ds31gy5qeklva" path="res://scripts/chapter1/regulator_interactable.gd" id="reginteract"]
+[ext_resource type="Script" uid="uid://buqgfj8c5akge" path="res://scripts/chapter1/pulse_regulator_visual.gd" id="regvisual"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" uid="uid://jg5orwrry8gy" path="res://scenes/art/environments/hearthbeat_regulator_tiles.tscn" id="tiles"]
+[ext_resource type="Script" uid="uid://cx0pkuao8pjs3" path="res://scripts/chapter1/hearthbeat_room.gd" id="town"]
+
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="wilson_exit"]
+[sub_resource type="RectangleShape2D" id="BaseServiceHouse"]
+size = Vector2(100, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseSpareParts"]
+size = Vector2(64, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseServiceBrace"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseLampLeft"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseLampRight"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="RegulatorBase"]
+size = Vector2(68, 10)
+
+[sub_resource type="SceneReplicationConfig" id="TownState"]
+properties/0/path = NodePath("Objects/Regulator:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/YardNotice:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/WilsonRoad:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Leynard:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Mara:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Pella:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Rook:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath("Objects/Market:revision")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[node name="HearthbeatRegulator" unique_id=439084640 instance=ExtResource("room")]
+script = ExtResource("town")
+room_id = &"HearthbeatRegulator"
+background_music = ExtResource("3_myj5j")
+
+[node name="WallVisual" parent="." index="1"]
+texture_repeat = 2
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("boundary")
+texture_mode = 1
+
+[node name="ServiceHouse" type="Node2D" parent="Objects" index="0" unique_id=456418453]
+position = Vector2(134, 158)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/ServiceHouse" index="0" unique_id=805798300]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("art_workshop")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/ServiceHouse" index="1" unique_id=2136121929]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/ServiceHouse/Blocker" index="0" unique_id=1226205546]
+position = Vector2(0, -5)
+shape = SubResource("BaseServiceHouse")
+
+[node name="SpareParts" type="Node2D" parent="Objects" index="1" unique_id=816805266]
+position = Vector2(540, 294)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/SpareParts" index="0" unique_id=872570551]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("art_crates")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/SpareParts" index="1" unique_id=983150891]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/SpareParts/Blocker" index="0" unique_id=1556529709]
+position = Vector2(0, -5)
+shape = SubResource("BaseSpareParts")
+
+[node name="ServiceBrace" type="Node2D" parent="Objects" index="2" unique_id=1670891291]
+position = Vector2(440, 137)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/ServiceBrace" index="0" unique_id=1953491770]
+texture_filter = 1
+position = Vector2(0, -32)
+texture = ExtResource("art_timber_brace")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/ServiceBrace" index="1" unique_id=240292894]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/ServiceBrace/Blocker" index="0" unique_id=1264370310]
+position = Vector2(0, -5)
+shape = SubResource("BaseServiceBrace")
+
+[node name="LampLeft" type="Node2D" parent="Objects" index="3" unique_id=1196121440]
+position = Vector2(250, 173)
+
+[node name="Visual" type="Node2D" parent="Objects/LampLeft" index="0" unique_id=1847885880]
+script = ExtResource("lamp")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampLeft/Visual" index="0" unique_id=2083270775]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp")
+
+[node name="Glow" type="Sprite2D" parent="Objects/LampLeft/Visual" index="1" unique_id=1639141337]
+visible = false
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp_active")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampLeft" index="1" unique_id=1274973116]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampLeft/Blocker" index="0" unique_id=1662938237]
+position = Vector2(0, -5)
+shape = SubResource("BaseLampLeft")
+
+[node name="LampRight" type="Node2D" parent="Objects" index="4" unique_id=1944542859]
+position = Vector2(431, 173)
+
+[node name="Visual" type="Node2D" parent="Objects/LampRight" index="0" unique_id=590535228]
+script = ExtResource("lamp")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampRight/Visual" index="0" unique_id=925499526]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp")
+
+[node name="Glow" type="Sprite2D" parent="Objects/LampRight/Visual" index="1" unique_id=610576989]
+visible = false
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp_active")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampRight" index="1" unique_id=1911438836]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampRight/Blocker" index="0" unique_id=1046576073]
+position = Vector2(0, -5)
+shape = SubResource("BaseLampRight")
+
+[node name="Regulator" parent="Objects" index="5" unique_id=1023116197 instance=ExtResource("inspect")]
+position = Vector2(344, 135)
+script = ExtResource("reginteract")
+dialogue_file = "res://data/dialogue/chapter1/regulator_followup.json"
+interaction_id = &"first_beat_hearthbeat_regulator_regulator"
+display_name = "Regulator"
+
+[node name="Visual" type="Node2D" parent="Objects/Regulator" index="2" unique_id=1227350774]
+script = ExtResource("regvisual")
+
+[node name="Housing" type="Sprite2D" parent="Objects/Regulator/Visual" index="0" unique_id=919804889]
+texture_filter = 1
+position = Vector2(0, -48)
+texture = ExtResource("art_gate_closed")
+
+[node name="Glow" type="Sprite2D" parent="Objects/Regulator/Visual" index="1" unique_id=1647689770]
+modulate = Color(0.65, 1, 1, 0.25)
+texture_filter = 1
+position = Vector2(0, -44)
+texture = ExtResource("art_coupling")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/Regulator" index="3" unique_id=386535829]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Regulator/Blocker" index="0" unique_id=110642201]
+position = Vector2(0, -5)
+shape = SubResource("RegulatorBase")
+
+[node name="YardNotice" parent="Objects" index="6" unique_id=496333422 instance=ExtResource("inspect")]
+position = Vector2(205, 181)
+dialogue_file = "res://data/dialogue/chapter1/regulator_notice.json"
+interaction_id = &"first_beat_hearthbeat_regulator_yardnotice"
+display_name = "YardNotice"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/YardNotice" index="2" unique_id=1342024046]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("art_notice")
+
+[node name="WilsonRoad" parent="Objects" index="7" unique_id=1323035663 instance=ExtResource("inspect")]
+position = Vector2(563, 180)
+interaction_id = &"first_beat_hearthbeat_regulator_wilsonroad"
+display_name = "WilsonRoad"
+
+script = ExtResource("wilson_exit")
+required_flag = "wilson_route_unlocked"
+blocked_message = "Finish the regulator incident before taking the service road."
+destination_room = &"PulseworksLane"
+destination_entry = &"west_entry"
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/WilsonRoad" index="2" unique_id=1734967602]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("art_sign")
+
+[node name="Leynard" parent="Objects" index="8" unique_id=205176363 instance=ExtResource("leynard")]
+position = Vector2(285, 228)
+dialogue_file = "res://data/dialogue/chapter1/town_leynard.json"
+interaction_id = &"first_beat_hearthbeat_regulator_leynard"
+display_name = "Leynard"
+
+[node name="Mara" parent="Objects" index="9" unique_id=220456161 instance=ExtResource("npc")]
+position = Vector2(462, 207)
+dialogue_file = "res://data/dialogue/chapter1/regulator_keeper.json"
+interaction_id = &"first_beat_hearthbeat_regulator_mara"
+display_name = "Mara"
+
+[node name="Pella" parent="Objects" index="10" unique_id=1654995657 instance=ExtResource("npc")]
+position = Vector2(216, 232)
+dialogue_file = "res://data/dialogue/chapter1/market_vendor.json"
+interaction_id = &"first_beat_hearthbeat_regulator_pella"
+display_name = "Pella"
+
+[node name="Rook" parent="Objects" index="11" unique_id=507134351 instance=ExtResource("npc")]
+position = Vector2(512, 251)
+dialogue_file = "res://data/dialogue/chapter1/market_delivery.json"
+interaction_id = &"first_beat_hearthbeat_regulator_rook"
+display_name = "Rook"
+
+[node name="Market" parent="Objects" index="12" unique_id=821218353 instance=ExtResource("exit")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(80, 261)
+destination_room = &"HearthbeatMarket"
+destination_entry = &"regulator_entry"
+interaction_id = &"first_beat_hearthbeat_regulator_market"
+display_name = "Market"
+interaction_prompt = "Market"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Market" index="1" unique_id=1641442326]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("art_sign")
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("TownState")
+
+[node name="default" parent="Entries" index="0"]
+position = Vector2(132, 257)
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="market_entry" type="Marker2D" parent="Entries" index="3" unique_id=59403076]
+position = Vector2(132, 257)
+script = ExtResource("entry")
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="RoomTitle" type="Label" parent="." index="8" unique_id=1061949928]
+visible = false
+text = "HEARTHBEAT / REGULATOR"
+
+[node name="MainStreet" type="Polygon2D" parent="." index="9" unique_id=1376761373]
+visible = false
+z_index = -15
+polygon = PackedVector2Array(48, 207, 588, 207, 588, 279, 48, 279)
+
+[node name="TownTerrace" type="Polygon2D" parent="." index="10" unique_id=2058840246]
+visible = false
+z_index = -15
+polygon = PackedVector2Array(48, 64, 588, 64, 588, 200, 48, 200)
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="11" unique_id=1344745838]
+
+[node name="CheckDevice" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=728038484]
+position = Vector2(344, 165)
+
+[node name="Challenge" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=1849993456]
+position = Vector2(320, 185)
+
+[node name="Rest" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1735917970]
+position = Vector2(301, 185)
+
+[node name="MaraSafe" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=596442973]
+position = Vector2(488, 224)
+
+[node name="PellaSafe" type="Marker2D" parent="CinematicMarkers" index="4" unique_id=1652495484]
+position = Vector2(194, 229)
+
+[node name="RookSafe" type="Marker2D" parent="CinematicMarkers" index="5" unique_id=476779707]
+position = Vector2(560, 226)
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="6" unique_id=1362952206]
+position = Vector2(261, 228)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="7" unique_id=166673721]
+position = Vector2(297, 228)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="8" unique_id=910904651]
+position = Vector2(333, 228)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="9" unique_id=1348305218]
+position = Vector2(369, 228)
+
+[node name="EnvironmentTiles" parent="." index="12" unique_id=64203295 instance=ExtResource("tiles")]
+
+[node name="east_entry" type="Marker2D" parent="Entries"]
+position = Vector2(480, 260)
+script = ExtResource("entry")

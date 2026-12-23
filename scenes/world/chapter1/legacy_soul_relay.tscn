@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_cqwl8"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_npc.gd" id="10_3n8h0"]
+[ext_resource type="Script" path="res://scripts/chapter1/archive_visual.gd" id="archive"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/crates.png" id="BackupB"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/conduit.png" id="Conduit"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="exit_script"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/rubble.png" id="LooseParts"]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_regulator_visual.gd" id="pulse"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/legacy_soul_relay_tiles.tscn" id="tiles"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/rjay.tscn" id="rjay"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/ObservatoryRoad:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Notes:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Terminal:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Rjay:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="LegacySoulRelay" unique_id=1833479590 instance=ExtResource("room")]
+room_id = &"LegacySoulRelay"
+background_music = ExtResource("2_cqwl8")
+
+[node name="Floor" parent="." index="0"]
+visible = false
+
+[node name="WallVisual" parent="." index="1"]
+visible = false
+
+[node name="BackupA" type="Sprite2D" parent="Objects" index="0" unique_id=598184401]
+texture_filter = 1
+position = Vector2(125, 125)
+texture = ExtResource("BackupB")
+
+[node name="BackupB" type="Sprite2D" parent="Objects" index="1" unique_id=75174522]
+texture_filter = 1
+position = Vector2(510, 130)
+texture = ExtResource("BackupB")
+
+[node name="Conduit" type="Sprite2D" parent="Objects" index="2" unique_id=2060027881]
+texture_filter = 1
+position = Vector2(510, 280)
+texture = ExtResource("Conduit")
+
+[node name="LooseParts" type="Sprite2D" parent="Objects" index="3" unique_id=1839414632]
+texture_filter = 1
+position = Vector2(145, 285)
+texture = ExtResource("LooseParts")
+
+[node name="Back" parent="Objects" index="4" unique_id=1517097806 instance=ExtResource("exit")]
+position = Vector2(72, 175)
+script = ExtResource("exit_script")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"SyncCourt"
+destination_entry = &"east_entry"
+interaction_id = &"legacy_soul_relay_back"
+display_name = "Return"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=1964798330]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = 35.0
+theme_override_font_sizes/font_size = 12
+text = "RETURN"
+
+[node name="Notes" parent="Objects" index="5" unique_id=795924321 instance=ExtResource("inspect")]
+position = Vector2(82, 152)
+dialogue_file = "res://data/dialogue/chapter1/legacy_soul_relay_notes.json"
+interaction_id = &"legacy_soul_relay_notes"
+display_name = "Maintenance notes"
+
+[node name="Rjay" parent="Objects" index="6" unique_id=428494751 instance=ExtResource("rjay")]
+position = Vector2(340, 175)
+interaction_id = &"legacy_soul_relay_rjay"
+
+[node name="Terminal" parent="Objects" index="7" unique_id=546895354 instance=ExtResource("inspect")]
+position = Vector2(420, 160)
+dialogue_file = "res://data/dialogue/chapter1/rjay_terminal.json"
+interaction_id = &"rjay_archive_terminal"
+display_name = "Diagnostic terminal"
+
+[node name="Visual" type="Node2D" parent="Objects/Terminal" index="2" unique_id=1324235064]
+script = ExtResource("pulse")
+settled_flag = "rjay_post_battle_seen"
+
+[node name="Glow" type="Polygon2D" parent="Objects/Terminal/Visual" index="0" unique_id=627260491]
+color = Color(0.38, 0.68, 0.65, 1)
+polygon = PackedVector2Array(-20, -34, 20, -34, 20, -12, -20, -12)
+
+[node name="ArchiveDisplay" type="Node2D" parent="Objects/Terminal" index="3" unique_id=1675235399]
+script = ExtResource("archive")
+
+[node name="Label" type="Label" parent="Objects/Terminal/ArchiveDisplay" index="0" unique_id=397191186]
+z_index = 8
+offset_left = -140.0
+offset_top = -90.0
+offset_right = 140.0
+offset_bottom = -40.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ObservatoryRoad" parent="Objects" index="8" unique_id=1848616442 instance=ExtResource("inspect")]
+position = Vector2(568, 175)
+script = ExtResource("exit_script")
+required_flag = "chapter_1_complete"
+additional_flags = PackedStringArray("connections_lead_seen")
+destination_room = &"ResonanceAvenue"
+destination_entry = &"west_entry"
+blocked_message = "Let the archive finish recovering its harmonic reference first."
+interaction_id = &"rjay_departure_notice"
+display_name = "Harmonic Archives road"
+
+[node name="ContainmentField" type="Node2D" parent="Objects" index="9" unique_id=558641124]
+
+[node name="Visual" type="Node2D" parent="Objects/ContainmentField" index="0" unique_id=2017419408]
+script = ExtResource("pulse")
+settled_flag = "rjay_post_battle_seen"
+settled_opacity = 0.0
+
+[node name="Glow" type="Line2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=1631953805]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+points = PackedVector2Array(230, 215, 400, 215, 400, 294, 230, 294, 230, 215)
+width = 2.0
+default_color = Color(0.5, 0.82, 0.85, 1)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1736639667]
+position = Vector2(180, 180)
+script = ExtResource("entry")
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=384204876]
+position = Vector2(470, 180)
+script = ExtResource("entry")
+
+[node name="EnvironmentTiles" parent="." index="8" unique_id=560087758 instance=ExtResource("tiles")]
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="9" unique_id=83522909]
+
+[node name="Scan" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=516269764]
+position = Vector2(350, 160)
+
+[node name="Containment" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=753607760]
+position = Vector2(350, 185)
+
+[node name="Rest" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=116765329]
+position = Vector2(360, 180)
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1807490483]
+position = Vector2(260, 266)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="4" unique_id=192636555]
+position = Vector2(296, 266)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="5" unique_id=1164198597]
+position = Vector2(332, 266)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="6" unique_id=1701033857]
+position = Vector2(368, 266)

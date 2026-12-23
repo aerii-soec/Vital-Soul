@@ -1,0 +1,39 @@
+{
+  "id": "connections_jhanell_sanctuary_notes",
+  "start": "role",
+  "nodes": [
+    {
+      "id": "role",
+      "speaker": "Memorial inscription",
+      "text": "MOTHER OF MONSTERS / KEEPER OF THE FIRST SHELTER",
+      "next": "outcome"
+    },
+    {
+      "id": "outcome",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "dead",
+      "else": "alive"
+    },
+    {
+      "id": "dead",
+      "speaker": "Local resident",
+      "text": "She kept our names when everyone else lost the papers. The memorial stays tended. Her protected record is all that answers now.",
+      "next": "end"
+    },
+    {
+      "id": "alive",
+      "speaker": "Local resident",
+      "text": "She keeps our names when everyone else loses the papers. The memorial is tended, not worshipped.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

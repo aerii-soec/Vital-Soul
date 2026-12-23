@@ -1,0 +1,22 @@
+{
+  "id": "renz_impact_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Reinforced target",
+      "text": "The redirected impact breaks the old support. The upper gate releases.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The force stayed the same. Where it ended did not.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

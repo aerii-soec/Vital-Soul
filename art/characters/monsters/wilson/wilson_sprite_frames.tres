@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://7ndicpjiboad"]
+
+[ext_resource type="Texture2D" uid="uid://drtxbu5f3aw4m" path="res://art/characters/monsters/wilson/wilson.png" id="1_k6lut"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxk4b"]
+atlas = ExtResource("1_k6lut")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14cf6"]
+atlas = ExtResource("1_k6lut")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_faxqm"]
+atlas = ExtResource("1_k6lut")
+region = Rect2(0, 200, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhno2"]
+atlas = ExtResource("1_k6lut")
+region = Rect2(200, 200, 200, 200)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxk4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14cf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_faxqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhno2")
+}],
+"loop": 2,
+"name": &"idle_down",
+"speed": 5.0
+}]

@@ -1,0 +1,22 @@
+{
+  "id": "stanly_after_dead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "His stage magic is gone. The preserved audience fades independently.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "The private-box recording still belongs to the theatre. We can recover it without him.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

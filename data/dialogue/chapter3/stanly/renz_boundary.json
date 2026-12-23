@@ -1,0 +1,16 @@
+{
+  "id": "stanly_renz_boundary",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Closed patron wing",
+      "text": "The restricted note points beyond this gate to Ironhorn Bastion, where the independent trial registry survived.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

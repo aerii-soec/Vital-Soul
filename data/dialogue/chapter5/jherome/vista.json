@@ -1,0 +1,22 @@
+{
+  "id": "jherome_vista",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Spark",
+      "text": "Whole streets could fit between those columns.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "An observation hall. Whatever they watched, it was here before the present districts.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

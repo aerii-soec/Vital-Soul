@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cjchrr6guwtxe"]
+
+[ext_resource type="Texture2D" uid="uid://dgw01ldxj1y5b" path="res://art/characters/monsters/james/james.png" id="1_6xtbr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeen0"]
+atlas = ExtResource("1_6xtbr")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grvjr"]
+atlas = ExtResource("1_6xtbr")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r2bi"]
+atlas = ExtResource("1_6xtbr")
+region = Rect2(0, 70, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m7xk"]
+atlas = ExtResource("1_6xtbr")
+region = Rect2(70, 70, 70, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eeen0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grvjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r2bi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m7xk")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}]

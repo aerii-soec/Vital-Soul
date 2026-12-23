@@ -1,0 +1,44 @@
+{
+  "id": "arrival_battle_intro",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Leynard",
+      "text": "There it goes. The dummy thinks you're intruders.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Leynard",
+      "text": "When it attacks, move your Soul away from the falling sparks, crossing lights, and growing rings.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Leynard",
+      "text": "FIGHT if you mean it. ACT if you have something to say. A compliment or a joke might soften it up.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Leynard",
+      "text": "Inspecting is free. Sparing takes a little understanding. And DEFEND is an entirely respectable opinion.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "",
+      "text": "The Dummy steps between you and the mural.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {}
+    }
+  ],
+  "on_finish": [
+    "arrival_battle"
+  ]
+}

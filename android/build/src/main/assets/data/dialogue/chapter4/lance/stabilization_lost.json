@@ -1,0 +1,40 @@
+{
+  "id": "lance_stabilization_lost",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "System",
+      "text": "LOCAL STABILIZATION COMPLETE.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "For a moment, the conduits are steady.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Network shock",
+      "text": "A stronger pulse arrives from outside the region. A support splits above the workers.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "System",
+      "text": "STABILIZATION LOST. EXTERNAL NETWORK OSCILLATION. Local repair sequence completed correctly.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Heart",
+      "text": "That was not our repair failing. Get them out!",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

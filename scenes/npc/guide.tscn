@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_npc.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
+[ext_resource type="PackedScene" path="res://scenes/art/ground_shadow.tscn" id="ground_shadow"]
+
 [sub_resource type="CircleShape2D" id="Reach"]
 radius = 20.0
 
@@ -23,3 +25,5 @@ shape = SubResource("Reach")
 
 [node name="Visual" parent="." instance=ExtResource("art_visual")]
 placeholder = 0
+
+[node name="GroundShadow" parent="Visual" instance=ExtResource("ground_shadow")]

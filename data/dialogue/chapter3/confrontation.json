@@ -1,0 +1,28 @@
+{
+  "id": "masks_confrontation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "James",
+      "text": "There are two histories here. One is comfortable. One is supported by what is left.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "James",
+      "text": "You want an answer badly enough to accept a convincing one. I want to know you can refuse it.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "James",
+      "text": "Action toggles Focus. You move a little slower, but X marks are false. Near an A anchor, Action disrupts it instead.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

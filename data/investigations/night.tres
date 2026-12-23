@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+puzzle_id = "masks_night"
+progress_key = "masks_night_progress"
+answer_key = "masks_night_answer"
+completion_key = "masks_night_complete"
+required_evidence = PackedStringArray("masks_physical_hinges","masks_clock_evidence","masks_memory_fragments")
+steps = [{"prompt": "First contact-strip event?", "options": [{"id": "entry", "text": "Entry"}, {"id": "footsteps", "text": "Footsteps"}, {"id": "discussion", "text": "Discussion"}], "answer": "entry"}, {"prompt": "Second contact-strip event?", "options": [{"id": "footsteps", "text": "Footsteps"}, {"id": "coil_ignition", "text": "Coil ignition"}, {"id": "alarm", "text": "Alarm"}], "answer": "footsteps"}, {"prompt": "What precedes the coil ignition?", "options": [{"id": "discussion", "text": "Discussion"}, {"id": "alarm", "text": "Alarm"}, {"id": "footsteps", "text": "Footsteps"}], "answer": "discussion"}, {"prompt": "What precedes the alarm?", "options": [{"id": "coil_ignition", "text": "Coil ignition"}, {"id": "entry", "text": "Entry"}, {"id": "discussion", "text": "Discussion"}], "answer": "coil_ignition"}, {"prompt": "Last authentic contact-strip event?", "options": [{"id": "alarm", "text": "Alarm"}, {"id": "footsteps", "text": "Footsteps"}, {"id": "inward_door", "text": "Inward door"}], "answer": "alarm"}, {"prompt": "Which sixth image contradicts physical evidence?", "options": [{"id": "inward_door", "text": "Inward door"}, {"id": "discussion", "text": "Discussion"}, {"id": "entry", "text": "Entry"}], "answer": "inward_door"}]
+success_dialogue = "res://data/dialogue/chapter3/night_solved.json"
+wrong_dialogue = "res://data/dialogue/chapter3/night_wrong.json"

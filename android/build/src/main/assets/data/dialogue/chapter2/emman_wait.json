@@ -1,0 +1,16 @@
+{
+  "id": "connections_emman_wait",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Emman",
+      "text": "The Pulse Stage has the isolated amplifier. Meet me there. I will keep the reference low until everyone is inside.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

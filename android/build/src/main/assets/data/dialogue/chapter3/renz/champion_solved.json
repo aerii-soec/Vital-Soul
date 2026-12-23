@@ -1,0 +1,22 @@
+{
+  "id": "renz_champion_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Reconstruction",
+      "text": "OFFICIAL RESULT: VICTORY. MEMORY RESULT: DEFEAT. PUBLIC RESPONSE: HONORED.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "They knew the champion had lost. They honored them anyway.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

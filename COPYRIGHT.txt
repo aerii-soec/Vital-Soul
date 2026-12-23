@@ -1,0 +1,18 @@
+Vital Soul
+Copyright © 2026 Aerii. All rights reserved.
+
+Official creator/developer: Aerii
+
+Vital Soul's original characters, story, world, dialogue, original artwork,
+original music, original source code owned by Aerii, and other original
+creative material are the intellectual property of Aerii unless otherwise stated.
+
+No permission is granted to redistribute, republish, resell, repackage,
+impersonate, or claim authorship of Vital Soul or its original material
+without permission from Aerii, except as permitted by applicable law.
+
+This notice applies only to material Aerii owns. Third-party software,
+fonts, assets, music, code and other content remain the property of their
+respective owners and are governed by their respective licenses.
+Generic ideas, genres and mechanics are not claimed as exclusive property.
+See LICENSE_VITAL_SOUL.txt and THIRD_PARTY_NOTICES.md.

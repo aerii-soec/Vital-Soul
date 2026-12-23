@@ -1,0 +1,28 @@
+{
+  "id": "connections_jhanell_battle_intro",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jhanell",
+      "text": "Then show me.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Sanctuary field",
+      "text": "THREADS CONNECTED / MOVEMENT INDEPENDENT\nA strained thread warns before a Pulse burst. No movement is borrowed.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Jhanell",
+      "text": "Stay together. Stay yourselves.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

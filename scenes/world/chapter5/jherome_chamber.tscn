@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cvq2sdkqav2de"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/jherome.tscn" id="boss"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://c0dhunfffgwdy" path="res://scripts/art/creator_environment.gd" id="environment"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="AudioStream" uid="uid://48xf6ldr730t" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+
+[sub_resource type="RectangleShape2D" id="CreatorWindowWall"]
+size = Vector2(600, 130)
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Record:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Jherome:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+properties/3/path = NodePath("Objects/Forward:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="JheromeChamber" unique_id=1839752488 instance=ExtResource("room")]
+room_id = &"JheromeChamber"
+background_music = ExtResource("music")
+
+[node name="WindowWall" type="CollisionShape2D" parent="Walls" index="4" unique_id=2106942344]
+position = Vector2(320, 113)
+shape = SubResource("CreatorWindowWall")
+
+[node name="Environment" type="Node2D" parent="Objects" index="0" unique_id=1042275538]
+z_index = -18
+texture_filter = 1
+texture_repeat = 2
+script = ExtResource("environment")
+kind = 3
+
+[node name="Back" parent="Objects" index="1" unique_id=816307638 instance=ExtResource("exit")]
+position = Vector2(65, 245)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"OriginHall"
+destination_entry = &"east_entry"
+interaction_id = &"jherome_chamber_back"
+display_name = "OriginHall"
+
+[node name="Record" parent="Objects" index="2" unique_id=1499818994 instance=ExtResource("inspect")]
+position = Vector2(450, 215)
+dialogue_file = "res://data/dialogue/chapter5/jherome/boundary.json"
+interaction_id = &"jherome_chamber_record"
+display_name = "Nim record"
+
+[node name="Jherome" parent="Objects" index="3" unique_id=73218840 instance=ExtResource("boss")]
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+interaction_id = &"jherome_chamber_jherome"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=940653280]
+position = Vector2(115, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=80763139]
+position = Vector2(520, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="8" unique_id=1317004737]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=1151633756]
+position = Vector2(230, 245)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=1612513254]
+position = Vector2(272, 245)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1876685736]
+position = Vector2(314, 245)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=404079118]
+position = Vector2(356, 245)
+
+[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(575, 245)
+script = ExtResource("gate")
+required_flag = "nim_route_unlocked"
+additional_flags = ["jherome_boss_complete"]
+blocked_message = "Hear the surviving record before continuing to Nim."
+destination_room = &"NimObservation"
+destination_entry = &"west_entry"
+interaction_id = &"jherome_chamber_nim_exit"
+display_name = "Nim's observation room"
+
+[node name="default" parent="Entries"]
+position = Vector2(115, 245)
+party_spacing = 24.0
+
+[node name="north_entry" parent="Entries"]
+position = Vector2(115, 245)
+party_spacing = 24.0

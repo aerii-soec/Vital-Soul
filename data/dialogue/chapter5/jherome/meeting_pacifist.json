@@ -1,0 +1,46 @@
+{
+  "id": "jherome_meeting_pacifist",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jherome",
+      "text": "Twelve times you could have ended a life. Twelve times you left someone with a tomorrow.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jherome",
+      "text": "The Hearthbeat keeps its guardian. The sanctuary keeps its mother. I had expected a quieter world behind you.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "You expected us to stop caring.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Jherome",
+      "text": "I expected necessity to make the decision for you. Perhaps I have used that word too easily.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mind",
+      "text": "Then let us ask our questions.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Jherome",
+      "text": "I see distinct people standing here. I will not decide your answer before you speak. The first turn is yours.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

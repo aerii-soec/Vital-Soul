@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3 uid="uid://kmm6g3uk4emd"]
+
+[ext_resource type="Script" uid="uid://b81jk7pxja03b" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+state_keys = PackedStringArray("rjay_relay_a", "rjay_relay_b", "rjay_relay_c")
+completion_key = "rjay_rail_routed"
+instructions = "Follow the marked conduit bends from SOURCE to GATE.
+Interact cycles OFF / SOUTH / EAST. Match the marked route."

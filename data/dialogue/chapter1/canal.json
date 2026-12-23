@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_canal",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "",
+      "text": "A shallow channel follows the road. Small gates carry the station emblem.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "",
+      "text": "Water turns a wheel attached to a silent Pulse coupling.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "",
+      "text": "The wooden part keeps moving. The metal part waits.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "We used to hear that from the next bend. Now people put stones in the channel to remember where to listen.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

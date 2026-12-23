@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dd0eonbalqtcs"]
+
+[ext_resource type="SpriteFrames" uid="uid://cjchrr6guwtxe" path="res://art/characters/monsters/james/james_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" uid="uid://lltda8twal7v" path="res://scripts/chapter3/james_interactable.gd" id="script"]
+[ext_resource type="Script" uid="uid://drwoxqv8ucu4j" path="res://scripts/art/illusion_actor.gd" id="visual"]
+
+[node name="James" unique_id=1275016013 instance=ExtResource("base")]
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter3/james_followup.json"
+display_name = "James"
+interaction_prompt = "Talk to James"
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+is_projection = false
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &""
+
+[node name="OutcomePresence" type="Node" parent="." index="3" unique_id=188130520]
+script = ExtResource("presence")
+outcome_story_key = "james_boss_outcome"

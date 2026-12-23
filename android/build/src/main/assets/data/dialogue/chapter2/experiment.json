@@ -1,0 +1,69 @@
+{
+  "id": "connections_experiment",
+  "start": "count",
+  "nodes": [
+    {
+      "id": "count",
+      "type": "branch",
+      "when": {
+        "key": "player_count",
+        "op": "==",
+        "value": 1
+      },
+      "next": "solo",
+      "else": "party"
+    },
+    {
+      "id": "solo",
+      "speaker": "Amplifier",
+      "text": "ACTIVE IDENTITY: ONE / LATENT HARMONIC CHANNELS: MULTIPLE. Only the present source is sampled.",
+      "next": "n0"
+    },
+    {
+      "id": "party",
+      "speaker": "Amplifier",
+      "text": "ACTIVE IDENTITIES: MULTIPLE / SAMPLE EACH PRESENT CHANNEL INDEPENDENTLY.",
+      "next": "n0"
+    },
+    {
+      "id": "n0",
+      "speaker": "Amplifier",
+      "text": "ACTIVE SOURCES: VARIABLE / INDEPENDENT CHANNELS ACCEPTED",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Emman",
+      "text": "Every present source gets a channel. I can hold each deck at once; nobody needs to imitate somebody else.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Amplifier",
+      "text": "HARMONIC ROOT: SHARED / COMPOSITE STRUCTURE: PARTIAL",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Emman",
+      "text": "The differences survive isolation. That reference should not survive it too. Let me add one comparison.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Spark",
+      "text": "You said you would keep the channels separate.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Emman",
+      "text": "They are separate. I am only bringing the reference up. I can control this mix.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

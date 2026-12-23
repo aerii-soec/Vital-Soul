@@ -1,0 +1,1 @@
+Put your Jhanell battle loop here and assign battle_music on data/enemies/jhanell.tres. Existing AudioManager/default battle music and events are reused until a custom track is supplied. No audio was generated; all link/gather/release warnings are visible when muted.

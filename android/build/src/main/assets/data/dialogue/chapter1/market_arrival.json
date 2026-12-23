@@ -1,0 +1,46 @@
+{
+  "id": "first_beat_market_arrival",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Pella",
+      "text": "Your usual is waiting, Leynard. Your new friends can have a taste, if they like.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Leynard",
+      "text": "Pella makes hearth buns. Warm enough to rescue a bad morning; cool enough that you do not have to pretend you meant to drop one.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Pella",
+      "text": "The oven missed another Pulse this morning. You came by before we even put the sign up.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "You feed half this street. Checking on you seemed sensible.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Mara",
+      "text": "When you have a moment, the regulator keeper wants your eyes on the lamps.",
+      "next": "line5"
+    },
+    {
+      "id": "line5",
+      "speaker": "Leynard",
+      "text": "Of course. Finish your break first, everyone. A worried town still needs ordinary afternoons.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

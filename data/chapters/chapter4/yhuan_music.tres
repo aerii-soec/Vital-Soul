@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+puzzle_id = "yhuan_music"
+progress_key = "yhuan_music_progress"
+answer_key = "yhuan_music_answer"
+completion_key = "yhuan_music_complete"
+required_evidence = PackedStringArray("yhuan_cylinder_evidence")
+steps = Array[Dictionary]([{"prompt": "Match the cylinder to its four physical slots. The lights show the same sequence.", "options": [{"id": "original", "text": "I / II / empty spacer / IV"}, {"id": "repeat", "text": "I / II / II / IV"}, {"id": "fill", "text": "I / II / III / IV"}], "answer": "original"}])
+success_dialogue = "res://data/dialogue/chapter4/yhuan/music_done.json"
+wrong_dialogue = "res://data/dialogue/chapter4/yhuan/wrong.json"

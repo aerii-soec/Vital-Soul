@@ -1,0 +1,22 @@
+{
+  "id": "nim_followup_neutral_defeated",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "I cannot stop you. That is not the same as believing you.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "I am still here. Remember that when the Pulse asks you to make someone disappear.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

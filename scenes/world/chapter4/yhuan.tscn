@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/yhuan/yhuan_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" path="res://scripts/chapter4/yhuan_interactable.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/art/yhuan_visual.gd" id="visual"]
+
+[node name="Yhuan" instance=ExtResource("base")]
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter4/yhuan/followup.json"
+display_name = "Yhuan"
+interaction_prompt = "Stay beside Yhuan"
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="GroundShadow" parent="Visual" index="1"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+shadow_size = Vector2(28, 7)
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &""
+
+[node name="OutcomePresence" type="Node" parent="." index="3"]
+script = ExtResource("presence")
+outcome_story_key = "yhuan_boss_outcome"

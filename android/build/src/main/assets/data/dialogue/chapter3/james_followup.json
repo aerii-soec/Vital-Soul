@@ -1,0 +1,16 @@
+{
+  "id": "masks_james_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "James",
+      "text": "An honest record does not mean an honest interpretation. Keep the original beside the story people tell about it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "yhuan_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yhuan",
+      "text": "I can move a little. Please... leave the chair there.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "We will.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

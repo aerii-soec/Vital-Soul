@@ -1,0 +1,103 @@
+{
+  "id": "connections_jhanell_intro",
+  "start": "aware",
+  "nodes": [
+    {
+      "id": "aware",
+      "speaker": "Jhanell",
+      "text": "I heard your steps before the gate opened. Let me set this memorial stone down.",
+      "next": "janella"
+    },
+    {
+      "id": "janella",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "loss",
+      "else": "friend"
+    },
+    {
+      "id": "loss",
+      "speaker": "Jhanell",
+      "text": "Janella was my best friend. You killed her. Speak carefully. I will still hear you; I will not pretend she is waiting outside.",
+      "next": "history"
+    },
+    {
+      "id": "friend",
+      "speaker": "Janella",
+      "text": "I brought the visitors. Yes, I told them to wait while you finished the stones.",
+      "next": "familiar"
+    },
+    {
+      "id": "familiar",
+      "speaker": "Jhanell",
+      "text": "You know where I keep the spare lamp. Sit down, Janella. Let them ask for themselves.",
+      "next": "history"
+    },
+    {
+      "id": "history",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_prior_losses",
+        "op": ">=",
+        "value": 3
+      },
+      "next": "many",
+      "else": "restraint"
+    },
+    {
+      "id": "many",
+      "speaker": "Jhanell",
+      "text": "Too many people along your road are gone. Are you looking for answers, or destroying everyone who could stand between you and one?",
+      "next": "question"
+    },
+    {
+      "id": "restraint",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_prior_losses",
+        "op": "==",
+        "value": 0
+      },
+      "next": "care",
+      "else": "caution"
+    },
+    {
+      "id": "care",
+      "speaker": "Jhanell",
+      "text": "You left people alive to finish speaking. Restraint is something I can recognize.",
+      "next": "question"
+    },
+    {
+      "id": "caution",
+      "speaker": "Jhanell",
+      "text": "I know who did not return. Your next choice still matters. It does not undo the last one.",
+      "next": "question"
+    },
+    {
+      "id": "question",
+      "speaker": "Party",
+      "text": "The old systems say our foundation is shared. We need the history they cannot give us.",
+      "next": "role"
+    },
+    {
+      "id": "role",
+      "speaker": "Jhanell",
+      "text": "I keep the names and memories entrusted to this shelter. Mother of Monsters is the duty I accepted, not a throne.",
+      "next": "boundary"
+    },
+    {
+      "id": "boundary",
+      "speaker": "Jhanell",
+      "text": "I will listen first. When you are ready, ask me again at the field. No one here will be caught by an accident.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

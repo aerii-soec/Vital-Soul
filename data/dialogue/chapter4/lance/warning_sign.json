@@ -1,0 +1,28 @@
+{
+  "id": "lance_warning_sign",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Emergency sign",
+      "text": "DO NOT CROSS.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Handwritten addition",
+      "text": "I KNOW.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Spark",
+      "text": "The words were scratched in with a spear point. The warning has been crossed out and rewritten three times.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

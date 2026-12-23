@@ -1,0 +1,28 @@
+{
+  "id": "first_beat_wilson_route_arrival",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Service road notice",
+      "text": "PULSEWORKS LANE ? Workshop access requires a stable relay route.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Maintenance log",
+      "text": "Source flow reaches three relays. Match the marked directions before opening the junction gate.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Maintenance log",
+      "text": "Wilson added the directions twice: once beside the controls, once here. A backup should not depend on the same mistake.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

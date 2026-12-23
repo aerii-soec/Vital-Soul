@@ -1,0 +1,16 @@
+{
+  "id": "stanly_known_names",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Stanly",
+      "text": "Those names used to appear everywhere. Then one day, they did not. I remembered the guests; I did not know the whole history.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

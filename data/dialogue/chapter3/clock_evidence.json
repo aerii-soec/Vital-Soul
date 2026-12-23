@@ -1,0 +1,19 @@
+{
+  "id": "masks_clock_evidence",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Recorder strip",
+      "text": "The physical contact strip has five marks in order: entry, following footsteps, voices, coil ignition, alarm. The marks are embedded below the overwritten ink.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "masks_clock_evidence": true
+      }
+    }
+  ]
+}

@@ -8,12 +8,11 @@
 
 config_version=5
 
-"ï»¿config_version"=5
-
 [application]
 
 config/name="Vital Soul"
-run/main_scene="res://scenes/main.tscn"
+config/description="Vital Soul - created and developed by Aerii. © 2026 Aerii. All rights reserved."
+run/main_scene="res://scenes/ui/startup_loading.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -23,8 +22,8 @@ config/icon="res://icon.svg"
 NetworkManager="*res://autoload/network_manager.gd"
 StoryManager="*res://autoload/story_manager.gd"
 DialogueManager="*res://autoload/dialogue_manager.gd"
-ChoiceManager="*uid://cwrm25nci137q"
-SaveManager="*uid://pm013d86pkpl"
+ChoiceManager="*res://autoload/choice_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
@@ -109,6 +108,12 @@ pause={
 ]
 }
 
+[ownership]
+
+creator="Aerii"
+copyright="© 2026 Aerii. All rights reserved."
+build_version="development"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -121,3 +126,4 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.055, 0.065, 0.1, 1)
+2d/snap/snap_2d_transforms_to_pixel=true

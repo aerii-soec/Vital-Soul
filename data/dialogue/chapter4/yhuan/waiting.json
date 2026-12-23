@@ -1,0 +1,34 @@
+{
+  "id": "yhuan_waiting",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Pulse terminal",
+      "text": "RECOVERY WILL NOT CONTINUE UNTIL VITAL RETURNS",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "The Great Pulse is waiting for Vital.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "Not another repair. A person.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Spark",
+      "text": "Then we need records older than this failure.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

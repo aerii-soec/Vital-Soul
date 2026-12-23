@@ -1,0 +1,50 @@
+{
+  "id": "connections_janella_answer",
+  "start": "answer",
+  "nodes": [
+    {
+      "id": "answer",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_shared_origin_answer",
+        "op": "==",
+        "value": "afraid"
+      },
+      "next": "fear",
+      "else": "together_check"
+    },
+    {
+      "id": "together_check",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_shared_origin_answer",
+        "op": "==",
+        "value": "together"
+      },
+      "next": "together",
+      "else": "unknown"
+    },
+    {
+      "id": "fear",
+      "speaker": "Janella",
+      "text": "You can be afraid. I am not asking you to give up yourselves. Show me how you hold your footing when the answer is uncertain.",
+      "next": "end"
+    },
+    {
+      "id": "together",
+      "speaker": "Janella",
+      "text": "Good. Support is not the same as deciding for each other. Keep that difference when the current pulls.",
+      "next": "end"
+    },
+    {
+      "id": "unknown",
+      "speaker": "Janella",
+      "text": "There is room for not knowing. I am not asking you to become an answer before you understand the question.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

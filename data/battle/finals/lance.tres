@@ -1,0 +1,510 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://bw4623obwf7lb"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "NARROW_HORIZONTAL",
+"controlled": true,
+"count": 3,
+"hard": true,
+"interval": 0.85,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 520,
+"start_delay": 0.1,
+"warning_time": 0.8
+},
+"pattern": "fracture_thrust"
+}],
+"id": "thrust_h",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "NARROW_VERTICAL",
+"controlled": true,
+"count": 3,
+"hard": true,
+"interval": 0.85,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 520,
+"start_delay": 0.1,
+"warning_time": 0.8
+},
+"pattern": "fracture_thrust"
+}],
+"id": "thrust_v",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "LARGE",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "cracked_guard"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "stone_impale"
+}],
+"id": "guard_stone",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "DIAMOND",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "shatter_drive"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "stone_impale"
+}],
+"id": "shatter_stone",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "WIDE",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "winged_lunge"
+}, {
+"modes": [0],
+"offset": 0.4,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "stone_impale"
+}],
+"id": "lunge_wide",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "SHIFT_LEFT",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "winged_lunge"
+}, {
+"modes": [0],
+"offset": 0.4,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "fracture_thrust"
+}],
+"id": "lunge_shift",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "LARGE",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "molten_fracture"
+}, {
+"modes": [0],
+"offset": 0.4,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "rupture_spiral"
+}],
+"id": "molten_spiral",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "SMALL",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "rupture_spiral"
+}, {
+"modes": [0],
+"offset": 0.4,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "shatter_drive"
+}],
+"id": "spiral_small",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression."
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "WIDE",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "cracked_guard"
+}, {
+"modes": [0],
+"offset": 0.1,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "stone_impale"
+}, {
+"modes": [0],
+"offset": 0.25,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "winged_lunge"
+}, {
+"modes": [0],
+"offset": 0.45,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "shatter_drive"
+}],
+"id": "climax_stone",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression.",
+"seconds": 4
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "SMALL",
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"morph_followup_delay": 0.12,
+"morph_seconds": 0.22,
+"morph_warning": 0.45,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "molten_fracture"
+}, {
+"modes": [0],
+"offset": 0.2,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "rupture_spiral"
+}, {
+"modes": [0],
+"offset": 0.4,
+"params": {
+"controlled": true,
+"count": 2,
+"hard": true,
+"interval": 0.9,
+"molten_branches": 2,
+"molten_hold": 1.7,
+"pursuit_interval": 1.55,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 370,
+"spiral_radius_ratio": 0.75,
+"spiral_span": 0.8,
+"start_delay": 0.25,
+"warning_time": 0.8
+},
+"pattern": "fracture_thrust"
+}],
+"id": "climax_molten",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0,
+"params": {
+"arena_preset": "NARROW_HORIZONTAL",
+"controlled": true,
+"count": 1,
+"hard": true,
+"interval": 0.9,
+"pursuit_interval": 0,
+"pursuit_radius": 12,
+"pursuit_warning": 0.8,
+"speed": 440,
+"start_delay": 1.5,
+"strongest": true,
+"warning_time": 1.8
+},
+"pattern": "fracture_thrust"
+}],
+"id": "last_thrust",
+"mode": 0,
+"safe_route": "Read entry lines, leave the locked thrust lane and move through the broad shockwave opening. Reposition during the harmless boundary morph; Anchor A eases upcoming compression.",
+"seconds": 6
+}])
+stages = Array[Dictionary]([{
+"count": 3,
+"pool": ["thrust_h", "thrust_v"],
+"seconds": 4
+}, {
+"count": 3,
+"pool": ["guard_stone", "shatter_stone"],
+"seconds": 4
+}, {
+"count": 3,
+"pool": ["lunge_wide", "lunge_shift"],
+"seconds": 4
+}, {
+"count": 3,
+"pool": ["molten_spiral", "spiral_small"],
+"seconds": 4
+}, {
+"count": 3,
+"pool": ["shatter_stone", "lunge_shift", "molten_spiral", "guard_stone"],
+"seconds": 5
+}])
+climax = Array[String](["climax_stone", "climax_molten", "last_thrust"])
+arena_morph_theme = true

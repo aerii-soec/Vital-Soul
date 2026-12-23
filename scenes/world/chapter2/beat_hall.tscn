@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://bwjwdpok8d25r"]
+
+[ext_resource type="AudioStream" uid="uid://655jbqil6oep" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_t1xts"]
+[ext_resource type="Script" uid="uid://c5wpf6kmkxfn" path="res://scripts/chapter2/connection_presentation.gd" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://dxd3yti7dsvei" path="res://scenes/world/chapter2/emman.tscn" id="emman"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="staff"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Emman:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Attendant:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="BeatHall" unique_id=462396293 instance=ExtResource("room")]
+room_id = &"BeatHall"
+background_music = ExtResource("2_t1xts")
+
+[node name="Floor" parent="." index="0"]
+color = Color(0.18, 0.14, 0.16, 1)
+
+[node name="WallVisual" parent="." index="1"]
+default_color = Color(0.39, 0.32, 0.28, 1)
+
+[node name="Back" parent="Objects" index="0" unique_id=386039400 instance=ExtResource("exit")]
+position = Vector2(64, 180)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Finish the visible calibration before continuing."
+destination_room = &"RoyalSoundworks"
+destination_entry = &"east_entry"
+interaction_id = &"beat_hall_back"
+display_name = "RoyalSoundworks"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=1883481108]
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 12
+text = "< RETURN"
+
+[node name="Forward" parent="Objects" index="1" unique_id=1944714153 instance=ExtResource("exit")]
+position = Vector2(574, 180)
+script = ExtResource("gate")
+required_flag = "emman_met"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Finish the visible calibration before continuing."
+destination_room = &"PulseStage"
+destination_entry = &"west_entry"
+interaction_id = &"beat_hall_forward"
+display_name = "PulseStage"
+
+[node name="Label" type="Label" parent="Objects/Forward" index="1" unique_id=731985344]
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 12
+text = "< RETURN"
+
+[node name="Notes" parent="Objects" index="2" unique_id=1151862374 instance=ExtResource("inspect")]
+position = Vector2(80, 112)
+dialogue_file = "res://data/dialogue/chapter2/stage_notes.json"
+interaction_id = &"beat_hall_notes"
+display_name = "STAGE RECORD"
+
+[node name="Label" type="Label" parent="Objects/Notes" index="2" unique_id=696111187]
+offset_left = -52.0
+offset_top = -32.0
+offset_right = 52.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 12
+text = "STAGE RECORD"
+horizontal_alignment = 1
+
+[node name="Emman" parent="Objects" index="3" unique_id=702349684 instance=ExtResource("emman")]
+position = Vector2(320, 160)
+interaction_id = &"beat_hall_emman"
+
+[node name="Attendant" parent="Objects" index="4" unique_id=2134612327 instance=ExtResource("staff")]
+position = Vector2(185, 153)
+dialogue_file = "res://data/dialogue/chapter2/stage_notes.json"
+interaction_id = &"beat_hall_attendant"
+display_name = "Stage attendant"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1962911956]
+position = Vector2(135, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=1423019259]
+position = Vector2(470, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="DistrictPresentation" type="Node2D" parent="." index="8" unique_id=2117773061]
+z_index = -15
+script = ExtResource("dressing")
+district_room = 3
+
+[node name="RoomTitle" type="Label" parent="." index="9" unique_id=1186324913]
+z_index = 5
+offset_left = 220.0
+offset_top = 55.0
+offset_right = 430.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 14
+text = "Beat Hall"
+horizontal_alignment = 1
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="10" unique_id=401263218]
+
+[node name="Scan" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=246873255]
+position = Vector2(320, 160)
+
+[node name="Containment" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=1808354197]
+position = Vector2(320, 175)
+
+[node name="Rest" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1458348689]
+position = Vector2(350, 160)
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1594170287]
+position = Vector2(260, 250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="4" unique_id=308463197]
+position = Vector2(298, 250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="5" unique_id=962876093]
+position = Vector2(336, 250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="6" unique_id=297026867]
+position = Vector2(374, 250)

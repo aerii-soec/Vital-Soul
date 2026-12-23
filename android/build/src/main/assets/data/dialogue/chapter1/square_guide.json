@@ -1,0 +1,28 @@
+{
+  "id": "first_beat_square_guide",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Leynard",
+      "text": "That house has three generations in it. This one has three people who cannot agree which plant belongs in the window.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Leynard",
+      "text": "Knowing a town is mostly knowing who needs help before they ask.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Leynard",
+      "text": "I know the streets. I do not know why the ruins answered you. We will keep those two things separate until we know more.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

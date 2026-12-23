@@ -1,0 +1,22 @@
+{
+  "id": "renz_impact_wrong",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Trial rail",
+      "text": "The ram lands in the catch. The reinforced support remains whole.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "Aim the deflector at the upper target, then release again.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

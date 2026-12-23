@@ -1,0 +1,22 @@
+{
+  "id": "stanly_gaze_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Memory record",
+      "text": "AUDIENCE FOCUS CONFIRMED: C. PUBLIC RECORD: INCONSISTENT.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The performance was rewritten as well. We need the rehearsal passage, not another edited poster.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

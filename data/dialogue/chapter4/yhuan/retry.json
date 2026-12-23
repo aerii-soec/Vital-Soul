@@ -1,0 +1,22 @@
+{
+  "id": "yhuan_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yhuan",
+      "text": "You came back.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "We are still here.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

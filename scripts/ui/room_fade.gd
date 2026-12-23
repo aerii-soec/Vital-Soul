@@ -9,6 +9,7 @@ func fade_out() -> void:
 
 func fade_in() -> void:
 	await _fade_to(0.0)
+	if is_inside_tree(): $Cover.hide()
 
 func _fade_to(alpha: float) -> void:
 	if _tween != null: _tween.kill()

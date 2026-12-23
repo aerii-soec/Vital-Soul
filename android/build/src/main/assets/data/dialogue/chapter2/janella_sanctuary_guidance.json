@@ -1,0 +1,33 @@
+{
+  "id": "connections_janella_sanctuary_guidance",
+  "start": "outcome",
+  "nodes": [
+    {
+      "id": "outcome",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "dead0",
+      "else": "alive0"
+    },
+    {
+      "id": "dead0",
+      "speaker": "Janella",
+      "text": "You killed my best friend. Her archive can still answer you. It will not make this easier to forgive.",
+      "next": "end"
+    },
+    {
+      "id": "alive0",
+      "speaker": "Janella",
+      "text": "Speak plainly. Jhanell does not need a performance. She needs to know that you will listen to the people beside you.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

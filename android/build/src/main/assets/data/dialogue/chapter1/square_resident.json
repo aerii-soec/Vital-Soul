@@ -1,0 +1,28 @@
+{
+  "id": "first_beat_square_resident",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Iona",
+      "text": "We leave the middle of the square clear. Deliveries, children playing, neighbors stopping to talk. Everybody uses it.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Iona",
+      "text": "Leynard cleared a fallen beam last week. Then he stayed to hold it while the repair crew found their tools.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Iona",
+      "text": "He makes it sound like nothing. It was not nothing to the people under that roof.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/chapter_title.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_safe_area.gd" id="2"]
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="3"]
+[node name="ChapterTitle" type="CanvasLayer"]
+layer = 42
+script = ExtResource("1")
+[node name="Root" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("3")
+[node name="SafeArea" type="MarginContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+padding = 48
+script = ExtResource("2")
+[node name="Caption" type="VBoxContainer" parent="Root/SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+[node name="Chapter" type="Label" parent="Root/SafeArea/Caption"]
+layout_mode = 2
+text = "CHAPTER 1"
+horizontal_alignment = 1
+theme_type_variation = &"SectionHeader"
+mouse_filter = 2
+[node name="Title" type="Label" parent="Root/SafeArea/Caption"]
+layout_mode = 2
+text = "FIRST BEAT"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2

@@ -1,0 +1,329 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://rv5rvhk2fbfs"]
+
+[ext_resource type="AudioStream" uid="uid://dkpo3a7y571x5" path="res://audio/music/battle/Vital_Soul_Rjay_Battle_Fangs_and_Feedback_Loop.ogg" id="5_8l01b"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://bgltqdhvyxm5v" path="res://art/characters/monsters/rjay/rjay_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="combo"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://c7no5opyo8kjn" path="res://data/battle/finals/rjay.tres" id="final_sequence"]
+
+[sub_resource type="Resource" id="combo0"]
+script = ExtResource("combo")
+combination_id = &"rjay_combo0"
+required_acts = Array[StringName]([&"relay", &"calm"])
+response = "A question with room to answer steadies Rjay?s explanation."
+set_state = {
+"mood": "uncertain"
+}
+
+[sub_resource type="Resource" id="combo1"]
+script = ExtResource("combo")
+combination_id = &"rjay_combo1"
+required_acts = Array[StringName]([&"call_out", &"calm"])
+response = "You challenge the performance without denying the danger."
+required_state = {
+"relay": true
+}
+set_state = {
+"mood": "honest"
+}
+
+[sub_resource type="Resource" id="combo2"]
+script = ExtResource("combo")
+combination_id = &"rjay_combo2"
+required_acts = Array[StringName]([&"honest", &"honest"])
+response = "More than one voice accepts the uncertainty. The final test still has to be survived."
+required_state = {
+"called_out": true,
+"calmed": true,
+"relay": true
+}
+set_state = {
+"final_test": true,
+"mood": "final_test"
+}
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"relay"
+display_name = "Ask Relay"
+response = "Rjay explains the containment references. His confident timing stumbles when you ask why the references disagree."
+set_state = {
+"mood": "defensive",
+"relay": true
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"call_out"
+display_name = "Call Out"
+response = "You name the hesitation behind the display. Rjay stops pretending every unexpected response was planned."
+required_state = {
+"relay": true
+}
+set_state = {
+"called_out": true,
+"mood": "flustered"
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"calm"
+display_name = "Calm Him"
+response = "You give him room to correct the circuit without defending every decision."
+set_state = {
+"calmed": true,
+"mood": "uncertain"
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"honest"
+display_name = "Be Honest"
+response = "You admit you do not understand the relationship either. Rjay asks you to hold steady through one final Relay test."
+required_state = {
+"called_out": true,
+"calmed": true,
+"relay": true
+}
+set_state = {
+"final_test": true,
+"mood": "final_test"
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You choose to stop. Rjay releases the override and helps steady the Relay."
+required_state = {
+"final_survived": true,
+"final_test": true
+}
+set_state = {
+"mood": "spareable"
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"resonance_rings"
+display_name = "Resonance Rings / Relay Surge"
+duration = 14.0
+parameters = {
+"count": 4,
+"interval": 2.6,
+"resonance_steps": [],
+"speed": 30.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"relay_rail"
+display_name = "Relay Rail / Relay Surge"
+duration = 14.0
+parameters = {
+"resonance_steps": [{
+"at": 0.9,
+"axis": "horizontal",
+"line": "Rjay: Follow the track. Watch the packet marks.",
+"mode": 1
+}, {
+"at": 6.5,
+"axis": "vertical",
+"line": "Rjay: New track. Read the upright marks.",
+"mode": 1
+}],
+"warning_time": 1.0,
+"wave_times": [2.0, 3.8, 5.1, 8.0, 9.6, 11.2]
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"phase_break"
+display_name = "Phase Break / Relay Surge"
+duration = 14.0
+parameters = {
+"count": 4,
+"interval": 1.9,
+"phase_pairs": true,
+"resonance_steps": [{
+"at": 0.9,
+"line": "Rjay: Filled hits solid. Hollow hits phased. Use Action.",
+"mode": 2
+}],
+"secondary": true,
+"speed": 240.0,
+"varied_phase": true,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"orbital_interference"
+display_name = "Orbital Interference / Relay Surge"
+duration = 14.0
+parameters = {
+"count": 5,
+"extra_arc": true,
+"interval": 2.3,
+"resonance_steps": [{
+"at": 0.9,
+"line": "Rjay: Circle the anchor; change rings when they warn.",
+"mode": 3
+}],
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"echo_cross"
+display_name = "Echo Cross / Relay Surge"
+duration = 14.0
+parameters = {
+"count": 3,
+"interval": 4.2,
+"resonance_steps": [{
+"at": 6.0,
+"line": "Rjay: The returning echo catches the other phase.",
+"mode": 2
+}],
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"resonance_rings"
+display_name = "Resonance Rings"
+duration = 12.0
+parameters = {
+"count": 3,
+"interval": 3.0,
+"resonance_steps": [],
+"speed": 28.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"relay_rail"
+display_name = "Relay Rail"
+duration = 13.0
+parameters = {
+"resonance_steps": [{
+"at": 0.9,
+"axis": "horizontal",
+"line": "Rjay: Follow the track. Watch the packet marks.",
+"mode": 1
+}],
+"warning_time": 1.0,
+"wave_times": [2.0, 4.0, 6.0, 8.0, 10.0]
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"phase_break"
+display_name = "Phase Break"
+duration = 13.0
+parameters = {
+"count": 3,
+"interval": 1.9,
+"phase_pairs": true,
+"resonance_steps": [{
+"at": 0.9,
+"line": "Rjay: Filled hits solid. Hollow hits phased. Use Action.",
+"mode": 2
+}],
+"speed": 210.0,
+"varied_phase": true,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"orbital_interference"
+display_name = "Orbital Interference"
+duration = 13.0
+parameters = {
+"count": 4,
+"interval": 2.7,
+"resonance_steps": [{
+"at": 0.9,
+"line": "Rjay: Circle the anchor; change rings when they warn.",
+"mode": 3
+}],
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"echo_cross"
+display_name = "Echo Cross"
+duration = 13.0
+parameters = {
+"count": 2,
+"interval": 5.5,
+"resonance_steps": [{
+"at": 6.0,
+"line": "Rjay: The returning echo catches the other phase.",
+"mode": 2
+}],
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Resonance Override"
+duration = 54.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"rjay"
+display_name = "Rjay"
+health = 32
+health_per_extra_player = 15
+encounter_text = "Ask about the Relay, challenge the performance, calm Rjay, then be honest. The final test must be survived before Spare."
+hit_grace = 1.05
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+opening_attack_ids = Array[StringName]([&"resonance_rings", &"relay_rail", &"phase_break"])
+opening_turns = 2
+lethal_fight = true
+outcome_story_key = "rjay_boss_outcome"
+completion_story_key = "rjay_boss_complete"
+death_text = "Rjay reaches for the Relay latch. His hand falls away. The override ends without his answer."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("final_sequence")
+final_attack_text = "Rjay: \"Resonance override. Hold the circuit with me.\""
+final_test_state = {
+"final_test": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_animation = &"idle_down"
+battle_music = ExtResource("5_8l01b")
+initial_state = {
+"called_out": false,
+"calmed": false,
+"final_survived": false,
+"final_test": false,
+"mood": "showing_off",
+"relay": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])
+act_combinations = Array[ExtResource("combo")]([SubResource("combo0"), SubResource("combo1"), SubResource("combo2")])

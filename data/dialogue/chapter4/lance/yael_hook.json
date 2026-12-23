@@ -1,0 +1,34 @@
+{
+  "id": "lance_yael_hook",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Network trace",
+      "text": "NEXT CONNECTED REGION: signal slow, weak, intermittently unresponsive.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "Not the same violent oscillation. Something there is barely responding.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Route manifest",
+      "text": "YAEL SERVICE DISTRICT. Approach route unlocked.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Will",
+      "text": "Then that is our next lead. We still do not know what the network wants with Vital.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

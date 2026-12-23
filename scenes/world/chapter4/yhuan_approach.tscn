@@ -1,0 +1,69 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/art/dormancy_environment.gd" id="environment"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/pulse_delay_control.tscn" id="control"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yael.tscn" id="yael"]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+[node name="YhuanApproach" instance=ExtResource("room")]
+background_music = ExtResource("music")
+room_id = &"YhuanApproach"
+[node name="Environment" parent="Objects" type="Node2D"]
+z_index = -18
+texture_filter = 1
+script = ExtResource("environment")
+kind = 7
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65,245)
+script = ExtResource("gate")
+interaction_id = &"yhuan_approach_back"
+display_name = "DormantNode"
+destination_room = &"DormantNode"
+destination_entry = &"east_entry"
+required_flag = ""
+blocked_message = "The dormant mechanism has not settled yet. Read the nearby instructions."
+[node name="Notes" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(155,264)
+interaction_id = &"yhuan_approach_notes"
+display_name = "Maintenance record"
+dialogue_file = "res://data/dialogue/chapter4/yael/boundary.json"
+[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(575,245)
+script = ExtResource("gate")
+interaction_id = &"yhuan_approach_forward"
+display_name = "Lastlight District"
+destination_room = &"LastlightDistrict"
+destination_entry = &"west_entry"
+required_flag = "yhuan_route_unlocked"
+[node name="west_entry" parent="Entries" type="Marker2D"]
+position = Vector2(115,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+[node name="east_entry" parent="Entries" type="Marker2D"]
+position = Vector2(520,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+[node name="CinematicMarkers" parent="." type="Node2D"]
+[node name="Party0" parent="CinematicMarkers" type="Marker2D"]
+position = Vector2(230,245)
+[node name="Party1" parent="CinematicMarkers" type="Marker2D"]
+position = Vector2(272,245)
+[node name="Party2" parent="CinematicMarkers" type="Marker2D"]
+position = Vector2(314,245)
+[node name="Party3" parent="CinematicMarkers" type="Marker2D"]
+position = Vector2(356,245)
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")

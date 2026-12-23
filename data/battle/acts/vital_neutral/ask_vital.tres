@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"ask_vital"
+display_name = "ASK VITAL"
+response = "I want my life back. Not because you chose to take it. Because I remember living it."
+required_state = {"peace_step":0}
+set_state = {"peace_step":1}
+add_state = {}

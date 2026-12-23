@@ -1,0 +1,40 @@
+{
+  "id": "renz_confrontation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Renz",
+      "text": "Answers in that vault belong to people who endured what was asked of them.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "The record concerns our history. Why should winning decide whether we can read it?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Renz",
+      "text": "Because strength decides who survives the truth.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Heart",
+      "text": "Or is this another result you need to put beside the hidden one?",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Renz",
+      "text": "You do not know what I have earned. Step into the circle. Prove you can stay there.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

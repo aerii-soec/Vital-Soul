@@ -1,0 +1,40 @@
+{
+  "id": "yhuan_analysis",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Pulse terminal",
+      "text": "REGIONAL RECOVERY: FAILED",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Pulse terminal",
+      "text": "NETWORK RECOVERY: SUSPENDED",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Pulse terminal",
+      "text": "REQUIRED SIGNATURE: VITAL",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Pulse terminal",
+      "text": "SIGNATURE STATUS: ABSENT",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Pulse terminal",
+      "text": "PULSE STATE: WAITING",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "vital_intro_neutral",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Vital",
+      "text": "You had lives because mine ended.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Vital",
+      "text": "I know you did not choose that. I know you are people.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Vital",
+      "text": "But I was a person too. I want to live again.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "",
+      "text": "Four colors gather at his chest. The recovery channels begin to answer.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Vital",
+      "text": "If this is the only way to restore the Pulse... I need to know.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

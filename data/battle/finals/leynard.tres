@@ -1,0 +1,259 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://d1hmcgw5hogqe"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="sequence"]
+
+[resource]
+script = ExtResource("sequence")
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 7,
+"interval": 0.47,
+"radius": 6.0,
+"speed": 135.0,
+"warning_time": 1.0
+},
+"pattern": "plate_drop"
+}],
+"id": "plates",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 4,
+"height": 10.0,
+"interval": 0.83,
+"lanes": [20.0, 92.0],
+"speed": 151.2,
+"warning_time": 1.0,
+"width": 26.0
+},
+"pattern": "rolling_servings"
+}],
+"id": "servings",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"height": 20.0,
+"interval": 1.44,
+"lanes": [92.0, 20.0],
+"speed": 156.6,
+"warning_time": 1.0,
+"width": 70.0
+},
+"pattern": "table_rush"
+}],
+"id": "tables",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 88.0, 200.0, 256.0],
+"count": 7,
+"interval": 0.47,
+"radius": 6.0,
+"speed": 135.0,
+"warning_time": 1.0
+},
+"pattern": "plate_drop"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 4,
+"height": 10.0,
+"interval": 0.83,
+"lanes": [20.0, 92.0],
+"speed": 151.2,
+"warning_time": 1.0,
+"width": 26.0
+},
+"pattern": "rolling_servings"
+}],
+"id": "plate_serving",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 88.0, 200.0, 256.0],
+"count": 7,
+"interval": 0.47,
+"radius": 6.0,
+"speed": 135.0,
+"warning_time": 1.0
+},
+"pattern": "plate_drop"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"height": 20.0,
+"interval": 1.44,
+"lanes": [92.0, 20.0],
+"speed": 156.6,
+"warning_time": 1.0,
+"width": 70.0
+},
+"pattern": "table_rush"
+}],
+"id": "plate_table",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 4,
+"height": 10.0,
+"interval": 0.83,
+"lanes": [20.0, 92.0],
+"speed": 151.2,
+"warning_time": 1.0,
+"width": 26.0
+},
+"pattern": "rolling_servings"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"height": 20.0,
+"interval": 1.44,
+"lanes": [92.0, 20.0],
+"speed": 156.6,
+"warning_time": 1.0,
+"width": 70.0
+},
+"pattern": "table_rush"
+}],
+"id": "serving_table",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 88.0, 200.0, 256.0],
+"count": 16,
+"interval": 0.47,
+"radius": 6.0,
+"speed": 135.0,
+"warning_time": 1.0
+},
+"pattern": "plate_drop"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 10,
+"height": 10.0,
+"interval": 0.83,
+"lanes": [20.0, 92.0],
+"speed": 151.2,
+"warning_time": 1.0,
+"width": 26.0
+},
+"pattern": "rolling_servings"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 6,
+"height": 20.0,
+"interval": 1.44,
+"lanes": [92.0, 20.0],
+"speed": 156.6,
+"warning_time": 1.0,
+"width": 70.0
+},
+"pattern": "table_rush"
+}],
+"id": "loaded_servings",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 0.0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 88.0, 200.0, 256.0],
+"count": 16,
+"interval": 0.47,
+"radius": 6.0,
+"speed": 135.0,
+"warning_time": 1.0
+},
+"pattern": "plate_drop"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 10,
+"height": 10.0,
+"interval": 0.83,
+"lanes": [20.0, 92.0],
+"speed": 151.2,
+"warning_time": 1.0,
+"width": 26.0
+},
+"pattern": "rolling_servings"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 6,
+"height": 20.0,
+"interval": 1.44,
+"lanes": [92.0, 20.0],
+"speed": 156.6,
+"warning_time": 1.0,
+"width": 70.0
+},
+"pattern": "table_rush"
+}],
+"id": "all_servings",
+"mode": 0,
+"safe_route": "Generated adjacent refuge column; plate columns avoid it. Center refuge uses middle/outer serving lanes, off-center refuge uses outer lanes. Read new column/lane warnings before moving.",
+"seconds": 9.0
+}])
+stages = Array[Dictionary]([{
+"count": 4,
+"pool": ["plates", "servings", "tables"],
+"seconds": 3.0
+}, {
+"count": 4,
+"pool": ["plate_serving", "plate_table", "serving_table"],
+"seconds": 3.0
+}, {
+"count": 4,
+"pool": ["loaded_servings", "plate_table", "plate_serving"],
+"seconds": 3.0
+}])
+climax = Array[String](["all_servings"])
+flow_theme = null

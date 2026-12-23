@@ -1,0 +1,153 @@
+[gd_resource type="Resource" format=3 uid="uid://bjghqmfwr7hgn"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_pont8"]
+[ext_resource type="AudioStream" uid="uid://dha2noexm38vr" path="res://audio/music/battle/Nim_I_Wont_Lose_You_Again_Trimmed.ogg" id="11_e0trd"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="Resource" path="res://data/battle/acts/nim/explain.tres" id="act_explain"]
+[ext_resource type="Resource" path="res://data/battle/acts/nim/promise.tres" id="act_promise"]
+[ext_resource type="Resource" path="res://data/battle/acts/nim/reassure.tres" id="act_reassure"]
+[ext_resource type="Resource" uid="uid://cecgnmg7p0cu" path="res://data/battle/acts/nim/remember.tres" id="act_remember"]
+[ext_resource type="Resource" path="res://data/battle/acts/nim/resist.tres" id="act_resist"]
+[ext_resource type="Resource" path="res://data/battle/acts/nim/spare.tres" id="act_spare"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://cmnuliqkw6xuu" path="res://scripts/chapter5/nim_definition.gd" id="definition"]
+[ext_resource type="Resource" path="res://data/battle/finals/nim.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://sa0agxpkdo4j" path="res://art/characters/monsters/nim/nim_sprite_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/art/nim_battle_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="attack0"]
+script = ExtResource("attack")
+pattern_id = &"nim_soulbound_threads"
+display_name = "SOULBOUND THREADS"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.65,
+"radius": 4.0,
+"speed": 120.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack1"]
+script = ExtResource("attack")
+pattern_id = &"nim_moonveil_waltz"
+display_name = "MOONVEIL WALTZ"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.65,
+"radius": 4.0,
+"speed": 145.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack2"]
+script = ExtResource("attack")
+pattern_id = &"nim_four_separate_lives"
+display_name = "FOUR SEPARATE LIVES"
+duration = 10.0
+parameters = {
+"count": 14,
+"interval": 0.72,
+"radius": 4.0,
+"speed": 155.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack3"]
+script = ExtResource("attack")
+pattern_id = &"nim_echoes_of_vital"
+display_name = "ECHOES OF VITAL"
+duration = 10.0
+parameters = {
+"count": 12,
+"interval": 0.8,
+"speed": 125.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack4"]
+script = ExtResource("attack")
+pattern_id = &"nim_the_convergence"
+display_name = "THE CONVERGENCE"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.58,
+"radius": 4.0,
+"speed": 135.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack5"]
+script = ExtResource("attack")
+pattern_id = &"nim_shattered_reflection"
+display_name = "SHATTERED REFLECTION"
+duration = 10.0
+parameters = {
+"count": 14,
+"interval": 0.7,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "PLEASE, DON'T BECOME ONE"
+duration = 69.0
+
+[resource]
+script = ExtResource("definition")
+enemy_id = &"nim"
+display_name = "Nim - The Moonveil Empress"
+health = 120
+health_per_extra_player = 15
+encounter_text = "THE ONE WHO COULD NOT LET GO. Nim blocks the path to Vital."
+hit_grace = 0.65
+defend_hits = 1
+story_state_bindings = {
+"memory_emman": "emman_boss_outcome",
+"memory_jhanell": "jhanell_boss_outcome",
+"memory_wilson": "wilson_boss_outcome"
+}
+attacks = Array[ExtResource("attack")]([SubResource("attack0"), SubResource("attack1"), SubResource("attack2"), SubResource("attack3"), SubResource("attack4"), SubResource("attack5")])
+randomize_attacks = true
+opening_attack_ids = Array[StringName]([&"nim_soulbound_threads"])
+outcome_story_key = "nim_boss_outcome"
+completion_story_key = "nim_boss_complete"
+aggressive_threshold = 0.5
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("attack0"), SubResource("attack1"), SubResource("attack2"), SubResource("attack3"), SubResource("attack4"), SubResource("attack5")])
+final_attack_threshold = 0.25
+final_attack = SubResource("ultimate")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "Nim spreads her wings. PLEASE, DON'T BECOME ONE."
+final_test_state = {
+"peace_step": 4
+}
+after_final_state = {
+"nim_exhausted": true
+}
+require_final_before_spare = true
+campaign_chapter = 5
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.015
+attack_speed_multiplier_cap = 1.2
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("11_e0trd")
+initial_state = {
+"act_turn": -1,
+"convergence": 0.0,
+"convergence_survived": false,
+"next_pull_scale": 1.0,
+"nim_battle": true,
+"nim_break_serial": 0,
+"nim_choices_complete": false,
+"nim_exhausted": false,
+"peace_stage": "BLOCKED",
+"peace_step": 0
+}
+act_options = Array[ExtResource("act")]([ExtResource("act_explain"), ExtResource("act_reassure"), ExtResource("act_remember"), ExtResource("act_resist"), ExtResource("act_promise"), ExtResource("act_spare")])

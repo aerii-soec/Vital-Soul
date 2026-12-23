@@ -5,7 +5,11 @@ extends CanvasLayer
 @onready var contents: VBoxContainer = $Root/SafeArea/Center/Panel/Margin/Contents
 @onready var body: VBoxContainer = contents.get_node("Scroll/Body")
 @onready var choices: VBoxContainer = body.get_node("Choices")
-@onready var continue_button: Button = contents.get_node("Continue")
+@onready var continue_button: Button = contents.get_node("Footer/Continue")
+const ADVANCE_ICON := preload("res://ui/themes/icons/dropdown.svg")
+var _tap_start := Vector2.ZERO
+var _tap_armed := false
+var _tap_touch_index := -1
 var _view: Dictionary = {"active": false}
 var _release_gate: bool = true
 var _reveal: Timer
@@ -24,6 +28,10 @@ func _configure_reveal(restart: bool) -> void:
 	else:
 		text_label.visible_characters = int(_characters)
 		if _characters < text_label.get_total_character_count(): _reveal.start()
+	_refresh_indicator()
+
+func _refresh_indicator() -> void:
+	continue_button.icon = ADVANCE_ICON if _reveal.is_stopped() else null
 
 func _reveal_tick() -> void:
 	var text_label: Label = body.get_node("Text")
@@ -32,6 +40,7 @@ func _reveal_tick() -> void:
 	if _characters >= text_label.get_total_character_count():
 		text_label.visible_characters = -1
 		_reveal.stop()
+		_refresh_indicator()
 
 func _ready() -> void:
 	_reveal = Timer.new()
@@ -45,7 +54,8 @@ func _ready() -> void:
 	DialogueManager.presentation_changed.connect(_present)
 	continue_button.pressed.connect(_advance)
 	continue_button.add_to_group("semantic_audio")
-	body.get_node("Text").gui_input.connect(_on_text_input)
+	body.get_node("Text").gui_input.connect(_on_text_input.bind(body.get_node("Text")))
+	panel.gui_input.connect(_on_text_input.bind(panel))
 	get_viewport().size_changed.connect(_resize)
 	_present(DialogueManager.current_view())
 
@@ -56,6 +66,7 @@ func _present(view: Dictionary) -> void:
 	set_process(overlay.visible and bool(view.get("can_control", false)))
 	set_process_unhandled_input(overlay.visible)
 	_release_gate = true
+	_tap_armed = false
 	for child in choices.get_children():
 		choices.remove_child(child)
 		child.queue_free()
@@ -65,6 +76,7 @@ func _present(view: Dictionary) -> void:
 		if focused != null and overlay.is_ancestor_of(focused): focused.release_focus()
 		return
 	contents.get_node("Speaker").text = view.speaker
+	contents.get_node("Speaker").visible = not String(view.speaker).strip_edges().is_empty()
 	var new_text: bool = body.get_node("Text").text != view.text
 	body.get_node("Text").text = view.text
 	_configure_reveal(new_text)
@@ -73,7 +85,7 @@ func _present(view: Dictionary) -> void:
 	var driver_name := "Player"
 	var driver := NetworkManager.get_player(int(view.driver_peer))
 	if driver != null: driver_name = driver.display_name
-	contents.get_node("Hint").text = "Tap text or Continue · E / Action · Cancel to close" if view.can_control else "Shared dialogue · %s is choosing" % driver_name
+	contents.get_node("Footer/Hint").text = ("TAP TO CONTINUE" if OS.has_feature("mobile") else "E / ACTION") if view.can_control else "%s is choosing" % driver_name
 	for item in view.choices:
 		var button := Button.new()
 		button.add_to_group("semantic_audio")
@@ -94,7 +106,8 @@ func _resize() -> void:
 	var available: Vector2 = $Root/SafeArea.size
 	var safe: MarginContainer = $Root/SafeArea
 	available -= Vector2(safe.get_theme_constant("margin_left") + safe.get_theme_constant("margin_right"), safe.get_theme_constant("margin_top") + safe.get_theme_constant("margin_bottom"))
-	panel.custom_minimum_size = Vector2(minf(600, available.x), minf(320, available.y))
+	var proportion := 0.52 if not _view.get("choices", []).is_empty() else 0.35
+	panel.custom_minimum_size = Vector2(minf(600, available.x), minf(available.y, maxf(100, roundf(available.y * proportion))))
 
 func _process(_delta: float) -> void:
 	if _release_gate:
@@ -108,6 +121,7 @@ func _advance() -> void:
 		body.get_node("Text").visible_characters = -1
 		_characters = body.get_node("Text").get_total_character_count()
 		_reveal.stop()
+		_refresh_indicator()
 		return
 	if not _release_gate and _view.get("active", false) and _view.can_control and _view.choices.is_empty():
 		DialogueManager.request_step()
@@ -117,10 +131,25 @@ func _choose(id: String) -> void:
 		AudioManager.play_event(&"choice_select")
 		DialogueManager.request_step(id)
 
-func _on_text_input(event: InputEvent) -> void:
-	if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
-		_advance()
-		get_viewport().set_input_as_handled()
+func _on_text_input(event: InputEvent, source: Control) -> void:
+	if (event is InputEventMouseButton or event is InputEventMouseMotion) and event.device == -1: return
+	if not (event is InputEventMouseButton or event is InputEventMouseMotion or event is InputEventScreenTouch or event is InputEventScreenDrag): return
+	var point: Vector2 = source.get_global_transform_with_canvas() * event.position
+	if event is InputEventScreenDrag or event is InputEventMouseMotion:
+		if event is InputEventScreenDrag and event.index != _tap_touch_index: return
+		if _tap_armed and point.distance_to(_tap_start) > 8: _tap_armed = false
+	elif event is InputEventScreenTouch or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+		if event is InputEventScreenTouch and _tap_armed and event.index != _tap_touch_index: return
+		if event.pressed:
+			_tap_start = point
+			_tap_armed = true
+			_tap_touch_index = event.index if event is InputEventScreenTouch else -1
+		else:
+			var tapped := _tap_armed and point.distance_to(_tap_start) <= 8
+			_tap_armed = false
+			if tapped and not (event is InputEventScreenTouch and event.canceled):
+				_advance()
+				get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not overlay.visible: return

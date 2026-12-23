@@ -1,0 +1,28 @@
+{
+  "id": "yael_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yael",
+      "text": "Still here?",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "Still need the node.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Yael",
+      "text": "Very persistent. Terrible quality in a pillow.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

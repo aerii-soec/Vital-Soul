@@ -1,0 +1,22 @@
+{
+  "id": "renz_archive_heading",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Original trial registry",
+      "text": "AUTHORIZED OBSERVERS: JHEROME. NIM. Both personally present at the assessment.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Registry",
+      "text": "The central subject's name remains intact in this independent copy.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

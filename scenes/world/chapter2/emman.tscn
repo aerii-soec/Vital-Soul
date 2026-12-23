@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dxd3yti7dsvei"]
+
+[ext_resource type="SpriteFrames" uid="uid://c6u1dwkulikaf" path="res://art/characters/monsters/emman/emman_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" uid="uid://ctukpet2t8m6n" path="res://scripts/chapter2/emman_interactable.gd" id="script"]
+[ext_resource type="Script" uid="uid://jqh3jdhm8eab" path="res://scripts/chapter2/emman_visual.gd" id="visual"]
+
+[node name="Emman" unique_id=1870934251 instance=ExtResource("base")]
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter2/emman_followup.json"
+display_name = "Prince Emman"
+interaction_prompt = "Talk to Emman"
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &""
+
+[node name="OutcomePresence" type="Node" parent="." index="3" unique_id=1973326395]
+script = ExtResource("presence")
+outcome_story_key = "emman_boss_outcome"

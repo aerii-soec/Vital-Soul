@@ -1,0 +1,281 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://bkfmqywpe2wrs"]
+
+[ext_resource type="AudioStream" uid="uid://c65egy46r5owc" path="res://audio/music/battle/Vital_Soul_Emman_Battle_Spotlight_Overdrive_Loop.ogg" id="5_y557h"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://c6u1dwkulikaf" path="res://art/characters/monsters/emman/emman_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="combo"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/emman.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/emman_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="combo0"]
+script = ExtResource("combo")
+combination_id = &"party_sync"
+required_acts = Array[StringName]([&"listen", &"match"])
+response = "PARTY SYNC: one Soul marks the beat while another leaves space around it. Emman hears the shared reference and accepts the warning. The finale remains ahead."
+required_state = {
+"listened": true
+}
+set_state = {
+"called_out": true,
+"matched": true,
+"mood": "listening"
+}
+
+[sub_resource type="Resource" id="combo1"]
+script = ExtResource("combo")
+combination_id = &"shared_limit"
+required_acts = Array[StringName]([&"call_out", &"lower"])
+response = "The party names the feedback and lowers its demand together. Emman commits to the final discharge; it cannot be skipped."
+required_state = {
+"called_out": true,
+"matched": true
+}
+set_state = {
+"final_performance": true,
+"mood": "final_performance"
+}
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"listen"
+display_name = "Listen"
+response = "You leave space between your movements. Emman notices you are listening, not waiting to interrupt."
+set_state = {
+"listened": true,
+"mood": "curious"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"match"
+display_name = "Match Beat"
+response = "You match a marked beat. The independent channels answer the same harmonic root. Emman stops smiling for a moment."
+required_state = {
+"listened": true
+}
+set_state = {
+"matched": true,
+"mood": "strained"
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"call_out"
+display_name = "Call Out"
+response = "Emman shakes his head. \"I am still holding the controls. Let me finish this pass.\""
+response_variants = Array[Dictionary]([{
+"required_state": {
+"matched": true
+},
+"set_state": {
+"called_out": true,
+"mood": "listening"
+},
+"text": "You point out that the return loop is controlling his corrections. Emman lowers one hand from the gain control."
+}])
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"lower"
+display_name = "Lower Volume"
+response = "Emman releases the extra gain. The stored feedback still has to discharge through one final performance."
+required_state = {
+"called_out": true,
+"listened": true,
+"matched": true
+}
+set_state = {
+"final_performance": true,
+"mood": "final_performance"
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You choose to stop. Emman opens every feedback return and leaves the recorder running safely."
+required_state = {
+"final_performance": true,
+"final_survived": true
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"bass_drop"
+display_name = "Bass Drop / Feedback"
+duration = 12.0
+parameters = {
+"count": 9,
+"double": true,
+"interval": 1.08,
+"radius": 18.0,
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"waveform"
+display_name = "Waveform / Feedback"
+duration = 12.0
+parameters = {
+"count": 7,
+"double": true,
+"interval": 1.32,
+"speed": 108.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"spotlight"
+display_name = "Spotlight / Feedback"
+duration = 12.0
+parameters = {
+"count": 8,
+"radius": 12.0,
+"target_hold": 0.9,
+"target_times": [0.0, 0.8, 1.6, 2.4, 3.2, 4.0, 4.8, 5.6, 6.4, 7.2, 8.0, 8.8, 9.6, 10.4],
+"warning_time": 1.15
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"tentacle_mix"
+display_name = "Tentacle Mix / Feedback"
+duration = 12.0
+parameters = {
+"count": 8,
+"interval": 1.2,
+"radius": 12.0,
+"speed": 120.0,
+"target_times": [0.3, 2.0, 3.7, 5.4, 7.1, 8.8],
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"eight_track_grid"
+display_name = "Eight Track Grid / Feedback"
+duration = 12.0
+parameters = {
+"count": 8,
+"interval": 1.16,
+"warning_time": 1.2
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"bass_drop"
+display_name = "Bass Drop"
+duration = 10.0
+parameters = {
+"count": 7,
+"interval": 1.35,
+"radius": 18.0,
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"waveform"
+display_name = "Waveform"
+duration = 10.0
+parameters = {
+"count": 5,
+"interval": 1.65,
+"speed": 90.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"spotlight"
+display_name = "Spotlight"
+duration = 10.0
+parameters = {
+"count": 6,
+"radius": 12.0,
+"target_times": [0.0, 1.6, 3.2, 4.8, 6.4, 8.0],
+"warning_time": 1.15
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"tentacle_mix"
+display_name = "Tentacle Mix"
+duration = 10.0
+parameters = {
+"count": 6,
+"interval": 1.5,
+"radius": 12.0,
+"speed": 100.0,
+"target_times": [0.3, 2.9, 5.5, 8.1],
+"warning_time": 1.1
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"eight_track_grid"
+display_name = "Eight Track Grid"
+duration = 10.0
+parameters = {
+"count": 6,
+"interval": 1.45,
+"warning_time": 1.2
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Eight-Arm Grand Finale"
+duration = 58.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"emman"
+display_name = "Emman"
+health = 34
+health_per_extra_player = 15
+encounter_text = "Listen, match a marked beat, call out the feedback, then lower the volume. Survive the Grand Finale before Spare."
+hit_grace = 1.0
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "emman_boss_outcome"
+completion_story_key = "emman_boss_complete"
+death_text = "The last tentacle releases its fader. The emergency isolator catches the feedback. Emman does not answer."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "Emman: \"Every channel. One last performance. Then I let it go.\""
+final_test_state = {
+"final_performance": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_y557h")
+initial_state = {
+"called_out": false,
+"final_performance": false,
+"final_survived": false,
+"listened": false,
+"matched": false,
+"mood": "performing"
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])
+act_combinations = Array[ExtResource("combo")]([SubResource("combo0"), SubResource("combo1")])

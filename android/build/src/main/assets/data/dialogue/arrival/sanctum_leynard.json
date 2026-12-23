@@ -1,0 +1,36 @@
+{
+  "id": "arrival_sanctum_leynard",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Leynard",
+      "text": "That training dummy has been staring at us.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Leynard",
+      "text": "I hate it when furniture develops ambition.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Leynard",
+      "text": "It used to guard the writing. Maybe it still thinks that is a job.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Leynard",
+      "text": "You could hit it. You could try talking. I'm not going to tell you how to handle an awkward introduction.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {}
+    }
+  ],
+  "on_finish": []
+}

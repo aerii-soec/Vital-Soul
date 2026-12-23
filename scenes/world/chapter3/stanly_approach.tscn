@@ -1,0 +1,242 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" path="res://scripts/chapter3/evidence.gd" id="evidence"]
+[ext_resource type="Script" path="res://scripts/world/memory_layer.gd" id="layer"]
+[ext_resource type="Script" path="res://scripts/world/memory_anchor.gd" id="anchor"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/world/investigation_interactable.gd" id="investigation"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/conduit_gallery_tiles.tscn" id="tiles"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/james.tscn" id="james"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/james_copy.tscn" id="copy"]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/ruin_column.png" id="ruin_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/broken_column.png" id="broken_column"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/tablet.png" id="tablet"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/mural.png" id="mural"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/house.png" id="house"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/bush.png" id="bush"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/stone_stack.png" id="stone_stack"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v3/basin.png" id="basin"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+[sub_resource type="RectangleShape2D" id="PropShape"]
+size = Vector2(24, 10)
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/RouteMarker:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+properties/2/path = NodePath("Objects/TheatreGate:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="StanlyApproach" instance=ExtResource("room")]
+room_id = &"StanlyApproach"
+background_music = ExtResource("music")
+
+[node name="EnvironmentTiles" parent="." instance=ExtResource("tiles")]
+modulate = Color(0.94,0.84,0.74,1)
+
+[node name="MemoryLayer" type="Node2D" parent="."]
+script = ExtResource("layer")
+present_path = NodePath("../Objects/Present")
+memory_path = NodePath("../Objects/Memory")
+
+[node name="Present" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="Memory" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+visible = false
+modulate = Color(0.80,0.88,0.93,0.82)
+
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65,250)
+script = ExtResource("gate")
+interaction_id = &"stanly_approach_back"
+display_name = "SealedRecord"
+destination_room = &"SealedRecord"
+destination_entry = &"east_entry"
+required_flag = ""
+blocked_message = "Finish this room's evidence reconstruction first."
+
+[node name="RouteMarker" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(320,170)
+script = ExtResource("evidence")
+interaction_id = &"stanly_approach_routemarker"
+display_name = "RouteMarker"
+dialogue_file = "res://data/dialogue/chapter3/stanly_lead.json"
+required_layer = -1
+
+[node name="WestRuin" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(104,103)
+texture_filter = 1
+texture = ExtResource("house")
+scale = Vector2(0.75,0.75)
+offset = Vector2(0,-54.0)
+
+[node name="EastRuin" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(530,105)
+texture_filter = 1
+texture = ExtResource("house")
+scale = Vector2(0.75,0.75)
+offset = Vector2(0,-54.0)
+
+[node name="ShelfA" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(248,110)
+texture_filter = 1
+texture = ExtResource("tablet")
+scale = Vector2(1,1)
+offset = Vector2(0,-20.0)
+
+[node name="ShelfB" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(410,108)
+texture_filter = 1
+texture = ExtResource("tablet")
+scale = Vector2(1,1)
+offset = Vector2(0,-20.0)
+
+[node name="OldMural" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(320,100)
+texture_filter = 1
+texture = ExtResource("mural")
+scale = Vector2(1,1)
+offset = Vector2(0,-26.0)
+
+[node name="Bench" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(200,295)
+texture_filter = 1
+texture = ExtResource("bench")
+scale = Vector2(1,1)
+offset = Vector2(0,-13.0)
+
+[node name="Basin" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(472,295)
+texture_filter = 1
+texture = ExtResource("basin")
+scale = Vector2(1,1)
+offset = Vector2(0,-13.0)
+
+[node name="CollapsedStone" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(355,130)
+texture_filter = 1
+texture = ExtResource("broken_column")
+scale = Vector2(1,1)
+offset = Vector2(0,-10.0)
+
+[node name="Growth" type="Sprite2D" parent="Objects/Present"]
+position = Vector2(530,135)
+texture_filter = 1
+texture = ExtResource("bush")
+scale = Vector2(1,1)
+offset = Vector2(0,-10.0)
+
+[node name="WestRuin" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(104,103)
+texture_filter = 1
+texture = ExtResource("house")
+scale = Vector2(0.75,0.75)
+offset = Vector2(0,-54.0)
+
+[node name="EastRuin" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(530,105)
+texture_filter = 1
+texture = ExtResource("house")
+scale = Vector2(0.75,0.75)
+offset = Vector2(0,-54.0)
+
+[node name="ShelfA" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(248,110)
+texture_filter = 1
+texture = ExtResource("tablet")
+scale = Vector2(1,1)
+offset = Vector2(0,-20.0)
+
+[node name="ShelfB" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(410,108)
+texture_filter = 1
+texture = ExtResource("tablet")
+scale = Vector2(1,1)
+offset = Vector2(0,-20.0)
+
+[node name="OldMural" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(320,100)
+texture_filter = 1
+texture = ExtResource("mural")
+scale = Vector2(1,1)
+offset = Vector2(0,-26.0)
+
+[node name="Bench" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(200,295)
+texture_filter = 1
+texture = ExtResource("bench")
+scale = Vector2(1,1)
+offset = Vector2(0,-13.0)
+
+[node name="Basin" type="Sprite2D" parent="Objects/Memory"]
+position = Vector2(472,295)
+texture_filter = 1
+texture = ExtResource("basin")
+scale = Vector2(1,1)
+offset = Vector2(0,-13.0)
+
+[node name="RuinSolid0" type="StaticBody2D" parent="Objects"]
+position = Vector2(104,103)
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape2D" parent="Objects/RuinSolid0"]
+shape = SubResource("PropShape")
+
+[node name="RuinSolid1" type="StaticBody2D" parent="Objects"]
+position = Vector2(530,103)
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape2D" parent="Objects/RuinSolid1"]
+shape = SubResource("PropShape")
+
+[node name="west_entry" type="Marker2D" parent="Entries"]
+position = Vector2(120,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries"]
+position = Vector2(520,245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="."]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(262,250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(300,250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(338,250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(376,250)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="TheatreGate" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(575,245)
+script = ExtResource("gate")
+interaction_id = &"stanly_approach_theatregate"
+display_name = "The Gilded Stage"
+destination_room = &"TheatreDistrict"
+destination_entry = &"west_entry"
+required_flag = "stanly_route_unlocked"
+blocked_message = "Recover the original archive record first."

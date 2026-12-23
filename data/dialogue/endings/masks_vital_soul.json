@@ -1,0 +1,16 @@
+{
+  "id": "ending_masks_vital_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "Someone takes down a faded notice. There is room for something new.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "connections_janella_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Janella",
+      "text": "The field is off until I say otherwise. We can try again when you are ready.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Janella",
+      "text": "You still choose where you move. Work with the current without losing your footing.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

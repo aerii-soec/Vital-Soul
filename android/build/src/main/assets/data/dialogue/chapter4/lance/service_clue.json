@@ -1,0 +1,22 @@
+{
+  "id": "lance_service_clue",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Conduit technician",
+      "text": "The supply dips before the local frame moves. The disturbance travels through the network.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "A local failure should not lead the incoming signal like that.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

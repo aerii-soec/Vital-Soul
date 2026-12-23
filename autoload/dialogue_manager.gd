@@ -46,9 +46,25 @@ func current_view() -> Dictionary:
 	return {"active": false}
 
 func start_shared(path: String, driver_peer: int = 1) -> bool:
+	return _start_shared(path,driver_peer,null)
+func start_battle_intro(path: String, battle: Node) -> bool:
+	if not is_host() or battle == null or not battle.is_in_group("battle_input") or not battle.is_active(): return false
+	if battle.enemy == null or battle.enemy.enemy_id != &"jherome" or int(battle.view.phase) != BattleModel.Phase.START or BattleJherome.CORRUPTION.route(StoryManager.snapshot().get("global",{})) not in ["neutral","genocide","pacifist"]: return false
+	return _start_shared(path,1,battle)
+func start_battle_story(path: String, battle: Node) -> bool:
+	if not is_host() or battle==null or not battle.is_in_group("battle_input") or not battle.is_active(): return false
+	if BattleVital.is_enemy(battle.enemy):
+		if int(battle.view.phase)!=BattleModel.Phase.EVALUATE_RESULTS or not battle._nim_story_wait: return false
+		if StoryManager.get_global("campaign_route","")!=battle.model.enemy_state.get("vital_route","") or not path.begins_with("res://data/dialogue/chapter5/vital/"): return false
+		return _start_shared(path,1,battle)
+	if battle.enemy==null or battle.enemy.enemy_id!=&"nim" or int(battle.view.phase)!=BattleModel.Phase.EVALUATE_RESULTS: return false
+	if not battle.model.final_attack_completed or not battle.model.enemy_state.get("nim_exhausted",false): return false
+	if CampaignRoutes.classify(StoryManager.get_globals()).route!="neutral" or not path.begins_with("res://data/dialogue/chapter5/nim/"): return false
+	return _start_shared(path,1,battle)
+func _start_shared(path: String, driver_peer: int, allowed_battle: Node) -> bool:
 	if ChoiceManager.is_choice_active(): return false
 	for battle in get_tree().get_nodes_in_group("battle_input"):
-		if battle.is_active(): return false
+		if battle.is_active() and battle != allowed_battle: return false
 	if not is_host() or _shared != null or NetworkManager.is_disconnecting:
 		return false
 	if NetworkManager.is_session_active() and (not NetworkManager.simulation_started or not NetworkManager.is_peer_world_loaded(driver_peer)):
@@ -126,6 +142,10 @@ func _apply_request(peer_id: int, session_id: int, revision: int, choice_id: Str
 	if peer_id != _shared.driver_peer or session_id != _shared.session_id or revision != _shared.revision: return
 	if Time.get_ticks_msec() - _last_step_ms < 180: return
 	if cancel:
+		for battle in get_tree().get_nodes_in_group("battle_input"):
+			if battle.is_active() and battle.enemy != null and ((battle.enemy.enemy_id == &"jherome" and int(battle.view.phase) == BattleModel.Phase.START) or battle.enemy.enemy_id == &"nim" or BattleVital.is_enemy(battle.enemy)): return
+		for sequence in get_tree().get_nodes_in_group("world_sequence_input"):
+			if sequence.active: return # Story cinematics do not offer a skip/cancel route.
 		_last_step_ms = Time.get_ticks_msec()
 		_complete_shared(true)
 	elif _shared.advance(choice_id, StoryManager.dialogue_context(_shared.story_player_id), party_size()):

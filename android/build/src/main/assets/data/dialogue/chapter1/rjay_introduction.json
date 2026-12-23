@@ -1,0 +1,63 @@
+{
+  "id": "first_beat_rjay_introduction",
+  "start": "killed_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Rjay",
+      "text": "You got all three checks stable. Good. I was going to explain the checks, but this is a better start.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Rjay",
+      "text": "Wilson?s map points here because the old Relay answered the workshop scan. I checked the access record. Several times.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Rjay",
+      "text": "I know the containment controls. I do not know why they recognized a relationship between your readings.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Rjay",
+      "text": "I am trying to keep that signal out of town. That part is deliberate. Most of the impressive-looking lights are also deliberate.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "killed_check",
+      "type": "branch",
+      "when": {
+        "key": "global.wilson_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "killed0",
+      "else": "line0"
+    },
+    {
+      "id": "killed0",
+      "speaker": "Rjay",
+      "text": "The emergency log reached this Relay after Wilson stopped responding.",
+      "next": "killed1"
+    },
+    {
+      "id": "killed1",
+      "speaker": "Rjay",
+      "text": "I know what happened. I am not going to pretend a machine can settle it.",
+      "next": "killed2"
+    },
+    {
+      "id": "killed2",
+      "speaker": "Rjay",
+      "text": "The signal still reaches toward town. I need to contain it without making another frightened guess.",
+      "next": "end"
+    }
+  ]
+}

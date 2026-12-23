@@ -1,0 +1,61 @@
+{
+  "id": "vital_manifestation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Great Pulse",
+      "text": "FIRST PULSEBORN: VITAL. HUMAN SOUL PATTERN. SIGNATURE: PARTIAL. COMPONENTS: 4. RESONANCE: MATCH. RECONSTRUCTION.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "The four signals overlap. Between them, a fifth figure takes shape.",
+      "next": "n2",
+      "set": {
+        "global.vital_met": true
+      }
+    },
+    {
+      "id": "n2",
+      "speaker": "Vital",
+      "text": "...Oh.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "",
+      "text": "For a moment, there is only the sound of breathing.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Vital",
+      "text": "So that is where I went.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Vital",
+      "text": "Jherome made me from a human Soul pattern. I used to look ordinary.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Vital",
+      "text": "I can feel you meeting them. But I was not there. Your new memories are not mine.",
+      "next": "n7"
+    },
+    {
+      "id": "n7",
+      "speaker": "",
+      "text": "The Pulse stabilized four fragments using that same human blueprint. None held a finished identity, so it gave each a younger body: room to become a new person.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

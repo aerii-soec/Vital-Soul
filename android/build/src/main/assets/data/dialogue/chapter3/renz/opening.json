@@ -1,0 +1,31 @@
+{
+  "id": "renz_opening",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "Stanly kept the names. The trial registry kept what the observers brought with them.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "Ironhorn Bastion. These records were stored apart from the edited civic archive.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Spark",
+      "text": "The gate has fresh impact marks. Someone still uses this place.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "renz_route_started": true
+      }
+    }
+  ]
+}

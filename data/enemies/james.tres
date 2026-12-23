@@ -1,0 +1,274 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://euhlrn4far3g"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_dhg4d"]
+[ext_resource type="AudioStream" uid="uid://1fic8ok76k77" path="res://audio/music/battle/james/Vital_Soul_James_Battle_Nine_Tails_One_Lie_Loop.ogg" id="5_4mx4v"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://cjchrr6guwtxe" path="res://art/characters/monsters/james/james_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://c5qs66hxd172f" path="res://data/battle/finals/james.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/james_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"laugh"
+display_name = "Laugh With Him"
+response = "James enjoys the joke. He still keeps the record closed."
+set_state = {
+"laughed": true,
+"mood": "teasing"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"question"
+display_name = "Question Him"
+response = "You ask why the hinge record disagrees. His next joke arrives a little late."
+set_state = {
+"mood": "deflecting",
+"questioned": true
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"bluff"
+display_name = "Call the Bluff"
+response = "You cite the outward hinge and the altered strip. James stops offering a convenient answer."
+required_state = {
+"evidence": true,
+"questioned": true
+}
+set_state = {
+"bluff": true,
+"mood": "exposed"
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"name"
+display_name = "Name the Real One"
+response = "You identify the book-holder and the stable intent behind the copies."
+required_state = {
+"bluff": true
+}
+set_state = {
+"named": true
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"serious"
+display_name = "Get Serious"
+response = "You refuse to treat the lost history as entertainment. James puts away the smile."
+required_state = {
+"named": true
+}
+set_state = {
+"final_test": true,
+"mood": "final_test"
+}
+
+[sub_resource type="Resource" id="act5"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "James closes the trick and opens the original archive."
+required_state = {
+"final_survived": true
+}
+makes_spareable = true
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"fox_pack"
+display_name = "Fox Pack"
+duration = 14.0
+parameters = {
+"copies": 7,
+"count": 16,
+"hard": true,
+"interval": 0.85,
+"speed": 228,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"false_memory"
+display_name = "False Memory"
+duration = 14.0
+parameters = {
+"copies": 7,
+"count": 16,
+"hard": true,
+"interval": 0.85,
+"speed": 228,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"vanishing_act"
+display_name = "Vanishing Act"
+duration = 14.0
+parameters = {
+"copies": 7,
+"count": 16,
+"hard": true,
+"interval": 0.85,
+"speed": 276,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"memory_maze"
+display_name = "Memory Maze"
+duration = 14.0
+parameters = {
+"anchors": true,
+"copies": 7,
+"count": 16,
+"hard": true,
+"interval": 0.85,
+"speed": 228,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"copycat"
+display_name = "Copycat"
+duration = 14.0
+parameters = {
+"anchors": true,
+"copies": 7,
+"count": 16,
+"hard": true,
+"interval": 0.85,
+"speed": 258,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"fox_pack"
+display_name = "Fox Pack"
+duration = 14.0
+parameters = {
+"copies": 6,
+"count": 16,
+"interval": 0.85,
+"speed": 190,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"false_memory"
+display_name = "False Memory"
+parameters = {
+"copies": 6,
+"count": 16,
+"interval": 2.0,
+"speed": 30,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"vanishing_act"
+display_name = "Vanishing Act"
+duration = 14.0
+parameters = {
+"copies": 6,
+"count": 16,
+"interval": 0.85,
+"speed": 230,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"memory_maze"
+display_name = "Memory Maze"
+parameters = {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"interval": 1.0,
+"speed": 30,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"copycat"
+display_name = "Copycat"
+duration = 14.0
+parameters = {
+"anchors": true,
+"copies": 6,
+"count": 16,
+"interval": 0.85,
+"speed": 215,
+"warning_time": 0.8
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Mask Off"
+duration = 62.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"james"
+display_name = "James"
+health = 44
+health_per_extra_player = 15
+encounter_text = "Action: toggle Focus (50% movement). Near an A anchor, Action disrupts it. Under Focus, X is false; stable + is real. Evidence matters."
+hit_grace = 0.85
+defend_hits = 1
+story_state_bindings = {
+"evidence": "masks_false_memory_exposed"
+}
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "james_boss_outcome"
+completion_story_key = "james_boss_complete"
+death_text = "James drops the book. The projections go out together. He does not rise."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "James: Enough borrowed faces. Show me what you can actually see."
+final_test_state = {
+"final_test": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.0
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_4mx4v")
+initial_state = {
+"bluff": false,
+"evidence": false,
+"final_survived": false,
+"final_test": false,
+"laughed": false,
+"mood": "playful",
+"named": false,
+"questioned": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4"), SubResource("act5")])

@@ -1,0 +1,34 @@
+{
+  "id": "connections_performance",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Attendant",
+      "text": "Prince Emman is finishing the soundcheck. Two arms on the decks, one on the mixer, one on the lights. An upper arm steadies the Pulse reference.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Emman",
+      "text": "You found the quiet seats. I kept those for people who want to hear the second layer.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Amplifier",
+      "text": "REFERENCE LAYER SHIFT / UNREGISTERED RESPONSE",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Emman",
+      "text": "That was not my channel. Interesting. Let me hear it properly instead of drowning it out.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

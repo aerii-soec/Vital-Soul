@@ -42,6 +42,7 @@ var _pending_worlds: Dictionary[int, float] = {}
 var _resume_address: String = ""
 var _resume_credentials: Dictionary[String, String] = {}
 var _campaign_identities: Dictionary[String, String] = {}
+var _campaign_slots: Dictionary[String, int] = {}
 
 func get_story_player_id(peer_id: int) -> String:
 	if not is_session_active(): return "offline_local"
@@ -62,6 +63,10 @@ func _ready() -> void:
 	set_process(false)
 
 func host_session(port: int = DEFAULT_PORT, player_name: String = "Player") -> Error:
+	if OS.has_feature("web"):
+		_set_status("Local / IP hosting is unavailable in browser builds. Use room-code multiplayer.")
+		return ERR_UNAVAILABLE
+
 	if state != SessionState.OFFLINE or is_disconnecting or _pending_relay != null:
 		return ERR_ALREADY_IN_USE
 	if not _valid_port(port):
@@ -85,7 +90,45 @@ func host_session(port: int = DEFAULT_PORT, player_name: String = "Player") -> E
 	_set_status("Hosting on UDP port %d" % port)
 	return OK
 
+func host_solo_session(player_name: String = "Player") -> Error:
+	if state != SessionState.OFFLINE or is_disconnecting or _pending_relay != null:
+		return ERR_ALREADY_IN_USE
+
+	# Browser/native solo mode: no sockets, UDP, relay, or Internet required.
+	_peer = OfflineMultiplayerPeer.new()
+	multiplayer.multiplayer_peer = _peer
+	set_process(false)
+
+	local_display_name = LobbyPlayer.clean_name(player_name)
+	state = SessionState.HOST
+	transport_kind = "offline"
+	room_code = ""
+	internet_session_id = ""
+	match_started = false
+	simulation_started = false
+
+	players.clear()
+	_loaded_peers.clear()
+	_pending_worlds.clear()
+	_registration_elapsed.clear()
+
+	var host := LobbyPlayer.new(1, local_display_name, 0)
+	host.player_id = _new_identity_token()
+	host.profile_id = SaveManager.get_profile_id()
+	host.is_registered = true
+	host.is_ready = true
+	players.append(host)
+
+	session_started.emit()
+	_publish_lobby()
+	_set_status("Solo game")
+	return OK
+
 func join_session(address: String, port: int = DEFAULT_PORT, player_name: String = "Player") -> Error:
+	if OS.has_feature("web"):
+		_set_status("Local / IP joining is unavailable in browser builds. Use room-code multiplayer.")
+		return ERR_UNAVAILABLE
+
 	if state != SessionState.OFFLINE or is_disconnecting or _pending_relay != null:
 		return ERR_ALREADY_IN_USE
 	if not address.strip_edges().is_valid_ip_address():
@@ -135,7 +178,7 @@ func _request_internet_room(hosting: bool, code: String, player_name: String) ->
 	if not url.begins_with("wss://"):
 		var local_development := OS.is_debug_build() and (url.begins_with("ws://127.0.0.1:") or url.begins_with("ws://localhost:"))
 		if not local_development:
-			_set_status("Internet rooms are not configured in this build. Local/IP play is available.")
+			_set_status("Internet rooms are not configured in this build. Play Solo is available." if OS.has_feature("web") else "Internet rooms are not configured in this build. Local/IP play is available.")
 			return ERR_UNCONFIGURED
 	_internet_url = url
 	_internet_name = LobbyPlayer.clean_name(player_name)
@@ -330,6 +373,14 @@ func _register_name(player_name: String, resume_secret: String = "", profile_id:
 		identity = _new_identity_token()
 		resume_secret = _new_identity_token()
 		_campaign_identities[resume_secret] = identity
+	var original_slot: int=_campaign_slots.get(identity,player.slot)
+	for connected in players:
+		if connected!=player and connected.slot==original_slot:
+			_reject_registration(player.peer_id,"Your previous character slot is occupied. Ask that player to leave before reconnecting.")
+			return
+	player.slot=original_slot
+	player.character_id=PlayableCharacters.for_slot(original_slot)
+	_campaign_slots[identity]=original_slot
 	player.player_id = identity
 	# Profile IDs associate saved history; peer/story authority remains host-issued.
 	if profile_id.length() == 32 and profile_id.is_valid_hex_number():
@@ -348,6 +399,15 @@ func _register_name(player_name: String, resume_secret: String = "", profile_id:
 	if match_started:
 		_pending_worlds[player.peer_id] = 0.0
 		_begin_game.rpc_id(player.peer_id)
+
+func _reject_registration(peer_id: int, reason: String) -> void:
+	var transport := _peer
+	_registration_rejected.rpc_id(peer_id,reason)
+	await get_tree().create_timer(0.15).timeout
+	if state==SessionState.HOST and _peer==transport and _peer!=null: _peer.disconnect_peer(peer_id)
+@rpc("authority", "call_remote", "reliable")
+func _registration_rejected(reason: String) -> void:
+	if state in [SessionState.CLIENT,SessionState.CONNECTING]: _close_session.call_deferred(reason)
 
 @rpc("authority", "call_remote", "reliable")
 func _receive_identity(resume_secret: String) -> void:
@@ -422,7 +482,7 @@ func _process(delta: float) -> void:
 			_pending_relay.close()
 			_pending_relay = null
 			set_process(false)
-			_set_status("Room service connection timed out. Try again or use local/IP play.")
+			_set_status("Room service connection timed out. Try again or play solo." if OS.has_feature("web") else "Room service connection timed out. Try again or use local/IP play.")
 	if state == SessionState.HOST and not is_disconnecting:
 		for peer_id in _registration_elapsed.keys():
 			_registration_elapsed[peer_id] += delta
@@ -476,6 +536,7 @@ func _close_session(reason: String) -> void:
 	_pending_worlds.clear()
 	_registration_elapsed.clear()
 	_campaign_identities.clear()
+	_campaign_slots.clear()
 	room_code = ""
 	internet_session_id = ""
 	transport_kind = "enet"
@@ -492,6 +553,7 @@ func _valid_port(port: int) -> bool:
 func _set_status(message: String) -> void:
 	status = message
 	status_changed.emit(message)
+
 func get_loaded_peers() -> Array[int]:
 	return _loaded_peers.duplicate()
 

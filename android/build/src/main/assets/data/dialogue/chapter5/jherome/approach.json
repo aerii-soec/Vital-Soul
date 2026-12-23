@@ -1,0 +1,28 @@
+{
+  "id": "jherome_approach",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "These halls predate every recovery record we found.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "There are windows where the walls should be.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "No machinery asking us to fix it. Just a way forward.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

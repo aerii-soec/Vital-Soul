@@ -1,0 +1,50 @@
+{
+  "id": "first_beat_regulator_followup",
+  "start": "death_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "quiet",
+      "else": "warning"
+    },
+    {
+      "id": "quiet",
+      "speaker": "Leynard",
+      "text": "The yard is stable enough for now. Ask Wilson what could make it answer with the service feed closed.",
+      "next": "end"
+    },
+    {
+      "id": "warning",
+      "speaker": "Service panel",
+      "text": "A low hum trembles through the housing. Something is waiting just underneath its ordinary rhythm.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "death_check",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "death_line",
+      "else": "line0"
+    },
+    {
+      "id": "death_line",
+      "speaker": "Service panel",
+      "text": "The feed is closed. The regulator remains stable. The maintenance records name Wilson as the machinery specialist beyond the service road.",
+      "next": "end"
+    }
+  ]
+}

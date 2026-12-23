@@ -1,0 +1,22 @@
+{
+  "id": "connections_jhanell_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jhanell",
+      "text": "The trial can begin again. Your movements still belong to you.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jhanell",
+      "text": "Watch the thread and leave room for each other. Distance has a warning before it has a cost.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

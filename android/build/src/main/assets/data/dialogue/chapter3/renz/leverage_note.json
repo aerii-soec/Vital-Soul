@@ -1,0 +1,28 @@
+{
+  "id": "renz_leverage_note",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Challenge plaque",
+      "text": "ONLY GREAT STRENGTH OPENS THE WAY.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mechanism engraving",
+      "text": "The A weight has a long arm; the B weight balances the short arm. Lower the ramp and withdraw the supporting pin before releasing the mass.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Party",
+      "text": "The center is enormous. The pivot marks tell a different story from the plaque.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

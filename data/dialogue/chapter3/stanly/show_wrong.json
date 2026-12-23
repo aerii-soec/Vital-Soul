@@ -1,0 +1,16 @@
+{
+  "id": "stanly_show_wrong",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "A program claims cancellation. Compare the occupied seats, worn costume, and remembered curtain sequence before placing the events.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

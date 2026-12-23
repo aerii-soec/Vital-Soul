@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_waystone",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "",
+      "text": "PULSEWAKE RUINS / HEARTHBEAT ROAD ->",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "",
+      "text": "The arrow has been painted over three older arrows. All point the same way.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "",
+      "text": "Someone cares whether travelers get home.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "Follow the maintained stones. The dramatic-looking path leads to a drainage ditch.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

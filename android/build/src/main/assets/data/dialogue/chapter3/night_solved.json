@@ -1,0 +1,25 @@
+{
+  "id": "masks_night_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Recorder",
+      "text": "The inward-door image cannot describe this room. Under it, a second ink layer appears: REVISION AUTHORIZED. No signatures survive.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Distant voice",
+      "text": "Oh. You checked the hinges. Most people prefer the version with better lighting.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "masks_false_memory_exposed": true
+      }
+    }
+  ]
+}

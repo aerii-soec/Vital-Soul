@@ -1,0 +1,34 @@
+{
+  "id": "connections_jhanell_confrontation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "What were we before these names? Is VITAL the missing part?",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jhanell",
+      "text": "What makes your choices separate from one another?",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Jhanell",
+      "text": "A history can change how you see yourselves. I will not place that weight on people who believe connection means surrender.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Jhanell",
+      "text": "This field is under my hand. I am testing how you stand beside each other, not how quickly you can obey me.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

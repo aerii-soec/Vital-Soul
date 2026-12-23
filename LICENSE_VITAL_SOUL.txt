@@ -1,0 +1,17 @@
+Vital Soul - Original Material Notice
+Copyright © 2026 Aerii. All rights reserved.
+
+Aerii reserves all rights in Aerii-owned original Vital Soul material.
+No license is granted for unauthorized copying, redistribution, resale,
+repackaging, derivative commercial releases or claims of authorship over
+that material, except where applicable law or a separate written permission
+allows otherwise. Playing an authorized copy does not transfer ownership.
+
+This is not a license to third-party content. It does not replace, restrict,
+or revoke any rights granted by the licenses of Godot Engine, its bundled
+components, inherited/template code, external assets or other material that
+Aerii does not own. Such material retains its own copyright and license.
+No ownership of generic concepts or another game's creative material is claimed.
+
+No DRM, activation, hardware identification, monitoring or save restrictions
+are imposed by this notice. Informational build labels are not proof of origin.

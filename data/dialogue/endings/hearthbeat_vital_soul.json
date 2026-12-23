@@ -1,0 +1,16 @@
+{
+  "id": "ending_hearthbeat_vital_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "",
+      "text": "The lamps hold steady. Someone opens a window. Breakfast will be late.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

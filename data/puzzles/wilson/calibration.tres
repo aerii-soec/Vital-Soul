@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+kind = 2
+state_keys = PackedStringArray("wilson_frequency", "wilson_amplitude", "wilson_phase")
+completion_key = "wilson_workshop_calibration_complete"
+target = Vector3i(6, 4, 6)
+instructions = "Dial steps: Frequency +2 F / +1 P; Phase +2 P / +1 F.\nAmplitude +2 A. Dials wrap after 4. Target gauges: 6 / 4 / 6."

@@ -1,0 +1,64 @@
+{
+  "id": "first_beat_shared_food",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Pella",
+      "text": "There is a small hearth bun for each of you. Would you like to share the table?",
+      "choices": [
+        {
+          "id": "accept",
+          "text": "Accept a bun.",
+          "next": "accept"
+        },
+        {
+          "id": "ask",
+          "text": "What is in it?",
+          "next": "ask"
+        },
+        {
+          "id": "refuse",
+          "text": "No thank you.",
+          "next": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "speaker": "Leynard",
+      "text": "Then we can spend one minute being neighbors instead of mysteries. Thank you, Pella.",
+      "next": "end",
+      "set": {
+        "global.leynard_food_shared": true
+      }
+    },
+    {
+      "id": "ask",
+      "speaker": "Pella",
+      "text": "Roasted roots and herbs. Nothing mysterious; I leave that to the old stones.",
+      "choices": [
+        {
+          "id": "taste",
+          "text": "Try one together.",
+          "next": "accept"
+        },
+        {
+          "id": "decline",
+          "text": "Maybe another time.",
+          "next": "refuse"
+        }
+      ]
+    },
+    {
+      "id": "refuse",
+      "speaker": "Leynard",
+      "text": "Fair enough. A seat is still a seat. You do not owe anybody an appetite.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

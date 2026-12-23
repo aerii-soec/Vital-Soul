@@ -1,0 +1,22 @@
+{
+  "id": "lance_repaired_wall",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Worker",
+      "text": "Lance fixed that yesterday. Then this morning. That new crack arrived while I was fetching another brace.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Mind",
+      "text": "Every layer of mortar is a different age. Someone keeps coming back.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

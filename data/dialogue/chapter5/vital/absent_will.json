@@ -1,0 +1,16 @@
+{
+  "id": "vital_absent_will",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Will",
+      "text": "I will keep walking as myself.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

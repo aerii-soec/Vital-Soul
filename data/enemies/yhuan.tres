@@ -1,0 +1,326 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://cnguax36575v4"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_dpw4o"]
+[ext_resource type="AudioStream" uid="uid://kl3pfg8ocwol" path="res://audio/music/battle/Yhuan_Severed_Strings_of_Sanity_Trimmed_2_5s.ogg" id="5_voiyx"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/battle/difficulty/chapter4_hard.tres" id="difficulty"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://bukfdknpye2rh" path="res://data/battle/finals/yhuan.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://u7wc86bmjk2a" path="res://art/characters/monsters/yhuan/yhuan_sprite_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/art/yhuan_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="listen"]
+script = ExtResource("act")
+act_id = &"listen"
+display_name = "LISTEN"
+response = "The party listens. \"The chairs were full once. Then one. Then...\""
+set_state = {
+"listened": true
+}
+add_state = {
+"tension": -10
+}
+
+[sub_resource type="Resource" id="comfort"]
+script = ExtResource("act")
+act_id = &"comfort"
+display_name = "COMFORT"
+response = "\"You do not have to be useful for us to stay.\" His arm lowers a fraction."
+set_state = {
+"comforted": true
+}
+add_state = {
+"tension": -20
+}
+
+[sub_resource type="Resource" id="hold_hand"]
+script = ExtResource("act")
+act_id = &"hold_hand"
+display_name = "HOLD HIS HAND"
+response = "A Soul approaches his hand. He tries to hold it still. One forced layer loosens."
+set_state = {
+"hand_cycle": true,
+"held_hand": true
+}
+add_state = {
+"tension": -15
+}
+
+[sub_resource type="Resource" id="untangle"]
+script = ExtResource("act")
+act_id = &"untangle"
+display_name = "UNTANGLE"
+response = "The party loosens a reachable control string. Something above him stops pulling."
+required_state = {
+"reachable_string": true
+}
+set_state = {
+"reachable_string": false
+}
+add_state = {
+"tension": -12
+}
+
+[sub_resource type="Resource" id="stay"]
+script = ExtResource("act")
+act_id = &"stay"
+display_name = "STAY"
+response = "Nobody leaves. \"Even if I cannot stop?\" The strings tighten for one final performance."
+required_state = {
+"stay_ready": true
+}
+set_state = {
+"stayed": true
+}
+
+[sub_resource type="Resource" id="spare"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "MERCY / SPARE"
+response = "You stay. His hand moves, just once, without a string."
+required_state = {
+"final_passed": true,
+"stayed": true
+}
+makes_spareable = true
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"puppets_lament"
+display_name = "PUPPET'S LAMENT"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"porcelain_tears"
+display_name = "PORCELAIN TEARS"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"desperate_grasp"
+display_name = "DESPERATE GRASP"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"forgotten_audience"
+display_name = "FORGOTTEN AUDIENCE"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"empty_stage"
+display_name = "EMPTY STAGE"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="hard5"]
+script = ExtResource("attack")
+pattern_id = &"broken_music_box"
+display_name = "BROKEN MUSIC BOX"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 22,
+"interval": 0.7,
+"radius": 4.0,
+"speed": 195,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"puppets_lament"
+display_name = "PUPPET'S LAMENT"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 30,
+"interval": 0.2,
+"radius": 4.0,
+"speed": 300,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"porcelain_tears"
+display_name = "PORCELAIN TEARS"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 20,
+"interval": 0.2,
+"radius": 4.0,
+"speed": 300,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"desperate_grasp"
+display_name = "DESPERATE GRASP"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 25,
+"interval": 0.2,
+"radius": 4.0,
+"speed": 300,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"forgotten_audience"
+display_name = "FORGOTTEN AUDIENCE"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 16,
+"interval": 0.2,
+"radius": 4.0,
+"speed": 300,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"empty_stage"
+display_name = "EMPTY STAGE"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 16,
+"interval": 0.1,
+"radius": 4.0,
+"speed": 300,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal5"]
+script = ExtResource("attack")
+pattern_id = &"broken_music_box"
+display_name = "BROKEN MUSIC BOX"
+duration = 12.0
+parameters = {
+"aim_interval": 2.2,
+"count": 16,
+"interval": 0.8,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.8,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "THE FINAL PERFORMANCE"
+duration = 90.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"yhuan"
+display_name = "Yhuan - The Broken Marionette"
+health = 62
+health_per_extra_player = 15
+encounter_text = "Please... go. His arm rises against his will."
+hit_grace = 0.8
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4"), SubResource("normal5")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "yhuan_boss_outcome"
+completion_story_key = "yhuan_boss_complete"
+death_text = "The strings pull once more. There is nobody left to answer."
+aggressive_threshold = 0.55
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
+final_attack_threshold = 0.25
+final_attack = SubResource("ultimate")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "Please... I do not want to hurt anyone anymore. THE FINAL PERFORMANCE."
+final_test_state = {
+"stayed": true
+}
+after_final_state = {
+"final_passed": true,
+"puppet_state": "SPAREABLE"
+}
+require_final_before_spare = true
+campaign_chapter = 4
+difficulty_profile = ExtResource("difficulty")
+attack_size_multiplier = 1.15
+attack_speed_growth_per_turn = 0.04
+attack_speed_multiplier_cap = 1.5
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("5_voiyx")
+initial_state = {
+"comforted": false,
+"final_passed": false,
+"hand_cycle": false,
+"held_hand": false,
+"listened": false,
+"puppet_state": "AFRAID",
+"reachable_string": true,
+"stay_ready": false,
+"stayed": false,
+"tension": 40.0
+}
+act_options = Array[ExtResource("act")]([SubResource("listen"), SubResource("comfort"), SubResource("hold_hand"), SubResource("untangle"), SubResource("stay"), SubResource("spare")])

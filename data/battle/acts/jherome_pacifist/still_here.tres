@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"still_here"
+display_name = "WE'RE STILL HERE"
+response = "\"You are still yourselves. And the people behind you are still here.\" Jherome sets down the quill. \"I will hear you.\""
+required_state = {"route_variant": "pacifist", "peace_step": 7}
+set_state = {"peace_step": 8, "peace_stage": "SPAREABLE"}
+makes_spareable = true

@@ -1,0 +1,624 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://k2416gmi55bu"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+minimum_duration = 78.0
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "STANDARD",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "lazy_orbit",
+"gravity_mode": "DOWN",
+"interval": 0.65,
+"radius": 4,
+"rotation": 0,
+"speed": 155,
+"start_delay": 1.6,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}],
+"id": "frozen_a",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 4
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.0,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "dream_drizzle",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 1.15,
+"warning_time": 0.9
+},
+"pattern": "dream_drizzle"
+}],
+"id": "frozen_b",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 4
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CENTER_PULL",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "gravity_nap"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CENTER_PULL",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}],
+"id": "gravity_a",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CUSTOM_POINT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "gravity_nap"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CUSTOM_POINT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}],
+"id": "gravity_b",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "SHIFT_LEFT",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "cant_be_bothered",
+"gravity_mode": "RIGHT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "cant_be_bothered"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "SHIFT_LEFT",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "cant_be_bothered",
+"gravity_mode": "RIGHT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "dream_drizzle"
+}],
+"id": "rift_a",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "cant_be_bothered",
+"gravity_mode": "UP",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "cant_be_bothered"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "SHIFT_RIGHT",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "cant_be_bothered",
+"gravity_mode": "UP",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}],
+"id": "rift_b",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "snooze_button",
+"interval": 0.65,
+"radius": 4,
+"rotation": 0,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "snooze_button"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "snooze_button",
+"interval": 0.65,
+"radius": 4,
+"rotation": 0,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "dream_drizzle"
+}],
+"id": "time_a",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "snooze_button",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "snooze_button"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "snooze_button",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}],
+"id": "time_b",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "WIDE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "accidental_apocalypse",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "accidental_apocalypse"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "WIDE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "accidental_apocalypse",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "dream_drizzle"
+}],
+"id": "meteor_a",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "accidental_apocalypse",
+"gravity_mode": "DOWN",
+"interval": 0.65,
+"radius": 4,
+"rotation": 270,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "accidental_apocalypse"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "accidental_apocalypse",
+"gravity_mode": "DOWN",
+"interval": 0.65,
+"radius": 4,
+"rotation": 270,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "cant_be_bothered"
+}],
+"id": "meteor_b",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "lazy_orbit",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "lazy_orbit"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "lazy_orbit",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "cant_be_bothered"
+}, {
+"modes": [0],
+"offset": 0.55,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "lazy_orbit",
+"gravity_mode": "LEFT",
+"interval": 0.65,
+"radius": 4,
+"rotation": 90,
+"speed": 155,
+"start_delay": 0.7,
+"time_slow": true,
+"warning_time": 0.9
+},
+"pattern": "snooze_button"
+}],
+"id": "climax_orbit",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"collapse": true,
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CENTER_PULL",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "gravity_nap"
+}, {
+"modes": [0],
+"offset": 0.35,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"collapse": true,
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CENTER_PULL",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "dream_drizzle"
+}, {
+"modes": [0],
+"offset": 0.55,
+"params": {
+"aim_interval": 1.2,
+"aim_radius": 12,
+"aim_warning": 0.85,
+"arena_preset": "LARGE",
+"collapse": true,
+"count": 3,
+"dream_star_count": 6,
+"field_pattern": "gravity_nap",
+"gravity_mode": "CENTER_PULL",
+"interval": 0.65,
+"radius": 4,
+"rotation": 180,
+"speed": 155,
+"start_delay": 0.7,
+"warning_time": 0.9
+},
+"pattern": "accidental_apocalypse"
+}],
+"id": "climax_hole",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.15,
+"params": {
+"aim_interval": 2.0,
+"arena_preset": "STANDARD",
+"count": 1,
+"ending": true,
+"field_pattern": "lazy_orbit",
+"gravity_mode": "NONE",
+"interval": 0.8,
+"radius": 4,
+"rotation": 0,
+"speed": 115,
+"start_delay": 0.3,
+"warning_time": 2.0
+},
+"pattern": "lazy_orbit"
+}],
+"id": "final_shockwave",
+"mode": 0,
+"safe_route": "Read marked lanes; outer gravity resistance band; follow the wide shockwave opening.",
+"seconds": 5
+}])
+stages = Array[Dictionary]([{
+"count": 2,
+"name": "FROZEN DREAM",
+"pool": ["frozen_a", "frozen_b"],
+"seconds": 4
+}, {
+"count": 2,
+"name": "GRAVITY FAILURE",
+"pool": ["gravity_a", "gravity_b"],
+"seconds": 5
+}, {
+"count": 2,
+"name": "RIFT NETWORK",
+"pool": ["rift_a", "rift_b"],
+"seconds": 5
+}, {
+"count": 2,
+"name": "TIME COLLAPSE",
+"pool": ["time_a", "time_b"],
+"seconds": 5
+}, {
+"count": 2,
+"name": "ACCIDENTAL APOCALYPSE",
+"pool": ["meteor_a", "meteor_b"],
+"seconds": 5
+}, {
+"count": 3,
+"name": "RANDOM REALITY FAILURE",
+"pool": ["gravity_a", "rift_a", "time_a", "meteor_a"],
+"seconds": 5
+}])
+climax = Array[String](["climax_orbit", "climax_hole", "final_shockwave"])
+arena_morph_theme = true
+void_theme = true

@@ -1,4 +1,16 @@
-# Vital Soul - Step 10
+# Vital Soul
+
+Current battle commands: **FIGHT / ACT / GAMBLE / MERCY**. Step 26 replaces the
+old practice item with a host-authoritative three-reel Gamble. It costs one turn;
+there is no inventory, shop, currency or consumable stock. See
+[the current system report](docs/BATTLE_GAMBLE.md) and
+[Step 26 file inventory](docs/STEP_26_FILES.md).
+
+The foundation notes below preserve earlier development history and may describe
+retired prototype behavior.
+
+## Historical foundation notes
+
 
 Godot 4.7, GDScript only, 2D pixel-art RPG foundation. Android first; iOS later.
 F5 opens MainMenu. Step 10 adds the host-authoritative Dummy battle foundation, command turns and practice soul movement. Final attack patterns and the full story are not implemented.
@@ -353,3 +365,11 @@ Battle logic uses typed models and an authoritative controller, with separate en
 - `README.md`: current step, usage and complete file list.
 
 No project settings or autoload registrations were added in Step 10. Battle/model/UI/ENet tests, Compatibility rendering checks and existing gameplay/room/multiplayer regressions pass. Physical mobile testing remains outstanding. No later step, final attack patterns or complicated RPG stats were implemented.
+
+
+## Authorship and notices
+
+Vital Soul is created and developed by Aerii. © 2026 Aerii. All rights reserved.
+This covers Aerii-owned original material only. See COPYRIGHT.txt,
+LICENSE_VITAL_SOUL.txt, AUTHORS.md and THIRD_PARTY_NOTICES.md.
+Main menu > Credits / About provides build identification and engine licenses.

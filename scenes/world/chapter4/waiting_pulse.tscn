@@ -1,0 +1,73 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/art/stillstring_environment.gd" id="environment"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" path="res://scripts/chapter4/stillstring_control.gd" id="control"]
+[ext_resource type="Script" path="res://scripts/chapter4/stillstring_evidence.gd" id="evidence"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yhuan.tscn" id="boss"]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="Resource" path="res://data/chapters/chapter4/yhuan_clock.tres" id="puzzle_clock"]
+[ext_resource type="Resource" path="res://data/chapters/chapter4/yhuan_house.tres" id="puzzle_house"]
+[ext_resource type="Resource" path="res://data/chapters/chapter4/yhuan_music.tres" id="puzzle_music"]
+[ext_resource type="Script" path="res://scripts/chapter5/creator_exit.gd" id="creator_gate"]
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Terminal:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+[node name="WaitingPulse" instance=ExtResource("room")]
+room_id = &"WaitingPulse"
+background_music = ExtResource("music")
+[node name="Environment" type="Node2D" parent="Objects"]
+z_index = -18
+texture_filter = 1
+script = ExtResource("environment")
+kind = 7
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65, 245)
+interaction_id = &"waiting_pulse_back"
+display_name = "HollowStage"
+script = ExtResource("gate")
+blocked_message = "Inspect and restore the nearby mechanism first."
+destination_room = &"HollowStage"
+destination_entry = &"east_entry"
+[node name="Terminal" parent="Objects" instance=ExtResource("inspect")]
+position = Vector2(320, 210)
+interaction_id = &"waiting_pulse_terminal"
+display_name = "Pulse terminal"
+dialogue_file = "res://data/dialogue/chapter4/yhuan/waiting.json"
+[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+script = ExtResource("creator_gate")
+position = Vector2(575,245)
+interaction_id = &"waiting_pulse_forward"
+display_name = "Ancient Approach"
+destination_room = &"AncientApproach"
+destination_entry = &"west_entry"
+required_flag = "chapter_4_complete"
+[node name="west_entry" type="Marker2D" parent="Entries"]
+script = ExtResource("entry")
+position = Vector2(115,245)
+party_spacing = 24.0
+[node name="east_entry" type="Marker2D" parent="Entries"]
+script = ExtResource("entry")
+position = Vector2(520,245)
+party_spacing = 24.0
+[node name="CinematicMarkers" type="Node2D" parent="."]
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(230,245)
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(272,245)
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(314,245)
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(356,245)
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")

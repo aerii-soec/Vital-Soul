@@ -1,0 +1,39 @@
+{
+  "id": "masks_copy_3",
+  "start": "layer",
+  "nodes": [
+    {
+      "id": "layer",
+      "type": "branch",
+      "when": {
+        "key": "global.masks_memory_active",
+        "op": "==",
+        "value": true
+      },
+      "next": "memory",
+      "else": "present"
+    },
+    {
+      "id": "present",
+      "speaker": "James 3",
+      "text": "\"I am the real one.\" The shadow points away from the lamp. The book displaces dust on the shelf.",
+      "next": "end",
+      "set": {
+        "masks_shadow_evidence": true
+      }
+    },
+    {
+      "id": "memory",
+      "speaker": "Memory floor",
+      "text": "Bootprints reach this shelf and end beside the displaced book.",
+      "next": "end",
+      "set": {
+        "masks_footprint_evidence": true
+      }
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

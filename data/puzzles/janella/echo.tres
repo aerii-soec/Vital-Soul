@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+kind = 6
+state_keys = PackedStringArray("janella_echo_a","janella_echo_b","janella_echo_c")
+completion_key = "janella_puzzle_2_complete"
+target = Vector3i(2,2,1)
+cycle_size = 3
+control_labels = PackedStringArray("LEFT SOURCE","MIRROR RESPONSE","BRIDGE TRIM")
+value_labels = PackedStringArray("OFF","HALF","FULL")
+auxiliary_keys = PackedStringArray("janella_echo_pending")
+instructions = "LEFT to FULL; wait two seconds for MIRROR. TRIM to HALF.\nResponses stay latched. No simultaneous players required."
+completed_text = "ECHO SEGMENTS ALIGNED / BRIDGE OPEN"
+incomplete_text = "TARGET: FULL / FULL / HALF"

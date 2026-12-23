@@ -1,0 +1,21 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/art/interaction_marker.gd" id="interaction_marker"]
+[ext_resource type="Script" path="res://scripts/chapter4/pulse_delay_control.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 18.0
+[node name="PulseDelayControl" type="Node2D"]
+script = ExtResource("1")
+interaction_prompt = "Inspect"
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("Reach")
+[node name="Marker" type="Polygon2D" parent="."]
+visible = false
+z_index = 10
+script = ExtResource("interaction_marker")
+color = Color(0.71, 0.61, 0.38, 1)

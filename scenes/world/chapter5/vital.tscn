@@ -1,0 +1,21 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/chapter5/vital_interactable.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/art/vital_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/vital/vital_sprite_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[node name="Vital" instance=ExtResource("base")]
+script = ExtResource("script")
+display_name = "Vital"
+interaction_prompt = "Approach Vital"
+dialogue_file = "res://data/dialogue/chapter5/vital/completed.json"
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = ""
+[node name="OutcomePresence" type="Node" parent="."]
+script = ExtResource("presence")
+outcome_story_key = "vital_boss_outcome"

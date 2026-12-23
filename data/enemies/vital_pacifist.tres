@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://dat022td5fuk2"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_4fn0s"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="2_s603a"]
+[ext_resource type="AudioStream" uid="uid://dia3wuxh5fiac" path="res://audio/music/battle/Vital_The_First_Pulse_Returns_Trimmed.ogg" id="11_4fn0s"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/call_your_name.tres" id="act0"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/remember_your_life.tres" id="act1"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/reach_vital.tres" id="act2"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/accept_vital.tres" id="act3"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/connect.tres" id="act4"]
+[ext_resource type="Resource" path="res://data/battle/acts/vital_pacifist/stay_yourself.tres" id="act5"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/battle/finals/vital_pacifist.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://pg2kagfebejf" path="res://art/characters/monsters/vital/vital_sprite_frames.tres" id="frames"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/art/vital_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attack")
+pattern_id = &"vital_return_protocol"
+display_name = "RETURN PROTOCOL"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attack")
+pattern_id = &"vital_original_shape"
+display_name = "ORIGINAL SHAPE"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("attack")
+pattern_id = &"vital_memory_tide"
+display_name = "MEMORY TIDE"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="a3"]
+script = ExtResource("attack")
+pattern_id = &"vital_four_names"
+display_name = "FOUR NAMES"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="a4"]
+script = ExtResource("attack")
+pattern_id = &"vital_heart_of_veyra"
+display_name = "HEART OF VEYRA"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="a5"]
+script = ExtResource("attack")
+pattern_id = &"vital_recombination"
+display_name = "RECOMBINATION"
+duration = 10.0
+parameters = {
+"count": 16,
+"interval": 0.75,
+"radius": 3.5,
+"ring_interval": 1.25,
+"speed": 140.0,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "FIVE HEARTBEATS"
+duration = 76.0
+
+[resource]
+script = ExtResource("script")
+enemy_id = &"vital_pacifist"
+display_name = "Vital"
+health = 100
+health_per_extra_player = 15
+encounter_text = "VITAL - THE FIRST PULSEBORN"
+hit_grace = 0.65
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("a0"), SubResource("a1"), SubResource("a2"), SubResource("a3"), SubResource("a4"), SubResource("a5")])
+randomize_attacks = true
+outcome_story_key = "vital_boss_outcome"
+completion_story_key = "vital_battle_complete"
+death_text = "The final line falls silent. Vital is gone."
+aggressive_threshold = 0.5
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("a0"), SubResource("a1"), SubResource("a2"), SubResource("a3"), SubResource("a4"), SubResource("a5")])
+final_attack_threshold = 0.25
+final_attack = SubResource("ultimate")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "FIVE HEARTBEATS"
+final_test_state = {
+"final_ready": true
+}
+after_final_state = {
+"vital_exhausted": true
+}
+require_final_before_spare = true
+campaign_chapter = 5
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.015
+attack_speed_multiplier_cap = 1.2
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("11_4fn0s")
+initial_state = {
+"coexistence": 0.0,
+"final_ready": false,
+"overlap": 0.0,
+"peace_step": 0,
+"pressure": 0.0,
+"severance": 0.0,
+"vital_affirmed": false,
+"vital_battle": true,
+"vital_decision_complete": false,
+"vital_exhausted": false,
+"vital_named": false,
+"vital_route": "pacifist"
+}
+act_options = Array[ExtResource("2_s603a")]([ExtResource("act0"), ExtResource("act1"), ExtResource("act2"), ExtResource("act3"), ExtResource("act4"), ExtResource("act5")])

@@ -1,0 +1,17 @@
+# Battle Flow Fields
+
+`BattleFlowField` is an attack-schedule helper, not a new manager or Soul mode. Janella is its first consumer. The host prepares a seeded normal schedule once; BossFinalSequence can author an opt-in final schedule. Attack params contain `flow_steps`, replicated through existing reliable battle state. Existing synchronized elapsed time drives arrows and deterministic hazards, including late joining/reconnecting presentation. Host positions, input validation and hit detection remain authoritative.
+
+A step has `at` (seconds), `vector` (velocity), optional `zones`, `calm`/`calm_radius`, `safe`/`safe_radius`, and `stop`. Direction changes blend with smoothstep over one second. Arena previews a change 1.2 seconds ahead. Regional zones rotate the shared vector smoothly across x=132..156; a still pocket smoothly suppresses drift inside its inner radius. Everyone samples the same position-dependent environment; there is no arbitrary per-player current.
+
+`BattleModel.move_soul` retains existing input interpretation and adds Flow only in FREE movement. Flow is limited to 34 units/s and 45% of configured Soul speed; the arena boundary clamps the result. Other modes and attacks receive zero Flow. Joystick, keyboard, gamepad and ownership behavior need no new action or packet. No current is saved as campaign state; ending/clearing the attack clears its effects.
+
+`BattleFlowField.displacement` analytically integrates the piecewise smoothstep directional field for Drift Orbs. Orbs use deterministic base trajectories plus this displacement, with an authored curvature factor. Local calm pockets are Soul refuges; projectile curvature uses the shared directional component, not frame-by-frame integration of regional pockets. No accumulated frame history, projectile RPCs or target-position allocation is needed. Host and clients use the same Timeline records. Warning edge/refuge positions are captured from the scheduled configuration rather than moving mid-warning.
+
+`BossFinalSequence.flow_theme` defaults false. When true, clips include `flow`, build shares one absolute schedule across all children, and each child gets its global `flow_offset`. Default boss speed/cadence escalation and carry behavior are retained for non-Flow bosses. Flow clips cut off exactly; `stop` zeroes drift immediately for the authored quiet ending. Do not stack vector strength for each overlapping child. The current field remains environment-owned even when all five attacks overlap.
+
+Flow visuals use twelve lightweight arrows plus one current/refuge preview, not particles. Timeline keeps existing bounded reusable scratch records. Janella arc rendering clips line segments to the actual arena. Native scene scenery is static. These are implementation budgets, not measured performance guarantees; no benchmark was authorized.
+
+Reuse checklist: author <=34 velocity, >=1.2s advance readability for changes, >=0.8s attack warnings, finite count/interval, a reachable refuge and no conflicting full-arena blocks. Use enough clip time for a warned attack to actually damage. New bosses should leave flow_theme false unless their attacks understand the schedule. Janella's final all-five clip is intentionally simplified; its ending is a separate stopped-field, one-ripple clip.
+
+Validation scope: parser and resources, authored schedules/clips and scene paths only. Manually verify solo/party/mobile play, fair warning timing, actual arrows/clipping, current/control balance, defeat/exit cleanup and live network presentation before shipping.

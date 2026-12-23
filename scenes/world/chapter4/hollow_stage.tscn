@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://buj2jl8bo8r3a"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter4/yhuan.tscn" id="boss"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://ds33vxwhh1k4r" path="res://scripts/art/stillstring_environment.gd" id="environment"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="AudioStream" uid="uid://48xf6ldr730t" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Yhuan:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="HollowStage" unique_id=1582034427 instance=ExtResource("room")]
+room_id = &"HollowStage"
+background_music = ExtResource("music")
+
+[node name="Environment" type="Node2D" parent="Objects" index="0" unique_id=197409588]
+z_index = -18
+texture_filter = 1
+script = ExtResource("environment")
+kind = 6
+
+[node name="Back" parent="Objects" index="1" unique_id=1214009501 instance=ExtResource("exit")]
+position = Vector2(65, 245)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Inspect and restore the nearby mechanism first."
+destination_room = &"StillstringWalk"
+destination_entry = &"east_entry"
+interaction_id = &"hollow_stage_back"
+display_name = "StillstringWalk"
+
+[node name="Yhuan" parent="Objects" index="2" unique_id=2083781745 instance=ExtResource("boss")]
+position = Vector2(320, 175)
+scale = Vector2(2, 2)
+interaction_id = &"hollow_stage_yhuan"
+
+[node name="Forward" parent="Objects" index="3" unique_id=1185458243 instance=ExtResource("exit")]
+position = Vector2(575, 245)
+script = ExtResource("gate")
+required_flag = "yhuan_pulse_open"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Inspect and restore the nearby mechanism first."
+destination_room = &"WaitingPulse"
+destination_entry = &"west_entry"
+interaction_id = &"hollow_stage_forward"
+display_name = "WaitingPulse"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=946881147]
+position = Vector2(115, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=378744703]
+position = Vector2(520, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="8" unique_id=40869964]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=1823269208]
+position = Vector2(230, 245)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=992812582]
+position = Vector2(272, 245)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=129836209]
+position = Vector2(314, 245)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1533564900]
+position = Vector2(356, 245)

@@ -57,9 +57,13 @@ func capture_state() -> Dictionary:
 func restore_state(state: Dictionary) -> void:
 	for node in $Objects.find_children("*", "", true, false):
 		if node is Interactable and state.has(String(node.interaction_id)):
+			if not state[String(node.interaction_id)] is Dictionary: continue
 			var values: Dictionary = state[String(node.interaction_id)]
-			node.revision = int(values.get("revision", 0))
-			if node is StatefulInteractable: node.active = bool(values.get("active", false))
+			var revision: Variant = values.get("revision", 0)
+			if (revision is int or revision is float) and is_finite(float(revision)):
+				node.revision = maxi(0, int(revision))
+			if node is StatefulInteractable and values.get("active", false) is bool:
+				node.active = values.get("active", false)
 
 func get_interactable(id: StringName) -> Interactable:
 	return _interactables.get(id)

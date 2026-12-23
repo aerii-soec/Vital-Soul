@@ -1,0 +1,260 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3 uid="uid://dbtf73l5k3w2y"]
+
+[ext_resource type="Script" uid="uid://dmailg1gchgvl" path="res://scripts/battle/boss_final_sequence.gd" id="sequence"]
+
+[resource]
+script = ExtResource("sequence")
+clips = Array[Dictionary]([{
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"center_gap": true,
+"count": 3,
+"interval": 1.44,
+"sweep_time": 1.05,
+"warning_time": 1.0
+},
+"pattern": "scanline"
+}],
+"id": "scan",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"danger_count": 4,
+"hold_time": 0.55,
+"interval": 1.6,
+"warning_time": 1.0
+},
+"pattern": "calibration_grid"
+}],
+"id": "grid",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 8,
+"interval": 0.36,
+"radius": 4.5,
+"speed": 121.5,
+"warning_time": 1.0
+},
+"pattern": "loose_components"
+}],
+"id": "components",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"radius": 12.0,
+"target_times": [0.15, 1.8],
+"warning_time": 1.2
+},
+"pattern": "diagnostic_sweep"
+}],
+"id": "target",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"center_gap": true,
+"count": 3,
+"interval": 1.44,
+"sweep_time": 1.05,
+"warning_time": 1.0
+},
+"pattern": "scanline"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"danger_count": 4,
+"hold_time": 0.55,
+"interval": 1.6,
+"warning_time": 1.0
+},
+"pattern": "calibration_grid"
+}],
+"id": "scan_grid",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"danger_count": 4,
+"hold_time": 0.55,
+"interval": 1.6,
+"warning_time": 1.0
+},
+"pattern": "calibration_grid"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 256.0],
+"count": 7,
+"interval": 0.4,
+"radius": 4.5,
+"speed": 121.5,
+"warning_time": 1.0
+},
+"pattern": "loose_components"
+}],
+"id": "grid_components",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"center_gap": true,
+"count": 3,
+"interval": 1.44,
+"sweep_time": 1.05,
+"warning_time": 1.0
+},
+"pattern": "scanline"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"radius": 12.0,
+"target_times": [0.15, 1.8],
+"warning_time": 1.2
+},
+"pattern": "diagnostic_sweep"
+}],
+"id": "scan_target",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 3,
+"danger_count": 4,
+"hold_time": 0.55,
+"interval": 1.6,
+"warning_time": 1.0
+},
+"pattern": "calibration_grid"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"center_gap": true,
+"count": 3,
+"interval": 1.44,
+"sweep_time": 1.05,
+"warning_time": 1.0
+},
+"pattern": "scanline"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 256.0],
+"count": 7,
+"interval": 0.4,
+"radius": 4.5,
+"speed": 121.5,
+"warning_time": 1.0
+},
+"pattern": "loose_components"
+}],
+"id": "grid_scan_components",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 0
+}, {
+"attacks": [{
+"modes": [0],
+"offset": 0.3,
+"params": {
+"center_gap": true,
+"count": 6,
+"interval": 1.44,
+"sweep_time": 1.05,
+"warning_time": 1.0
+},
+"pattern": "scanline"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"count": 6,
+"danger_count": 4,
+"hold_time": 0.55,
+"interval": 1.6,
+"warning_time": 1.0
+},
+"pattern": "calibration_grid"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"columns": [32.0, 256.0],
+"count": 16,
+"interval": 0.4,
+"radius": 4.5,
+"speed": 121.5,
+"warning_time": 1.0
+},
+"pattern": "loose_components"
+}, {
+"modes": [0],
+"offset": 0.3,
+"params": {
+"radius": 12.0,
+"target_times": [0.15, 1.8, 3.45, 5.1, 6.75],
+"warning_time": 1.2
+},
+"pattern": "diagnostic_sweep"
+}],
+"id": "all_diagnostics",
+"mode": 0,
+"safe_route": "Generated adjacent middle-row refuge; scan gap and grid safe cell align, components spawn away from it. Off-center refuge marks center unsafe. Target pulses require stepping within the aligned escape area.",
+"seconds": 10.0
+}])
+stages = Array[Dictionary]([{
+"count": 4,
+"pool": ["scan", "grid", "components", "target"],
+"seconds": 3.0
+}, {
+"count": 4,
+"pool": ["scan_grid", "grid_components", "scan_target"],
+"seconds": 3.0
+}, {
+"count": 5,
+"pool": ["grid_scan_components", "scan_target", "grid_components"],
+"seconds": 3.0
+}])
+climax = Array[String](["all_diagnostics"])
+flow_theme = null

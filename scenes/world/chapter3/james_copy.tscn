@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter3/james.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/chapter3/james_copy.gd" id="script"]
+[node name="JamesCopy" instance=ExtResource("base")]
+script = ExtResource("script")
+[node name="Visual" parent="." index="1"]
+is_projection = true

@@ -1,0 +1,22 @@
+{
+  "id": "stanly_renz_lead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Restricted access note",
+      "text": "Private-box continuation transferred to RENZ. Admission record retained in the masked patron wing.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Spark",
+      "text": "Another part of the record survived. We have a route, not the rest of the story.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

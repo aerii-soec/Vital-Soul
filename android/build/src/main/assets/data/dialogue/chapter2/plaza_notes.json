@@ -1,0 +1,22 @@
+{
+  "id": "connections_plaza_notes",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mix recipe",
+      "text": "RHYTHM: FULL. HARMONY: SOFT. RESONANCE: FULL. Too much of every layer creates distortion. Mistakes cause no damage.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Steward",
+      "text": "Two arms on the decks, another trimming the echo. The prince never makes one layer wait for another.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

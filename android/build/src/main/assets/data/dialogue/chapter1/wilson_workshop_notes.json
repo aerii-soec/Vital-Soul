@@ -1,0 +1,40 @@
+{
+  "id": "first_beat_wilson_workshop_notes",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Tool rack",
+      "text": "Every tool has a labeled position. One empty hook reads: TOOL CURRENTLY IN USE. There is a smaller hook for that label.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Backup schedule",
+      "text": "Backup B is independent of Backup A. Confirm the failure before switching supplies.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Calibration notes",
+      "text": "Frequency raises its own gauge twice as much as Phase. Phase does the reverse. Amplitude has an independent feed.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Calibration notes",
+      "text": "Two steps on every dial should produce 6 / 4 / 6. If not, reset the local panel and check the wiring.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Margin note",
+      "text": "An emergency is a reason to take clear notes. It is not a reason to stop taking notes.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

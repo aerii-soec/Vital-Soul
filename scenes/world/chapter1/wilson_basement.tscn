@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://crmg0it88hio7"]
+
+[ext_resource type="AudioStream" uid="uid://655jbqil6oep" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_q77nu"]
+[ext_resource type="Texture2D" uid="uid://b45p1ayfwxekj" path="res://art/environment/props/v3/crates.png" id="BackupB"]
+[ext_resource type="Texture2D" uid="uid://bjmdy7cuxy1o5" path="res://art/environment/props/v3/conduit.png" id="Conduit"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Texture2D" uid="uid://b8hmq6ifi10ug" path="res://art/environment/props/v3/rubble.png" id="LooseParts"]
+[ext_resource type="Script" uid="uid://buqgfj8c5akge" path="res://scripts/chapter1/pulse_regulator_visual.gd" id="pulse"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="rjay_exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/wilson_basement_tiles.tscn" id="tiles"]
+[ext_resource type="PackedScene" uid="uid://b2hxe1q21ywx7" path="res://scenes/world/chapter1/wilson.tscn" id="wilson"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/ObservatoryRoad:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Notes:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Terminal:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Wilson:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="WilsonBasement" unique_id=149078040 instance=ExtResource("room")]
+room_id = &"WilsonBasement"
+background_music = ExtResource("2_q77nu")
+
+[node name="Floor" parent="." index="0"]
+visible = false
+
+[node name="WallVisual" parent="." index="1"]
+visible = false
+
+[node name="BackupA" type="Sprite2D" parent="Objects" index="0" unique_id=203811927]
+texture_filter = 1
+position = Vector2(125, 125)
+texture = ExtResource("BackupB")
+
+[node name="BackupB" type="Sprite2D" parent="Objects" index="1" unique_id=1549803921]
+texture_filter = 1
+position = Vector2(510, 130)
+texture = ExtResource("BackupB")
+
+[node name="Conduit" type="Sprite2D" parent="Objects" index="2" unique_id=362817175]
+texture_filter = 1
+position = Vector2(510, 280)
+texture = ExtResource("Conduit")
+
+[node name="LooseParts" type="Sprite2D" parent="Objects" index="3" unique_id=229339299]
+texture_filter = 1
+position = Vector2(145, 285)
+texture = ExtResource("LooseParts")
+
+[node name="Back" parent="Objects" index="4" unique_id=657692325 instance=ExtResource("exit")]
+position = Vector2(72, 175)
+script = ExtResource("rjay_exit")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"WilsonWorkshop"
+destination_entry = &"east_entry"
+interaction_id = &"wilson_basement_back"
+display_name = "Return"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=818590770]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = 35.0
+theme_override_font_sizes/font_size = 12
+text = "RETURN"
+
+[node name="Notes" parent="Objects" index="5" unique_id=1691505577 instance=ExtResource("inspect")]
+position = Vector2(82, 152)
+dialogue_file = "res://data/dialogue/chapter1/wilson_basement_notes.json"
+interaction_id = &"wilson_basement_notes"
+display_name = "Maintenance notes"
+
+[node name="Wilson" parent="Objects" index="6" unique_id=900554111 instance=ExtResource("wilson")]
+position = Vector2(340, 175)
+interaction_id = &"wilson_basement_wilson"
+
+[node name="Terminal" parent="Objects" index="7" unique_id=401177838 instance=ExtResource("inspect")]
+position = Vector2(420, 160)
+dialogue_file = "res://data/dialogue/chapter1/wilson_terminal.json"
+interaction_id = &"wilson_diagnostic_terminal"
+display_name = "Diagnostic terminal"
+
+[node name="Visual" type="Node2D" parent="Objects/Terminal" index="2" unique_id=1554365023]
+script = ExtResource("pulse")
+settled_flag = "wilson_post_battle_seen"
+
+[node name="Glow" type="Polygon2D" parent="Objects/Terminal/Visual" index="0" unique_id=736948134]
+color = Color(0.38, 0.68, 0.65, 1)
+polygon = PackedVector2Array(-20, -34, 20, -34, 20, -12, -20, -12)
+
+[node name="ObservatoryRoad" parent="Objects" index="8" unique_id=406268759 instance=ExtResource("inspect")]
+position = Vector2(568, 175)
+script = ExtResource("rjay_exit")
+required_flag = "rjay_route_unlocked"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Finish the retained diagnostic analysis before following the relay map."
+destination_room = &"RelayApproach"
+destination_entry = &"west_entry"
+interaction_id = &"wilson_observatory_road"
+display_name = "Observatory route map"
+
+[node name="ContainmentField" type="Node2D" parent="Objects" index="9" unique_id=645790565]
+
+[node name="Visual" type="Node2D" parent="Objects/ContainmentField" index="0" unique_id=1792966180]
+script = ExtResource("pulse")
+settled_flag = "wilson_post_battle_seen"
+settled_opacity = 0.0
+
+[node name="Glow" type="Line2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=129876703]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+points = PackedVector2Array(230, 215, 400, 215, 400, 294, 230, 294, 230, 215)
+width = 2.0
+default_color = Color(0.5, 0.82, 0.85, 1)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=643286407]
+position = Vector2(180, 180)
+script = ExtResource("entry")
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=273294039]
+position = Vector2(470, 180)
+script = ExtResource("entry")
+
+[node name="EnvironmentTiles" parent="." index="8" unique_id=2089109973 instance=ExtResource("tiles")]
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="9" unique_id=1581322499]
+
+[node name="Scan" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=1738706013]
+position = Vector2(350, 160)
+
+[node name="Containment" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=163374191]
+position = Vector2(350, 185)
+
+[node name="Rest" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=615687217]
+position = Vector2(360, 180)
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=565655592]
+position = Vector2(260, 266)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="4" unique_id=1195389798]
+position = Vector2(296, 266)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="5" unique_id=1405730176]
+position = Vector2(332, 266)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="6" unique_id=1533580380]
+position = Vector2(368, 266)

@@ -1,0 +1,45 @@
+{
+  "id": "first_beat_square_worker",
+  "start": "death_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Orrin",
+      "text": "The new pipe clamps are ours. The stone underneath them is older than every house on this street.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Orrin",
+      "text": "When a lamp misses a beat, Leynard notices who has been left in the dark. I notice the clamp. Both are useful.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Orrin",
+      "text": "The regulator yard is past the market. Keep clear of the service platform until someone has checked it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "death_check",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "death_line",
+      "else": "line0"
+    },
+    {
+      "id": "death_line",
+      "speaker": "Hearthbeat worker",
+      "text": "Word reached the square. Leynard is dead. Give the market some quiet today.",
+      "next": "end"
+    }
+  ]
+}

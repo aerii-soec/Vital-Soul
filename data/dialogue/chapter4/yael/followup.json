@@ -1,0 +1,28 @@
+{
+  "id": "yael_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Yael",
+      "text": "The node is over there. I remain over here.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "Rest well.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Yael",
+      "text": "Finally. A practical plan.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

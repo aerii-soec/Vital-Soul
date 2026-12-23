@@ -1,0 +1,135 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+[resource]
+script = ExtResource("script")
+minimum_duration = 40.0
+nim_theme = true
+defend_hits = 1
+clips = Array[Dictionary]([{
+"id": "opening",
+"phase": "OPENING",
+"seconds": 3,
+"mode": 0,
+"safe_route": "A harmless white-void opening. Four identities stay visible.",
+"attacks": [{
+"pattern": "nim_void_opening",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 1,
+"interval": 1.0,
+"speed": 1.0,
+"warning_time": 0.9
+}
+}]
+}, {
+"id": "separation",
+"phase": "SEPARATION",
+"seconds": 12,
+"mode": 0,
+"safe_route": "Each canonical slot stays in its own personal arena. Echo chambers are visual only.",
+"attacks": [{
+"pattern": "nim_four_separate_lives",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 16,
+"interval": 0.72,
+"speed": 173.60000000000002,
+"warning_time": 0.9,
+"radius": 4.0
+}
+}]
+}, {
+"id": "attraction",
+"phase": "ATTRACTION",
+"seconds": 12,
+"mode": 0,
+"safe_route": "Oppose the capped inward pull and use the rotating moon openings.",
+"attacks": [{
+"pattern": "nim_soulbound_threads",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 16,
+"interval": 0.65,
+"speed": 134.4,
+"warning_time": 0.9,
+"radius": 4.0
+}
+}, {
+"pattern": "nim_moonveil_waltz",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 12,
+"interval": 1.15,
+"speed": 162.4,
+"warning_time": 0.9,
+"radius": 4.0
+}
+}]
+}, {
+"id": "resistance",
+"phase": "RESISTANCE",
+"seconds": 15,
+"mode": 0,
+"safe_route": "Move outward through ring openings; leave delayed Echo paths and warned threads.",
+"attacks": [{
+"pattern": "nim_the_convergence",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 16,
+"interval": 0.58,
+"speed": 151.20000000000002,
+"warning_time": 0.9,
+"radius": 4.0
+}
+}, {
+"pattern": "nim_echoes_of_vital",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 12,
+"interval": 1.15,
+"speed": 140.0,
+"warning_time": 0.9
+}
+}]
+}, {
+"id": "almost_one",
+"phase": "ALMOST ONE",
+"seconds": 15,
+"mode": 0,
+"safe_route": "Leave warned mirror intersections while retaining outward directional control.",
+"attacks": [{
+"pattern": "nim_shattered_reflection",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 16,
+"interval": 0.7,
+"speed": 156.8,
+"warning_time": 1.0
+}
+}]
+}, {
+"id": "intervention",
+"phase": "NIM'S INTERVENTION",
+"seconds": 12,
+"mode": 0,
+"safe_route": "Pull and old magic stop. Move into the broad upper opening before the final expanding shockwave.",
+"attacks": [{
+"pattern": "nim_intervention",
+"modes": [0],
+"offset": 0,
+"params": {
+"count": 1,
+"interval": 1.0,
+"speed": 72.0,
+"warning_time": 1.6
+}
+}]
+}])
+climax = Array[String](["opening", "separation", "attraction", "resistance", "almost_one", "intervention"])

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cxe2xaown6i0o"]
+
+[ext_resource type="SpriteFrames" uid="uid://bg0e7p1siu0k5" path="res://art/characters/monsters/janella/janella_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" uid="uid://ct37p6q3u1a4t" path="res://scripts/chapter2/janella_interactable.gd" id="script"]
+[ext_resource type="Script" uid="uid://d2h20ox2iqywa" path="res://scripts/chapter2/janella_visual.gd" id="visual"]
+
+[node name="Janella" unique_id=1346410577 instance=ExtResource("base")]
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter2/janella_followup.json"
+display_name = "Janella"
+interaction_prompt = "Talk to Janella"
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &""
+
+[node name="OutcomePresence" type="Node" parent="." index="3" unique_id=1034922327]
+script = ExtResource("presence")
+outcome_story_key = "janella_boss_outcome"

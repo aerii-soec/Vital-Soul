@@ -1,0 +1,16 @@
+{
+  "id": "first_beat_future_path",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Inner street",
+      "text": "The square is open beyond the west gate. The market and regulator yard are farther east.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

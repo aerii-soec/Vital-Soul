@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"listen"
+display_name = "LISTEN"
+response = "You listen. \"I expected you to choose the efficient answer. You kept choosing the difficult one.\""
+required_state = {"route_variant": "pacifist", "peace_step": 0}
+set_state = {"peace_step": 1, "peace_stage": "QUESTIONING", "gentle_next": true}

@@ -5,6 +5,9 @@
 [ext_resource type="SpriteFrames" uid="uid://dvafmlsc41l11" path="res://art/characters/monsters/leynard/leynard_sprite_frames.tres" id="art_idle"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
 
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="PackedScene" path="res://scenes/art/ground_shadow.tscn" id="ground_shadow"]
+
 [sub_resource type="CircleShape2D" id="Reach"]
 radius = 18.0
 
@@ -30,3 +33,9 @@ shape = SubResource("Reach")
 scale = Vector2(2, 2)
 placeholder = 1
 sprite_frames = ExtResource("art_idle")
+
+[node name="OutcomePresence" type="Node" parent="."]
+script = ExtResource("presence")
+outcome_story_key = "leynard_boss_outcome"
+
+[node name="GroundShadow" parent="Visual" instance=ExtResource("ground_shadow")]

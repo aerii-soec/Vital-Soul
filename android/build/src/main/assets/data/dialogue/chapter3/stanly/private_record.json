@@ -1,0 +1,46 @@
+{
+  "id": "stanly_private_record",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Private-box recording",
+      "text": "Two patrons, matching the recovered marks. Metadata resolves the first name: JHEROME.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Private-box recording",
+      "text": "The second name: NIM.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Memory fragments",
+      "text": "...not stable... / ...after tonight... The remainder fails to resolve.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Mind",
+      "text": "Jherome. Nim. These are the two recurring figures. Names, at last; not yet answers.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Private-box recording",
+      "text": "Three reserved places. Two occupied. The third is empty; its name has been removed. The same archive emblem remains beneath the missing label.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Party",
+      "text": "Someone deliberately removed the central subject. We still do not know who that was.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

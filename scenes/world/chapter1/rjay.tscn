@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/chapter1/rjay_interactable.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/rjay/rjay_sprite_frames.tres" id="art"]
+[node name="Rjay" instance=ExtResource("base")]
+script = ExtResource("script")
+display_name = "Rjay"
+interaction_prompt = "Talk to Rjay"
+dialogue_file = "res://data/dialogue/chapter1/rjay_followup.json"
+[node name="OutcomePresence" type="Node" parent="."]
+script = ExtResource("presence")
+outcome_story_key = "rjay_boss_outcome"
+
+[node name="Visual" parent="." index="1"]
+sprite_frames = ExtResource("art")

@@ -1,0 +1,28 @@
+{
+  "id": "lance_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Lance",
+      "text": "I said take the other load, not the whole frame. We will shore this side while you follow that signal.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "You are letting the crew help.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Lance",
+      "text": "They have hands. I am trying to remember that.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yhuan_opening",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "Lastlight District. The recovery log ends in the same place every time.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Spark",
+      "text": "One. Two. Three. Then it stops trying.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "The lights are out, but someone kept the chairs facing the stage.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Will",
+      "text": "We can find the connection that failed. We do not have to restart everything.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

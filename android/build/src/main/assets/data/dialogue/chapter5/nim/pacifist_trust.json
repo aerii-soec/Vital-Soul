@@ -1,0 +1,40 @@
+{
+  "id": "nim_pacifist_trust",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "Every major life along your road survived. And when Jherome tried to make the ending his alone, you reached him without destroying him.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "You stayed connected without erasing one another. We did not understand how to do that.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "That does not mean we know how to save everyone.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Nim",
+      "text": "No. It means I trust you to see the lives inside the question. I will step aside. There will be no test and no fight.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Nim",
+      "text": "The way toward Vital is open. Take the quiet you need before you continue.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

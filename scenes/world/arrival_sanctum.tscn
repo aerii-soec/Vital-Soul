@@ -1,10 +1,22 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://btqqmwoveb4kb"]
+
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/npc/arrival_dummy.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/npc/leynard.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://cloth45aviu0m" path="res://audio/music/world/Vital_Soul_The_Arrival_Loop.ogg" id="2_yhrb0"]
+[ext_resource type="PackedScene" uid="uid://dnh1ycx78sxgy" path="res://scenes/npc/leynard.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_inspectable.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_gate.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="6"]
+[ext_resource type="Script" uid="uid://cmisthyhxflkp" path="res://scripts/chapter1/chapter_exit.gd" id="7"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://cnlmg60cj2emh" path="res://art/environment/tilesets/v2/ruin_wall.png" id="env_boundary"]
+[ext_resource type="Texture2D" uid="uid://b6l4fd0e1nbtb" path="res://art/environment/props/v3/sign.png" id="env_sign"]
+[ext_resource type="PackedScene" uid="uid://bjafl5072nk7k" path="res://scenes/art/environments/arrival_sanctum_tiles.tscn" id="env_tiles"]
+[ext_resource type="Texture2D" uid="uid://byn0ocl3ob3q0" path="res://art/environment/props/v3/wall_pier.png" id="scale_pier"]
 
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/mural_frames.tres" id="restore_mural"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/mural_covered_frames.tres" id="restore_covered"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/tablet_frames.tres" id="restore_tablet"]
 [sub_resource type="SceneReplicationConfig" id="ArrivalState"]
 properties/0/path = NodePath("Objects/Dummy:revision")
 properties/0/spawn = true
@@ -21,52 +33,95 @@ properties/3/replication_mode = 2
 properties/4/path = NodePath("Objects/HallExit:revision")
 properties/4/spawn = true
 properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/ExteriorExit:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
 
-[node name="ArrivalSanctum" instance=ExtResource("1")]
+[node name="ArrivalSanctum" unique_id=1221148100 instance=ExtResource("1")]
 room_id = &"ArrivalSanctum"
+background_music = ExtResource("2_yhrb0")
 
-[node name="Floor" parent="."]
-color = Color(0.17, 0.15, 0.21, 1)
+[node name="Floor" parent="." index="0"]
+color = Color(0.15, 0.14, 0.19, 1)
 
-[node name="Dummy" parent="Objects" instance=ExtResource("2")]
+[node name="WallVisual" parent="." index="1"]
+texture_repeat = 2
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("env_boundary")
+texture_mode = 1
+
+[node name="Dummy" parent="Objects" index="0" unique_id=175637569 instance=ExtResource("2")]
 position = Vector2(320, 165)
 
-[node name="Leynard" parent="Objects" instance=ExtResource("3")]
+[node name="Leynard" parent="Objects" index="1" unique_id=2020882097 instance=ExtResource("3")]
 position = Vector2(200, 200)
 role = 3
 
-[node name="AncientMural" parent="Objects" instance=ExtResource("4")]
+[node name="AncientMural" parent="Objects" index="2" unique_id=1444421468 instance=ExtResource("4")]
 position = Vector2(320, 110)
-interaction_id = &"arrival_mural"
-display_name = "Ancient Mural"
-interaction_prompt = "Read the mural"
 role = 4
 appearance = 2
 dialogue_file = "res://data/dialogue/arrival/prophecy.json"
+interaction_id = &"arrival_mural"
+display_name = "Ancient Mural"
+interaction_prompt = "Read the mural"
 
-[node name="WornFloor" parent="Objects" instance=ExtResource("4")]
+[node name="WornFloor" parent="Objects" index="3" unique_id=185549957 instance=ExtResource("4")]
 position = Vector2(450, 205)
+dialogue_file = "res://data/dialogue/arrival/sanctum_ruin.json"
 interaction_id = &"arrival_worn_floor"
 display_name = "Worn Floor"
 interaction_prompt = "Inspect the floor"
-dialogue_file = "res://data/dialogue/arrival/sanctum_ruin.json"
 
-[node name="HallExit" parent="Objects" instance=ExtResource("5")]
+[node name="HallExit" parent="Objects" index="4" unique_id=794144867 instance=ExtResource("5")]
 position = Vector2(320, 294)
+destination_room = &"ArrivalHall"
+destination_entry = &"north_entry"
 interaction_id = &"arrival_sanctum_exit"
 display_name = "Hall Passage"
 interaction_prompt = "Return to the hall"
-destination_room = &"ArrivalHall"
-destination_entry = &"north_entry"
 
-[node name="StateSynchronizer" parent="."]
-delta_interval = 0.0
+[node name="ExteriorExit" parent="Objects" index="5" unique_id=16110084 instance=ExtResource("6")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(555, 160)
+script = ExtResource("7")
+required_flag = "arrival_demo_complete"
+destination_room = &"PulsewakeExterior"
+destination_entry = &"ruins_entry"
+interaction_id = &"arrival_exterior_exit"
+display_name = "Daylight passage"
+interaction_prompt = "Leave Pulsewake ruins"
+
+[node name="Caption" type="Label" parent="Objects/ExteriorExit" index="1" unique_id=140730773]
+offset_left = -60.0
+offset_top = -32.0
+offset_right = 60.0
+theme_override_font_sizes/font_size = 12
+text = "DAYLIGHT ->"
+horizontal_alignment = 1
+
+[node name="Light" type="Polygon2D" parent="Objects/ExteriorExit" index="2" unique_id=481004935]
+visible = false
+z_index = -1
+color = Color(0.54, 0.64, 0.4, 1)
+polygon = PackedVector2Array(-14, -18, 14, -18, 14, 12, -14, 12)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/ExteriorExit" index="3" unique_id=1230341645]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("env_sign")
+
+[node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("ArrivalState")
 
-[node name="default" parent="Entries"]
-party_spacing = 40.0
+[node name="exterior_entry" type="Marker2D" parent="Entries" index="3" unique_id=754172706]
+position = Vector2(500, 165)
+script = ExtResource("8")
+facing = Vector2(-1, 0)
+party_spacing = 24.0
 
-[node name="RoomTitle" type="Label" parent="."]
+[node name="RoomTitle" type="Label" parent="." index="8" unique_id=1026387191]
+visible = false
 z_index = 100
 z_as_relative = false
 offset_left = 25.0
@@ -76,4 +131,42 @@ offset_bottom = 40.0
 theme_override_font_sizes/font_size = 14
 text = "THE ARRIVAL  /  SANCTUM"
 horizontal_alignment = 1
-mouse_filter = 2
+
+[node name="WallPier0" type="Sprite2D" parent="." index="9" unique_id=1745645734]
+z_index = -9
+texture_filter = 1
+position = Vector2(28, 140)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier1" type="Sprite2D" parent="." index="10" unique_id=1797134845]
+z_index = -9
+texture_filter = 1
+position = Vector2(612, 140)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier2" type="Sprite2D" parent="." index="11" unique_id=1064024442]
+z_index = -9
+texture_filter = 1
+position = Vector2(28, 255)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier3" type="Sprite2D" parent="." index="12" unique_id=367719874]
+z_index = -9
+texture_filter = 1
+position = Vector2(612, 255)
+texture = ExtResource("scale_pier")
+
+[node name="PulseFloorInlay" type="Line2D" parent="." index="13" unique_id=651476107]
+z_index = -12
+points = PackedVector2Array(264, 200, 320, 172, 376, 200, 320, 228, 264, 200)
+width = 2.0
+default_color = Color(0.3, 0.38, 0.4, 1)
+
+[node name="EnvironmentTiles" parent="." index="14" unique_id=56830924 instance=ExtResource("env_tiles")]
+
+[node name="Visual" parent="Objects/AncientMural"]
+sprite_frames = ExtResource("restore_mural")
+obscured_frames = ExtResource("restore_covered")
+
+[node name="Visual" parent="Objects/WornFloor"]
+sprite_frames = ExtResource("restore_tablet")

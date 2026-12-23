@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://cjone6vhuvgb8"]
+
+[ext_resource type="AudioStream" uid="uid://cgoj0ywauwwl8" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="3_na2lf"]
+[ext_resource type="Texture2D" uid="uid://umqw4w2cx2kv" path="res://art/environment/props/v3/basin.png" id="art_basin"]
+[ext_resource type="Texture2D" uid="uid://b6lu24a4xdpi5" path="res://art/environment/props/v3/bench.png" id="art_bench"]
+[ext_resource type="Texture2D" uid="uid://cpwf20r5odhi6" path="res://art/environment/props/v3/house.png" id="art_house"]
+[ext_resource type="Texture2D" uid="uid://drxmtc8bi2xrm" path="res://art/environment/props/v3/lamp.png" id="art_lamp"]
+[ext_resource type="Texture2D" uid="uid://be5bjvk3tm6yy" path="res://art/environment/props/v3/lamp_active.png" id="art_lamp_active"]
+[ext_resource type="Texture2D" uid="uid://wwbdnvrh13gt" path="res://art/environment/props/v3/notice.png" id="art_notice"]
+[ext_resource type="Texture2D" uid="uid://b6l4fd0e1nbtb" path="res://art/environment/props/v3/sign.png" id="art_sign"]
+[ext_resource type="Texture2D" uid="uid://yjyxlf7fscgh" path="res://art/environment/props/v3/workshop.png" id="art_workshop"]
+[ext_resource type="Texture2D" uid="uid://b3q6xjiysoj5l" path="res://art/environment/tilesets/v2/boundary_hedge.png" id="boundary"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="Script" uid="uid://gkmf7mjjlwoj" path="res://scripts/chapter1/pulse_lamp_visual.gd" id="lamp"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_leynard.tscn" id="leynard"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" uid="uid://7ranr5m1chvg" path="res://scenes/art/environments/hearthbeat_square_tiles.tscn" id="tiles"]
+[ext_resource type="Script" uid="uid://cx0pkuao8pjs3" path="res://scripts/chapter1/hearthbeat_room.gd" id="town"]
+
+[sub_resource type="RectangleShape2D" id="BaseWestHome"]
+size = Vector2(100, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseEastShop"]
+size = Vector2(100, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseMeetingFountain"]
+size = Vector2(44, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseSouthBench"]
+size = Vector2(56, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseLampLeft"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="BaseLampRight"]
+size = Vector2(6, 10)
+
+[sub_resource type="SceneReplicationConfig" id="TownState"]
+properties/0/path = NodePath("Objects/Iona:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Orrin:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Leynard:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/TownBoard:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/WestGate:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Market:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[node name="HearthbeatSquare" unique_id=367872796 instance=ExtResource("room")]
+script = ExtResource("town")
+room_id = &"HearthbeatSquare"
+background_music = ExtResource("3_na2lf")
+
+[node name="WallVisual" parent="." index="1"]
+texture_repeat = 2
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("boundary")
+texture_mode = 1
+
+[node name="WestHome" type="Node2D" parent="Objects" index="0" unique_id=2089531057]
+position = Vector2(126, 158)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/WestHome" index="0" unique_id=1924212572]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("art_house")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/WestHome" index="1" unique_id=1167951116]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/WestHome/Blocker" index="0" unique_id=1467836340]
+position = Vector2(0, -5)
+shape = SubResource("BaseWestHome")
+
+[node name="EastShop" type="Node2D" parent="Objects" index="1" unique_id=178467325]
+position = Vector2(516, 158)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/EastShop" index="0" unique_id=1282426935]
+texture_filter = 1
+position = Vector2(0, -56)
+texture = ExtResource("art_workshop")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/EastShop" index="1" unique_id=735767133]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/EastShop/Blocker" index="0" unique_id=2003826588]
+position = Vector2(0, -5)
+shape = SubResource("BaseEastShop")
+
+[node name="MeetingFountain" type="Node2D" parent="Objects" index="2" unique_id=100682144]
+position = Vector2(320, 185)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/MeetingFountain" index="0" unique_id=1514010301]
+texture_filter = 1
+position = Vector2(0, -15)
+texture = ExtResource("art_basin")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/MeetingFountain" index="1" unique_id=1931417471]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/MeetingFountain/Blocker" index="0" unique_id=1856706721]
+position = Vector2(0, -5)
+shape = SubResource("BaseMeetingFountain")
+
+[node name="SouthBench" type="Node2D" parent="Objects" index="3" unique_id=88807186]
+position = Vector2(290, 285)
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/SouthBench" index="0" unique_id=1983058406]
+texture_filter = 1
+position = Vector2(0, -15)
+texture = ExtResource("art_bench")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/SouthBench" index="1" unique_id=1630622818]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/SouthBench/Blocker" index="0" unique_id=506160268]
+position = Vector2(0, -5)
+shape = SubResource("BaseSouthBench")
+
+[node name="LampLeft" type="Node2D" parent="Objects" index="4" unique_id=326261534]
+position = Vector2(227, 189)
+
+[node name="Visual" type="Node2D" parent="Objects/LampLeft" index="0" unique_id=1732444749]
+script = ExtResource("lamp")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampLeft/Visual" index="0" unique_id=643366122]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp")
+
+[node name="Glow" type="Sprite2D" parent="Objects/LampLeft/Visual" index="1" unique_id=1303291434]
+visible = false
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp_active")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampLeft" index="1" unique_id=376961669]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampLeft/Blocker" index="0" unique_id=1620755332]
+position = Vector2(0, -5)
+shape = SubResource("BaseLampLeft")
+
+[node name="LampRight" type="Node2D" parent="Objects" index="5" unique_id=37687865]
+position = Vector2(414, 189)
+
+[node name="Visual" type="Node2D" parent="Objects/LampRight" index="0" unique_id=2102911742]
+script = ExtResource("lamp")
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/LampRight/Visual" index="0" unique_id=785103460]
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp")
+
+[node name="Glow" type="Sprite2D" parent="Objects/LampRight/Visual" index="1" unique_id=107321115]
+visible = false
+texture_filter = 1
+position = Vector2(0, -34)
+texture = ExtResource("art_lamp_active")
+
+[node name="Blocker" type="StaticBody2D" parent="Objects/LampRight" index="1" unique_id=1868302607]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/LampRight/Blocker" index="0" unique_id=1003017281]
+position = Vector2(0, -5)
+shape = SubResource("BaseLampRight")
+
+[node name="Iona" parent="Objects" index="6" unique_id=2140097344 instance=ExtResource("npc")]
+position = Vector2(204, 238)
+dialogue_file = "res://data/dialogue/chapter1/square_resident.json"
+interaction_id = &"first_beat_hearthbeat_square_iona"
+display_name = "Iona"
+
+[node name="Orrin" parent="Objects" index="7" unique_id=1108617129 instance=ExtResource("npc")]
+position = Vector2(454, 234)
+dialogue_file = "res://data/dialogue/chapter1/square_worker.json"
+interaction_id = &"first_beat_hearthbeat_square_orrin"
+display_name = "Orrin"
+
+[node name="Leynard" parent="Objects" index="8" unique_id=470424375 instance=ExtResource("leynard")]
+position = Vector2(358, 263)
+dialogue_file = "res://data/dialogue/chapter1/square_guide.json"
+interaction_id = &"first_beat_hearthbeat_square_leynard"
+display_name = "Leynard"
+
+[node name="TownBoard" parent="Objects" index="9" unique_id=532107313 instance=ExtResource("inspect")]
+position = Vector2(88, 193)
+dialogue_file = "res://data/dialogue/chapter1/square_board.json"
+interaction_id = &"first_beat_hearthbeat_square_townboard"
+display_name = "TownBoard"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/TownBoard" index="2" unique_id=1601675963]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("art_notice")
+
+[node name="WestGate" parent="Objects" index="10" unique_id=2059333414 instance=ExtResource("exit")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(80, 255)
+destination_room = &"HearthbeatGate"
+destination_entry = &"future_entry"
+interaction_id = &"first_beat_hearthbeat_square_westgate"
+display_name = "West gate"
+interaction_prompt = "West gate"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/WestGate" index="1" unique_id=1720618410]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("art_sign")
+
+[node name="Market" parent="Objects" index="11" unique_id=1259809019 instance=ExtResource("exit")]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(555, 251)
+destination_room = &"HearthbeatMarket"
+destination_entry = &"square_entry"
+interaction_id = &"first_beat_hearthbeat_square_market"
+display_name = "Market"
+interaction_prompt = "Market"
+
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Market" index="1" unique_id=125655864]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("art_sign")
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("TownState")
+
+[node name="default" parent="Entries" index="0"]
+position = Vector2(132, 250)
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="gate_entry" type="Marker2D" parent="Entries" index="3" unique_id=1185651595]
+position = Vector2(132, 250)
+script = ExtResource("entry")
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="market_entry" type="Marker2D" parent="Entries" index="4" unique_id=1690563802]
+position = Vector2(500, 251)
+script = ExtResource("entry")
+facing = Vector2(1, 0)
+party_spacing = 24.0
+
+[node name="RoomTitle" type="Label" parent="." index="8" unique_id=80490773]
+visible = false
+text = "HEARTHBEAT / SQUARE"
+
+[node name="MainStreet" type="Polygon2D" parent="." index="9" unique_id=548529444]
+visible = false
+z_index = -15
+polygon = PackedVector2Array(48, 207, 588, 207, 588, 279, 48, 279)
+
+[node name="TownTerrace" type="Polygon2D" parent="." index="10" unique_id=272908716]
+visible = false
+z_index = -15
+polygon = PackedVector2Array(48, 64, 588, 64, 588, 200, 48, 200)
+
+[node name="EnvironmentTiles" parent="." index="11" unique_id=1534972963 instance=ExtResource("tiles")]

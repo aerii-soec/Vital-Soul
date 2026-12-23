@@ -1,0 +1,45 @@
+{
+  "id": "connections_janella_lead",
+  "start": "outcome",
+  "nodes": [
+    {
+      "id": "outcome",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "dead0",
+      "else": "alive0"
+    },
+    {
+      "id": "dead0",
+      "speaker": "Attendant",
+      "text": "The amplifier records classify the shared root as an old Soul connection. Janella has been studying those. The restored path leads to Stillwater Way.",
+      "next": "dead1"
+    },
+    {
+      "id": "dead1",
+      "speaker": "Archive index",
+      "text": "CONTACT: JANELLA / RELATED ARCHIVE: JHANELL / ROUTE RESTORED",
+      "next": "end"
+    },
+    {
+      "id": "alive0",
+      "speaker": "Emman",
+      "text": "That harmonic root resembles an old Soul connection. Janella has been investigating those. Follow the quiet path to Stillwater Way.",
+      "next": "alive1"
+    },
+    {
+      "id": "alive1",
+      "speaker": "Emman",
+      "text": "Jhanell is her best friend. Janella will know which questions you should be asking first.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

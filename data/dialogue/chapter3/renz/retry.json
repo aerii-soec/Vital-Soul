@@ -1,0 +1,16 @@
+{
+  "id": "renz_retry",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Renz",
+      "text": "The gates remain. So does the trial. Take your place if you intend to continue.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BattleDifficultyProfile" format=3]
+[ext_resource type="Script" path="res://scripts/battle/difficulty_profile.gd" id="script"]
+[resource]
+script = ExtResource("script")
+display_name = "Chapter 4 - Hard"
+attack_defaults = {"count": 9, "interval": 1.05, "speed": 350, "warning_time": 0.75, "start_delay": 1.5, "pursuit_interval": 1.55, "pursuit_warning": 0.8, "pursuit_radius": 13, "pursuit_hold": 0.45, "support_count": 4, "support_interval": 1.8, "live_during_morph": true, "thrust_thickness": 18, "thrust_length": 36, "spiral_radius_ratio": 0.85, "spiral_span": 0.95, "wave_gap": 1.3, "molten_branches": 2}

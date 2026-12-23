@@ -1,0 +1,21 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/chapter5/nim_interactable.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/art/nim_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/nim/nim_sprite_frames.tres" id="art"]
+[ext_resource type="Script" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[node name="Nim" instance=ExtResource("base")]
+script = ExtResource("script")
+display_name = "Nim"
+interaction_prompt = "Speak to Nim"
+dialogue_file = "res://data/dialogue/chapter5/nim/ready.json"
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = ""
+[node name="OutcomePresence" type="Node" parent="."]
+script = ExtResource("presence")
+outcome_story_key = "nim_boss_outcome"

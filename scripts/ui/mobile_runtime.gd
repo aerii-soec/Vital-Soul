@@ -1,6 +1,9 @@
 extends CanvasLayer
 ## One local menu/lifecycle owner. Never pauses a live multiplayer session.
 const SETTINGS := preload("res://scenes/ui/settings_panel.tscn")
+const RETRO_THEME := preload("res://ui/themes/vital_retro_theme.tres")
+const RETRO_LAYOUT := preload("res://scripts/ui/retro_menu_layout.gd")
+const RETRO_BUTTON := preload("res://scripts/ui/retro_button.gd")
 var root: Control
 var pages: VBoxContainer
 var preferences: Control
@@ -18,25 +21,46 @@ var _menu_actions: Array[Control] = []
 var _save_button: Button
 var _load_button: Button
 var _state_timer: Timer
+var _shell: ScrollContainer
+var _subtitle: Label
+var _safe: MarginContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("local_input_gate")
 	root = ColorRect.new()
-	root.color = Color(0.025, 0.035, 0.055, 0.94)
+	root.color = Color(0.035, 0.043, 0.071, 0.6)
+	root.theme = RETRO_THEME
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var safe := MobileSafeArea.new()
 	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(safe)
+	_safe = safe
+	_shell = ScrollContainer.new()
+	_shell.set_script(RETRO_LAYOUT)
+	_shell.theme_type_variation = &"MenuPanelScroll"
+	_shell.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_shell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_shell.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_shell.follow_focus = true
+	safe.add_child(_shell)
+	safe.safe_area_changed.connect(_fit_menu.call_deferred)
+	get_viewport().size_changed.connect(_fit_menu.call_deferred)
 	pages = VBoxContainer.new()
 	pages.add_theme_constant_override("separation", 8)
-	safe.add_child(pages)
+	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_shell.add_child(pages)
 	title = Label.new()
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 22)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pages.add_child(title)
+	_subtitle = Label.new()
+	_subtitle.theme_type_variation = &"SecondaryLabel"
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pages.add_child(_subtitle)
 	preferences = SETTINGS.instantiate()
 	pages.add_child(preferences)
 	resume_button = _button("Resume", _close_page)
@@ -46,17 +70,26 @@ func _ready() -> void:
 	_menu_actions.append(save_row)
 	_save_button = Button.new()
 	_save_button.text = "Save"
+	_save_button.set_script(RETRO_BUTTON)
+	_save_button.theme_type_variation = &"QuietButton"
 	_save_button.custom_minimum_size.y = 48
 	_save_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_save_button.pressed.connect(func() -> void: title.text = "Game saved" if SaveManager.save_campaign() else "Cannot save right now")
+	_save_button.pressed.connect(func() -> void: SaveManager.save_campaign())
 	save_row.add_child(_save_button)
 	_load_button = Button.new()
 	_load_button.text = "Load"
+	_load_button.set_script(RETRO_BUTTON)
+	_load_button.theme_type_variation = &"QuietButton"
 	_load_button.custom_minimum_size.y = 48
 	_load_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_load_button.pressed.connect(_load_campaign)
 	save_row.add_child(_load_button)
-	_menu_actions.append(_button("Return to Menu", _leave))
+	var divider := HSeparator.new()
+	pages.add_child(divider)
+	_menu_actions.append(divider)
+	var leave := _button("Return to Menu", _leave)
+	leave.theme_type_variation = &"QuietButton"
+	_menu_actions.append(leave)
 	_state_timer = Timer.new()
 	_state_timer.wait_time = 0.25
 	_state_timer.timeout.connect(_refresh_actions)
@@ -73,8 +106,16 @@ func _show_settings() -> void:
 	preferences.show()
 	for control in _menu_actions: control.hide()
 	title.text = "Settings"
+	_subtitle.hide()
 	resume_button.text = "Back"
 	preferences.focus_first()
+	_fit_menu()
+
+func _fit_menu() -> void:
+	if _shell == null or preferences == null: return
+	_shell.set_page_width(480 if preferences.visible else 360)
+	var available := _safe.size.y - _safe.get_theme_constant("margin_top") - _safe.get_theme_constant("margin_bottom")
+	_shell.custom_minimum_size.y = minf(336 if preferences.visible else 332, maxf(0, available))
 
 func _refresh_actions() -> void:
 	_save_button.disabled = not SaveManager.can_save_campaign()
@@ -90,13 +131,14 @@ func _load_campaign() -> void:
 	var loaded: bool = await SaveManager.load_campaign()
 	if loaded: close_menu()
 	else:
-		title.text = "Could not load the campaign"
 		if was_paused and not NetworkManager.is_session_active() and _has_world():
 			get_tree().paused = true
 			_owned_pause = true
 
 func _button(text: String, callback: Callable) -> Button:
 	var button := Button.new()
+	button.set_script(RETRO_BUTTON)
+	button.theme_type_variation = &"PrimaryButton"
 	button.text = text
 	button.custom_minimum_size.y = 48
 	button.pressed.connect(callback)
@@ -122,8 +164,11 @@ func open_menu() -> void:
 	for control in _menu_actions: control.show()
 	_refresh_actions()
 	_state_timer.start()
-	title.text = "Local Menu · Online play continues" if NetworkManager.is_session_active() else "Paused"
+	title.text = "LOCAL MENU" if NetworkManager.is_session_active() else "PAUSED"
+	_subtitle.text = "Online play continues." if NetworkManager.is_session_active() else "Solo play is paused."
+	_subtitle.show()
 	resume_button.text = "Resume"
+	_fit_menu()
 	_release_input()
 	if not NetworkManager.is_session_active() and _has_world() and not get_tree().paused:
 		_owned_pause = true
@@ -134,8 +179,11 @@ func _close_page() -> void:
 	if preferences.visible:
 		preferences.hide()
 		for control in _menu_actions: control.show()
-		title.text = "Local Menu · Online play continues" if NetworkManager.is_session_active() else "Paused"
+		title.text = "LOCAL MENU" if NetworkManager.is_session_active() else "PAUSED"
+		_subtitle.text = "Online play continues." if NetworkManager.is_session_active() else "Solo play is paused."
+		_subtitle.show()
 		resume_button.text = "Resume"
+		_fit_menu()
 		SaveManager.flush_profile()
 		resume_button.grab_focus()
 		return
@@ -180,6 +228,10 @@ func request_back() -> void:
 		if screen.has_method("handle_back"): screen.handle_back()
 		return
 	if DialogueManager.current_view().get("active", false):
+		for sequence in get_tree().get_nodes_in_group("world_sequence_input"):
+			if sequence.active:
+				open_menu()
+				return
 		if DialogueManager.current_view().get("can_control", false): DialogueManager.request_step("", true)
 		return
 	for feedback in get_tree().get_nodes_in_group("interaction_feedback"):

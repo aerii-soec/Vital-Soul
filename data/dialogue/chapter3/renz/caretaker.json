@@ -1,0 +1,34 @@
+{
+  "id": "renz_caretaker",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Trial keeper",
+      "text": "Renz won yesterday. He trained through the night anyway.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Trial keeper",
+      "text": "I left a second-place medal on his bench once. He moved it where he would not have to see it.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "Does he ever rest?",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Trial keeper",
+      "text": "He calls it preparing.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

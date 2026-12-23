@@ -1,0 +1,28 @@
+{
+  "id": "nim_intro_neutral_dead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "I knew you were coming. Will. Heart. Mind. Spark. I know what those names mean.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "Jherome is dead. He was my partner. I loved him. That does not make his choices innocent, or make mine his responsibility.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Nim",
+      "text": "You will hear the whole truth before anything else happens here.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

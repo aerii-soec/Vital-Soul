@@ -1,0 +1,57 @@
+{
+  "id": "first_beat_wilson_lead",
+  "start": "death_check",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Leynard",
+      "text": "Wilson studies these old machines. If anybody can follow the rhythm back to its cause, he can.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Mara",
+      "text": "His workshop is beyond the service road. He is careful, and he gets anxious when people expect an instant answer.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Leynard",
+      "text": "Give him time to think. If he loses the thread of a sentence, that does not mean he has lost the thread of the problem.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Leynard",
+      "text": "I will send word that you are coming. Tell him the regulator answered with the feed closed.",
+      "next": "line4"
+    },
+    {
+      "id": "line4",
+      "speaker": "Leynard",
+      "text": "Find Wilson. We need an answer, not another argument in the street.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "death_check",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "death_line",
+      "else": "line0"
+    },
+    {
+      "id": "death_line",
+      "speaker": "Mara",
+      "text": "Wilson studies the old Pulse machines. His workshop is beyond the service road. I will send word. Tell him the regulator answered with its feed closed. Give him time to think.",
+      "next": "end"
+    }
+  ]
+}

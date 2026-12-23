@@ -1,0 +1,282 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://do3o4m2c72sqa"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_6ybr5"]
+[ext_resource type="AudioStream" uid="uid://bluhw6ap1f656" path="res://audio/music/battle/stanly/Stanly_Masquerade_of_the_Fallen_King_Trimmed.ogg" id="5_i6tls"]
+[ext_resource type="Script" uid="uid://dmbu2gnaf4m7w" path="res://scripts/battle/difficulty_profile.gd" id="6_y88o4"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://c34dklo0kmlsu" path="res://art/characters/monsters/stanly/stanly_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/battle/finals/stanly.tres" id="sequence"]
+[ext_resource type="PackedScene" path="res://scenes/art/stanly_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"watch"
+display_name = "Watch Closely"
+response = "You watch the breath between poses. Stanly notices."
+set_state = {
+"persona": "charming",
+"watched": true
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"compliment"
+display_name = "Compliment Him"
+response = "A sincere compliment. He accepts it without pretending he did not need it."
+set_state = {
+"complimented": true
+}
+add_state = {
+"attention": 8
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"steal"
+display_name = "Steal the Spotlight"
+response = "You step into the conversation instead of remaining his audience."
+required_state = {
+"watched": true
+}
+set_state = {
+"challenged": true,
+"persona": "challenged"
+}
+add_state = {
+"attention": -16
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"drop"
+display_name = "Drop the Act"
+response = "You ask for the person who decides when the curtain falls."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"unmasked": false
+},
+"text": "He smiles: A performance can be honest. Ask me who decides when it ends."
+}])
+required_state = {
+"challenged": true
+}
+set_state = {
+"persona": "unmasked",
+"unmasked": true
+}
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"share"
+display_name = "Share the Stage"
+response = "Performance can be part of you without deciding what we see. Stanly asks for one final show."
+required_state = {
+"unmasked": true
+}
+set_state = {
+"final_performance": true,
+"persona": "final_performance"
+}
+
+[sub_resource type="Resource" id="act5"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You leave the stage together."
+required_state = {
+"final_survived": true
+}
+makes_spareable = true
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"feather_fan"
+display_name = "FEATHER FAN"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 1.0,
+"speed": 190,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"spotlight_sweep"
+display_name = "SPOTLIGHT SWEEP"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 1.0,
+"speed": 190,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"charm_parade"
+display_name = "CHARM PARADE"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 1.0,
+"speed": 190,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"center_stage"
+display_name = "CENTER STAGE"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 1.0,
+"speed": 190,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"eyes_on_me"
+display_name = "EYES ON ME"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": true,
+"interval": 1.0,
+"speed": 190,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"feather_fan"
+display_name = "FEATHER FAN"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": false,
+"interval": 1.15,
+"speed": 230,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"spotlight_sweep"
+display_name = "SPOTLIGHT SWEEP"
+duration = 14.0
+parameters = {
+"count": 16,
+"hard": false,
+"interval": 1.15,
+"speed": 230,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"charm_parade"
+display_name = "CHARM PARADE"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": false,
+"interval": 1.15,
+"speed": 230,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"center_stage"
+display_name = "CENTER STAGE"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": false,
+"interval": 1.15,
+"speed": 230,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"eyes_on_me"
+display_name = "EYES ON ME"
+duration = 14.0
+parameters = {
+"count": 12,
+"hard": false,
+"interval": 1.15,
+"speed": 230,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="Resource_i6tls"]
+script = ExtResource("6_y88o4")
+metadata/_custom_type_script = "uid://dmbu2gnaf4m7w"
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "STANDING OVATION"
+duration = 69.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"stanly"
+display_name = "Stanly"
+health = 48
+health_per_extra_player = 15
+encounter_text = "Stand in a outlined S spotlight and use Action to steal Attention. A warned retake targets where you stood. Spiral feathers briefly pull; movement remains yours."
+hit_grace = 0.8
+defend_hits = 4
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "stanly_boss_outcome"
+completion_story_key = "stanly_boss_complete"
+death_text = "Stanly falls. No bow follows. The stage projections extinguish."
+aggressive_threshold = 0.65
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
+final_attack_threshold = 0.3
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("sequence")
+final_attack_text = "Stanly: One last performance. Decide for yourselves where to look. STANDING OVATION."
+final_test_state = {
+"final_performance": true
+}
+after_final_state = {
+"attention": 0,
+"final_survived": true,
+"persona": "spareable"
+}
+require_final_before_spare = true
+difficulty_profile = SubResource("Resource_i6tls")
+attack_size_multiplier = 1.0
+attack_speed_growth_per_turn = 0.105
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_music = ExtResource("5_i6tls")
+initial_state = {
+"attention": 35.0,
+"challenged": false,
+"complimented": false,
+"final_performance": false,
+"final_survived": false,
+"persona": "performing",
+"unmasked": false,
+"watched": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4"), SubResource("act5")])

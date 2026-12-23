@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+puzzle_id = "masks_statue"
+progress_key = "masks_statue_progress"
+answer_key = "masks_statue_answer"
+completion_key = "masks_statue_complete"
+required_evidence = PackedStringArray("masks_present_plaque","masks_memory_plaque")
+steps = [{"prompt": "Place the first plaque fragment in the original clockwise layout.", "options": [{"id": "north", "text": "NORTH"}, {"id": "east", "text": "EAST"}, {"id": "west", "text": "WEST"}], "answer": "north"}, {"prompt": "Which fragment follows NORTH?", "options": [{"id": "east", "text": "EAST"}, {"id": "west", "text": "WEST"}, {"id": "north", "text": "NORTH"}], "answer": "east"}, {"prompt": "Which fragment seals the last original slot?", "options": [{"id": "west", "text": "WEST"}, {"id": "north", "text": "NORTH"}, {"id": "east", "text": "EAST"}], "answer": "west"}]
+success_dialogue = "res://data/dialogue/chapter3/statue_solved.json"
+wrong_dialogue = "res://data/dialogue/chapter3/statue_wrong.json"

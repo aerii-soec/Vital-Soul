@@ -1,0 +1,16 @@
+{
+  "id": "vital_absent_spark",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Spark",
+      "text": "I am not ready to stop being me.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

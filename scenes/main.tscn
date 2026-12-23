@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bg45opjnk8m8a" path="res://scenes/ui/chocie_overlay.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/performance_overlay.tscn" id="7_performance"]
 [ext_resource type="PackedScene" path="res://scenes/ui/mobile_runtime.tscn" id="8_mobile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/system_toast.tscn" id="9_toast"]
 
 [node name="Main" type="Node2D" unique_id=744749665]
 script = ExtResource("1_main")
@@ -15,6 +16,7 @@ script = ExtResource("1_main")
 [node name="World" type="Node2D" parent="." unique_id=1248525611]
 
 [node name="TouchControls" parent="." unique_id=1244493238 instance=ExtResource("2_touch")]
+show_pause_button = false
 
 [node name="NetworkPanel" parent="." unique_id=1268246198 instance=ExtResource("3_hud")]
 
@@ -39,3 +41,5 @@ mouse_filter = 2
 [node name="PerformanceOverlay" parent="." instance=ExtResource("7_performance")]
 
 [node name="MobileRuntime" parent="." instance=ExtResource("8_mobile")]
+
+[node name="SystemToast" parent="." instance=ExtResource("9_toast")]

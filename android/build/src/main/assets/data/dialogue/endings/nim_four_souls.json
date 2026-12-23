@@ -1,0 +1,22 @@
+{
+  "id": "ending_nim_four_souls",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "I was scared. That doesn't excuse what I did.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "You don't have to become anyone else for me. I can learn to live with being scared.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

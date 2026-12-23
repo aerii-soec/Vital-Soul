@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_relay_approach_notes",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Frequency reference",
+      "text": "Align the gauges to 6 / 4 / 6. Frequency affects Phase; Phase affects Frequency. Amplitude is independent.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Maintenance note",
+      "text": "Two steps on every dial is a safe reference configuration. Reset only changes this unfinished local panel.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Relay manual",
+      "text": "Four battle-space references: FREE current; RAIL current; PHASE current; ORBIT current. They alter movement inside containment, not your identity.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Relay manual",
+      "text": "The previous reference remains usable until the next reference is announced. An unannounced change is a fault.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

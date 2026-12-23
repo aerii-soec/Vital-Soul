@@ -1,0 +1,46 @@
+{
+  "id": "nim_neutral_barrier",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Nim",
+      "text": "You have preserved some lives and ended others. I cannot pretend I know which choice you will make when the Pulse calls for him.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Nim",
+      "text": "I already chose for you once. I will not pretend I have the right to choose again. But I will not let you walk into that chamber without knowing whether you can remain yourselves.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "You told us all this so we could decide. Now you are standing in the way.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Nim",
+      "text": "Yes. I am standing in your way. You have saved some lives and ended others. I cannot trust that you will protect your own when the Pulse demands a sacrifice. I will hurt you if I must, but I do not want you dead.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mind",
+      "text": "We heard you. We will answer as ourselves.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Nim",
+      "text": "Then stand together. When you face me, keep your own names.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

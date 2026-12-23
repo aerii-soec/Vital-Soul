@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_wilson",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Wilson",
+      "text": "It works. I should probably stop adjusting it now.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

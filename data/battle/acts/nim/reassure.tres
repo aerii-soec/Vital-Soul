@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"reassure"
+display_name = "REASSURE"
+response = "No one chooses for all four. Nim loosens the threads."
+required_state = {
+"peace_step": 1
+}
+set_state = {
+"peace_step": 2,
+"peace_stage": "UNCERTAIN"
+}
+makes_spareable = false
+makes_friendly = false

@@ -1,0 +1,340 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://cjdkk7v2ifo4y"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_107nk"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="2_37o6t"]
+[ext_resource type="AudioStream" uid="uid://cbwogaq32i2en" path="res://audio/music/battle/Jherome_The_One_Who_Wrote_Reality_Trimmed.ogg" id="5_37o6t"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/battle/difficulty/chapter5_hard.tres" id="difficulty"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://csn8qceoc8jfr" path="res://data/battle/finals/jherome.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://7402fmqjb6k5" path="res://art/characters/monsters/jherome/jherome_sprite_frames.tres" id="frames"]
+[ext_resource type="PackedScene" uid="uid://cov8htaraurli" path="res://scenes/art/jherome_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"inkstroke_barrage"
+display_name = "INKSTROKE BARRAGE"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"count": 30,
+"echo_delay": 1.1,
+"hard": true,
+"interval": 0.44,
+"radius": 4.0,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"unfinished_manuscript"
+display_name = "UNFINISHED MANUSCRIPT"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"book_burst_time": 1.35,
+"count": 30,
+"echo_delay": 1.1,
+"hard": true,
+"interval": 0.44,
+"page_fragments": 7,
+"page_split_time": 0.45,
+"radius": 4.0,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"corrupted_paragraph"
+display_name = "CORRUPTED PARAGRAPH"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"count": 30,
+"echo_delay": 1.1,
+"hard": true,
+"interval": 1.1,
+"paragraph_columns": 5,
+"radius": 4.0,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"authors_decree"
+display_name = "AUTHOR'S DECREE"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"count": 30,
+"echo_delay": 1.1,
+"event_interval": 0.4,
+"hard": true,
+"interval": 0.44,
+"radius": 4.0,
+"rule_period": 3.2,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"redacted_reality"
+display_name = "REDACTED REALITY"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"count": 30,
+"echo_delay": 1.1,
+"hard": true,
+"interval": 0.44,
+"radius": 4.0,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="hard5"]
+script = ExtResource("attack")
+pattern_id = &"echoes_of_the_written"
+display_name = "ECHOES OF THE WRITTEN"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 0.85,
+"count": 30,
+"echo_delay": 0.9,
+"echo_fan": 2,
+"echo_lifetime": 1.6,
+"echo_speed": 320.0,
+"event_interval": 0.65,
+"hard": true,
+"interval": 0.44,
+"radius": 4.0,
+"speed": 450,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"inkstroke_barrage"
+display_name = "INKSTROKE BARRAGE"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"count": 28,
+"echo_delay": 1.4,
+"hard": true,
+"interval": 0.48,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"unfinished_manuscript"
+display_name = "UNFINISHED MANUSCRIPT"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"book_burst_time": 1.35,
+"count": 28,
+"echo_delay": 1.4,
+"hard": true,
+"interval": 0.48,
+"page_fragments": 7,
+"page_split_time": 0.45,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"corrupted_paragraph"
+display_name = "CORRUPTED PARAGRAPH"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"count": 28,
+"echo_delay": 1.4,
+"hard": true,
+"interval": 1.15,
+"paragraph_columns": 5,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"authors_decree"
+display_name = "AUTHOR'S DECREE"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"count": 28,
+"echo_delay": 1.4,
+"event_interval": 0.4,
+"hard": true,
+"interval": 0.48,
+"radius": 4.0,
+"rule_period": 3.2,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"redacted_reality"
+display_name = "REDACTED REALITY"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"count": 28,
+"echo_delay": 1.4,
+"hard": true,
+"interval": 0.48,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="normal5"]
+script = ExtResource("attack")
+pattern_id = &"echoes_of_the_written"
+display_name = "ECHOES OF THE WRITTEN"
+duration = 12.0
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.0,
+"count": 28,
+"echo_delay": 0.9,
+"echo_fan": 2,
+"echo_lifetime": 1.6,
+"echo_speed": 320.0,
+"event_interval": 0.65,
+"hard": true,
+"interval": 0.48,
+"radius": 4.0,
+"speed": 400,
+"start_delay": 0.2,
+"thickness": 3.0,
+"volley": 3,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "THE FINAL SENTENCE"
+duration = 202.0
+
+[sub_resource type="Resource" id="opening"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "SURPRISE COMBO"
+duration = 20.5
+parameters = {
+"aim_fan": 3,
+"aim_interval": 1.45,
+"count": 14,
+"interval": 0.7,
+"radius": 3.5,
+"speed": 299,
+"start_delay": 0.4,
+"volley": 2,
+"warning_time": 0.8
+}
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"jherome"
+display_name = "Jherome - The Creator"
+health = 100
+health_per_extra_player = 15
+encounter_text = "The Creator closes an old manuscript. You have arrived with an unfinished history."
+hit_grace = 0.65
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4"), SubResource("normal5")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "jherome_boss_outcome"
+completion_story_key = "jherome_boss_complete"
+death_text = "The quill slips from his hand. The records remain. Nim knows the part he did not write."
+aggressive_threshold = 0.7
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
+final_attack_threshold = 0.25
+opening_attack = SubResource("opening")
+battle_intro_dialogue = "res://data/dialogue/chapter5/jherome/meeting.json"
+final_attack = SubResource("ultimate")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "Every chapter must eventually reach its conclusion."
+final_test_state = {
+"neutral_mercy": true
+}
+after_final_state = {
+"final_survived": true
+}
+require_final_before_spare = true
+campaign_chapter = 5
+difficulty_profile = ExtResource("difficulty")
+attack_size_multiplier = 1.1
+attack_speed_growth_per_turn = 0.025
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("5_37o6t")
+initial_state = {
+"act_command_disabled": false,
+"command_lock": false,
+"neutral_mercy": false,
+"opening_done": false
+}

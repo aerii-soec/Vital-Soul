@@ -1,0 +1,16 @@
+{
+  "id": "stanly_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Stanly",
+      "text": "A performance can mean something even when no one is watching. I had forgotten how quiet that thought could be.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

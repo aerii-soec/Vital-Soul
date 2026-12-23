@@ -1,0 +1,113 @@
+{
+  "tile_size": 16,
+  "atlas_padding": 2,
+  "atlas_spacing": 4,
+  "props": 16,
+  "pngs": [
+    {
+      "path": "art/environment/props/chapter4/analysis_terminal.png",
+      "width": 40,
+      "height": 48
+    },
+    {
+      "path": "art/environment/props/chapter4/bridge_anchor.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "path": "art/environment/props/chapter4/bridge_deck.png",
+      "width": 60,
+      "height": 52
+    },
+    {
+      "path": "art/environment/props/chapter4/broken_buttress.png",
+      "width": 72,
+      "height": 64
+    },
+    {
+      "path": "art/environment/props/chapter4/buttress.png",
+      "width": 72,
+      "height": 96
+    },
+    {
+      "path": "art/environment/props/chapter4/conduit.png",
+      "width": 64,
+      "height": 36
+    },
+    {
+      "path": "art/environment/props/chapter4/flow_pump.png",
+      "width": 64,
+      "height": 56
+    },
+    {
+      "path": "art/environment/props/chapter4/foundation.png",
+      "width": 56,
+      "height": 56
+    },
+    {
+      "path": "art/environment/props/chapter4/inactive_terminal.png",
+      "width": 40,
+      "height": 48
+    },
+    {
+      "path": "art/environment/props/chapter4/iron_brace.png",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "path": "art/environment/props/chapter4/relay.png",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "path": "art/environment/props/chapter4/routing_console.png",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "art/environment/props/chapter4/scaffold.png",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "path": "art/environment/props/chapter4/stone_blocks.png",
+      "width": 72,
+      "height": 48
+    },
+    {
+      "path": "art/environment/props/chapter4/supplies.png",
+      "width": 64,
+      "height": 40
+    },
+    {
+      "path": "art/environment/props/chapter4/warning_sign.png",
+      "width": 32,
+      "height": 40
+    },
+    {
+      "path": "art/environment/tilesets/chapter4/fracture_terrain.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "art/environment/tilesets/chapter4/repaired_road.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "art/environment/tilesets/chapter4/scaffold_wood.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "art/environment/tilesets/chapter4/service_stone.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "art/environment/tilesets/chapter4/slate.png",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

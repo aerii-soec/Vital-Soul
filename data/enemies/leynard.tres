@@ -1,0 +1,274 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://diu58lbfion04"]
+
+[ext_resource type="AudioStream" uid="uid://cens5tjh1drom" path="res://audio/music/battle/Vital_Soul_Leynard_Battle_The_Boars_Oath_Loop.ogg" id="5_4q4ja"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="SpriteFrames" uid="uid://dvafmlsc41l11" path="res://art/characters/monsters/leynard/leynard_sprite_frames.tres" id="art"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="combo"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://d1hmcgw5hogqe" path="res://data/battle/finals/leynard.tres" id="final_sequence"]
+
+[sub_resource type="Resource" id="combo0"]
+script = ExtResource("combo")
+combination_id = &"question_and_trust"
+required_acts = Array[StringName]([&"ask_why", &"trust"])
+response = "A question and a promise arrive together. Leynard hears that you are worried about the town too."
+required_state = {
+"meaningful": true
+}
+set_state = {
+"mood": "reconsidering",
+"trusted": true
+}
+makes_spareable = true
+
+[sub_resource type="Resource" id="combo1"]
+script = ExtResource("combo")
+combination_id = &"shared_memory"
+required_acts = Array[StringName]([&"share_food", &"remind_him"])
+response = "Ordinary memories overlap. Leynard stops seeing only the machines and looks at the people in front of him."
+required_state = {
+"asked": true
+}
+set_state = {
+"mood": "reconsidering",
+"trusted": true
+}
+makes_spareable = true
+
+[sub_resource type="Resource" id="combo2"]
+script = ExtResource("combo")
+combination_id = &"party_trust"
+required_acts = Array[StringName]([&"trust", &"trust"])
+response = "More than one voice offers trust. Leynard no longer wants to hold this line."
+required_state = {
+"asked": true,
+"meaningful": true
+}
+set_state = {
+"mood": "reconsidering",
+"trusted": true
+}
+makes_spareable = true
+
+[sub_resource type="Resource" id="act0"]
+script = ExtResource("act")
+act_id = &"ask_why"
+display_name = "Ask Why"
+response = "Leynard glances toward the town. \"I cannot protect them from something I do not understand.\""
+response_variants = Array[Dictionary]([{
+"required_state": {
+"meaningful": true
+},
+"text": "Leynard admits the fear under his guard: \"What if the next answer reaches somebody we cannot get out of the way?\""
+}])
+set_state = {
+"asked": true,
+"mood": "worried"
+}
+
+[sub_resource type="Resource" id="act1"]
+script = ExtResource("act")
+act_id = &"share_food"
+display_name = "Share Food"
+response = "You offer to share another ordinary afternoon when this is over. Leynard remembers the people at the market table."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"shared_food": true
+},
+"text": "You remind Leynard of the hearth buns you shared. \"That was a good minute,\" he says. \"You were just neighbors then.\""
+}])
+set_state = {
+"meaningful": true,
+"mood": "conflicted"
+}
+
+[sub_resource type="Resource" id="act2"]
+script = ExtResource("act")
+act_id = &"remind_him"
+display_name = "Remind Him"
+response = "You remind Leynard that you listened at the ruins and followed him into town. He has seen you try to understand."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"dummy_outcome": "peaceful"
+},
+"text": "You remind Leynard that even the guardian in the ruins was allowed to stand down. He remembers your restraint."
+}, {
+"required_state": {
+"dummy_outcome": "killed"
+},
+"text": "Leynard remembers the rough encounter in the ruins. You ask him to judge the choice you make now. He stays cautious, but listens."
+}])
+set_state = {
+"meaningful": true,
+"mood": "conflicted"
+}
+
+[sub_resource type="Resource" id="act3"]
+script = ExtResource("act")
+act_id = &"trust"
+display_name = "Trust"
+response = "You ask Leynard to let you help find an answer instead of becoming another unanswered warning. His guard lowers."
+required_state = {
+"asked": true,
+"meaningful": true
+}
+set_state = {
+"mood": "reconsidering",
+"trusted": true
+}
+makes_spareable = true
+
+[sub_resource type="Resource" id="act4"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "Spare"
+response = "You give Leynard room to stop. He steps aside. \"Then let us find a better answer.\""
+required_state = {
+"final_survived": true,
+"trusted": true
+}
+set_state = {
+"mood": "spareable"
+}
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"plate_drop"
+display_name = "Plate Drop: Second Course"
+duration = 7.0
+parameters = {
+"count": 12,
+"interval": 0.4,
+"radius": 6.0,
+"speed": 86.0,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"rolling_servings"
+display_name = "Rolling Servings: Second Course"
+duration = 8.5
+parameters = {
+"count": 9,
+"height": 8.0,
+"interval": 0.6,
+"speed": 104.0,
+"warning_time": 0.95,
+"width": 22.0
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"table_rush"
+display_name = "Table Rush: Second Course"
+duration = 10.0
+parameters = {
+"count": 4,
+"height": 22.0,
+"interval": 2.0,
+"speed": 108.0,
+"warning_time": 1.15,
+"width": 76.0
+}
+
+[sub_resource type="Resource" id="attack0"]
+script = ExtResource("attack")
+pattern_id = &"plate_drop"
+display_name = "Plate Drop"
+duration = 6.5
+parameters = {
+"count": 9,
+"interval": 0.5,
+"radius": 6.0,
+"speed": 76.0,
+"warning_time": 0.9
+}
+
+[sub_resource type="Resource" id="attack1"]
+script = ExtResource("attack")
+pattern_id = &"rolling_servings"
+display_name = "Rolling Servings"
+duration = 7.5
+parameters = {
+"count": 6,
+"height": 8.0,
+"interval": 0.75,
+"speed": 94.0,
+"warning_time": 0.95,
+"width": 20.0
+}
+
+[sub_resource type="Resource" id="attack2"]
+script = ExtResource("attack")
+pattern_id = &"table_rush"
+display_name = "Table Rush"
+duration = 9.5
+parameters = {
+"count": 3,
+"height": 22.0,
+"interval": 2.5,
+"speed": 98.0,
+"warning_time": 1.2,
+"width": 72.0
+}
+
+[sub_resource type="Resource" id="final"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "Last Serving"
+duration = 45.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"leynard"
+display_name = "Leynard"
+health = 24
+health_per_extra_player = 15
+encounter_text = "Leynard stands between you and the service road. Ask why, show him what he has already seen, then offer trust."
+hit_grace = 0.9
+story_state_bindings = {
+"dummy_outcome": "arrival_dummy_outcome",
+"shared_food": "leynard_food_shared"
+}
+attacks = Array[ExtResource("attack")]([SubResource("attack0"), SubResource("attack1"), SubResource("attack2")])
+lethal_fight = true
+outcome_story_key = "leynard_boss_outcome"
+completion_story_key = "leynard_boss_complete"
+death_text = "Leynard's guard drops. The yard falls silent. He does not get up."
+aggressive_threshold = 0.6
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2")])
+final_attack_threshold = 0.25
+final_attack = SubResource("final")
+major_boss = true
+final_sequence = ExtResource("final_sequence")
+final_attack_text = "Leynard: \"All right. Last serving.\""
+final_test_state = {
+"trusted": true
+}
+after_final_state = {
+"final_survived": true,
+"mood": "spareable"
+}
+require_final_before_spare = true
+attack_size_multiplier = 3.0
+attack_speed_growth_per_turn = 0.15
+attack_speed_multiplier_cap = 3.0
+battle_sprite_frames = ExtResource("art")
+battle_friendly_frames = ExtResource("art")
+battle_animation = &"idle_down"
+battle_music = ExtResource("5_4q4ja")
+battle_sprite_offset = Vector2(0, -8)
+initial_state = {
+"asked": false,
+"dummy_outcome": "",
+"final_survived": false,
+"meaningful": false,
+"mood": "guarded",
+"shared_food": false,
+"trusted": false
+}
+act_options = Array[ExtResource("act")]([SubResource("act0"), SubResource("act1"), SubResource("act2"), SubResource("act3"), SubResource("act4")])
+act_combinations = Array[ExtResource("combo")]([SubResource("combo0"), SubResource("combo1"), SubResource("combo2")])

@@ -1,0 +1,22 @@
+{
+  "id": "connections_janella_linked_notes",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Maintenance note",
+      "text": "Each adjustment advances two connected nodes: A with B, B with C, C with A. OFF, HALF, FULL, then OFF. Set all three to FULL.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "A small change reaches farther than the handle.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

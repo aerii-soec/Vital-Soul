@@ -1,0 +1,360 @@
+[gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://ceu4je4yeu8y3"]
+
+[ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_yyy7l"]
+[ext_resource type="AudioStream" uid="uid://cyyk3gfjbri4a" path="res://audio/music/battle/Yael_Dont_Wake_the_Sleeping_Calamity_Trimmed_1_4s.ogg" id="5_8p4hc"]
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
+[ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/battle/difficulty/chapter4_hard.tres" id="difficulty"]
+[ext_resource type="Script" uid="uid://drgusd7w6bn2e" path="res://scripts/battle/enemy_definition.gd" id="enemy"]
+[ext_resource type="Resource" uid="uid://k2416gmi55bu" path="res://data/battle/finals/yael.tres" id="final"]
+[ext_resource type="SpriteFrames" uid="uid://ciup8chxbk6cj" path="res://art/characters/monsters/yael/yael_sprite_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/art/yael_visual.tscn" id="visual"]
+
+[sub_resource type="Resource" id="offer_pillow"]
+script = ExtResource("act")
+act_id = &"offer_pillow"
+display_name = "OFFER PILLOW"
+response = "A pillow appears under his cheek. \"...acceptable.\""
+response_variants = Array[Dictionary]([{
+"add_state": {
+"peace_steps": 1
+},
+"required_state": {
+"pillow": false
+},
+"set_state": {
+"pillow": true
+},
+"text": "A pillow appears under his cheek. \"...acceptable.\""
+}])
+add_state = {
+"awakening": -20
+}
+
+[sub_resource type="Resource" id="bedtime_story"]
+script = ExtResource("act")
+act_id = &"bedtime_story"
+display_name = "TELL BEDTIME STORY"
+response = "\"The pacing needs work.\" His eyes are already closing."
+response_variants = Array[Dictionary]([{
+"add_state": {
+"peace_steps": 1
+},
+"required_state": {
+"story": false
+},
+"set_state": {
+"story": true
+},
+"text": "\"The pacing needs work.\" His eyes are already closing."
+}])
+add_state = {
+"awakening": -15
+}
+
+[sub_resource type="Resource" id="stay_quiet"]
+script = ExtResource("act")
+act_id = &"stay_quiet"
+display_name = "STAY QUIET"
+response = "The party stops talking. For once, nothing asks anything of him."
+response_variants = Array[Dictionary]([{
+"add_state": {
+"peace_steps": 1
+},
+"required_state": {
+"quiet": false
+},
+"set_state": {
+"quiet": true
+},
+"text": "The party stops talking. For once, nothing asks anything of him."
+}])
+set_state = {
+"quiet_cycle": true
+}
+add_state = {
+"awakening": -6
+}
+
+[sub_resource type="Resource" id="offer_snacks"]
+script = ExtResource("act")
+act_id = &"offer_snacks"
+display_name = "OFFER SNACKS"
+response = "One claw hooks the snack closer. \"You may continue standing there.\""
+response_variants = Array[Dictionary]([{
+"add_state": {
+"peace_steps": 1
+},
+"required_state": {
+"snacks": false
+},
+"set_state": {
+"snacks": true
+},
+"text": "One claw hooks the snack closer. \"You may continue standing there.\""
+}])
+add_state = {
+"awakening": -23
+}
+
+[sub_resource type="Resource" id="let_him_sleep"]
+script = ExtResource("act")
+act_id = &"let_him_sleep"
+display_name = "LET HIM SLEEP"
+response = "The party steps back. Then the failing Pulse node surges. \"...Seriously? I was asleep.\""
+required_state = {
+"rest_ready": true
+}
+set_state = {
+"final_dream": true
+}
+
+[sub_resource type="Resource" id="spare"]
+script = ExtResource("act")
+act_id = &"spare"
+display_name = "SPARE"
+response = "Yael curls up again. Opening a portal later sounds easier than walking."
+required_state = {
+"final_dream": true,
+"final_passed": true
+}
+makes_spareable = true
+makes_friendly = true
+
+[sub_resource type="Resource" id="hard0"]
+script = ExtResource("attack")
+pattern_id = &"lazy_orbit"
+display_name = "LAZY ORBIT"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard1"]
+script = ExtResource("attack")
+pattern_id = &"gravity_nap"
+display_name = "GRAVITY NAP"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard2"]
+script = ExtResource("attack")
+pattern_id = &"cant_be_bothered"
+display_name = "CAN'T BE BOTHERED"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard3"]
+script = ExtResource("attack")
+pattern_id = &"snooze_button"
+display_name = "SNOOZE BUTTON"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard4"]
+script = ExtResource("attack")
+pattern_id = &"dream_drizzle"
+display_name = "DREAM DRIZZLE"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="hard5"]
+script = ExtResource("attack")
+pattern_id = &"accidental_apocalypse"
+display_name = "ACCIDENTAL APOCALYPSE"
+duration = 12.0
+parameters = {
+"aim_interval": 1.0,
+"count": 32,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 175,
+"start_delay": 0.9,
+"warning_time": 0.85
+}
+
+[sub_resource type="Resource" id="normal0"]
+script = ExtResource("attack")
+pattern_id = &"lazy_orbit"
+display_name = "LAZY ORBIT"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal1"]
+script = ExtResource("attack")
+pattern_id = &"gravity_nap"
+display_name = "GRAVITY NAP"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal2"]
+script = ExtResource("attack")
+pattern_id = &"cant_be_bothered"
+display_name = "CAN'T BE BOTHERED"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal3"]
+script = ExtResource("attack")
+pattern_id = &"snooze_button"
+display_name = "SNOOZE BUTTON"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal4"]
+script = ExtResource("attack")
+pattern_id = &"dream_drizzle"
+display_name = "DREAM DRIZZLE"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="normal5"]
+script = ExtResource("attack")
+pattern_id = &"accidental_apocalypse"
+display_name = "ACCIDENTAL APOCALYPSE"
+duration = 12.0
+parameters = {
+"aim_interval": 1.45,
+"count": 20,
+"interval": 0.65,
+"radius": 4.5,
+"speed": 135,
+"start_delay": 0.9,
+"warning_time": 1.0
+}
+
+[sub_resource type="Resource" id="ultimate"]
+script = ExtResource("attack")
+pattern_id = &"boss_final_sequence"
+display_name = "WAKE UP ? REALITY COLLAPSE"
+duration = 78.0
+
+[resource]
+script = ExtResource("enemy")
+enemy_id = &"yael"
+display_name = "Yael ? The Sleeping Calamity"
+health = 58
+health_per_extra_player = 15
+encounter_text = "Yael does not get up. A moon circles your feet. ...He is not even trying."
+hit_grace = 0.8
+defend_hits = 1
+attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4"), SubResource("normal5")])
+randomize_attacks = true
+lethal_fight = true
+outcome_story_key = "yael_boss_outcome"
+completion_story_key = "yael_boss_complete"
+death_text = "The resting shape grows still. For the first time, nothing holds the floating stones."
+aggressive_threshold = 0.7
+aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
+final_attack_threshold = 0.3
+final_attack = SubResource("ultimate")
+major_boss = true
+final_sequence = ExtResource("final")
+final_attack_text = "The dormant node surges. BOTH EYES OPEN. WAKE UP ? REALITY COLLAPSE."
+final_test_state = {
+"final_dream": true
+}
+after_final_state = {
+"final_passed": true
+}
+require_final_before_spare = true
+campaign_chapter = 4
+difficulty_profile = ExtResource("difficulty")
+attack_size_multiplier = 1.2
+attack_speed_growth_per_turn = 0.045
+attack_speed_multiplier_cap = 1.55
+presentation_scene = ExtResource("visual")
+battle_sprite_frames = ExtResource("frames")
+battle_friendly_frames = ExtResource("frames")
+battle_music = ExtResource("5_8p4hc")
+initial_state = {
+"awakening": 0.0,
+"final_dream": false,
+"final_passed": false,
+"peace_steps": 0,
+"pillow": false,
+"quiet": false,
+"quiet_cycle": false,
+"rest_ready": false,
+"snacks": false,
+"story": false
+}
+act_options = Array[ExtResource("act")]([SubResource("offer_pillow"), SubResource("bedtime_story"), SubResource("stay_quiet"), SubResource("offer_snacks"), SubResource("let_him_sleep"), SubResource("spare")])

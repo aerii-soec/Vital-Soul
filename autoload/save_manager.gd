@@ -73,6 +73,7 @@ var _progression: Dictionary = {
 }
 
 var _profile: Dictionary = {}
+var _profile_dirty := false
 
 var _autosave_timer: Timer
 var _profile_save_timer: Timer
@@ -80,13 +81,14 @@ var _profile_save_timer: Timer
 const SETTING_DEFAULTS := {
 	"master_volume": 1.0, "music_volume": 1.0, "sfx_volume": 1.0,
 	"text_speed": 0.0, "vibration_enabled": true,
-	"mobile_control_opacity": 0.75, "mobile_control_size": 1.0,
+	"mobile_control_opacity": 0.75, "mobile_control_size": 1.0, "mobile_control_side": "left",
 	"debug_touch": false, "debug_performance": false
 }
 
 func _validated_setting(key: String, value: Variant) -> Variant:
 	if not SETTING_DEFAULTS.has(key): return value
 	var fallback: Variant = SETTING_DEFAULTS[key]
+	if key == "mobile_control_side": return String(value) if value is String and value in ["left","right"] else "left"
 	if fallback is bool: return value if value is bool else fallback
 	if not (value is float or value is int) or not is_finite(float(value)): return fallback
 	match key:
@@ -101,7 +103,7 @@ func reset_settings() -> void:
 	save_profile()
 
 func flush_profile() -> void:
-	if _profile_save_timer != null and not _profile_save_timer.is_stopped(): save_profile()
+	if _profile_dirty or (_profile_save_timer != null and not _profile_save_timer.is_stopped()): save_profile()
 
 func save_at_lifecycle_boundary() -> void:
 	flush_profile()
@@ -215,6 +217,8 @@ func _unbind_world(world: Node) -> void:
 
 
 func can_save_campaign() -> bool:
+	for sequence in get_tree().get_nodes_in_group("world_sequence_input"):
+		if sequence.blocks_checkpoint(): return false
 	for flow in get_tree().get_nodes_in_group("arrival_flow"):
 		if flow.startup_pending: return false
 	if DialogueManager.shared_view.get("active", false) or ChoiceManager.is_choice_active(): return false
@@ -258,7 +262,9 @@ func can_save_campaign() -> bool:
 # CAMPAIGN SAVE
 # ==================================================
 
-func save_campaign() -> bool:
+func save_campaign(complete_ending: bool = false) -> bool:
+	# Persist the completion snapshot before publishing the final card/history.
+	if complete_ending and (not StoryManager.get_global("game_complete",false) or not preload("res://scripts/story/campaign_ending_resolver.gd").valid_saved(StoryManager.get_globals())): return false
 	if not can_save_campaign():
 		save_failed.emit(
 			"Campaign cannot be saved right now."
@@ -277,6 +283,7 @@ func save_campaign() -> bool:
 
 
 	var document := {
+		"metadata": preload("res://scripts/build_info.gd").save_metadata(SAVE_VERSION),
 		"version": SAVE_VERSION,
 
 		"saved_at_unix": int(
@@ -320,6 +327,10 @@ func save_campaign() -> bool:
 	}
 
 
+	if complete_ending:
+		document.campaign.story.global["ending_checkpoint"]="complete"
+		document.campaign.story.global["vital_ending_presented"]=true
+		document.campaign.story.revision=int(document.campaign.story.get("revision",0))+1
 	if not _write_json_safely(
 		CAMPAIGN_PATH,
 		CAMPAIGN_BACKUP_PATH,
@@ -332,6 +343,8 @@ func save_campaign() -> bool:
 		return false
 
 
+	if complete_ending:
+		StoryManager.update_variables({"ending_checkpoint":"complete","vital_ending_presented":true})
 	# A manual save also satisfies the currently debounced request.
 	_autosave_timer.stop()
 	campaign_saved.emit()
@@ -344,6 +357,10 @@ func save_campaign() -> bool:
 # ==================================================
 
 func load_campaign() -> bool:
+	for sequence in get_tree().get_nodes_in_group("world_sequence_input"):
+		if sequence.blocks_checkpoint():
+			save_failed.emit("Finish the cinematic or battle before loading.")
+			return false
 	if _loading_campaign or DialogueManager.shared_view.get("active", false) or ChoiceManager.is_choice_active():
 		save_failed.emit("Finish the current conversation or choice before loading.")
 		return false
@@ -442,7 +459,7 @@ func load_campaign() -> bool:
 		{}
 	)
 
-	if not story is Dictionary:
+	if not story is Dictionary or not story.get("global") is Dictionary or not story.get("players") is Dictionary:
 		save_failed.emit(
 			"Saved story data is invalid."
 		)
@@ -509,6 +526,7 @@ func load_campaign() -> bool:
 			and not current_host_id.is_empty()
 			and old_host_id != current_host_id
 			and players.has(old_host_id)
+			and players[old_host_id] is Dictionary
 		):
 			players[current_host_id] = (
 				players[old_host_id].duplicate(true)
@@ -540,11 +558,11 @@ func load_campaign() -> bool:
 		{}
 	)
 
-	_npc_state = (
-		loaded_npc_state.duplicate(true)
-		if loaded_npc_state is Dictionary
-		else {}
-	)
+	_npc_state = {}
+	if loaded_npc_state is Dictionary:
+		for npc_id in loaded_npc_state:
+			if npc_id is String and loaded_npc_state[npc_id] is Dictionary:
+				_npc_state[npc_id] = loaded_npc_state[npc_id].duplicate(true)
 
 
 	var loaded_secrets = campaign.get(
@@ -567,22 +585,13 @@ func load_campaign() -> bool:
 		{}
 	)
 
+	_progression = {"battles_finished": 0, "last_battle_outcome": ""}
 	if loaded_progression is Dictionary:
+		var battles: Variant = loaded_progression.get("battles_finished", 0)
+		var outcome: Variant = loaded_progression.get("last_battle_outcome", "")
 		_progression = {
-			"battles_finished": int(
-				loaded_progression.get(
-					"battles_finished",
-					0
-				)
-			),
-
-			"last_battle_outcome":
-				String(
-					loaded_progression.get(
-						"last_battle_outcome",
-						""
-					)
-				)
+			"battles_finished": maxi(0, int(battles)) if _valid_version(battles) else 0,
+			"last_battle_outcome": outcome if outcome is String else ""
 		}
 
 
@@ -719,6 +728,7 @@ func get_npc_state(
 func discover_secret(
 	secret_id: String
 ) -> void:
+	if not _host_can_save(): return
 	if secret_id.is_empty():
 		return
 
@@ -763,7 +773,8 @@ func _default_profile() -> Dictionary:
 
 		"cosmetics": [],
 
-		"achievements": []
+		"achievements": [],
+		"unlocked_endings": []
 	}
 
 
@@ -775,6 +786,7 @@ func load_profile() -> void:
 
 	if (
 		loaded.is_empty()
+		or not _valid_version(loaded.get("version", 0))
 		or int(
 			loaded.get(
 				"version",
@@ -795,8 +807,16 @@ func load_profile() -> void:
 			if key == "settings":
 				continue
 
-			if defaults.has(key):
+			if defaults.has(key) and typeof(loaded[key]) == typeof(defaults[key]):
 				_profile[key] = loaded[key]
+		if String(_profile.profile_id).length() != 32 or not String(_profile.profile_id).is_valid_hex_number():
+			_profile.profile_id = Crypto.new().generate_random_bytes(16).hex_encode()
+		_profile.player_name = LobbyPlayer.clean_name(_profile.player_name)
+		_profile.selected_character = PlayableCharacters.clean_id(_profile.selected_character)
+		var endings: Array=[]
+		for ending in preload("res://scripts/story/campaign_ending_resolver.gd").IDS:
+			if ending in _profile.get("unlocked_endings",[]): endings.append(ending)
+		_profile["unlocked_endings"]=endings
 
 		var loaded_settings = loaded.get(
 			"settings",
@@ -828,6 +848,7 @@ func save_profile() -> bool:
 		_profile
 	)
 
+	_profile_dirty=not success
 	if success:
 		profile_saved.emit()
 
@@ -928,6 +949,7 @@ func set_setting(
 func _migrate_campaign(
 	document: Dictionary
 ) -> Dictionary:
+	if not _valid_version(document.get("version", 0)): return {}
 	var version := int(
 		document.get(
 			"version",
@@ -954,6 +976,9 @@ func _migrate_campaign(
 
 
 	return document
+
+func _valid_version(value: Variant) -> bool:
+	return value is int and value >= 0 or (value is float and is_finite(value) and value >= 0 and value == floor(value))
 
 
 # ==================================================
@@ -1027,7 +1052,11 @@ func _write_json_safely(
 	)
 
 	file.flush()
+	var write_error:=file.get_error()
 	file.close()
+	if write_error!=OK:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_path))
+		return false # Never rotate the good save after an incomplete disk write.
 
 
 	var final_absolute := (
@@ -1047,14 +1076,12 @@ func _write_json_safely(
 	)
 
 
-	# Keep the previous working save as .bak.
-	if FileAccess.file_exists(backup_path):
-		DirAccess.remove_absolute(
-			backup_absolute
-		)
-
-
-	if FileAccess.file_exists(path):
+	# Preserve the recovery backup when the primary is missing or corrupt.
+	if FileAccess.file_exists(path) and not _read_json(path).is_empty():
+		if FileAccess.file_exists(backup_path):
+			if DirAccess.remove_absolute(backup_absolute) != OK:
+				DirAccess.remove_absolute(temporary_absolute)
+				return false
 		var backup_error := (
 			DirAccess.rename_absolute(
 				final_absolute,
@@ -1067,6 +1094,10 @@ func _write_json_safely(
 				temporary_absolute
 			)
 
+			return false
+	elif FileAccess.file_exists(path):
+		if DirAccess.remove_absolute(final_absolute) != OK:
+			DirAccess.remove_absolute(temporary_absolute)
 			return false
 
 
@@ -1092,3 +1123,11 @@ func _write_json_safely(
 
 
 	return true
+
+func record_unlocked_ending(ending: String) -> void:
+	if ending not in preload("res://scripts/story/campaign_ending_resolver.gd").IDS: return
+	var unlocked: Array = _profile.get("unlocked_endings", [])
+	if ending in unlocked: return
+	unlocked.append(ending)
+	_profile["unlocked_endings"] = unlocked
+	save_profile()

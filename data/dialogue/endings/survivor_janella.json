@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_janella",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Janella",
+      "text": "There's a way across. Take your time.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/renz/renz_sprite_frames.tres" id="art"]
+[ext_resource type="Script" path="res://scripts/art/renz_actor.gd" id="actor"]
+[node name="RenzVisual" instance=ExtResource("base")]
+script = ExtResource("actor")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"

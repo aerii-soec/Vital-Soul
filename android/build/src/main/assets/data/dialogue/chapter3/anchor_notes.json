@@ -1,0 +1,22 @@
+{
+  "id": "masks_anchor_notes",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Anchor inscription",
+      "text": "An echo preserves a room, not a date you can return to. The four of you remain here, together.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The present shows damage. The memory shows a record of it. Neither is proof on its own.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

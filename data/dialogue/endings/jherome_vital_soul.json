@@ -1,0 +1,22 @@
+{
+  "id": "ending_jherome_vital_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jherome",
+      "text": "I still think I could have made it right.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jherome",
+      "text": "But that doesn't mean I get to decide who they are. I will have to learn that.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

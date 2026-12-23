@@ -1,0 +1,1 @@
+Place your Janella battle loop here, then assign battle_music on data/enemies/janella.tres. Existing AudioManager handles playback. No audio is generated. Stillwater rooms currently reuse the quieter Homefire loop; arrows, warning shapes and labels make play understandable muted.

@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_renz",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Renz",
+      "text": "Rest first. The rest can wait.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,3 +1,21 @@
-# Godot 4+ specific ignores
-# .godot/
-# /android/
+# Godot cache
+.godot/
+.import/
+
+# Android generated files
+android/build/build/
+android/build/.gradle/
+android/build/.cxx/
+android/build/local.properties
+android/build/libs/
+*.aar
+# Exported games
+*.apk
+*.aab
+*.exe
+*.pck
+
+# Signing credentials
+*.keystore
+*.jks
+export_credentials.cfg

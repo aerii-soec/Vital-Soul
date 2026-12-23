@@ -1,0 +1,52 @@
+{
+  "id": "renz_after_alive",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Renz",
+      "text": "...I lost.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "You fought well.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Renz",
+      "text": "That is what people say when there is nothing left to praise.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Will",
+      "text": "It is what we saw. Losing did not change it.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Renz",
+      "text": "I do not know what to do with that yet.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Mind",
+      "text": "You can start by opening the record.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Renz",
+      "text": "The vault is open. Go. I need... a moment.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

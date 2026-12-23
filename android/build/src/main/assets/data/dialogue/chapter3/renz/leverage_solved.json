@@ -1,0 +1,22 @@
+{
+  "id": "renz_leverage_solved",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mechanism",
+      "text": "The counterweights balance. The mass pivots with a small pull; a broad bridge settles into place.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The plaque left out half the mechanism.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

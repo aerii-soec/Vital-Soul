@@ -1,0 +1,25 @@
+{
+  "id": "stanly_opening",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Party",
+      "text": "The archive was edited. A public performance leaves more witnesses than a document.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "The Gilded Stage. If the theatre kept what its patrons saw, someone here may remember the missing night.",
+      "next": "end",
+      "set": {
+        "stanly_route_started": true
+      }
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

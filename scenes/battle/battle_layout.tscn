@@ -6,8 +6,18 @@
 [ext_resource type="Script" uid="uid://ccxafc5yef1ho" path="res://scripts/ui/virtual_joystick.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="5_art"]
 
+[ext_resource type="Theme" path="res://ui/themes/vital_retro_theme.tres" id="6_theme"]
+[ext_resource type="Script" path="res://scripts/ui/retro_button.gd" id="7_button"]
+
+[ext_resource type="Script" path="res://scripts/battle/illusion_view.gd" id="illusion_view"]
+
+[ext_resource type="Script" path="res://scripts/battle/theatre_view.gd" id="theatre_view"]
+[ext_resource type="Script" path="res://scripts/battle/momentum_view.gd" id="momentum_view"]
+[ext_resource type="PackedScene" path="res://scenes/art/lance_visual.tscn" id="lance_visual"]
+
 [node name="Layout" type="VBoxContainer" unique_id=2070655243]
 theme_override_constants/separation = 6
+theme = ExtResource("6_theme")
 
 [node name="EnemyPresentation" type="Control" parent="." unique_id=1559593885]
 custom_minimum_size = Vector2(0, 48)
@@ -47,25 +57,27 @@ script = ExtResource("3")
 
 [node name="Phase" type="Label" parent="BattleUI" unique_id=847333655]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
-max_lines_visible = 2
+max_lines_visible = 1
 text_overrun_behavior = 3
+theme_type_variation = &"SectionHeader"
+theme_override_font_sizes/font_size = 14
 
 [node name="Roster" type="Label" parent="BattleUI" unique_id=1547600002]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
-max_lines_visible = 2
+max_lines_visible = 1
 text_overrun_behavior = 3
+theme_type_variation = &"SecondaryLabel"
 
 [node name="Log" type="Label" parent="BattleUI" unique_id=48216665]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
 text_overrun_behavior = 3
 autowrap_mode = 3
 max_lines_visible = 2
+theme_override_font_sizes/font_size = 14
 
 [node name="Controls" type="HBoxContainer" parent="BattleUI" unique_id=1057386946]
 layout_mode = 2
@@ -82,6 +94,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "FIGHT"
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
 
 [node name="ACT" type="Button" parent="BattleUI/Controls/Commands" unique_id=1619626966]
 custom_minimum_size = Vector2(92, 44)
@@ -89,35 +103,74 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "ACT"
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
 
-[node name="ITEM" type="Button" parent="BattleUI/Controls/Commands" unique_id=881635769]
+[node name="GAMBLE" type="Button" parent="BattleUI/Controls/Commands" unique_id=881635769]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
-text = "ITEM"
+text = "GAMBLE"
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
 
-[node name="DEFEND" type="Button" parent="BattleUI/Controls/Commands" unique_id=1976598537]
+[node name="MERCY" type="Button" parent="BattleUI/Controls/Commands" unique_id=1976598537]
 custom_minimum_size = Vector2(92, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
-text = "DEFEND"
+text = "MERCY"
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
 
 [node name="Continue" type="Button" parent="BattleUI/Controls" unique_id=1840658133]
 visible = false
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 16
 text = "Continue"
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
+size_flags_horizontal = 4
 
-[node name="Menu" type="Button" parent="BattleUI/Controls" unique_id=1839961933]
-custom_minimum_size = Vector2(64, 44)
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Menu"
-
-[node name="ActMenu" type="HFlowContainer" parent="BattleUI" unique_id=1266882874]
+[node name="ActMenu" type="HBoxContainer" parent="BattleUI/Controls" unique_id=1266882874]
 visible = false
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+
+[node name="Menu" type="Button" parent="BattleUI/Controls" unique_id=1839961933]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+script = ExtResource("7_button")
+theme_type_variation = &"QuietButton"
+custom_minimum_size = Vector2(76, 44)
+text = "MENU"
+
+
+[node name="PhaseAction" type="Button" parent="BattleUI/Controls"]
+visible = false
+custom_minimum_size = Vector2(144, 44)
+layout_mode = 2
+text = "ACTION: SOLID"
+theme_override_font_sizes/font_size = 14
+script = ExtResource("7_button")
+theme_type_variation = &"PrimaryButton"
+
+[node name="Illusions" type="Node2D" parent="BattleArena/Players"]
+show_behind_parent = true
+script = ExtResource("illusion_view")
+
+[node name="Theatre" type="Node2D" parent="BattleArena/Players"]
+show_behind_parent = true
+script = ExtResource("theatre_view")
+
+[node name="Momentum" type="Node2D" parent="BattleArena/Players"]
+show_behind_parent = true
+script = ExtResource("momentum_view")
+
+[node name="Lance" parent="BattleArena/Players" instance=ExtResource("lance_visual")]
+visible = false
+scale = Vector2(0.5,0.5)

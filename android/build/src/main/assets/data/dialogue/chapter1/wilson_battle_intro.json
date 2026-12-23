@@ -1,0 +1,22 @@
+{
+  "id": "first_beat_wilson_battle_intro",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Wilson",
+      "text": "I can still read the warning channels. Watch them. I will keep trying to close the loop.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Wilson",
+      "text": "If I stop listening, remind me what the device is actually measuring. I would rather correct an assumption than hurt somebody to defend it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

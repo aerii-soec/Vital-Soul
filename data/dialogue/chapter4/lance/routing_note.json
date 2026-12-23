@@ -1,0 +1,28 @@
+{
+  "id": "lance_routing_note",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Emergency console",
+      "text": "Capacity cannot stabilize Main Road, Service Passage and Old Walkway together.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Worker",
+      "text": "Choose a line here. All three reconnect at the stabilizer. You can return and reroute it; nothing is permanently lost.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "Not everything can stay open at once. That is different from abandoning it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

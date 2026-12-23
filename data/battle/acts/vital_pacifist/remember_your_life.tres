@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"remember_your_life"
+display_name = "REMEMBER YOUR LIFE"
+response = "A workshop light; a song shared; a hand reached out. Your memories began after the split."
+required_state = {"peace_step":1,"vital_named":true}
+set_state = {"peace_step":2}
+add_state = {"coexistence":15}

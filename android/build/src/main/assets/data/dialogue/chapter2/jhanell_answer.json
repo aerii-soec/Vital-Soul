@@ -1,0 +1,50 @@
+{
+  "id": "connections_jhanell_answer",
+  "start": "answer",
+  "nodes": [
+    {
+      "id": "answer",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_identity_answer",
+        "op": "==",
+        "value": "choices"
+      },
+      "next": "choices",
+      "else": "names_check"
+    },
+    {
+      "id": "names_check",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_identity_answer",
+        "op": "==",
+        "value": "names"
+      },
+      "next": "names",
+      "else": "fear"
+    },
+    {
+      "id": "choices",
+      "speaker": "Jhanell",
+      "text": "Then show me that connection does not take the choice from the person beside you.",
+      "next": "end"
+    },
+    {
+      "id": "names",
+      "speaker": "Jhanell",
+      "text": "Keep those names. A record from earlier days does not own them.",
+      "next": "end"
+    },
+    {
+      "id": "fear",
+      "speaker": "Jhanell",
+      "text": "Fear deserves room. It does not need to become control over someone else.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

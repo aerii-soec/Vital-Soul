@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+puzzle_id = "stanly_gaze"
+progress_key = "stanly_gaze_progress"
+answer_key = "stanly_gaze_answer"
+completion_key = "stanly_puzzle_1_complete"
+required_evidence = PackedStringArray("stanly_poster_evidence", "stanly_gaze_evidence")
+steps = [{"prompt": "Who receives the remembered audience gaze and central spotlight?", "options": [{"id": "a", "text": "Performer A"}, {"id": "b", "text": "Performer B"}, {"id": "c", "text": "Performer C"}, {"id": "d", "text": "Performer D"}], "answer": "c"}]
+success_dialogue = "res://data/dialogue/chapter3/stanly/gaze_solved.json"
+wrong_dialogue = "res://data/dialogue/chapter3/stanly/gaze_wrong.json"

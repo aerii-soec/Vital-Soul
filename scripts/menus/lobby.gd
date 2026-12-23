@@ -1,15 +1,15 @@
 extends Control
 
 const PLAYER_ROW: PackedScene = preload("res://scenes/ui/lobby_player_row.tscn")
-@onready var rows: VBoxContainer = $SafeArea/Contents/RosterScroll/Players
-@onready var count_label: Label = $SafeArea/Contents/Header/Count
-@onready var status_label: Label = $SafeArea/Contents/Status
-@onready var hint: Label = $SafeArea/Contents/Hint
-@onready var ready_button: Button = $SafeArea/Contents/Buttons/Ready
-@onready var start_button: Button = $SafeArea/Contents/Buttons/Start
-@onready var back_button: Button = $SafeArea/Contents/Buttons/Back
-@onready var room_label: Label = $SafeArea/Contents/Header/Title
-@onready var copy_button: Button = $SafeArea/Contents/Header/CopyCode
+@onready var rows: VBoxContainer = $SafeArea/Panel/Contents/RosterScroll/Players
+@onready var count_label: Label = $SafeArea/Panel/Contents/Header/Count
+@onready var status_label: Label = $SafeArea/Panel/Contents/Status
+@onready var hint: Label = $SafeArea/Panel/Contents/Hint
+@onready var ready_button: Button = $SafeArea/Panel/Contents/Buttons/Ready
+@onready var start_button: Button = $SafeArea/Panel/Contents/Buttons/Start
+@onready var back_button: Button = $SafeArea/Panel/Contents/Buttons/Back
+@onready var room_label: Label = $SafeArea/Panel/Contents/Header/Title
+@onready var copy_button: Button = $SafeArea/Panel/Contents/Header/CopyCode
 
 func _ready() -> void:
 	NetworkManager.lobby_changed.connect(refresh)

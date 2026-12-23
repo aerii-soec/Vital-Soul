@@ -1,0 +1,16 @@
+{
+  "id": "renz_caretaker_dead",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Trial keeper",
+      "text": "He left the last target standing. I keep expecting another repair request. There will not be one.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

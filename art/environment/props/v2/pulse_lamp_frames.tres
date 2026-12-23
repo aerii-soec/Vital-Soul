@@ -1,0 +1,11 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://art/environment/props/v2/lamp.png" id="0"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v2/lamp_weak.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/environment/props/v2/lamp_active.png" id="2"]
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": ExtResource("0")}], "loop": true, "name": &"off", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("1")}], "loop": true, "name": &"weak", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("2")}], "loop": true, "name": &"active", "speed": 1.0},
+{ "frames": [{"duration": 1.0, "texture": ExtResource("0")}], "loop": true, "name": &"idle_down", "speed": 1.0}
+]

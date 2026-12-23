@@ -1,0 +1,2 @@
+# Jherome
+Put your original PNG files in this folder. Open `jherome_sprite_frames.tres` in Godot and add frames to its looping `idle` animation. No sheet dimensions are assumed: select the actual cell size of your supplied art. The same editable resource is wired explicitly into world, battle and friendly presentation. Empty frames keep the quill/manuscript placeholder visible. No user artwork was replaced.

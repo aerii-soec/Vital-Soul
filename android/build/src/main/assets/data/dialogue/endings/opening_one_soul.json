@@ -1,0 +1,52 @@
+{
+  "id": "ending_opening_one_soul",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Vital",
+      "text": "You all said yes. I heard you. I won't pretend this doesn't cost you anything.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "Don't forget what we chose.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Heart",
+      "text": "Or who we were.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Mind",
+      "text": "Keep all of it. Even the things you wish we'd done differently.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Spark",
+      "text": "And the good bits. Don't forget those.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "",
+      "text": "Four voices fall into the same rhythm. When the light settles, one person remains.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Vital",
+      "text": "I remember. All four of you.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

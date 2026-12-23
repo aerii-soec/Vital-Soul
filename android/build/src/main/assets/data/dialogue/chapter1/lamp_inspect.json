@@ -1,0 +1,45 @@
+{
+  "id": "first_beat_lamp_inspect",
+  "start": "seen",
+  "nodes": [
+    {
+      "id": "seen",
+      "type": "branch",
+      "when": {
+        "key": "global.first_beat_pulse_lamp_seen",
+        "op": "==",
+        "value": true
+      },
+      "next": "after",
+      "else": "line0"
+    },
+    {
+      "id": "line0",
+      "speaker": "",
+      "text": "A roadside lamp carries the mark of the old Great Pulse network.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "",
+      "text": "Its casing is dented. The newer switch has been crossed out.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Leynard",
+      "text": "It stopped working before the last rain. Nobody has managed to wake it since.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "after",
+      "speaker": "",
+      "text": "The filament is dark again. You can still feel the brief rhythm in your fingertips.",
+      "next": "end"
+    }
+  ]
+}

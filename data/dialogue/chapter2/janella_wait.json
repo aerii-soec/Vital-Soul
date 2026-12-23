@@ -1,0 +1,22 @@
+{
+  "id": "connections_janella_wait",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Janella",
+      "text": "Take your time. A settled answer is more useful than a quick one.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Janella",
+      "text": "The old field is in Stillwater Court. I will meet you there when you are ready.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

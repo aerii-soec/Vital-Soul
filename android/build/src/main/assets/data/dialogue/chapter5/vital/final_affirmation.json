@@ -1,0 +1,22 @@
+{
+  "id": "vital_final_affirmation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Vital",
+      "text": "I can hear five rhythms. None of them has to stop.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "Each of you must choose to stay yourself. Then the five can connect.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

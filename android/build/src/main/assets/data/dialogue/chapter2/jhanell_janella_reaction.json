@@ -1,0 +1,50 @@
+{
+  "id": "connections_jhanell_janella_reaction",
+  "start": "janella",
+  "nodes": [
+    {
+      "id": "janella",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "absent",
+      "else": "friend"
+    },
+    {
+      "id": "absent",
+      "speaker": "Caretaker",
+      "text": "The route note rests beside the memorial. No voice answers from Janella's place.",
+      "next": "end"
+    },
+    {
+      "id": "friend",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "grief",
+      "else": "understood"
+    },
+    {
+      "id": "grief",
+      "speaker": "Janella",
+      "text": "I brought you to her because I thought you could listen. Take the record. Leave me a moment.",
+      "next": "end"
+    },
+    {
+      "id": "understood",
+      "speaker": "Janella",
+      "text": "I suspected the outline. She knew the part I could not hear.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

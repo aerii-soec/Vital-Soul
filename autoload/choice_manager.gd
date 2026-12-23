@@ -37,6 +37,7 @@ var _test_target_peer: int = 1
 
 
 func _ready() -> void:
+	NetworkManager.peer_world_ready.connect(_send_current_choice)
 	NetworkManager.session_started.connect(reset)
 
 	NetworkManager.session_ended.connect(
@@ -194,6 +195,41 @@ func start_unanimous(
 		global_story_key
 	)
 
+
+# A veto-capable use of the existing unanimous choice transport/UI. The ordinary
+# unanimous mode keeps its existing retry behavior for all other conversations.
+var _consent_result: Dictionary = {}
+func consent_result() -> Dictionary: return _consent_result.duplicate(true)
+func start_identity_consent(choice_id: String, owners: Dictionary) -> bool:
+	if not is_host() or not _active.is_empty(): return false
+	var peers: Array = []
+	for slot in owners:
+		var peer := int(owners[slot].peer)
+		if peer not in _party_peers(): return false # Original ownership cannot be reassigned.
+		peers.append(peer)
+	if peers.is_empty(): return false
+	_consent_result.clear()
+	if not _begin_choice(choice_id, Mode.UNANIMOUS, "BECOME VITAL? Everyone must agree. One refusal means REMAIN FOUR.", [{"id":"become","text":"YES - become Vital; give up my separate life"},{"id":"remain","text":"NO - remain four; keep my own identity"}], peers, -1, "vital_neutral_choice"): return false
+	_active["identity_owners"] = owners.duplicate(true)
+	_publish()
+	return true
+func _identity_statuses() -> Array[Dictionary]:
+	var statuses: Array[Dictionary] = []
+	var owners: Dictionary = _active.identity_owners
+	var votes: Dictionary = _active.votes
+	for slot in range(4):
+		var owner: Dictionary = owners.get(slot, {})
+		var label: String = PlayableCharacters.IDS[slot].capitalize()
+		var answer := "Echo - follows the agreed choice"
+		if not owner.is_empty():
+			var record := NetworkManager.get_player(int(owner.peer))
+			if record != null and record.display_name != label: label += " / " + record.display_name
+			var vote := String(votes.get(str(owner.peer), ""))
+			answer = "YES" if vote == "become" else "NO" if vote == "remain" else "Waiting..."
+		statuses.append({"name":label,"answer":answer,"voted":not owner.is_empty() and votes.has(str(owner.peer))})
+	return statuses
+func _capture_consent(result: String) -> void:
+	_consent_result = {"result":result,"owners":_active.identity_owners.duplicate(true),"votes":_active.votes.duplicate(true)}
 
 func _begin_choice(
 	choice_id: String,
@@ -491,6 +527,16 @@ func _evaluate_majority() -> void:
 
 
 func _evaluate_unanimous() -> void:
+	if _active.has("identity_owners"):
+		var answers: Dictionary = _active.votes
+		if "remain" in answers.values():
+			_capture_consent("remain")
+			_resolve("remain")
+		elif answers.size() == _active.eligible_peers.size():
+			_capture_consent("become")
+			_resolve("become")
+		else: _publish()
+		return
 	var votes: Dictionary = _active.get(
 		"votes",
 		{}
@@ -653,6 +699,11 @@ func _on_peer_left(peer_id: int) -> void:
 		_active.get("mode", -1)
 	)
 
+	if _active.has("identity_owners"):
+		_active.votes[str(peer_id)] = "remain"
+		_capture_consent("remain")
+		_resolve("remain")
+		return
 	# If the target of a private choice leaves,
 	# that choice cannot continue.
 	if mode == Mode.INDIVIDUAL:
@@ -733,7 +784,7 @@ func _view_for_peer(
 	# Important:
 	# a player not involved in a private choice
 	# receives NO choice UI.
-	if peer_id not in eligible:
+	if peer_id not in eligible and int(_active.get("mode", -1)) == Mode.INDIVIDUAL:
 		return {
 			"active": false
 		}
@@ -765,6 +816,7 @@ func _view_for_peer(
 			)
 		})
 
+	if _active.has("identity_owners"): statuses = _identity_statuses()
 	return {
 		"active": true,
 
@@ -820,7 +872,7 @@ func _view_for_peer(
 			statuses,
 
 		"can_vote":
-			not votes.has(
+			peer_id in eligible and not votes.has(
 				str(peer_id)
 			)
 	}
@@ -865,6 +917,7 @@ func reset() -> void:
 
 	_received_serial = -1
 	_test_running = false
+	_consent_result.clear()
 
 	presentation_changed.emit(
 		current_view()
@@ -900,6 +953,7 @@ func _on_dialogue_event(
 func start_test_sequence(
 	target_peer: int = 1
 ) -> void:
+	if not OS.is_debug_build(): return
 	if not is_host():
 		return
 
@@ -980,3 +1034,7 @@ func _continue_test_sequence(
 				"res://data/dialogue/choice_test_complete.json",
 				1
 			)
+
+func _send_current_choice(peer_id: int) -> void:
+	if not is_host() or peer_id == 1 or NetworkManager.is_disconnecting: return
+	_receive_view.rpc_id(peer_id, _serial, _view_for_peer(peer_id))

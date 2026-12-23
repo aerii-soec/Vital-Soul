@@ -1,0 +1,46 @@
+{
+  "id": "jherome_peaceful_records",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jherome",
+      "text": "I created Vital. Then he became someone whose choices I could not predict.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Jherome",
+      "text": "I called it caution. Perhaps it was fear. An explanation does not undo what I chose.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "Then tell us what comes next.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Jherome",
+      "text": "Nim knows the part I cannot tell alone. You must hear her before deciding what restoration means.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Spark",
+      "text": "You are leaving the answer to us?",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Jherome",
+      "text": "I am leaving the question open. That is something I should have learned earlier.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

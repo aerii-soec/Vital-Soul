@@ -1,0 +1,34 @@
+{
+  "id": "lance_rescue",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Worker",
+      "text": "The upper brace is coming down!",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Lance",
+      "text": "MOVE. Under the arch. Now.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Party",
+      "text": "A winged stone shape dives across the failing span. His lance seats in the locking socket; he turns his cracked shoulder beneath the load.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Lance",
+      "text": "I said move. I can hold it long enough.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

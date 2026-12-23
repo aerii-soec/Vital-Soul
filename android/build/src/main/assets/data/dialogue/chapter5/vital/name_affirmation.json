@@ -1,0 +1,22 @@
+{
+  "id": "vital_name_affirmation",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Vital",
+      "text": "Say your names. Not mine. Your own.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "",
+      "text": "Each voice belongs to its own life. Absent companions are represented by their established Resonance Echoes.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

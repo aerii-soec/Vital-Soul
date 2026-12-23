@@ -7,7 +7,7 @@ extends Node2D
 		if sprite_frames != null and sprite_frames.changed.is_connected(_refresh):
 			sprite_frames.changed.disconnect(_refresh)
 		sprite_frames = value
-		if sprite_frames != null: sprite_frames.changed.connect(_refresh)
+		if sprite_frames != null and not sprite_frames.changed.is_connected(_refresh): sprite_frames.changed.connect(_refresh)
 		if is_node_ready(): _refresh()
 @export var animation: StringName = &"idle_down"
 @export var align_feet: bool = true
@@ -38,13 +38,13 @@ func _refresh() -> void:
 	if sprite == null: return
 	_has_art = false
 	var frames := sprite_frames
-	if placeholder == 1 and int(get_parent().get("appearance")) == 2 and not _story_flag("arrival_dummy_done"):
+	if placeholder == 1 and int(get_parent().get("appearance")) == 2 and not _story_flag("arrival_dummy_done") and obscured_frames != null:
 		frames = obscured_frames
-	if placeholder == 3 and _story_flag("arrival_dummy_done"):
+	if placeholder == 3 and _story_flag("arrival_dummy_done") and completed_frames != null:
 		frames = completed_frames
-	if placeholder == 6 and _story_flag("arrival_resonance_complete"):
+	if placeholder == 6 and _story_flag("arrival_resonance_complete") and completed_frames != null:
 		frames = completed_frames
-	if placeholder == 7 and get_parent().get("requires_resonance") and _story_flag("arrival_resonance_complete"):
+	if placeholder == 7 and get_parent().get("requires_resonance") and _story_flag("arrival_resonance_complete") and completed_frames != null:
 		frames = completed_frames
 	if frames != null:
 		var candidates: Array[StringName] = [animation, &"idle_down", &"idle"]

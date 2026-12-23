@@ -1,0 +1,193 @@
+{
+  "id": "connections_janella_intro",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Janella",
+      "text": "Give me a moment. This little relay has been humming at the flowers all morning. You must be the visitors the old receivers keep noticing.",
+      "next": "several"
+    },
+    {
+      "id": "several",
+      "type": "branch",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "key": "global.leynard_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.wilson_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "key": "global.leynard_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.rjay_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "key": "global.leynard_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.emman_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "key": "global.wilson_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.rjay_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "key": "global.wilson_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.emman_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "key": "global.rjay_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              },
+              {
+                "key": "global.emman_boss_outcome",
+                "op": "==",
+                "value": "killed"
+              }
+            ]
+          }
+        ]
+      },
+      "next": "caution",
+      "else": "emman"
+    },
+    {
+      "id": "caution",
+      "speaker": "Janella",
+      "text": "Several people will not answer their doors again. I know that. I can still listen to you, but do not mistake calm for carelessness.",
+      "next": "history"
+    },
+    {
+      "id": "emman",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "emman_loss",
+      "else": "one"
+    },
+    {
+      "id": "emman_loss",
+      "speaker": "Janella",
+      "text": "I heard about Emman. His records reached me before you did. We will speak carefully.",
+      "next": "history"
+    },
+    {
+      "id": "one",
+      "type": "branch",
+      "when": {
+        "any": [
+          {
+            "key": "global.leynard_boss_outcome",
+            "op": "==",
+            "value": "killed"
+          },
+          {
+            "key": "global.wilson_boss_outcome",
+            "op": "==",
+            "value": "killed"
+          },
+          {
+            "key": "global.rjay_boss_outcome",
+            "op": "==",
+            "value": "killed"
+          },
+          {
+            "key": "global.emman_boss_outcome",
+            "op": "==",
+            "value": "killed"
+          }
+        ]
+      },
+      "next": "loss",
+      "else": "welcome"
+    },
+    {
+      "id": "loss",
+      "speaker": "Janella",
+      "text": "Someone along your road is gone. I am willing to hear you. I will not pretend that has no weight.",
+      "next": "history"
+    },
+    {
+      "id": "welcome",
+      "speaker": "Janella",
+      "text": "You let people finish speaking. That is a useful beginning.",
+      "next": "history"
+    },
+    {
+      "id": "history",
+      "speaker": "Janella",
+      "text": "Your individual signatures settle cleanly, but the foundation is connected. Jhanell understands the old records better than I do.",
+      "next": "friend"
+    },
+    {
+      "id": "friend",
+      "speaker": "Janella",
+      "text": "She is my best friend. I know when she is ready to talk and when a visitor is about to rush into a room they cannot leave unchanged.",
+      "next": "court"
+    },
+    {
+      "id": "court",
+      "speaker": "Janella",
+      "text": "Meet me in Stillwater Court. I want to check something before I send you to her. No hurry.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

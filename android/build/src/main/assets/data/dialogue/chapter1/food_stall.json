@@ -1,0 +1,34 @@
+{
+  "id": "first_beat_food_stall",
+  "start": "line0",
+  "nodes": [
+    {
+      "id": "line0",
+      "speaker": "Nessa",
+      "text": "Soup, rolls, and directions. Directions are free if you do not complain about the hills.",
+      "next": "line1"
+    },
+    {
+      "id": "line1",
+      "speaker": "Nessa",
+      "text": "The warmer skipped a beat, so today we are using a normal fire. It is slower, but remarkably good at being fire.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Nessa",
+      "text": "Leynard helped fix my roof last spring. He paid himself in a recipe.",
+      "next": "line3"
+    },
+    {
+      "id": "line3",
+      "speaker": "Nessa",
+      "text": "Visitors are welcome. Put your muddy boots under the bench, not on it.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "yhuan_music_done",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Spark",
+      "text": "I. II. The empty spacer. IV.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "An unfinished song, playing as it was written. Thin blue strings lead beyond the stage door.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

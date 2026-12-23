@@ -1,0 +1,26 @@
+{
+  "will": {
+    "requires_acknowledged_vital": false,
+    "requires_all_human_consent": true,
+    "answer": "become",
+    "dialogue": "absent_merge_will"
+  },
+  "heart": {
+    "requires_acknowledged_vital": false,
+    "requires_all_human_consent": true,
+    "answer": "become",
+    "dialogue": "absent_merge_heart"
+  },
+  "mind": {
+    "requires_acknowledged_vital": false,
+    "requires_all_human_consent": true,
+    "answer": "become",
+    "dialogue": "absent_merge_mind"
+  },
+  "spark": {
+    "requires_acknowledged_vital": false,
+    "requires_all_human_consent": true,
+    "answer": "become",
+    "dialogue": "absent_merge_spark"
+  }
+}

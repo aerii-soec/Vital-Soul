@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://e5acvtda4ocg"]
+
+[ext_resource type="Texture2D" uid="uid://umqw4w2cx2kv" path="res://art/environment/props/v3/basin.png" id="basin"]
+[ext_resource type="Texture2D" uid="uid://b6lu24a4xdpi5" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Texture2D" uid="uid://c3doua4d6t1id" path="res://art/environment/props/v3/bush.png" id="bush"]
+[ext_resource type="Texture2D" uid="uid://bjmdy7cuxy1o5" path="res://art/environment/props/v3/conduit.png" id="conduit"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/pulse_puzzle_control.tscn" id="control"]
+[ext_resource type="Resource" path="res://data/puzzles/janella/echo.tres" id="definition"]
+[ext_resource type="Texture2D" uid="uid://sk0sgn2kt876" path="res://art/environment/props/v3/distant_house.png" id="distant_house"]
+[ext_resource type="Script" uid="uid://bo6gkqarlbg0q" path="res://scripts/chapter2/stillwater_presentation.gd" id="dressing"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Texture2D" uid="uid://cpwf20r5odhi6" path="res://art/environment/props/v3/house.png" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="AudioStream" uid="uid://cgoj0ywauwwl8" path="res://audio/music/world/Vital_Soul_Hearthbeat_Homefire_Loop.ogg" id="music"]
+[ext_resource type="Script" uid="uid://dvfdw2uocc6ae" path="res://scripts/chapter1/pulse_puzzle_controller.gd" id="puzzle"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/art/environments/stillwater_crossing_tiles.tscn" id="tiles"]
+[ext_resource type="Texture2D" uid="uid://d1bn1ui061q6o" path="res://art/environment/props/v3/tree.png" id="tree"]
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Notes:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Forward:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Puzzle/Panel0:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Objects/Puzzle/Panel1:revision")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath("Objects/Puzzle/Panel2:revision")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/Puzzle/Reset:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+
+[sub_resource type="RectangleShape2D" id="BridgeShape"]
+size = Vector2(30, 38)
+
+[sub_resource type="RectangleShape2D" id="WaterUpper"]
+size = Vector2(28, 122)
+
+[sub_resource type="RectangleShape2D" id="WaterLower"]
+size = Vector2(28, 88)
+
+[node name="StillwaterCrossing" unique_id=242526187 instance=ExtResource("room")]
+room_id = &"StillwaterCrossing"
+background_music = ExtResource("music")
+
+[node name="Floor" parent="." index="0"]
+color = Color(0.16, 0.19, 0.16, 1)
+
+[node name="WallVisual" parent="." index="1"]
+default_color = Color(0.31, 0.35, 0.28, 1)
+
+[node name="Back" parent="Objects" index="0" unique_id=249294799 instance=ExtResource("exit")]
+position = Vector2(64, 180)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Complete the nearby connection panel or conversation first."
+destination_room = &"ConnectionPath"
+destination_entry = &"east_entry"
+interaction_id = &"stillwater_crossing_back"
+display_name = "ConnectionPath"
+
+[node name="Label" type="Label" parent="Objects/Back" index="1" unique_id=2080103281]
+offset_left = -34.0
+offset_top = -30.0
+offset_right = 34.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 10
+text = "< RETURN"
+
+[node name="Forward" parent="Objects" index="1" unique_id=1157684142 instance=ExtResource("exit")]
+position = Vector2(574, 180)
+script = ExtResource("gate")
+required_flag = "janella_puzzle_2_complete"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Complete the nearby connection panel or conversation first."
+destination_room = &"LinkedGardens"
+destination_entry = &"west_entry"
+interaction_id = &"stillwater_crossing_forward"
+display_name = "LinkedGardens"
+
+[node name="Label" type="Label" parent="Objects/Forward" index="1" unique_id=1009262348]
+offset_left = -34.0
+offset_top = -30.0
+offset_right = 34.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 10
+text = "CONTINUE >"
+
+[node name="Notes" parent="Objects" index="2" unique_id=1215023265 instance=ExtResource("inspect")]
+position = Vector2(82, 112)
+dialogue_file = "res://data/dialogue/chapter2/janella_echo_notes.json"
+interaction_id = &"stillwater_crossing_notes"
+display_name = "Route notes"
+
+[node name="Puzzle" type="Node2D" parent="Objects" index="3" unique_id=292989120]
+y_sort_enabled = true
+script = ExtResource("puzzle")
+definition = ExtResource("definition")
+
+[node name="Panel0" parent="Objects/Puzzle" index="0" unique_id=1016419538 instance=ExtResource("control")]
+position = Vector2(130, 205)
+interaction_id = &"stillwater_crossing_panel0"
+display_name = "Connection panel 1"
+
+[node name="Panel1" parent="Objects/Puzzle" index="1" unique_id=741155332 instance=ExtResource("control")]
+position = Vector2(210, 205)
+channel = 1
+interaction_id = &"stillwater_crossing_panel1"
+display_name = "Connection panel 2"
+
+[node name="Panel2" parent="Objects/Puzzle" index="2" unique_id=116350422 instance=ExtResource("control")]
+position = Vector2(290, 205)
+channel = 2
+interaction_id = &"stillwater_crossing_panel2"
+display_name = "Connection panel 3"
+
+[node name="Reset" parent="Objects/Puzzle" index="3" unique_id=994004586 instance=ExtResource("control")]
+position = Vector2(90, 270)
+operation = 2
+interaction_id = &"stillwater_crossing_reset"
+display_name = "Reset this panel"
+
+[node name="Instructions" type="Label" parent="Objects/Puzzle" index="4" unique_id=1263622552]
+z_index = 6
+offset_left = 112.0
+offset_top = 94.0
+offset_right = 535.0
+offset_bottom = 145.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Objects/Puzzle" index="5" unique_id=265542761]
+z_index = 6
+offset_left = 112.0
+offset_top = 241.0
+offset_right = 535.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SceneryHouse" type="Sprite2D" parent="Objects" index="4" unique_id=219726802]
+texture_filter = 1
+position = Vector2(142, 94)
+texture = ExtResource("house")
+offset = Vector2(0, -54)
+
+[node name="SceneryTreeA" type="Sprite2D" parent="Objects" index="5" unique_id=460940618]
+texture_filter = 1
+position = Vector2(65, 93)
+texture = ExtResource("tree")
+offset = Vector2(0, -30)
+
+[node name="SceneryTreeB" type="Sprite2D" parent="Objects" index="6" unique_id=1338017038]
+texture_filter = 1
+position = Vector2(585, 110)
+texture = ExtResource("tree")
+offset = Vector2(0, -30)
+
+[node name="SceneryBushA" type="Sprite2D" parent="Objects" index="7" unique_id=1540502103]
+texture_filter = 1
+position = Vector2(210, 87)
+texture = ExtResource("bush")
+offset = Vector2(0, -10)
+
+[node name="SceneryBushB" type="Sprite2D" parent="Objects" index="8" unique_id=173309006]
+texture_filter = 1
+position = Vector2(520, 286)
+texture = ExtResource("bush")
+offset = Vector2(0, -10)
+
+[node name="SceneryBench" type="Sprite2D" parent="Objects" index="9" unique_id=540316879]
+texture_filter = 1
+position = Vector2(430, 291)
+texture = ExtResource("bench")
+offset = Vector2(0, -13)
+
+[node name="SceneryConduit" type="Sprite2D" parent="Objects" index="10" unique_id=1248206011]
+texture_filter = 1
+position = Vector2(395, 98)
+texture = ExtResource("conduit")
+offset = Vector2(0, -8)
+
+[node name="SceneryBasin" type="Sprite2D" parent="Objects" index="11" unique_id=1523146704]
+texture_filter = 1
+position = Vector2(505, 103)
+texture = ExtResource("basin")
+offset = Vector2(0, -13)
+
+[node name="SceneryDistantHome" type="Sprite2D" parent="Objects" index="12" unique_id=1334341170]
+texture_filter = 1
+position = Vector2(290, 69)
+texture = ExtResource("distant_house")
+offset = Vector2(0, -7)
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1750287124]
+position = Vector2(135, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=1482079675]
+position = Vector2(470, 270)
+script = ExtResource("entry")
+party_spacing = 32.0
+
+[node name="EnvironmentTiles" parent="." index="8" unique_id=1414001453 instance=ExtResource("tiles")]
+
+[node name="GardenPresentation" type="Node2D" parent="." index="9" unique_id=1022896355]
+z_index = -12
+script = ExtResource("dressing")
+bridge_flag = "janella_puzzle_2_complete"
+
+[node name="BridgeBlocker" type="StaticBody2D" parent="GardenPresentation" index="0" unique_id=1004152009]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GardenPresentation/BridgeBlocker" index="0" unique_id=1750288640]
+position = Vector2(368, 194)
+shape = SubResource("BridgeShape")
+
+[node name="WaterBanks" type="StaticBody2D" parent="." index="10" unique_id=917341678]
+
+[node name="Upper" type="CollisionShape2D" parent="WaterBanks" index="0" unique_id=1386502918]
+position = Vector2(368, 113)
+shape = SubResource("WaterUpper")
+
+[node name="Lower" type="CollisionShape2D" parent="WaterBanks" index="1" unique_id=1038519248]
+position = Vector2(368, 258)
+shape = SubResource("WaterLower")
+
+[node name="RoomTitle" type="Label" parent="." index="11" unique_id=101276834]
+z_index = 5
+offset_left = 190.0
+offset_top = 57.0
+offset_right = 450.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 14
+text = "Stillwater Crossing"
+horizontal_alignment = 1
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="12" unique_id=1936735019]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=1668017518]
+position = Vector2(262, 250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=1834777682]
+position = Vector2(300, 250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=2085161748]
+position = Vector2(338, 250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=158486922]
+position = Vector2(376, 250)
+
+[node name="default" parent="Entries"]
+position = Vector2(135, 270)
+party_spacing = 24.0
+
+[node name="north_entry" parent="Entries"]
+position = Vector2(135, 270)
+party_spacing = 24.0
+
+[node name="south_entry" parent="Entries"]
+position = Vector2(135, 270)
+party_spacing = 24.0

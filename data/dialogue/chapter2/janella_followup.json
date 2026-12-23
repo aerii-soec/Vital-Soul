@@ -1,0 +1,22 @@
+{
+  "id": "connections_janella_followup",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Janella",
+      "text": "Being connected does not cancel who you are. Remember that when you speak to Jhanell.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Janella",
+      "text": "She is my best friend. Ask about the record, and give her time to answer.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+act_id = &"reach_vital"
+display_name = "REACH VITAL"
+response = "You are not us. And we are not you. Vital is quiet."
+required_state = {"peace_step":2}
+set_state = {"peace_step":3}
+add_state = {"coexistence":15}

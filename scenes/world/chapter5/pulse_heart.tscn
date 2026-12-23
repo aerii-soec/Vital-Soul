@@ -1,0 +1,57 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/art/pulse_heart_environment.gd" id="environment"]
+[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/vital.tscn" id="vital"]
+[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_The_Arrival_Loop.ogg" id="music"]
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Vital:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+[sub_resource type="RectangleShape2D" id="structure"]
+size = Vector2(600,180)
+[node name="PulseHeart" instance=ExtResource("room")]
+room_id = &"PulseHeart"
+background_music = ExtResource("music")
+[node name="Environment" type="Node2D" parent="Objects"]
+z_index = -18
+texture_filter = 1
+script = ExtResource("environment")
+[node name="Back" parent="Objects" instance=ExtResource("exit")]
+position = Vector2(65,270)
+script = ExtResource("gate")
+interaction_id = &"pulse_heart_back"
+destination_room = &"VitalThreshold"
+destination_entry = &"east_entry"
+[node name="Vital" parent="Objects" instance=ExtResource("vital")]
+position = Vector2(320,218)
+interaction_id = &"pulse_heart_vital"
+[node name="ArchitectureWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320,122)
+shape = SubResource("structure")
+[node name="west_entry" type="Marker2D" parent="Entries"]
+script = ExtResource("entry")
+position = Vector2(110,275)
+party_spacing = 24.0
+[node name="CinematicMarkers" type="Node2D" parent="."]
+[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(230,270)
+[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(272,270)
+[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(314,270)
+[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
+position = Vector2(356,270)
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+[node name="default" parent="Entries" index="0"]
+position = Vector2(110,275)
+
+[node name="north_entry" parent="Entries"]
+position = Vector2(110,275)
+party_spacing = 24.0

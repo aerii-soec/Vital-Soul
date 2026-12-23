@@ -1,0 +1,16 @@
+{
+  "id": "jherome_desk",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Record",
+      "text": "Drafts of a living signature. Margins corrected by the same hand across many years. No instruction asks you to repair anything.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

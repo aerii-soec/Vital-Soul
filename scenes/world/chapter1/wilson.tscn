@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b2hxe1q21ywx7"]
+
+[ext_resource type="SpriteFrames" path="res://art/characters/monsters/wilson/wilson_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" uid="uid://bowypgrepmlfn" path="res://scripts/chapter1/wilson_interactable.gd" id="script"]
+
+[node name="Wilson" unique_id=1751908099 instance=ExtResource("base")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter1/wilson_followup.json"
+display_name = "Wilson"
+interaction_prompt = "Talk to Wilson"
+
+[node name="InteractionArea" parent="." index="0"]
+scale = Vector2(2, 2)
+
+[node name="Visual" parent="." index="1"]
+sprite_frames = ExtResource("art")
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &"idle_breathing"
+
+[node name="OutcomePresence" type="Node" parent="." index="3" unique_id=837393086]
+script = ExtResource("presence")
+outcome_story_key = "wilson_boss_outcome"

@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://4lqm2ee0qs8w"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/chapter5/nim.tscn" id="boss"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://c0dhunfffgwdy" path="res://scripts/art/creator_environment.gd" id="environment"]
+[ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
+[ext_resource type="AudioStream" uid="uid://48xf6ldr730t" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+
+[sub_resource type="RectangleShape2D" id="CreatorWindowWall"]
+size = Vector2(600, 130)
+
+[sub_resource type="SceneReplicationConfig" id="State"]
+properties/0/path = NodePath("Objects/Back:revision")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Objects/Forward:revision")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Objects/Record:revision")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Objects/Nim:revision")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="NimChamber" unique_id=1466227065 instance=ExtResource("room")]
+room_id = &"NimChamber"
+background_music = ExtResource("music")
+
+[node name="WindowWall" type="CollisionShape2D" parent="Walls" index="4" unique_id=2079569305]
+position = Vector2(320, 113)
+shape = SubResource("CreatorWindowWall")
+
+[node name="Environment" type="Node2D" parent="Objects" index="0" unique_id=1359385964]
+z_index = -18
+texture_filter = 1
+texture_repeat = 2
+script = ExtResource("environment")
+kind = 5
+
+[node name="Back" parent="Objects" index="1" unique_id=1487469029 instance=ExtResource("exit")]
+position = Vector2(65, 245)
+script = ExtResource("gate")
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
+destination_room = &"NimObservation"
+destination_entry = &"east_entry"
+interaction_id = &"nimchamber_back"
+display_name = "NimObservation"
+
+[node name="Forward" parent="Objects" index="2" unique_id=324807467 instance=ExtResource("exit")]
+position = Vector2(575, 245)
+script = ExtResource("gate")
+required_flag = "vital_route_unlocked"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Nim has not opened the way forward."
+destination_room = &"VitalThreshold"
+destination_entry = &"west_entry"
+interaction_id = &"nimchamber_forward"
+display_name = "VitalThreshold"
+
+[node name="Record" parent="Objects" index="3" unique_id=287230166 instance=ExtResource("inspect")]
+position = Vector2(180, 215)
+dialogue_file = "res://data/dialogue/chapter5/nim/divided_record.json"
+interaction_id = &"nimchamber_record"
+display_name = "Divided project record"
+
+[node name="Nim" parent="Objects" index="4" unique_id=1369933321 instance=ExtResource("boss")]
+position = Vector2(320, 210)
+scale = Vector2(1.5, 1.5)
+interaction_id = &"nim_chamber_nim"
+
+[node name="StateSynchronizer" parent="." index="6"]
+replication_config = SubResource("State")
+
+[node name="default" parent="Entries" index="0"]
+position = Vector2(150, 245)
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1596224565]
+position = Vector2(115, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=814487126]
+position = Vector2(520, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="8" unique_id=1156789429]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=434673719]
+position = Vector2(230, 245)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=829612673]
+position = Vector2(272, 245)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=231729856]
+position = Vector2(314, 245)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1087918941]
+position = Vector2(356, 245)
+
+[node name="north_entry" parent="Entries"]
+position = Vector2(115, 245)
+party_spacing = 24.0

@@ -1,0 +1,22 @@
+{
+	"id": "first_beat_leynard_retry",
+	"start": "line0",
+	"nodes": [
+		{
+			"id": "line0",
+			"speaker": "Leynard",
+			"text": "The yard is quiet for the moment. My question has not changed.",
+			"next": "line1"
+		},
+		{
+			"id": "line1",
+			"speaker": "Leynard",
+			"text": "If we are doing this again, leave the others clear of the platform. We can still settle it without anyone getting hurt.",
+			"next": "end"
+		},
+		{
+			"id": "end",
+			"type": "end"
+		}
+	]
+}

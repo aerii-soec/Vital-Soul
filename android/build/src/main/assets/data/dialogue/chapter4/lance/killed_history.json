@@ -1,0 +1,22 @@
+{
+  "id": "lance_killed_history",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Lance",
+      "text": "And I heard what happened to people who stood in your way. Do not ask me to ignore that.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Heart",
+      "text": "We are asking to help with this failure. You can hold us responsible without blaming the repairs on us.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

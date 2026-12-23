@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PulsePuzzleDefinition" format=3 uid="uid://cw554tbmg1o02"]
+
+[ext_resource type="Script" uid="uid://b81jk7pxja03b" path="res://scripts/chapter1/pulse_puzzle_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 2
+state_keys = PackedStringArray("rjay_frequency", "rjay_amplitude", "rjay_phase")
+completion_key = "rjay_frequency_matched"
+target = Vector3i(6, 4, 6)
+instructions = "Dial steps: Frequency +2 F / +1 P; Phase +2 P / +1 F.
+Amplitude +2 A. Dials wrap after 4. Targets 6 / 4 / 6. Relay states change rules, not identity."

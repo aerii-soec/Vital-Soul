@@ -1,0 +1,16 @@
+{
+  "id": "ending_survivor_rjay",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Rjay",
+      "text": "Again. This time, listen to each other.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

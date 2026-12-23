@@ -1,0 +1,16 @@
+{
+  "id": "renz_chapter4_boundary",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Fracture road",
+      "text": "The next route is open. Beyond the east gate, emergency lights flicker along the Fracture Line.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

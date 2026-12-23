@@ -1,0 +1,16 @@
+{
+  "id": "vital_absent_heart",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Heart",
+      "text": "I care about him. I cannot give everyone away.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

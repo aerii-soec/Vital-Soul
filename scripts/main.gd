@@ -103,7 +103,7 @@ func refresh_gameplay_controls() -> void:
 	var blocked: bool = DialogueManager.current_view().get("active", false)
 	for gate in get_tree().get_nodes_in_group("local_input_gate"):
 		if gate.blocks_input(): blocked = true
-	for flow in get_tree().get_nodes_in_group("arrival_flow"):
+	for flow in get_tree().get_nodes_in_group("arrival_flow") + get_tree().get_nodes_in_group("world_sequence_input"):
 		if flow.blocks_input(): blocked = true
 	if ChoiceManager.current_view().get(
 		"active",
@@ -117,6 +117,7 @@ func refresh_gameplay_controls() -> void:
 	$TouchControls.set_gameplay_enabled(not blocked and $World.get_child_count() > 0)
 
 func _start_from_arguments() -> void:
+	if not OS.is_debug_build(): return
 	var arguments := OS.get_cmdline_user_args()
 	var port := NetworkManager.DEFAULT_PORT
 	var player_name := "Player"

@@ -125,7 +125,7 @@ func _request_interaction(id: StringName, expected_revision: int, expected_epoch
 
 func _apply_interaction(peer_id: int, id: StringName, expected_revision: int, expected_epoch: int) -> void:
 	if SaveManager.is_loading_campaign(): return
-	for flow in get_tree().get_nodes_in_group("arrival_flow"):
+	for flow in get_tree().get_nodes_in_group("arrival_flow") + get_tree().get_nodes_in_group("world_sequence_input"):
 		if flow.blocks_input(): return
 	if battle.controller.is_active(): return
 	if transitions.busy or expected_epoch != room_epoch: return
@@ -204,7 +204,9 @@ func replace_room(id: StringName, spawn_entry: StringName, generation: int) -> v
 		_reveal_to_loaded_peers(room)
 		for record in NetworkManager.players: spawn_player(record.peer_id)
 	for player in players.get_children():
-		var slot: int = 0 if offline_mode else NetworkManager.get_player(player.peer_id).slot
+		var record := NetworkManager.get_player(player.peer_id)
+		if not offline_mode and record == null: continue
+		var slot: int = 0 if offline_mode else record.slot
 		player.global_position = current_room.get_entry_position(spawn_entry, slot)
 		player.last_facing_direction = current_room.get_entry_facing(spawn_entry)
 		player.velocity = Vector2.ZERO
@@ -261,6 +263,12 @@ func capture_save_state() -> Dictionary:
 		"room_states": saved_room_states
 	}
 func can_restore_save_state(saved: Dictionary) -> bool:
+	if not saved.get("current_room", String(initial_room_id)) is String or not saved.get("current_entry", "default") is String:
+		return false
+	var states: Variant = saved.get("room_states", {})
+	if not states is Dictionary: return false
+	for id in states:
+		if not id is String or not states[id] is Dictionary: return false
 	var room_id := StringName(
 		saved.get(
 			"current_room",

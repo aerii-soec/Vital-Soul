@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleActDefinition" format=3 uid="uid://cecgnmg7p0cu"]
+
+[ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+act_id = &"remember"
+display_name = "REMEMBER"
+response = "We have our own lives now. Our own memories, and our own responsibilities."
+response_variants = Array[Dictionary]([{
+"required_state": {
+"memory_emman": "peaceful"
+},
+"text": "Emman is still making music. We each hear a different part of it. The same song does not make us the same person."
+}, {
+"required_state": {
+"memory_emman": "victory"
+},
+"text": "Emman is still making music. We each hear a different part of it. The same song does not make us the same person."
+}, {
+"required_state": {
+"memory_jhanell": "peaceful"
+},
+"text": "We remember the sanctuary, and the people who still have a home there. We each carry something different from that place."
+}, {
+"required_state": {
+"memory_jhanell": "victory"
+},
+"text": "We remember the sanctuary, and the people who still have a home there. We each carry something different from that place."
+}, {
+"required_state": {
+"memory_wilson": "peaceful"
+},
+"text": "We remember the workshop. The things we tried to mend, and the choices we made with our own hands."
+}, {
+"required_state": {
+"memory_wilson": "victory"
+},
+"text": "We remember the workshop. The things we tried to mend, and the choices we made with our own hands."
+}])
+required_state = {
+"peace_step": 2
+}
+set_state = {
+"peace_stage": "AFRAID",
+"peace_step": 3
+}

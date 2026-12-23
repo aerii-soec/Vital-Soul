@@ -1,0 +1,46 @@
+{
+  "id": "jherome_records",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Mind",
+      "text": "His sealed index survived the fight.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Record of Jherome",
+      "text": "Vital was not an accident I discovered. I authored his beginning. I revised the public account when the first history became dangerous.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Will",
+      "text": "He controlled the history as well as the battle.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Record of Jherome",
+      "text": "Nim kept an account I could neither complete nor consent to publish. Her record remains beyond this chamber.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Heart",
+      "text": "Then we hear her part from her.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Mind",
+      "text": "The way to Nim is recorded. We do not yet know her reasons, the exact split, or what bringing Vital back would do.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

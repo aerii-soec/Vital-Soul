@@ -1,0 +1,87 @@
+{
+  "id": "jherome_meeting",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Jherome",
+      "text": "I wondered which of you would reach the door first.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Will",
+      "text": "You know us.",
+      "next": "fear"
+    },
+    {
+      "id": "fear",
+      "type": "branch",
+      "when": {
+        "key": "global.killed_boss_count",
+        "op": ">=",
+        "value": 6
+      },
+      "next": "fear_many",
+      "else": "fear_few"
+    },
+    {
+      "id": "fear_many",
+      "speaker": "Jherome",
+      "text": "More than half the voices that could have answered you are gone. I have read their names.",
+      "next": "n2"
+    },
+    {
+      "id": "fear_few",
+      "speaker": "Jherome",
+      "text": "You let some lives continue and ended others. I will not mistake that for a single simple intention.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Jherome",
+      "text": "I know what your Souls carry. And I know whom this road has cost.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Heart",
+      "text": "The Great Pulse is waiting for Vital. You knew him.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Jherome",
+      "text": "Personally. I gave his existence its first shape. I am the Creator you have been following through other people's records.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Mind",
+      "text": "Then you decided what those records were allowed to say.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Jherome",
+      "text": "Yes. Some omissions were cowardice. Others kept a wounded world standing.",
+      "next": "n7"
+    },
+    {
+      "id": "n7",
+      "speaker": "Spark",
+      "text": "And you already have an answer for every question?",
+      "next": "n8"
+    },
+    {
+      "id": "n8",
+      "speaker": "Jherome",
+      "text": "An answer is not the same thing as permission. Before another word, let us establish the terms.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    }
+  ]
+}

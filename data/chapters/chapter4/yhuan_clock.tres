@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvestigationDefinition" format=3]
+[ext_resource type="Script" path="res://scripts/world/investigation_definition.gd" id="script"]
+[resource]
+script = ExtResource("script")
+puzzle_id = "yhuan_clock"
+progress_key = "yhuan_clock_progress"
+answer_key = "yhuan_clock_answer"
+completion_key = "yhuan_clock_complete"
+required_evidence = PackedStringArray("yhuan_clock_evidence")
+steps = Array[Dictionary]([{"prompt": "Which single connection transfers force to the stopped output?", "options": [{"id": "restart", "text": "Restart every motor"}, {"id": "coupling", "text": "Reconnect gear II to the output shaft"}, {"id": "third", "text": "Power the freely spinning third gear"}], "answer": "coupling"}])
+success_dialogue = "res://data/dialogue/chapter4/yhuan/clock_done.json"
+wrong_dialogue = "res://data/dialogue/chapter4/yhuan/wrong.json"

@@ -1,9 +1,18 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://bege4cuxqnmvn"]
+
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_inspectable.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/world/objects/echo_shard.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://cloth45aviu0m" path="res://audio/music/world/Vital_Soul_The_Arrival_Loop.ogg" id="2_1nwpq"]
+[ext_resource type="PackedScene" uid="uid://b0jxvyyu5kwrx" path="res://scenes/world/objects/echo_shard.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/arrival_gate.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://cnlmg60cj2emh" path="res://art/environment/tilesets/v2/ruin_wall.png" id="env_boundary"]
+[ext_resource type="PackedScene" uid="uid://b01ygkijbjmee" path="res://scenes/art/environments/arrival_wake_tiles.tscn" id="env_tiles"]
+[ext_resource type="Texture2D" uid="uid://byn0ocl3ob3q0" path="res://art/environment/props/v3/wall_pier.png" id="scale_pier"]
 
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/pedestal_frames.tres" id="restore_pedestal"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/tablet_frames.tres" id="restore_tablet"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/broken_column_frames.tres" id="restore_broken_column"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/basin_frames.tres" id="restore_basin"]
 [sub_resource type="SceneReplicationConfig" id="ArrivalState"]
 properties/0/path = NodePath("Objects/WakeStone:revision")
 properties/0/spawn = true
@@ -24,62 +33,68 @@ properties/5/path = NodePath("Objects/HallExit:revision")
 properties/5/spawn = true
 properties/5/replication_mode = 2
 
-[node name="ArrivalWake" instance=ExtResource("1")]
+[node name="ArrivalWake" unique_id=92575540 instance=ExtResource("1")]
 room_id = &"ArrivalWake"
+background_music = ExtResource("2_1nwpq")
 
-[node name="Floor" parent="."]
-color = Color(0.13, 0.16, 0.22, 1)
+[node name="Floor" parent="." index="0"]
+color = Color(0.13, 0.15, 0.19, 1)
 
-[node name="WakeStone" parent="Objects" instance=ExtResource("2")]
+[node name="WallVisual" parent="." index="1"]
+texture_repeat = 2
+default_color = Color(1, 1, 1, 1)
+texture = ExtResource("env_boundary")
+texture_mode = 1
+
+[node name="WakeStone" parent="Objects" index="0" unique_id=2088827130 instance=ExtResource("2")]
 position = Vector2(320, 190)
+role = 1
+dialogue_file = "res://data/dialogue/arrival/opening.json"
 interaction_id = &"arrival_wakestone"
 display_name = "Waking Stone"
 interaction_prompt = "Remember waking"
-role = 1
-dialogue_file = "res://data/dialogue/arrival/opening.json"
 
-[node name="CrackedTablet" parent="Objects" instance=ExtResource("2")]
+[node name="CrackedTablet" parent="Objects" index="1" unique_id=348004729 instance=ExtResource("2")]
 position = Vector2(190, 110)
 interaction_id = &"arrival_tablet"
 display_name = "Cracked Tablet"
 interaction_prompt = "Read tablet"
-dialogue_file = "res://data/dialogue/arrival/tablet.json"
 
-[node name="BrokenPillar" parent="Objects" instance=ExtResource("2")]
+[node name="BrokenPillar" parent="Objects" index="2" unique_id=938513949 instance=ExtResource("2")]
 position = Vector2(435, 120)
+appearance = 3
+dialogue_file = "res://data/dialogue/arrival/pillar.json"
 interaction_id = &"arrival_pillar"
 display_name = "Broken Pillar"
 interaction_prompt = "Inspect pillar"
-appearance = 3
-dialogue_file = "res://data/dialogue/arrival/pillar.json"
 
-[node name="StillBasin" parent="Objects" instance=ExtResource("2")]
+[node name="StillBasin" parent="Objects" index="3" unique_id=923948853 instance=ExtResource("2")]
 position = Vector2(460, 235)
+appearance = 4
+dialogue_file = "res://data/dialogue/arrival/basin.json"
 interaction_id = &"arrival_basin"
 display_name = "Still Basin"
 interaction_prompt = "Inspect basin"
-appearance = 4
-dialogue_file = "res://data/dialogue/arrival/basin.json"
 
-[node name="EchoShard" parent="Objects" instance=ExtResource("3")]
+[node name="EchoShard" parent="Objects" index="4" unique_id=2061309415 instance=ExtResource("3")]
 position = Vector2(160, 215)
 
-[node name="HallExit" parent="Objects" instance=ExtResource("4")]
+[node name="HallExit" parent="Objects" index="5" unique_id=454390090 instance=ExtResource("4")]
 position = Vector2(320, 70)
+destination_room = &"ArrivalHall"
+destination_entry = &"south_entry"
 interaction_id = &"arrival_hall_exit"
 display_name = "Hall Passage"
 interaction_prompt = "Enter the hall"
-destination_room = &"ArrivalHall"
-destination_entry = &"south_entry"
 
-[node name="StateSynchronizer" parent="."]
-delta_interval = 0.0
+[node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("ArrivalState")
 
-[node name="default" parent="Entries"]
+[node name="default" parent="Entries" index="0"]
 party_spacing = 72.0
 
-[node name="RoomTitle" type="Label" parent="."]
+[node name="RoomTitle" type="Label" parent="." index="8" unique_id=1316735142]
+visible = false
 z_index = 100
 z_as_relative = false
 offset_left = 25.0
@@ -89,4 +104,47 @@ offset_bottom = 40.0
 theme_override_font_sizes/font_size = 14
 text = "THE ARRIVAL  /  WAKING CHAMBER"
 horizontal_alignment = 1
-mouse_filter = 2
+
+[node name="WallPier0" type="Sprite2D" parent="." index="9" unique_id=1210300337]
+z_index = -9
+texture_filter = 1
+position = Vector2(28, 140)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier1" type="Sprite2D" parent="." index="10" unique_id=949593155]
+z_index = -9
+texture_filter = 1
+position = Vector2(612, 140)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier2" type="Sprite2D" parent="." index="11" unique_id=934363302]
+z_index = -9
+texture_filter = 1
+position = Vector2(28, 255)
+texture = ExtResource("scale_pier")
+
+[node name="WallPier3" type="Sprite2D" parent="." index="12" unique_id=443598648]
+z_index = -9
+texture_filter = 1
+position = Vector2(612, 255)
+texture = ExtResource("scale_pier")
+
+[node name="PulseFloorInlay" type="Line2D" parent="." index="13" unique_id=765773005]
+z_index = -12
+points = PackedVector2Array(264, 190, 320, 162, 376, 190, 320, 218, 264, 190)
+width = 2.0
+default_color = Color(0.3, 0.38, 0.4, 1)
+
+[node name="EnvironmentTiles" parent="." index="14" unique_id=119881479 instance=ExtResource("env_tiles")]
+
+[node name="Visual" parent="Objects/WakeStone"]
+sprite_frames = ExtResource("restore_pedestal")
+
+[node name="Visual" parent="Objects/CrackedTablet"]
+sprite_frames = ExtResource("restore_tablet")
+
+[node name="Visual" parent="Objects/BrokenPillar"]
+sprite_frames = ExtResource("restore_broken_column")
+
+[node name="Visual" parent="Objects/StillBasin"]
+sprite_frames = ExtResource("restore_basin")

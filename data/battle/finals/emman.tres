@@ -1,0 +1,557 @@
+[gd_resource type="Resource" script_class="BossFinalSequence" format=3]
+[ext_resource type="Script" path="res://scripts/battle/boss_final_sequence.gd" id="script"]
+[resource]
+script = ExtResource("script")
+minimum_duration = 40.0
+clips = Array[Dictionary]([
+  {
+    "id": "opening_drop",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 8,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 16.0,
+          "double": true
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "waveform",
+        "params": {
+          "count": 8,
+          "interval": 1.12,
+          "warning_time": 1.0,
+          "speed": 124.19999999999999
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "opening_counter",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "waveform",
+        "params": {
+          "count": 8,
+          "interval": 1.12,
+          "warning_time": 1.0,
+          "speed": 124.19999999999999
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 8,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 16.0,
+          "double": true
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "stage_control",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "spotlight",
+        "params": {
+          "count": 8,
+          "warning_time": 1.15,
+          "radius": 12.0,
+          "target_times": [
+            0.1,
+            1.5,
+            2.9,
+            4.3,
+            5.7,
+            7.1,
+            8.5
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "tentacle_mix",
+        "params": {
+          "count": 8,
+          "interval": 1.02,
+          "warning_time": 1.1,
+          "speed": 138.0,
+          "radius": 12.0,
+          "target_times": [
+            0.4,
+            2.0,
+            3.6,
+            5.2,
+            6.8,
+            8.4
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "stage_rebound",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "tentacle_mix",
+        "params": {
+          "count": 8,
+          "interval": 1.02,
+          "warning_time": 1.1,
+          "speed": 138.0,
+          "radius": 12.0,
+          "target_times": [
+            0.4,
+            2.0,
+            3.6,
+            5.2,
+            6.8,
+            8.4
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "spotlight",
+        "params": {
+          "count": 8,
+          "warning_time": 1.15,
+          "radius": 12.0,
+          "target_times": [
+            0.1,
+            1.5,
+            2.9,
+            4.3,
+            5.7,
+            7.1,
+            8.5
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "multi_track",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "eight_track_grid",
+        "params": {
+          "count": 8,
+          "interval": 0.99,
+          "warning_time": 1.2
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 8,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 16.0,
+          "double": true
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "multi_counter",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 8,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 16.0,
+          "double": true
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "eight_track_grid",
+        "params": {
+          "count": 8,
+          "interval": 0.99,
+          "warning_time": 1.2
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "wave_tentacles",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "waveform",
+        "params": {
+          "count": 8,
+          "interval": 1.12,
+          "warning_time": 1.0,
+          "speed": 124.19999999999999
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "tentacle_mix",
+        "params": {
+          "count": 8,
+          "interval": 1.02,
+          "warning_time": 1.1,
+          "speed": 138.0,
+          "radius": 12.0,
+          "target_times": [
+            0.4,
+            2.0,
+            3.6,
+            5.2,
+            6.8,
+            8.4
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "lights_bass",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "spotlight",
+        "params": {
+          "count": 8,
+          "warning_time": 1.15,
+          "radius": 12.0,
+          "target_times": [
+            0.1,
+            1.5,
+            2.9,
+            4.3,
+            5.7,
+            7.1,
+            8.5
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 8,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 16.0,
+          "double": true
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "grid_wave",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "eight_track_grid",
+        "params": {
+          "count": 8,
+          "interval": 0.99,
+          "warning_time": 1.2
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "waveform",
+        "params": {
+          "count": 8,
+          "interval": 1.12,
+          "warning_time": 1.0,
+          "speed": 124.19999999999999
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "triple_control",
+    "seconds": 0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "tentacle_mix",
+        "params": {
+          "count": 8,
+          "interval": 1.02,
+          "warning_time": 1.1,
+          "speed": 138.0,
+          "radius": 12.0,
+          "target_times": [
+            0.4,
+            2.0,
+            3.6,
+            5.2,
+            6.8,
+            8.4
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "spotlight",
+        "params": {
+          "count": 8,
+          "warning_time": 1.15,
+          "radius": 12.0,
+          "target_times": [
+            0.1,
+            1.5,
+            2.9,
+            4.3,
+            5.7,
+            7.1,
+            8.5
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "eight_track_grid",
+        "params": {
+          "count": 8,
+          "interval": 0.99,
+          "warning_time": 1.2
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  },
+  {
+    "id": "all_eight_arms",
+    "seconds": 10.0,
+    "mode": 0,
+    "attacks": [
+      {
+        "pattern": "bass_drop",
+        "params": {
+          "count": 6,
+          "interval": 0.92,
+          "warning_time": 1.1,
+          "radius": 14.0,
+          "double": false
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "waveform",
+        "params": {
+          "count": 6,
+          "interval": 1.12,
+          "warning_time": 1.0,
+          "speed": 124.19999999999999
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.6
+      },
+      {
+        "pattern": "spotlight",
+        "params": {
+          "count": 6,
+          "warning_time": 1.15,
+          "radius": 10.0,
+          "target_times": [
+            0.1,
+            1.5,
+            2.9,
+            4.3,
+            5.7,
+            7.1,
+            8.5
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.3
+      },
+      {
+        "pattern": "tentacle_mix",
+        "params": {
+          "count": 6,
+          "interval": 1.02,
+          "warning_time": 1.1,
+          "speed": 138.0,
+          "radius": 10.0,
+          "target_times": [
+            0.4,
+            2.0,
+            3.6,
+            5.2,
+            6.8,
+            8.4
+          ]
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.8
+      },
+      {
+        "pattern": "eight_track_grid",
+        "params": {
+          "count": 6,
+          "interval": 0.99,
+          "warning_time": 1.2
+        },
+        "modes": [
+          0
+        ],
+        "offset": 0.5
+      }
+    ],
+    "safe_route": "Shared 72px refuge lane: waveform gaps and grid exclusions align; bass/tentacle ingress stay outside it. Targeted light/slam circles leave vertical escape space inside the lane. Adjacent refuge changes are telegraphed."
+  }
+])
+stages = Array[Dictionary]([
+  {
+    "count": 3,
+    "seconds": 4.0,
+    "pool": [
+      "opening_drop",
+      "opening_counter"
+    ]
+  },
+  {
+    "count": 3,
+    "seconds": 4.0,
+    "pool": [
+      "stage_control",
+      "stage_rebound"
+    ]
+  },
+  {
+    "count": 3,
+    "seconds": 4.0,
+    "pool": [
+      "multi_track",
+      "multi_counter"
+    ]
+  },
+  {
+    "count": 3,
+    "seconds": 4.0,
+    "pool": [
+      "wave_tentacles",
+      "lights_bass",
+      "grid_wave",
+      "triple_control"
+    ]
+  }
+])
+climax = Array[String](["all_eight_arms"])
+defend_hits = 1

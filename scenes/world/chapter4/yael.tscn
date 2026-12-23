@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cu236xbf0bu2b"]
+
+[ext_resource type="SpriteFrames" uid="uid://ciup8chxbk6cj" path="res://art/characters/monsters/yael/yael_sprite_frames.tres" id="art"]
+[ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_resident.tscn" id="base"]
+[ext_resource type="Script" uid="uid://cfeck8jevtfkp" path="res://scripts/battle/enemy_world_presence.gd" id="presence"]
+[ext_resource type="Script" uid="uid://dws3ftd4sla7j" path="res://scripts/chapter4/yael_interactable.gd" id="script"]
+[ext_resource type="Script" uid="uid://dpt50y1nvvwmi" path="res://scripts/art/yael_visual.gd" id="visual"]
+
+[node name="Yael" unique_id=1624147884 instance=ExtResource("base")]
+script = ExtResource("script")
+dialogue_file = "res://data/dialogue/chapter4/yael/followup.json"
+display_name = "Yael"
+interaction_prompt = "Speak softly to Yael"
+
+[node name="Visual" parent="." index="1"]
+script = ExtResource("visual")
+placeholder = 4
+sprite_frames = ExtResource("art")
+animation = &"idle"
+
+[node name="GroundShadow" parent="Visual" index="1"]
+position = Vector2(-0.99999994, -7.9999995)
+scale = Vector2(3.0508244, 2.3006475)
+shadow_size = Vector2(28, 7)
+
+[node name="IdleAnimation" parent="." index="2"]
+autoplay = &""
+
+[node name="OutcomePresence" type="Node" parent="." index="3" unique_id=1156229062]
+script = ExtResource("presence")
+outcome_story_key = "yael_boss_outcome"

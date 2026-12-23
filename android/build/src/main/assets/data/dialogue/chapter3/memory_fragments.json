@@ -1,0 +1,26 @@
+{
+  "id": "masks_memory_fragments",
+  "start": "n0",
+  "nodes": [
+    {
+      "id": "n0",
+      "speaker": "Memory recorder",
+      "text": "Five images survive: one cloaked arrival; a second figure follows; a discussion; a coil lights; an alarm.",
+      "next": "n1"
+    },
+    {
+      "id": "n1",
+      "speaker": "Party",
+      "text": "The figures are obscured. The order can be checked against the physical recorder strip.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "set": {
+        "masks_memory_fragments": true,
+        "james_false_introduction_seen": true
+      }
+    }
+  ]
+}
