@@ -263,18 +263,14 @@ position = Vector2(520,245)
 script = ExtResource("entry")
 party_spacing = 24.0
 
-[node name="north_entry" type="Marker2D" parent="Entries"]
+[node name="north_entry" parent="Entries" index="1"]
 position = Vector2(320,142)
 script = ExtResource("entry")
 party_spacing = 24.0
 
-[node name="south_entry" type="Marker2D" parent="Entries"]
+[node name="south_entry" parent="Entries" index="2"]
+facing = Vector2(0, 1)
 position = Vector2(320,278)
-script = ExtResource("entry")
-party_spacing = 24.0
-
-[node name="default" type="Marker2D" parent="Entries" index="0"]
-position = Vector2(310,260)
 script = ExtResource("entry")
 party_spacing = 24.0
 
