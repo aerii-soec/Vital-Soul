@@ -1,8 +1,8 @@
 @tool
 extends Node2D
+const Art := preload("res://scripts/art/room_art.gd")
 ## Quiet Veyra materials, grounded shadows and intentional suspended fragments.
 @export_enum("Basin","Causeway","Garden","Rest","Quiet","Hollow","Node","Boundary") var kind: int = 0
-const STONE := preload("res://art/environment/tilesets/chapter4/slate.png")
 const DECK := preload("res://art/environment/props/chapter4/bridge_deck.png")
 const LAMP := preload("res://art/environment/props/v3/lamp.png")
 const BENCH := preload("res://art/environment/props/v3/bench.png")
@@ -17,29 +17,27 @@ func value(key: String, fallback: Variant) -> Variant:
 func _draw() -> void:
 	var clock := int(value("yael_dormant_clock",0))
 	var state := int(value("yael_fracture_state",0))
-	# Native-size texture regions avoid filtering/atlas bleed and oversized props.
-	for y in range(48,304,16):
-		for x in range(32,608,16):
-			var path := y >= 192 and y < 256 or x >= 288 and x < 352
-			var shade := Color("85819b") if path else Color("55586e")
-			draw_texture_rect_region(STONE,Rect2(x,y,16,16),Rect2((x / 16 % 2) * 16,(y / 16 % 2) * 16,16,16),shade)
 	for x in [96,520]:
 		draw_texture(BENCH,Vector2(x,82),Color("9e96b5"))
 		var glow := 0.65 + sin(clock * 0.22) * 0.15
 		draw_texture(LAMP,Vector2(x + 6,246),Color(glow,glow,glow + 0.1))
-	# Moss, drooping shoots and suspended stones stay away from the central path.
-	for i in range(10):
-		var at := Vector2(60 + i * 55,111 + (i % 2) * 28)
-		draw_ellipse_shadow(at + Vector2(0,18),Vector2(10,3))
-		var lift := 5 + roundf(sin(clock * 0.13 + i) * 2)
-		draw_texture_rect_region(STONE,Rect2(at - Vector2(8,lift),Vector2(16,12)),Rect2(0,0,16,12),Color("88819b"))
-		draw_line(at + Vector2(0,5),at + Vector2(0,11),Color("8d7ba6"),1)
-		for leaf in [-1,1]: draw_line(at + Vector2(15,10),at + Vector2(15 + leaf * 5,14),Color("6c8b89"),1)
-	# Slow waterfall ribbons are local distortions rather than an outer-space sky.
-	if kind in [0,4]:
-		for x in range(454,477,5):
-			draw_line(Vector2(x,58),Vector2(x,143),Color("627b91"),2)
-			for i in range(3): draw_rect(Rect2(x,63 + (i * 23 + clock / 3) % 75,2,5),Color("a2b9c5"))
+		Art.light(self, Vector2(x + 17, 256), 90, 82, Color(0.8, 0.52, 0.98, glow * 0.42))
+	# The Stone's levitation and the waterfall both follow the dormant clock.
+	for i in 6:
+		var x := 67 + i * 101
+		if kind in [1, 2, 3, 5] and i in [2, 3]:
+			continue
+		var y := 91 + i % 3 * 15
+		var lift := 8 + roundi(sin(clock * 0.13 + i) * 3)
+		var extent := 18 + i * 7 % 11
+		Art.shadow(self, x, y + 4, extent + 4, 9)
+		Art.place(self, Art.ISLAND, x, y - lift, extent, extent, Color("cac1f4"))
+	if kind in [0, 4]:
+		Art.place(self, Art.WATERFALL, 462, 146, 73, 95, Color("9d9ace"))
+		Art.light(self, Vector2(465, 135), 93, 28, Art.FROST)
+		for i in range(3):
+			Art.light(self, Vector2(464 + 4 * (i - 1), 101 + (i * 13 + clock / 3) % 34),
+				5, 11, Color(0.83, 0.94, 1.0, 0.62))
 	if kind == 1:
 		var mask := int(value("yael_platform_mask",0))
 		for i in range(4):
@@ -63,11 +61,9 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font,Vector2(205,282),"RESTORED ROUTE: %d / 12" % int(value("yael_rest_power",0)),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("bdb3ce"))
 	if kind in [5,6]:
 		for x in [242,397]:
-			draw_arc(Vector2(x,105),13,0.7,5.7,16,Color("afa0d0"),2)
-			draw_rect(Rect2(x + 20,101,3,3),Color("b6a7d2"))
+			Art.light(self, Vector2(x, 99), 61, 84, Color(0.68, 0.42, 1.0, 0.31))
+			Art.place(self, Art.MOON, x, 120, 25 if x < 320 else -25, 43)
 	var label: String = ["STABLE","UNSTABLE - RESPONSE DELAY","CRITICAL - DORMANT"][state]
 	draw_string(ThemeDB.fallback_font,Vector2(202,335),label,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("aba2c0"))
 func draw_ellipse_shadow(at: Vector2, extent: Vector2) -> void:
-	var points := PackedVector2Array()
-	for i in range(12): points.append(at + Vector2.from_angle(i * TAU / 12) * extent)
-	draw_colored_polygon(points,Color(0.06,0.06,0.1,0.55))
+	Art.shadow(self, at.x, at.y, extent.x * 2.5, extent.y * 3.0)

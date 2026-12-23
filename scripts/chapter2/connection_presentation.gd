@@ -1,4 +1,5 @@
 extends Node2D
+const Art := preload("res://scripts/art/room_art.gd")
 ## District set dressing and visual beat reference; never changes puzzle state.
 @export var district_room: int = 0
 @export var beat_keys: PackedStringArray
@@ -12,24 +13,19 @@ func _process(delta: float) -> void:
 		_step = step
 		queue_redraw()
 func _draw() -> void:
-	var stone := Color("655c58")
-	var brass := Color("ac9570")
-	var timber := Color("4c3d39")
-	# Warm stone, wooden deck platforms, acoustic horns; no neon nightclub palette.
-	for row in range(8):
-		for column in range(18):
-			var offset := 16 if row % 2 else 0
-			draw_rect(Rect2(34 + column * 32 + offset,60 + row * 30,30,28).intersection(Rect2(36,60,568,240)),Color("393437") if (column + row) % 3 else Color("40383c"))
-	draw_rect(Rect2(220,80,200,50),timber)
-	for x in [115,525]:
-		draw_rect(Rect2(x - 18,90,36,50),stone)
-		for y in [101,120]: draw_rect(Rect2(x - 12,y,24,12),Color("24212a"))
-		draw_rect(Rect2(x - 10,80,20,6),brass)
+	var brass := Color("ffe089")
+	for x in [115, 525]:
+		Art.shadow(self, x, 131, 78)
+		Art.place(self, Art.SPEAKER, x, 131, 42, 61, Color("d9c5dc"))
+		var wash := Color("d633af55") if x == 115 else Color("47c7ff55")
+		Art.light(self, Vector2(x, 125), 115, 31, wash)
+		Art.light(self, Vector2(x, 104), 55, 61, Color(wash, 0.21))
 	if district_room >= 3:
-		draw_rect(Rect2(230,108,180,48),Color("645044"))
-		for x in [248,290,332,374]:
-			draw_rect(Rect2(x,111,28,12),stone)
-			draw_rect(Rect2(x + 6,114,16,3),brass)
+		for x in [208, 432]:
+			Art.shadow(self, x, 130, 74)
+			Art.place(self, Art.PHONOGRAPH, x, 130, 42 if x > 320 else -42, 49)
+	else:
+		Art.place(self, Art.PHONOGRAPH, 320, 56, 45, 48, Color("b0a4c1"))
 	for index in range(beat_keys.size()):
 		var offset := int(StoryManager.get_global(beat_keys[index],0))
 		for beat in range(4):

@@ -9,6 +9,10 @@ const ALTAR := [Vector2(155,178), Vector2(255,125), Vector2(385,125), Vector2(48
 func populate(room: StringName) -> void:
 	add_to_group("room_pixel_effects")
 	z_index = -1
+	var scenery := preload("res://scripts/world/room_scenery.gd").new()
+	scenery.name = "Scenery"
+	add_child(scenery)
+	scenery.populate(get_parent(), room)
 	var primary := &"dust-motes"
 	var accent := &"magic-motes"
 	var points := BANKS
@@ -64,7 +68,34 @@ func populate(room: StringName) -> void:
 			tint = Color("eddbff")
 	var a := PixelSheet.new(primary)
 	var b := PixelSheet.new(accent)
+	# One landmark glint per room, with the same five-cue ceiling as other screens.
+	var focal := Vector2.ZERO
+	var glint := &"water-sparkle"
+	match room:
+		&"ArrivalWake", &"ArrivalHall":
+			focal = Vector2(320, 165)
+		&"HearthbeatRegulator":
+			focal = Vector2(344, 96)
+		&"HearthbeatRoad", &"ConduitGallery":
+			focal = Vector2(347, 233)
+		&"StillwaterCrossing", &"StillwaterCourt", &"LinkedGardens", &"QuietRelay", &"ConnectionPath":
+			focal = Vector2(368, 253)
+		&"StillfallBasin", &"QuietGravity":
+			focal = Vector2(464, 133)
+		&"JheromeChamber", &"CreatorsPassage", &"OriginHall":
+			focal = Vector2(92, 144)
+			glint = &"rising-embers"
+		&"NimChamber", &"NimObservation":
+			focal = Vector2(320, 76)
+		&"RootSanctuary", &"MemoryGarden":
+			focal = Vector2(307, 236)
+			glint = &"fairy-motes"
+		&"LastMusicBox":
+			focal = Vector2(320, 94)
+			glint = &"music-notes"
 	var phase := posmod(room.hash(), 97) * 0.01
 	for i in range(points.size()):
 		var sheet := a if i == 0 or i == 3 else b
 		play_sheet(sheet, points[i], 1.0, Color(tint, 0.52), true, phase + i * 0.43)
+	if focal != Vector2.ZERO:
+		play(glint, focal, 1.0, Color(tint, 0.66), true, phase)

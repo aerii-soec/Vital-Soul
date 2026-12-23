@@ -1,5 +1,6 @@
 @tool
 extends Node2D
+const Art := preload("res://scripts/art/room_art.gd")
 ## Grouped preserved silhouettes, not living NPCs. Three gaze indicators at most.
 @export var seats: int = 12
 @export var seat_spacing: float = 20.0
@@ -20,11 +21,11 @@ func _draw() -> void:
 	var count := mini(seats,24)
 	for index in range(count):
 		var p := Vector2(index % 6 * seat_spacing,floori(index / 6.0) * 23)
-		draw_rect(Rect2(p + Vector2(-5,-6),Vector2(10,8)),Color("523549"))
-		draw_rect(Rect2(p + Vector2(-3,-19),Vector2(6,13)),Color(0.39,0.44,0.59,0.75))
-		draw_rect(Rect2(p + Vector2(-3,-23),Vector2(6,5)),Color("b4a5b9"))
+		Art.shadow(self, p.x, p.y, 18, 6)
+		var actor := Art.GUEST if index % 3 == 0 else Art.ECHO
+		Art.place(self, actor, p.x, p.y, 16, 24, Color("e2dbf7db"))
 		var direction := (gaze_target - p).normalized()
-		draw_line(p + Vector2(0,-21),p + Vector2(0,-21) + direction * 5,Color("d5c59e"),1)
+		draw_line(p + Vector2(0,-18),p + Vector2(0,-18) + direction * 5,Color("d5c59e"),1)
 		if _applause or index % 3 == 0:
 			draw_line(p + Vector2(-6,-10),p + Vector2(-2,-14),Color("a5a0b1"),1)
 			draw_line(p + Vector2(6,-10),p + Vector2(2,-14),Color("a5a0b1"),1)

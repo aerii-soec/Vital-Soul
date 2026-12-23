@@ -1,4 +1,5 @@
 extends Node2D
+const Art := preload("res://scripts/art/room_art.gd")
 ## Static roots and brief field activation; scenery never owns story state.
 @export var sanctuary: bool = false
 var _field := false
@@ -6,16 +7,15 @@ func pulse(level: int) -> void:
 	_field = level > 0
 	queue_redraw()
 func _draw() -> void:
-	var timber := Color("635943")
-	for x in [93,546]:
-		draw_line(Vector2(x,63),Vector2(x + 16,132),timber,4)
-		draw_line(Vector2(x + 16,132),Vector2(x - 24,172),timber,3)
-		draw_line(Vector2(x + 16,132),Vector2(x + 36,184),timber,3)
+	for x in [64, 571]:
+		Art.shadow(self, x, 106, 105)
+		Art.place(self, Art.ROOTS, x, 106, 106 if x < 320 else -106, 99, Color("a0afb6"))
+		Art.place(self, Art.LOG, x, 333, 87, 50, Color("abb4b0"))
 	if not sanctuary: return
-	var tint := Color("acd0b8") if _field else Color("687d69")
-	draw_rect(Rect2(218,187,204,88),tint,false,2)
-	if _field:
-		for index in range(4):
-			var point := Vector2(262 + index * 38,250)
-			draw_line(Vector2(320,196),point,tint,1)
-			draw_circle(point,7,tint,false,1)
+	var tint := Color("cef1ba") if _field else Color("8593a5")
+	Art.light(self, Vector2(320, 225), 224, 97, Color(tint, 0.24 if _field else 0.06))
+	for i in 4:
+		var point := Vector2(242 + i * 52, 243 + (i % 2) * 14)
+		Art.place(self, Art.BLOOMS if _field else Art.REEDS, point.x, point.y, 32, 19, tint)
+		if _field:
+			Art.light(self, point - Vector2(0, 10), 51, 46, Color("97f5bf77"))

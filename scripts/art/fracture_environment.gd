@@ -1,10 +1,10 @@
 @tool
 extends Node2D
+const Art := preload("res://scripts/art/room_art.gd")
 @export_enum("Road","Bridge","Hub","Main","Service","Walkway","Stabilizer","Court","Analysis","Yael") var kind: int = 0
 const DECK := preload("res://art/environment/props/chapter4/bridge_deck.png")
 const BRACE := preload("res://art/environment/props/chapter4/iron_brace.png")
 const CONDUIT := preload("res://art/environment/props/chapter4/conduit.png")
-const SLATE := preload("res://art/environment/tilesets/chapter4/slate.png")
 var _effect := 0
 func _ready() -> void:
 	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(_changed)
@@ -17,14 +17,9 @@ func _value(key: String, fallback: Variant) -> Variant:
 func _draw() -> void:
 	var state := int(_value("lance_fracture_state",0))
 	var heat := Color("e48a55") if state > 0 or _effect > 0 else Color("8ca8af")
-	# Stone edging follows the existing room wall footprint exactly.
-	for x in range(20,620,16):
-		var width := mini(16,620 - x)
-		draw_texture_rect_region(SLATE,Rect2(x,40,width,16),Rect2(0,0,width,16),Color("b1a7a2"))
-		draw_texture_rect_region(SLATE,Rect2(x,304,width,16),Rect2(16,16,width,16),Color("837c7c"))
-	for y in range(56,304,16):
-		var height := mini(16,304 - y)
-		for x in [20,604]: draw_texture_rect_region(SLATE,Rect2(x,y,16,height),Rect2(0,16,16,height),Color("a19996"))
+	# Rim light catches the ash above the existing braces.
+	for x in [148, 508]:
+		Art.light(self, Vector2(x, 231), 109, 86, Color(heat, 0.24))
 	# Repeated repairs sit at the perimeter, leaving interactions and floor paths clear.
 	if kind in [0,2,3,6,7]:
 		for x in [240,336]: draw_texture(BRACE,Vector2(x,57))
