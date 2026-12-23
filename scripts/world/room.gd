@@ -13,6 +13,8 @@ var generation: int = 0
 @onready var _fx := preload("res://scripts/world/room_effects.gd").new()
 
 func _ready() -> void:
+	if not preload("res://scripts/world/room_scenery.gd").surface(room_id).is_empty():
+		preload("res://scripts/world/room_furnishings.gd").new().install(self, room_id)
 	add_child(_fx)
 	_fx.populate(room_id)
 	AudioManager.enter_room(self, background_music, ambience)

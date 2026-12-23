@@ -96,6 +96,7 @@ position = Vector2(440, 250)
 dialogue_file = "res://data/dialogue/chapter4/lance/service_clue.json"
 interaction_id = &"service_conduit_routeevidence"
 display_name = "RouteEvidence"
+collision_owner_path = NodePath("../Obstacle1")
 
 [node name="Art" type="Sprite2D" parent="Objects/RouteEvidence" index="2" unique_id=323980113]
 texture_filter = 1

@@ -3,9 +3,9 @@ extends Node2D
 const Art := preload("res://scripts/art/room_art.gd")
 ## Quiet Veyra materials, grounded shadows and intentional suspended fragments.
 @export_enum("Basin","Causeway","Garden","Rest","Quiet","Hollow","Node","Boundary") var kind: int = 0
-const DECK := preload("res://art/environment/props/chapter4/bridge_deck.png")
-const LAMP := preload("res://art/environment/props/v3/lamp.png")
-const BENCH := preload("res://art/environment/props/v3/bench.png")
+const DECK := preload("res://art/environment/props/midnight/chapter4/bridge_deck.png")
+const LAMP := preload("res://art/environment/props/midnight/v3/lamp.png")
+const BENCH := preload("res://art/environment/props/midnight/v3/bench.png")
 var _effect := 0
 func _ready() -> void:
 	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(func(_revision: int) -> void: queue_redraw())

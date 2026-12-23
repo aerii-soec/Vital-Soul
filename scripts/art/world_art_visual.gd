@@ -15,6 +15,8 @@ extends Node2D
 @export var obscured_frames: SpriteFrames
 @export var completed_frames: SpriteFrames
 var _has_art: bool = false
+var _frame_source: SpriteFrames
+var _painted: SpriteFrames
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
@@ -46,6 +48,10 @@ func _refresh() -> void:
 		frames = completed_frames
 	if placeholder == 7 and get_parent().get("requires_resonance") and _story_flag("arrival_resonance_complete") and completed_frames != null:
 		frames = completed_frames
+	if frames != _frame_source or Engine.is_editor_hint():
+		_frame_source = frames
+		_painted = preload("res://scripts/art/prop_art.gd").frames(frames)
+	frames = _painted
 	if frames != null:
 		var candidates: Array[StringName] = [animation, &"idle_down", &"idle"]
 		for name in frames.get_animation_names(): candidates.append(StringName(name))

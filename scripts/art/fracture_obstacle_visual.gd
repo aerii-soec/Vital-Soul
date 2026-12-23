@@ -1,9 +1,9 @@
 @tool
 extends Node2D
 ## Native pixel rubble clipped to the existing collider footprint; no new physics.
-const STONE := preload("res://art/environment/props/chapter4/stone_blocks.png")
+const STONE := preload("res://art/environment/props/midnight/chapter4/stone_blocks.png")
 const Art := preload("res://scripts/art/room_art.gd")
-const CONDUIT := preload("res://art/environment/props/chapter4/conduit.png")
+const CONDUIT := preload("res://art/environment/props/midnight/chapter4/conduit.png")
 @export var footprint := Vector2(64,64)
 @export_enum("Masonry","Chasm","Conduit") var appearance: int = 0
 func _draw() -> void:

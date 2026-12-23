@@ -23,7 +23,7 @@ func _refresh_gate() -> void:
 		queue_redraw()
 	var visual := get_node_or_null("Visual") as Sprite2D
 	if visual != null:
-		visual.texture = closed_texture if locked else open_texture
+		visual.texture = preload("res://scripts/art/prop_art.gd").texture(closed_texture if locked else open_texture)
 		if visual.texture != null:
 			self_modulate.a = 0
 			visual.position.y = 2 - visual.texture.get_height() * 0.5

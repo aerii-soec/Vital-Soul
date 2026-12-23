@@ -2,9 +2,9 @@
 extends Node2D
 const Art := preload("res://scripts/art/room_art.gd")
 @export_enum("Road","Bridge","Hub","Main","Service","Walkway","Stabilizer","Court","Analysis","Yael") var kind: int = 0
-const DECK := preload("res://art/environment/props/chapter4/bridge_deck.png")
-const BRACE := preload("res://art/environment/props/chapter4/iron_brace.png")
-const CONDUIT := preload("res://art/environment/props/chapter4/conduit.png")
+const DECK := preload("res://art/environment/props/midnight/chapter4/bridge_deck.png")
+const BRACE := preload("res://art/environment/props/midnight/chapter4/iron_brace.png")
+const CONDUIT := preload("res://art/environment/props/midnight/chapter4/conduit.png")
 var _effect := 0
 func _ready() -> void:
 	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(_changed)

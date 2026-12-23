@@ -326,6 +326,12 @@ position = Vector2(145, 200)
 facing = Vector2(1, 0)
 party_spacing = 24.0
 
+[node name="north_entry" parent="Entries" index="1"]
+position = Vector2(320, 80)
+
+[node name="south_entry" parent="Entries" index="2"]
+position = Vector2(320, 265)
+
 [node name="ruins_entry" type="Marker2D" parent="Entries" index="3" unique_id=1315462761]
 position = Vector2(145, 200)
 script = ExtResource("entry")
@@ -361,6 +367,7 @@ color = Color(0.14, 0.28, 0.19, 1)
 polygon = PackedVector2Array(285, 58, 480, 58, 535, 98, 390, 130, 320, 105)
 
 [node name="OldConduit" type="Polygon2D" parent="." index="12" unique_id=1281436907]
+visible = false
 z_index = -15
 texture_repeat = 2
 color = Color(0.75, 0.85, 0.82, 1)

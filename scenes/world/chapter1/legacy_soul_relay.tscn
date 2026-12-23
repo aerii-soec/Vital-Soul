@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/art/containment_field.gd" id="field_fx"]
+[ext_resource type="Texture2D" path="res://art/environment/props/midnight/chapter4/analysis_terminal.png" id="monitor"]
+[ext_resource type="Texture2D" path="res://art/environment/world/falloff.tres" id="light"]
 [ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_cqwl8"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_npc.gd" id="10_3n8h0"]
 [ext_resource type="Script" path="res://scripts/chapter1/archive_visual.gd" id="archive"]
@@ -102,9 +105,16 @@ display_name = "Diagnostic terminal"
 script = ExtResource("pulse")
 settled_flag = "rjay_post_battle_seen"
 
-[node name="Glow" type="Polygon2D" parent="Objects/Terminal/Visual" index="0" unique_id=627260491]
-color = Color(0.38, 0.68, 0.65, 1)
-polygon = PackedVector2Array(-20, -34, 20, -34, 20, -12, -20, -12)
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Terminal/Visual" index="0"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("monitor")
+
+[node name="Glow" type="Sprite2D" parent="Objects/Terminal/Visual" index="1" unique_id=627260491]
+position = Vector2(0, -36)
+texture = ExtResource("light")
+self_modulate = Color(0.31, 1, 0.97, 0.5)
+scale = Vector2(1.14, 0.93)
 
 [node name="ArchiveDisplay" type="Node2D" parent="Objects/Terminal" index="3" unique_id=1675235399]
 script = ExtResource("archive")
@@ -140,12 +150,10 @@ script = ExtResource("pulse")
 settled_flag = "rjay_post_battle_seen"
 settled_opacity = 0.0
 
-[node name="Glow" type="Line2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=1631953805]
+[node name="Glow" type="Node2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=1631953805]
 modulate = Color(1, 1, 1, 0)
 z_index = 5
-points = PackedVector2Array(230, 215, 400, 215, 400, 294, 230, 294, 230, 215)
-width = 2.0
-default_color = Color(0.5, 0.82, 0.85, 1)
+script = ExtResource("field_fx")
 
 [node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("State")

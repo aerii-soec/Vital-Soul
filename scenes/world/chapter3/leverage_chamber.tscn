@@ -316,6 +316,9 @@ labels = PackedStringArray("Release")
 [node name="Marker" parent="Objects/ReleaseMass"]
 visible = false
 
+[node name="default" parent="Entries" index="0"]
+position = Vector2(310, 242)
+
 [node name="west_entry" type="Marker2D" parent="Entries"]
 position = Vector2(120,245)
 script = ExtResource("entry")

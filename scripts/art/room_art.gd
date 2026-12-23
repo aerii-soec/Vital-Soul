@@ -15,15 +15,32 @@ enum {
 	STREAM, BEND, REEDS, BLOOMS,
 	ECHO, GUEST, TRAGEDY, COMEDY,
 	WRECK, TARGET, CHASM, TABLET,
+	SUPPER, SCROLL, SCORE, JOURNAL,
+	DEDUCTION, RECORDER, GEARS, CYLINDER,
+	LUGGAGE, MEAL, LETTER, TROPHY,
+	COSTUME, POSTER, HINGES, LOCKET,
+	SPOTLIGHT, STAGE_MIRROR, PRISM, CURTAIN,
+	WEIGHT, RAMP, PIN, LEVER,
+	DEFLECTOR, RAM, GONG, PRINTS,
+	HOURGLASS, TOOLBOX, KEY, ORCHARD,
+	SOURCE, BEND_PIPE, DIAL, BULB,
+	RESET, REPLAY, METER, SOCKET,
+	RECORD, MIXER, FORK, CRYSTAL,
+	LILY, OAK, BELL, PETAL,
 }
 
 const PROPS := preload("res://art/environment/world/props.png")
 const DETAILS := preload("res://art/environment/world/details.png")
 const RELICS := preload("res://art/environment/world/relics.png")
-const SHEETS := [PROPS, DETAILS, RELICS]
+const CLUES := preload("res://art/environment/world/clues.png")
+const TRIALS := preload("res://art/environment/world/trials.png")
+const DEVICES := preload("res://art/environment/world/devices.png")
+const SHEETS := [PROPS, DETAILS, RELICS, CLUES, TRIALS, DEVICES]
 const WIDE := preload("res://art/environment/world/proscenium.png")
 const FALLOFF := preload("res://art/environment/world/falloff.tres")
 const EDGE := preload("res://art/environment/world/perimeter.tres")
+const RIBBONS := preload("res://art/environment/world/ribbons.png")
+enum Strand { PIPE, CURRENT, ROOT, BLOOM, ARC, LIGHT, WATER, SILK }
 const SHADE := Color(0.014, 0.009, 0.046, 0.86)
 const HONEY := Color(1.0, 0.54, 0.16, 0.39)
 const FROST := Color(0.22, 0.72, 1.0, 0.35)
@@ -34,9 +51,11 @@ const FROST := Color(0.22, 0.72, 1.0, 0.35)
 static func place(on: CanvasItem, id: int, x: float, y: float, w: int, h: int,
 		tint := Color.WHITE) -> void:
 	var cell := id % 16
-	var source := Rect2((cell % 4) * 96, (cell / 4) * 96, 96, 96)
+	var sheet: Texture2D = SHEETS[id / 16]
+	var side := sheet.get_width() / 4
+	var source := Rect2((cell % 4) * side, (cell / 4) * side, side, side)
 	var bounds := Rect2(roundf(x - absi(w) * 0.5), roundf(y - h), w, h)
-	on.draw_texture_rect_region(SHEETS[id / 16], bounds, source, tint)
+	on.draw_texture_rect_region(sheet, bounds, source, tint)
 
 
 static func stage(on: CanvasItem, id: int, x: int, base: int, tint: Color) -> void:
@@ -47,6 +66,19 @@ static func stage(on: CanvasItem, id: int, x: int, base: int, tint: Color) -> vo
 
 static func pit(on: CanvasItem, area: Rect2) -> void:
 	on.draw_texture_rect_region(WIDE, area, Rect2(289, 145, 286, 142))
+
+
+## The caller supplies world-space sockets in its own canvas. Only the strip
+## turns. Its endpoints remain fixed even as the current changes direction.
+static func strand(on: CanvasItem, row: Strand, a: Vector2, b: Vector2,
+		width: float, tint := Color.WHITE, flip := false) -> void:
+	var span := b - a
+	if span.is_zero_approx():
+		return
+	on.draw_set_transform(a, span.angle(), Vector2(1, -1 if flip else 1))
+	on.draw_texture_rect_region(RIBBONS, Rect2(0, -width * 0.5, span.length(), width),
+			Rect2(1, row * 32, 286, 32), tint)
+	on.draw_set_transform(Vector2.ZERO)
 
 
 static func light(on: CanvasItem, center: Vector2, width: float, height: float,

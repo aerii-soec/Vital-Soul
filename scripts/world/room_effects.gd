@@ -13,6 +13,10 @@ func populate(room: StringName) -> void:
 	scenery.name = "Scenery"
 	add_child(scenery)
 	scenery.populate(get_parent(), room)
+	if scenery._floor:
+		var weather := preload("res://scripts/world/terrain_motion.gd").new()
+		add_child(weather)
+		weather.populate(room, scenery._floor.resource_path, scenery._creek)
 	var primary := &"dust-motes"
 	var accent := &"magic-motes"
 	var points := BANKS

@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://crmg0it88hio7"]
 
+[ext_resource type="Script" path="res://scripts/art/containment_field.gd" id="field_fx"]
+[ext_resource type="Texture2D" path="res://art/environment/props/midnight/chapter4/analysis_terminal.png" id="monitor"]
+[ext_resource type="Texture2D" path="res://art/environment/world/falloff.tres" id="light"]
 [ext_resource type="AudioStream" uid="uid://655jbqil6oep" path="res://audio/music/world/Vital_Soul_Wilson_Basement_The_Unfinished_Signal_Loop.ogg" id="2_q77nu"]
 [ext_resource type="Texture2D" uid="uid://b45p1ayfwxekj" path="res://art/environment/props/v3/crates.png" id="BackupB"]
 [ext_resource type="Texture2D" uid="uid://bjmdy7cuxy1o5" path="res://art/environment/props/v3/conduit.png" id="Conduit"]
@@ -100,9 +103,16 @@ display_name = "Diagnostic terminal"
 script = ExtResource("pulse")
 settled_flag = "wilson_post_battle_seen"
 
-[node name="Glow" type="Polygon2D" parent="Objects/Terminal/Visual" index="0" unique_id=736948134]
-color = Color(0.38, 0.68, 0.65, 1)
-polygon = PackedVector2Array(-20, -34, 20, -34, 20, -12, -20, -12)
+[node name="EnvironmentArt" type="Sprite2D" parent="Objects/Terminal/Visual" index="0"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("monitor")
+
+[node name="Glow" type="Sprite2D" parent="Objects/Terminal/Visual" index="1" unique_id=736948134]
+position = Vector2(0, -36)
+texture = ExtResource("light")
+self_modulate = Color(0.31, 1, 0.97, 0.5)
+scale = Vector2(1.14, 0.93)
 
 [node name="ObservatoryRoad" parent="Objects" index="8" unique_id=406268759 instance=ExtResource("inspect")]
 position = Vector2(568, 175)
@@ -124,12 +134,10 @@ script = ExtResource("pulse")
 settled_flag = "wilson_post_battle_seen"
 settled_opacity = 0.0
 
-[node name="Glow" type="Line2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=129876703]
+[node name="Glow" type="Node2D" parent="Objects/ContainmentField/Visual" index="0" unique_id=129876703]
 modulate = Color(1, 1, 1, 0)
 z_index = 5
-points = PackedVector2Array(230, 215, 400, 215, 400, 294, 230, 294, 230, 215)
-width = 2.0
-default_color = Color(0.5, 0.82, 0.85, 1)
+script = ExtResource("field_fx")
 
 [node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("State")

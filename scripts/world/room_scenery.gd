@@ -234,6 +234,15 @@ func _details() -> void:
 		&"PulsewakeExterior", &"HearthbeatRoad":
 			Art.place(self, Art.LOG, 467, 330, 83, 51, dusk)
 			Art.place(self, Art.FLOWERS, 78, 315, 54, 38, dusk)
+			if _room == &"PulsewakeExterior":
+				Art.strand(self, Art.Strand.PIPE, Vector2(115, 119), Vector2(265, 119), 14, dusk)
+				Art.strand(self, Art.Strand.PIPE, Vector2(306, 119), Vector2(365, 119), 14, dusk)
+			else:
+				Art.strand(self, Art.Strand.PIPE, Vector2(350, 253), Vector2(466, 253), 13, dusk)
+				Art.shadow(self, 491, 85, 54)
+				Art.place(self, Art.ORCHARD, 491, 86, 50, 50, Color("b8b9d6"))
+				Art.shadow(self, 535, 76, 54)
+				Art.place(self, Art.ORCHARD, 535, 77, -44, 45, dusk)
 		&"HearthbeatGate", &"HearthbeatSquare", &"HearthbeatMarket", &"HearthbeatRegulator":
 			var x := 390 if _room == &"HearthbeatRegulator" else 97
 			Art.place(self, Art.LOG, x, 336, 69, 39, dusk)

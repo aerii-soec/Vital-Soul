@@ -1,6 +1,6 @@
 @tool
 extends Interactable
-const ICONS: Array[Texture2D] = [preload("res://art/environment/props/chapter4/bridge_anchor.png"),preload("res://art/environment/props/chapter4/routing_console.png"),preload("res://art/environment/props/chapter4/foundation.png"),preload("res://art/environment/props/chapter4/flow_pump.png"),preload("res://art/environment/props/chapter4/relay.png")]
+const ICONS: Array[Texture2D] = [preload("res://art/environment/props/midnight/chapter4/bridge_anchor.png"),preload("res://art/environment/props/midnight/chapter4/routing_console.png"),preload("res://art/environment/props/midnight/chapter4/foundation.png"),preload("res://art/environment/props/midnight/chapter4/flow_pump.png"),preload("res://art/environment/props/midnight/chapter4/relay.png")]
 @export_enum("Auto:-1","BridgeAnchor:0","RouteConsole:1","Foundation:2","Flow:3","Relay:4") var control: int = -1
 @export_range(-1,3) var anchor_index: int = -1
 # Stable-ID fallbacks mirror the existing Chapter 3 Android safeguards.

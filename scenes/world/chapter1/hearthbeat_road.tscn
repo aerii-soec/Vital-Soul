@@ -361,6 +361,7 @@ color = Color(0.14, 0.28, 0.19, 1)
 polygon = PackedVector2Array(48, 59, 213, 59, 222, 140, 158, 169, 50, 155)
 
 [node name="CouplingLine" type="Polygon2D" parent="." index="12" unique_id=1215669039]
+visible = false
 z_index = -15
 texture_repeat = 2
 color = Color(0.75, 0.85, 0.82, 1)

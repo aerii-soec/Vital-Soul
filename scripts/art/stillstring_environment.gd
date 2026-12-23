@@ -3,8 +3,8 @@ extends Node2D
 const Art := preload("res://scripts/art/room_art.gd")
 ## Native pixel materials, static props and ribbons; no background particle simulation.
 @export_range(0,7) var kind := 0
-const BENCH := preload("res://art/environment/props/v3/bench.png")
-const LAMP := preload("res://art/environment/props/v3/lamp.png")
+const BENCH := preload("res://art/environment/props/midnight/v3/bench.png")
+const LAMP := preload("res://art/environment/props/midnight/v3/lamp.png")
 func _ready() -> void:
 	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(func(_revision: int) -> void: queue_redraw())
 func _draw() -> void:

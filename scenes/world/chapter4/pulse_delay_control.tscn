@@ -14,8 +14,7 @@ monitoring = false
 script = ExtResource("2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
 shape = SubResource("Reach")
-[node name="Marker" type="Polygon2D" parent="."]
+[node name="Marker" type="Node2D" parent="."]
 visible = false
 z_index = 10
 script = ExtResource("interaction_marker")
-color = Color(0.71, 0.61, 0.38, 1)

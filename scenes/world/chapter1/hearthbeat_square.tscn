@@ -236,6 +236,9 @@ position = Vector2(132, 250)
 facing = Vector2(1, 0)
 party_spacing = 24.0
 
+[node name="south_entry" parent="Entries" index="2"]
+position = Vector2(320, 266)
+
 [node name="gate_entry" type="Marker2D" parent="Entries" index="3" unique_id=1185651595]
 position = Vector2(132, 250)
 script = ExtResource("entry")
