@@ -54,7 +54,7 @@ func _arena_rect() -> Rect2:
 		var local: Vector2 = _positions[str(multiplayer.get_unique_id())]
 		origin += ((Vector2(130,56) - local) * 0.08).clamp(Vector2(-4,-3),Vector2(4,3)) * scale_factor
 	return Rect2(origin.round(),extent)
-func present(members: Array) -> void:
+func present(members: Array, hp_cap: int = 0) -> void:
 	var wanted: Array[String] = []
 	for member in members:
 		if int(member.peer_id) == multiplayer.get_unique_id(): _focused = bool(member.get("focused",false))
@@ -79,6 +79,7 @@ func present(members: Array) -> void:
 		soul.fractured_guard = bool(member.get("fractured_guard",false))
 		soul.fracture_slow = bool(member.get("fracture_slow",false))
 		var status: Dictionary=member.get("gamble_status",{})
+		soul.show_feedback(int(member.health), hp_cap, int(status.get("guard", 0)))
 		soul.gamble_guard=int(status.get("guard",0))
 		soul.gamble_fragile=bool(status.get("fragile",false))
 		soul.gamble_speed=float(status.get("speed",0))>0

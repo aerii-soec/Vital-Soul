@@ -9,7 +9,10 @@ var _hit_serial := -1
 var _hit_queue := 0
 var _hit_time := 0.0
 
+@onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
+
 func _ready() -> void:
+	add_child(_fx)
 	set_process(false)
 	resized.connect(_layout_visual)
 	_layout_visual()
@@ -19,6 +22,7 @@ var _custom_scene: PackedScene
 var _death_tween: Tween
 var _presentation_id: int = -1
 var _death_started := false
+var _cast_key := ""
 var _warning_key := ""
 var _warning_tween: Tween
 var _presentation_offset := Vector2.ZERO
@@ -64,18 +68,28 @@ func present_outcome(state: Dictionary) -> void:
 	if not state.get("active",false):
 		_reset_hit_shake()
 	elif _hit_serial >= 0 and serial > _hit_serial:
+		_fx.play(&"counter-hit-burst" if serial - _hit_serial > 1 else &"hit-spark", size * 0.5)
 		_hit_queue = mini(4,_hit_queue + serial - _hit_serial)
 		set_process(true)
 	_hit_serial = serial
 	var warning_key := "%d:%d" % [id,int(state.get("turn",0))]
 	if int(state.get("phase",0)) == BattleModel.Phase.ENEMY_ATTACK and state.get("final_attack_pending",false) and warning_key != _warning_key:
+		_fx.play(&"super-flash-ring", size * 0.5, 1.0, Color(1, 1, 1, 0.78))
 		_warning_key = warning_key
 		if _warning_tween != null: _warning_tween.kill()
 		_warning_tween = create_tween()
 		for _index in range(3):
 			_warning_tween.tween_property(visual,"modulate",Color(0.6,0.95,1),0.15)
 			_warning_tween.tween_property(visual,"modulate",Color.WHITE,0.15)
+	elif int(state.get("phase", 0)) == BattleModel.Phase.ENEMY_ATTACK and _cast_key != warning_key and not state.get("final_attack_pending", false):
+		_cast_key = warning_key
+		var boss := String(state.get("enemy_path", "")).get_file().get_basename()
+		if boss in ["lance", "jherome", "yael"]:
+			_fx.play(&"enrage-flare", Vector2(size.x * 0.5, size.y - 3), 1.0, Color(1, 0.8, 0.7, 0.65))
+		else:
+			_fx.play(&"attack-glint", size * 0.5 + Vector2(12, -8))
 	if int(state.get("phase", 0)) == BattleModel.Phase.DEATH and not _death_started:
+		_fx.play(&"death-poof", size * 0.5, 1.5)
 		_death_started = true
 		_death_tween = create_tween()
 		_death_tween.tween_interval(0.5)
@@ -94,6 +108,7 @@ func present(definition: BattleEnemyDefinition, friendly: bool) -> void:
 		if scene != null:
 			_custom_visual = scene.instantiate() as Node2D
 			add_child(_custom_visual)
+			move_child(_fx, -1)
 	visual = _custom_visual if is_instance_valid(_custom_visual) else $Visual
 	$Visual.visible = visual == $Visual
 	custom_minimum_size.y = 64.0 if _custom_visual != null else 48.0

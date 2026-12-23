@@ -18,7 +18,10 @@ var _spin_cued := false
 var _panel_origin:=Vector2.ZERO
 var _pulse_at := -10.0
 var _pulse_tint := Color.WHITE
+@onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
+
 func _ready() -> void:
+	add_child(_fx)
 	controller.connect(&"state_changed", _present)
 	content.get_node("Spin").pressed.connect(_spin)
 	content.get_node("Cancel").pressed.connect(_cancel)
@@ -85,6 +88,8 @@ func _process(_delta: float) -> void:
 		_pulse_at=time
 		_pulse_tint=COLORS.get(String(_record.symbols[stopped-1]),Color.WHITE)
 		for index in range(_stopped,stopped):
+			var reel := content.get_node("Reels").get_child(index) as Control
+			_fx.play(&"attack-glint", get_global_transform().affine_inverse() * reel.get_global_rect().get_center(), 0.75, _pulse_tint)
 			AudioManager.play_event(&"gamble_reel_stop")
 			AudioManager.play_event(&"gamble_negative" if _record.symbols[index]=="SKULL" else &"gamble_positive")
 	panel.modulate=_pulse_tint.lightened(0.4).lerp(Color.WHITE,clampf((time-_pulse_at)*6,0,1))
@@ -101,6 +106,10 @@ func _process(_delta: float) -> void:
 		content.get_node("Effects").text="\n".join(lines)
 		if not _revealed:
 			_revealed=true
+			var burst := &"star-burst-pickup" if _record.outcome == "JACKPOT" else &"death-poof" if _record.outcome == "BUST" else &"click-ripple"
+			var center := get_global_transform().affine_inverse() * panel.get_global_rect().get_center()
+			for side in [-1.0, 1.0]:
+				_fx.play(burst, center + Vector2(float(side) * (panel.size.x * 0.5 - 12), 0))
 			_panel_origin=panel.position
 			var event: StringName=&"gamble_jackpot" if _record.outcome=="JACKPOT" else &"gamble_bust" if _record.outcome=="BUST" else &"gamble_triple" if _record.get("triple",false) else &"gamble_pair" if not _record.get("pairs",[]).is_empty() else &"gamble_positive"
 			AudioManager.play_event(event)

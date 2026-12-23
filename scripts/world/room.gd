@@ -10,7 +10,15 @@ extends Node2D
 var _interactables: Dictionary[StringName, Interactable] = {}
 var generation: int = 0
 
+@onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
+
 func _ready() -> void:
+	add_child(_fx)
+	# World-space accents outside the interaction registry.
+	_fx.z_index = 0
+	for i in range(4):
+		var at := Vector2(78 + i * 158, 76 + posmod(i * 145, 202))
+		_fx.play(&"dust-motes" if i % 2 == 0 else &"magic-motes", at, 1.0, Color(0.85, 0.8, 1, 0.42), true, i * 0.39)
 	AudioManager.enter_room(self, background_music, ambience)
 	for node in $Objects.find_children("*", "", true, false):
 		if node is Interactable:

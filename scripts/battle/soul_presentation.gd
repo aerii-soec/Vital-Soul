@@ -29,7 +29,30 @@ var gamble_guard := 0
 var gamble_fragile := false
 var gamble_speed := false
 
+var _last_hp := -1
+var _last_cap := -1
+var _trail_direction := Vector2.ZERO
+
+func show_feedback(hp: int, cap: int, guard: int) -> void:
+	if _last_hp >= 0 and cap == _last_cap:
+		if hp < _last_hp:
+			_fx.play(&"hit-spark", Vector2.ZERO, 0.5, Color(1, 0.55, 0.65, 0.75))
+		elif hp > _last_hp:
+			_fx.play(&"heal-plus", Vector2(0, -4), 0.75)
+		if guard > gamble_guard:
+			_fx.play(&"shield-gain", Vector2.ZERO, 0.5, Color(1, 1, 1, 0.7))
+	_last_hp = hp
+	_last_cap = cap
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		_last_hp = -1
+		_trail_direction = Vector2.ZERO
+
+@onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
+
 func _ready() -> void:
+	add_child(_fx)
 	_update_appearance()
 
 func _update_appearance() -> void:
@@ -37,6 +60,11 @@ func _update_appearance() -> void:
 	$Visual.modulate = _soul_color()
 	queue_redraw()
 func _process(delta: float) -> void:
+	var gap := destination - position
+	var direction := gap.normalized() if alive and gap.length_squared() > 4.0 and gap.length_squared() < 576.0 else Vector2.ZERO
+	if direction != _trail_direction:
+		_trail_direction = direction
+		queue_redraw()
 	position = position.lerp(destination, minf(1, delta * 18.0))
 	if position.is_equal_approx(destination):
 		position = destination
@@ -44,6 +72,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var color := _soul_color()
 
+	# Two small tail pixels behind the heart, never ahead of its hitbox.
+	if not _trail_direction.is_zero_approx() and alive:
+		draw_rect(Rect2((-_trail_direction * 10.0).round() - Vector2.ONE, Vector2(3, 3)), Color(tint, 0.50))
+		draw_rect(Rect2((-_trail_direction * 14.0).round(), Vector2(2, 2)), Color(tint, 0.26))
 	if not $Visual.has_art():
 		draw_rect(Rect2(-7, -7, 14, 14), Color(0.03, 0.04, 0.06))
 		draw_rect(Rect2(-6, -6, 12, 12), color)

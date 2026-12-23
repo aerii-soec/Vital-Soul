@@ -101,7 +101,7 @@ func _present(state: Dictionary) -> void:
 		var focused := get_viewport().gui_get_focus_owner()
 		if focused != null and $Screen.is_ancestor_of(focused): focused.release_focus()
 		return
-	arena.present(state.members)
+	arena.present(state.members, int(state.get("final_hp_cap", 0)))
 	arena.apply_audience(state.get("audience",{}))
 	arena.apply_momentum(state.get("momentum",{}),state.get("members",[]).filter(func(m: Dictionary) -> bool: return m.get("bracing",false)).map(func(m: Dictionary) -> int: return m.peer_id))
 	if int(state.phase) == BattleModel.Phase.DODGE:
