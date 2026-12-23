@@ -4,7 +4,7 @@ const DESTINATION := "res://scenes/main.tscn"
 const INK := Color("100d20")
 const PURPLE := Color("9255ce")
 const LIGHT := Color("e5c5ff")
-@export_range(0.0, 5.0) var minimum_display_seconds: float = 1.5
+@export_range(0.0, 5.0) var minimum_display_seconds: float = 0.35
 var _elapsed: float = 0.0
 var _progress: float = 0.0
 var _failed: bool = false
@@ -17,7 +17,18 @@ func _ready() -> void:
 	for i in range(145):
 		_stars.append(Vector2(rng.randi_range(8, 632), rng.randi_range(10, 310)))
 	AudioManager.show_menu()
+	_start_loading()
+
+func _start_loading() -> void:
+	_elapsed = 0.0
+	_progress = 0.0
 	_failed = ResourceLoader.load_threaded_request(DESTINATION, "PackedScene") != OK
+
+func _input(event: InputEvent) -> void:
+	if not _failed or _leaving: return
+	if event.is_action_pressed("ui_accept") or (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		get_viewport().set_input_as_handled()
+		_start_loading()
 
 func _process(delta: float) -> void:
 	_elapsed += delta
@@ -26,6 +37,8 @@ func _process(delta: float) -> void:
 		var status := ResourceLoader.load_threaded_get_status(DESTINATION, values)
 		if not values.is_empty(): _progress = float(values[0])
 		if status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			if status == ResourceLoader.THREAD_LOAD_FAILED:
+				ResourceLoader.load_threaded_get(DESTINATION)
 			_failed = true
 		elif status == ResourceLoader.THREAD_LOAD_LOADED and _elapsed >= minimum_display_seconds:
 			_progress = 1.0
@@ -82,7 +95,7 @@ func _draw() -> void:
 	_diamond(Vector2(552,62),4,LIGHT)
 	_text("VITAL SOUL", 51, 34, LIGHT)
 	_text("Vital Soul by Aerii", 83, 13, LIGHT)
-	_text("Unable to load. Please restart the game." if _failed else "LOADING...", 313, 12, LIGHT)
+	_text("Load failed. Tap or press Enter to retry." if _failed else "LOADING...", 313, 12, LIGHT)
 	draw_rect(Rect2(200,325,240,7), PURPLE, false, 1)
 	draw_rect(Rect2(202,327,236 * _progress,3), Color("ba6dea"))
 	_diamond(Vector2(194,328),4,LIGHT)

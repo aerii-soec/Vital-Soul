@@ -5,6 +5,7 @@ const SEND_INTERVAL: float = 1.0 / 30.0
 const INPUT_TIMEOUT: float = 0.3
 
 @onready var player: PlayerController = get_parent()
+@onready var _smoothing: Node = player.get_node("RemoteSmoothing")
 var _movement := Vector2.ZERO
 var _since_input: float = INPUT_TIMEOUT
 var _since_send: float = SEND_INTERVAL
@@ -35,8 +36,11 @@ func _physics_process(delta: float) -> void:
 			_movement = local_movement.limit_length(1.0)
 			_since_input = 0.0
 		else:
+			_smoothing.predict_local_input(local_movement, delta)
 			_since_send += delta
-			if _since_send >= SEND_INTERVAL:
+			# Send starts, stops and turns immediately. Throttle analog drift.
+			var changed := local_movement.is_zero_approx() != _last_sent.is_zero_approx() or local_movement.distance_squared_to(_last_sent) >= 0.25
+			if changed or _since_send >= SEND_INTERVAL:
 				_since_send = 0.0
 				if not _sent_once or local_movement != _last_sent: _zero_retries = 3
 				if local_movement != Vector2.ZERO or _zero_retries > 0:

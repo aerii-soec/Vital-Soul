@@ -26,6 +26,7 @@ var _received_version: int = -1
 var _elapsed: float = 0.0
 var _intents: Dictionary = {}
 var attack_state: Dictionary = {}
+var _gamble_salt: int = randi()
 var _send_elapsed: float = 0.0
 var _vital := BattleVitalRules.new()
 var _vital_owners: Dictionary = {}
@@ -279,13 +280,18 @@ func _duration() -> float:
 func _physics_process(delta: float) -> void:
 	# Local transport runs on every peer, but identifies the actual local participant.
 	if is_active() and int(view.phase) == BattleModel.Phase.DODGE:
-		_send_elapsed += delta
-		if _send_elapsed >= 0.05:
-			_send_elapsed = 0.0
-			var movement := _local_movement()
-			if multiplayer.is_server(): _accept_intent(1, battle_id, model.turn, movement)
-			else:
-				if not _intent_sent or movement != _last_intent: _zero_intent_retries = 3
+		var movement := _local_movement()
+		if multiplayer.is_server():
+			_accept_intent(1, battle_id, model.turn, movement)
+		else:
+			_send_elapsed += delta
+			# Send edges immediately, repeat held input at 20 Hz, and repeat
+			# stops to tolerate dropped unreliable packets.
+			var changed := not _intent_sent or movement.is_zero_approx() != _last_intent.is_zero_approx() or movement.distance_squared_to(_last_intent) >= 0.25
+			if changed or _send_elapsed >= 0.05:
+				_send_elapsed = 0.0
+				if changed or movement != _last_intent:
+					_zero_intent_retries = 3
 				if movement != Vector2.ZERO or _zero_intent_retries > 0:
 					_dodge_intent.rpc_id(1, int(view.battle_id), int(view.turn), movement)
 					_zero_intent_retries = maxi(0, _zero_intent_retries - 1)
@@ -592,11 +598,12 @@ func _publish() -> void:
 func _receive_state(state: Dictionary) -> void:
 	if multiplayer.is_server() or int(state.version) <= _received_version: return
 	var path := String(state.get("enemy_path", ""))
-	if path.begins_with("res://data/enemies/") and path.ends_with(".tres") and ".." not in path:
+	if (enemy == null or enemy.resource_path != path) and path.begins_with("res://data/enemies/") and path.ends_with(".tres") and ".." not in path:
 		var definition := load(path) as BattleEnemyDefinition
 		if definition != null: enemy = definition
 	_received_version = int(state.version)
-	_install_view(state.duplicate(true))
+	# The RPC decoder already owns a fresh snapshot on this client.
+	_install_view(state)
 
 func _install_view(state: Dictionary) -> void:
 	var changed_phase: bool = view.get("phase", 0) != state.phase
@@ -1606,7 +1613,7 @@ func _accept_gamble(peer: int, id: int, turn: int, spin: bool) -> void:
 		member.command=-1
 		member.gamble.clear()
 	else:
-		member.gamble=BattleModel.GAMBLE.roll(BattleModel.GAMBLE.seed_for(battle_id,model.turn,member.slot),member)
+		member.gamble=BattleModel.GAMBLE.roll(BattleModel.GAMBLE.seed_for(battle_id,model.turn,member.slot) ^ _gamble_salt,member)
 		member.gamble["started_at"]=_elapsed
 		member.gamble["elapsed"]=0.0
 		member.gamble["duration"]=BattleModel.GAMBLE.CONFIG.spin_seconds

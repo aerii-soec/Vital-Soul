@@ -21,6 +21,7 @@ const PROFILE_BACKUP_PATH := "user://player_profile.bak.json"
 
 var _world: Node = null
 var _loading_campaign: bool = false
+var _preserve_backup: Dictionary = {}
 var _saved_profile_ids: Dictionary = {}
 
 func is_loading_campaign() -> bool:
@@ -469,20 +470,6 @@ func load_campaign() -> bool:
 	if not world_state is Dictionary:
 		save_failed.emit(
 			"Saved world data is invalid."
-		)
-
-		return false
-
-
-	# Validate room BEFORE altering StoryManager.
-	if not bool(
-		_world.call(
-			"can_restore_save_state",
-			world_state
-		)
-	):
-		save_failed.emit(
-			"Saved room no longer exists."
 		)
 
 		return false
@@ -1015,25 +1002,70 @@ func _read_json(
 	return json.data
 
 
-func _read_save_document(
-	path: String,
-	backup_path: String
-) -> Dictionary:
+# Use the same checks for loading and rotation. Never promote a broken
+# primary over the recovery copy, or downgrade a save from a newer build.
+func _newer_save(path: String, data: Dictionary) -> bool:
+	var version: Variant = data.get("version", 0)
+	return _valid_version(version) and version > (PROFILE_VERSION if path == PROFILE_PATH else SAVE_VERSION)
+
+func _usable_save(path: String, data: Dictionary) -> bool:
+	if data.is_empty() or _newer_save(path, data) or not _valid_version(data.get("version", 0)):
+		return false
+	if path == PROFILE_PATH:
+		var id: Variant = data.get("profile_id", "")
+		var valid_id: bool = id is String and id.length() == 32 and id.is_valid_hex_number()
+		# Older profiles can predate persistent IDs.
+		return (valid_id or (not data.has("profile_id") and data.get("player_name") is String)) and data.get("settings", {}) is Dictionary
+	if path != CAMPAIGN_PATH:
+		return true
+	var campaign: Variant = data.get("campaign")
+	if not campaign is Dictionary or not campaign.get("host_player_id", "") is String:
+		return false
+	var story: Variant = campaign.get("story")
+	if not story is Dictionary or not story.get("global") is Dictionary or not story.get("players") is Dictionary:
+		return false
+	var world_state: Variant = campaign.get("world")
+	if not world_state is Dictionary or not world_state.get("current_room") is String:
+		return false
+	if not world_state.get("current_entry", "default") is String:
+		return false
+	var rooms: Variant = world_state.get("room_states", {})
+	if not rooms is Dictionary:
+		return false
+	for key in rooms:
+		if not rooms[key] is Dictionary: return false
+	return true
+
+func _can_load_document(path: String, data: Dictionary) -> bool:
+	if not _usable_save(path, data):
+		return false
+	# Destination checks instantiate a room. Never do this on every autosave.
+	return path != CAMPAIGN_PATH or (is_instance_valid(_world) and bool(_world.call("can_restore_save_state", data.campaign.world)))
+
+func _read_save_document(path: String, backup_path: String) -> Dictionary:
 	var document := _read_json(path)
-
-	if not document.is_empty():
+	if _newer_save(path, document) or _can_load_document(path, document):
+		_preserve_backup.erase(path)
 		return document
-
-	# Main save missing/corrupt:
-	# attempt the backup instead.
-	return _read_json(backup_path)
-
+	var backup := _read_json(backup_path)
+	if _can_load_document(path, backup):
+		_preserve_backup[path] = true
+		push_warning("Recovered %s from backup." % path)
+		return backup
+	# Let the profile loader salvage names, settings and unlocks if neither
+	# copy has a usable ID. It already repairs malformed IDs in memory.
+	if path == PROFILE_PATH and document.get("player_name") is String:
+		return document
+	return {}
 
 func _write_json_safely(
 	path: String,
 	backup_path: String,
 	data: Dictionary
 ) -> bool:
+	var primary := _read_json(path)
+	if _newer_save(path, primary) or _newer_save(path, _read_json(backup_path)):
+		return false
 	var temporary_path := path + ".tmp"
 
 	var file := FileAccess.open(
@@ -1054,7 +1086,7 @@ func _write_json_safely(
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
-	if write_error!=OK:
+	if write_error != OK or not _usable_save(path, _read_json(temporary_path)):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_path))
 		return false # Never rotate the good save after an incomplete disk write.
 
@@ -1077,7 +1109,7 @@ func _write_json_safely(
 
 
 	# Preserve the recovery backup when the primary is missing or corrupt.
-	if FileAccess.file_exists(path) and not _read_json(path).is_empty():
+	if not _preserve_backup.has(path) and _usable_save(path, primary):
 		if FileAccess.file_exists(backup_path):
 			if DirAccess.remove_absolute(backup_absolute) != OK:
 				DirAccess.remove_absolute(temporary_absolute)
@@ -1122,6 +1154,7 @@ func _write_json_safely(
 		return false
 
 
+	_preserve_backup.erase(path)
 	return true
 
 func record_unlocked_ending(ending: String) -> void:

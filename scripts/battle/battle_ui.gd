@@ -13,8 +13,17 @@ var _gate: bool = true
 var _shown_phase: int = -1
 var _received_at: int = 0
 var _clock: Timer
+var _feedback_battle := -1
+var _previous_hp := -1
+var _previous_cap := 0
+var _hp_delta := 0
+var _hp_timer := Timer.new()
 const RETRO_BUTTON := preload("res://scripts/ui/retro_button.gd")
 func _ready() -> void:
+	_hp_timer.one_shot = true
+	_hp_timer.wait_time = 0.65
+	add_child(_hp_timer)
+	_hp_timer.timeout.connect(_refresh_roster)
 	resized.connect(queue_redraw)
 	_act_font_size = commands.get_child(BattleModel.Command.ACT).get_theme_font_size("font_size")
 	_redaction_overlay = Control.new()
@@ -53,6 +62,7 @@ func present(state: Dictionary) -> void:
 	_received_at = Time.get_ticks_msec()
 
 	if not state.get("active", false):
+		_feedback_battle = -1
 		_clock.stop()
 		set_process(false)
 		set_process_unhandled_input(false)
@@ -71,26 +81,22 @@ func present(state: Dictionary) -> void:
 	_update_phase_label()
 
 	var local: Dictionary = {}
-	var status: Array[String] = []
-
 	for member in state.members:
-		if int(member.peer_id) == multiplayer.get_unique_id():
-			local = member
-
-		var short_name: String = String(member.name).left(8)
-
-		if String(member.name).length() > 8:
-			short_name += "…"
-
-		status.append(
-			"%s: %d HP%s" % [
-				short_name,
-				member.health,
-				" ✓" if member.command >= 0 else ""
-			]
-		)
-
-	$Roster.text = "  ·  ".join(status)
+		if int(member.peer_id) != multiplayer.get_unique_id(): continue
+		local = member
+		var hp := int(member.health)
+		var cap := int(state.get("final_hp_cap", 0))
+		var encounter := int(state.battle_id)
+		if _feedback_battle != encounter or cap != _previous_cap:
+			_hp_timer.stop()
+		elif hp != _previous_hp:
+			_hp_delta = hp - _previous_hp
+			_hp_timer.start()
+		_previous_hp = hp
+		_previous_cap = cap
+		_feedback_battle = encounter
+		break
+	_refresh_roster()
 
 	$Controls/PhaseAction.visible = phase == BattleModel.Phase.DODGE and int(local.get("health",0)) > 0 and (int(local.get("resonance_mode",0)) == BattleSoulResonance.Mode.PHASE or BattleIllusions.enabled(state.get("attack",{})) or AudienceAttention.enabled(state.get("attack",{})) or BattleMomentum.enabled(state.get("attack",{})) or (BattleLance.enabled(state.get("attack",{})) and not BattleYael.enabled(state.get("attack",{}))))
 	$Controls/PhaseAction.text = "ACTION: PHASED" if local.get("phased",false) else "ACTION: SOLID"
@@ -207,6 +213,20 @@ func present(state: Dictionary) -> void:
 		and multiplayer.is_server()
 	):
 		$Controls/Continue.grab_focus.call_deferred()
+func _refresh_roster() -> void:
+	if not _state.get("active", false): return
+	var status: Array[String] = []
+	for member in _state.members:
+		var short_name := String(member.name).left(8)
+		if String(member.name).length() > 8: short_name += "…"
+		var suffix := " ✓" if member.command >= 0 else ""
+		if int(_state.phase) == BattleModel.Phase.COMMAND_SELECTION and member.command == BattleModel.Command.GAMBLE and not member.get("gamble", {}).get("presentation_done", false):
+			suffix = " …"
+		if int(member.peer_id) == multiplayer.get_unique_id() and not _hp_timer.is_stopped():
+			suffix = " %+d" % _hp_delta
+		status.append("%s: %d HP%s" % [short_name, member.health, suffix])
+	$Roster.text = "  ·  ".join(status)
+
 func _process(_delta: float) -> void:
 	if _gate:
 		var pressed := false
