@@ -21,9 +21,9 @@ var _received_at := 0
 var _elapsed := 0.0
 var _resolved_at := -1
 var _stopped := 0
+var _sound := preload("res://scripts/audio/gamble_sfx.gd").new()
 var _revealed := false
 var _locked := false
-var _spin_cued := false
 var _pulse_at := -10.0
 var _pulse_tint := Color.WHITE
 var _turn := ""
@@ -43,6 +43,7 @@ func _ready() -> void:
 	spin.pressed.connect(_spin)
 	back.pressed.connect(_cancel)
 	for button in [spin, back]:
+		button.add_to_group("semantic_audio")
 		button.focus_neighbor_top = ^"."
 		button.focus_neighbor_bottom = ^"."
 		button.focus_next = button.focus_neighbor_right
@@ -68,6 +69,7 @@ func _ornaments(title: Label) -> void:
 		title.draw_rect(Rect2(x, y, edge - space - 16, 1), UI.RULE)
 
 func _hide() -> void:
+	_sound.close()
 	hide()
 	set_process(false)
 	set_process_input(false)
@@ -88,15 +90,16 @@ func _present(state: Dictionary) -> void:
 		return
 	if key != _key:
 		_key = key
+		_sound.close(false)
 		_resolved_at = -1
 		_stopped = 0
 		_revealed = false
 		_locked = false
-		_spin_cued = false
 		_pulse_at = -10
 		panel.modulate = Color.WHITE
 		outcome.add_theme_color_override("font_color", UI.GOLD)
 	_record = member.get("gamble", {})
+	_sound.begin(_record)
 	_elapsed = float(_record.get("elapsed", 0))
 	_received_at = Time.get_ticks_msec()
 	_turn = "TURN %d" % int(state.turn)
@@ -111,9 +114,6 @@ func _present(state: Dictionary) -> void:
 		outcome.text = "READY"
 		effects.text = "Three independent reels. Luck affects only you."
 		for reel in reels.get_children(): reel.show_symbol("?")
-	elif not _spin_cued:
-		_spin_cued = true
-		AudioManager.play_event(&"gamble_spin")
 	if _record.get("resolved", false) and _resolved_at < 0: _resolved_at = _received_at
 	var was_visible := visible
 	show()
@@ -143,9 +143,8 @@ func _process(_delta: float) -> void:
 		_pulse_tint = REEL.HUES.get(_record.symbols[i], Color.WHITE)
 		var position_in_overlay := to_local_point(reels.get_child(i).get_global_rect().get_center())
 		_fx.play(&"attack-glint", position_in_overlay, 0.75, _pulse_tint)
-		AudioManager.play_event(&"gamble_reel_stop")
-		AudioManager.play_event(&"gamble_negative" if _record.symbols[i] == "SKULL" else &"gamble_positive")
 	_stopped = stopped
+	_sound.spin(_record, time, duration, stopped)
 	panel.modulate = _pulse_tint.lightened(0.4).lerp(Color.WHITE, clampf((time - _pulse_at) * 6, 0, 1))
 	if stopped < 3:
 		outcome.text = "SPINNING"
@@ -154,6 +153,7 @@ func _process(_delta: float) -> void:
 		outcome.text = "..."
 	else:
 		if not _revealed: _show_result()
+		_sound.reveal(_record, _resolved_at >= 0)
 		var age := time - duration * 0.83
 		if _record.outcome == "BUST":
 			var shake := roundf(sin(age * 100) * 2) if age < 0.18 else 0.0
@@ -161,6 +161,9 @@ func _process(_delta: float) -> void:
 	if time >= duration + 0.8 or (_resolved_at >= 0 and now - _resolved_at >= 800):
 		_finished_key = _key
 		_hide()
+
+func _exit_tree() -> void:
+	_sound.close(false)
 
 func to_local_point(point: Vector2) -> Vector2:
 	return get_global_transform().affine_inverse() * point
@@ -172,20 +175,14 @@ func _show_result() -> void:
 	for effect in _record.get("effects", []): lines.append(String(effect.get("text", "")))
 	effects.text = "\n".join(lines)
 	var burst := &"click-ripple"
-	var event := &"gamble_pair" if not _record.get("pairs", []).is_empty() else &"gamble_positive"
 	if _record.outcome == "JACKPOT":
 		burst = &"star-burst-pickup"
-		event = &"gamble_jackpot"
 	elif _record.outcome == "BUST":
 		outcome.add_theme_color_override("font_color", UI.RED)
 		burst = &"death-poof"
-		event = &"gamble_bust"
-	elif _record.get("triple", false):
-		event = &"gamble_triple"
 	var origin := to_local_point(panel.get_global_rect().get_center())
 	for side in [-1.0, 1.0]:
 		_fx.play(burst, origin + Vector2(float(side) * (panel.size.x * 0.5 - 12), 0))
-	AudioManager.play_event(event)
 
 func _spin() -> void:
 	if _record.has("symbols") or _locked: return

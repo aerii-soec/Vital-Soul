@@ -9,8 +9,7 @@ extends CanvasLayer
 @onready var backdrop: Control = $Screen/Backdrop
 var _local_health: int = -1
 var _health_battle: int = -1
-var _audio_battle: int = -1
-var _audio_phase: int = -1
+var _sound := preload("res://scripts/audio/battle_sfx.gd").new()
 var _local_mode := 0
 var _local_phased := false
 var _void_audio_cue := ""
@@ -25,9 +24,12 @@ var _nim_audio_id := -1
 var _nim_break_serial := 0
 var _nim_stage := ""
 func _ready() -> void:
+	add_child(_sound)
+	_sound.hazard_onset.connect($BattleScreenShake.heavy_release)
 	add_to_group("battle_mobile_view")
 	_hint.add_theme_color_override("font_color", MidnightUI.GOLD)
 	SaveManager.setting_changed.connect(_setting_changed)
+	SaveManager.profile_loaded.connect(_layout_touch)
 	controller.state_changed.connect(_present)
 	controller.positions_changed.connect(_positions)
 	get_tree().root.focus_exited.connect(reset_dodge_touch)
@@ -47,7 +49,9 @@ func _on_layout_changed() -> void:
 func _layout_touch(animate: bool = false) -> void:
 	if not is_node_ready(): return
 	joystick.modulate.a = float(SaveManager.get_setting("mobile_control_opacity", 0.75))
-	var requested := 96.0 * float(SaveManager.get_setting("mobile_control_size", 1.0))
+	joystick.pad_mode = SaveManager.get_setting("mobile_control_type", "joystick") == "pad"
+	var factor := float(SaveManager.get_setting("mobile_control_size", 1.0))
+	var requested := maxf(104, 132 * factor) if joystick.pad_mode else 96.0 * factor
 	var right: bool = SaveManager.get_setting("mobile_control_side","left") == "right"
 	var bounds: Rect2 = layout.stick_rect(requested, right != _joystick_swapped)
 	if bounds.position != _joystick_target or bounds.size != joystick.size:
@@ -73,18 +77,6 @@ func _present(state: Dictionary) -> void:
 	# Also clear any old presentation mute on state refresh/resume/late join.
 	AudioManager.set_battle_silence(false)
 	AudioManager.present_battle(bool(state.get("active", false)), controller.enemy.battle_music if controller.enemy != null else null)
-	if state.get("active", false):
-		var id := int(state.battle_id)
-		var phase := int(state.phase)
-		var first_snapshot := _audio_battle != id
-		if first_snapshot and phase == BattleModel.Phase.START: AudioManager.play_event(&"battle_start")
-		elif not first_snapshot and phase != _audio_phase:
-			if phase == BattleModel.Phase.ENEMY_ATTACK:
-				AudioManager.play_event(&"battle_enemy_attack")
-				if state.get("final_attack_pending",false): AudioManager.play_event(&"pulse_warning")
-			elif phase == BattleModel.Phase.END: AudioManager.play_event(&"battle_end")
-		_audio_battle = id
-		_audio_phase = phase
 	var active := bool(state.get("active", false))
 	if $Screen.visible != active:
 		get_tree().call_group("room_pixel_effects", "set_visible", not active)
@@ -95,6 +87,7 @@ func _present(state: Dictionary) -> void:
 	ui.present(state)
 	portrait.present(controller.enemy, bool(state.get("enemy_friendly", false)))
 	arena.fx_theme = portrait.present_outcome(state, controller.enemy, arena.souls)
+	_sound.present(state, arena.fx_theme, portrait._charge._tier, arena._effects, multiplayer.get_unique_id())
 	if controller.enemy != null and controller.enemy.enemy_id in [&"james",&"renz",&"lance"]:
 		portrait.visual.visible = int(state.get("phase",0)) != BattleModel.Phase.DODGE
 	if controller.enemy != null and controller.enemy.enemy_id==&"nim": AudioManager.set_battle_duck(bool(state.get("active",false)) and bool(state.get("enemy_state",{}).get("nim_exhausted",false)))
@@ -155,6 +148,7 @@ func _positions(frame: Dictionary) -> void:
 		int(frame.turn) ==
 		int(controller.view.turn)
 	):
+		_sound.motion(frame, multiplayer.get_unique_id())
 		var hint := _apply_creator_controls(frame.get("creator_controls",{}).get(str(multiplayer.get_unique_id()),{}),frame.get("personal_arenas",[]))
 		if controller.view.get("enemy_state",{}).get("route_variant","") == "pacifist":
 			var component := BattleJherome.component(controller.view.get("attack",{}),float(frame.get("attack_elapsed",0)))
@@ -171,7 +165,7 @@ func _positions(frame: Dictionary) -> void:
 			if serial>_nim_break_serial: AudioManager.play_event(&"pulse_warning")
 			_nim_break_serial=serial
 			var step:=String(BattleNim.stage(controller.view.attack,float(frame.get("attack_elapsed",0))).get("name",""))
-			if step!=_nim_stage and not step.is_empty(): AudioManager.play_event(&"pulse_warning")
+			if step!=_nim_stage and not step.is_empty() and step != "OPENING": AudioManager.play_event(&"pulse_warning")
 			_nim_stage=step
 		# Keep live control warnings clear of arena borders, portraits and vitals.
 		if _hint.text != hint:
@@ -189,7 +183,7 @@ func _positions(frame: Dictionary) -> void:
 				_creator_parries = 0
 				if mode != 0: AudioManager.play_event(&"pulse_warning")
 			var parries: int = personal.get("parried",[]).size()
-			if parries > _creator_parries: AudioManager.play_event(&"ui_confirm")
+			if parries > _creator_parries: AudioManager.play_event(&"battle_guard")
 			_creator_parries = parries
 		arena.apply_positions(
 			frame.positions

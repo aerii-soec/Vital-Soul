@@ -81,6 +81,19 @@ func wait_for_frames() -> bool:
 		await process_frame
 	return true
 
+func check_damage(name: String) -> void:
+	# Inspect the first local frame on receipt. Network transit can exceed a flash.
+	var hits: Array[int] = []
+	for scene in battles:
+		var target := scene.arena.souls.get_node(str(ids[1])) as Node
+		target._impact.reset()
+		scene.controller.state_changed.connect(
+			func(_view: Dictionary) -> void: hits.append(target._impact.frame), CONNECT_ONE_SHOT)
+	controller.model.members[1].health -= 1
+	controller._publish()
+	check(await wait_for_frames(), name + " damage replication")
+	check(hits.size() == PARTY and hits.count(0) == PARTY, name + " damage impact on every peer " + str(hits))
+
 func exercise_network(name: String, pattern: String, at: float, personal: bool) -> void:
 	for world in worlds: world.current_room.room_id = ROOMS[name]
 	controller.battle_id += 1
@@ -141,6 +154,7 @@ func exercise_network(name: String, pattern: String, at: float, personal: bool) 
 		if preview:
 			var file := "user://vs04-network/%s-%s.png" % [name, i + 1]
 			check(views[i].get_texture().get_image().save_png(file) == OK, "Save " + file)
+	await check_damage(name)
 	print("[VS04] ENet ", name, " ", packet.pattern_id, " peers ", ids.size(), " frame ", controller._elapsed)
 	controller._set_phase(BattleModel.Phase.IDLE)
 	# Let the final reliable snapshot reach all peers before unloading nodes.
@@ -170,4 +184,5 @@ func run() -> void:
 	for screen in views: screen.queue_free()
 	await process_frame
 	print("PASS battle UI multiplayer" if failures == 0 else "FAIL battle UI multiplayer %d" % failures)
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	quit(int(failures > 0))

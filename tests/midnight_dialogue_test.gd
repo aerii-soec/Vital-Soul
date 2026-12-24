@@ -322,4 +322,5 @@ func _run() -> void:
 	box.queue_free()
 	await settle()
 	print("PASS" if not failures else "FAIL", ": ", _entries, " dialogue entries, ", _page_count, " pages, ", checks, " checks, ", failures, " failures")
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	quit(0 if failures == 0 else 1)

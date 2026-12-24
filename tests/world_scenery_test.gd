@@ -42,6 +42,27 @@ func _crossing(room: Node) -> void:
 			_check(_actor.test_move(Transform2D(0.0, Vector2(336, y)), Vector2(64, 0)), "Open bank %d" % y)
 
 
+func _rehearsal_stage(room: Node) -> void:
+	# A free interaction point alone can be stranded behind the stage lip.
+	var reflector: Node2D = room.get_node("Objects/Reflector")
+	var turn := Vector2(320, 245)
+	var stop := Vector2(320, 112)
+	for entry in [&"west_entry", &"east_entry"]:
+		var start: Vector2 = room.get_entry_position(entry, 0)
+		_check(not _actor.test_move(Transform2D(0.0, start), turn - start), "Blocked hall approach from " + entry)
+	_check(not _actor.test_move(Transform2D(0.0, turn), stop - turn), "Stage blocks the upper reflector")
+	for x in [220, 420]:
+		_check(_actor.test_move(Transform2D(0.0, Vector2(x, 139)), Vector2.UP * 35), "Missing stage wing %d" % x)
+	_actor.global_position = stop
+	_actor.last_facing_direction = Vector2.UP
+	_actor._update_facing_visuals()
+	await physics_frame
+	await physics_frame
+	var interactor := _actor.get_node("Interactor")
+	interactor.refresh_target()
+	_check(interactor.current_target == reflector and interactor.can_reach(reflector), "Upper reflector out of reach")
+
+
 func _approach(target: Node2D) -> bool:
 	var interactor := _actor.get_node("Interactor")
 	for distance in [22, 15, 28]:
@@ -71,6 +92,8 @@ func _interactions(room: Node) -> void:
 			await physics_frame
 			await physics_frame
 			layers += 1
+		if room.room_id == &"RehearsalHall":
+			await _rehearsal_stage(room)
 		for id in room._interactables:
 			var target: Node2D = room.get_interactable(id)
 			if not target.is_visible_in_tree() or not target.enabled:

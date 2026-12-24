@@ -47,6 +47,8 @@ func _capture_snapshot() -> void:
 		_lead = Vector2.ZERO
 		_samples.clear()
 		rendered_position = player.global_position
+	# Only confirmed travel counts. Local prediction can move against a wall.
+	AudioManager.footsteps(player, player.global_position, player.movement_state)
 	_samples.append(MotionSample.new(now, player.global_position))
 	while _samples.size() > 12:
 		_samples.pop_front()
@@ -82,6 +84,7 @@ func get_render_position() -> Vector2:
 	return player.global_position if multiplayer.is_server() else rendered_position
 
 func reset_after_teleport() -> void:
+	AudioManager.footsteps(player, player.global_position, false)
 	_lead = Vector2.ZERO
 	_samples.clear()
 	rendered_position = player.global_position

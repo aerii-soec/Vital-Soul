@@ -88,6 +88,9 @@ func apply_interaction(object: Interactable, expected_revision: int, context: In
 	if result.success:
 		for member in members:
 			member.revision += 1
+			AudioManager.interaction(member, true)
+	elif context.actor != null and context.actor.peer_id == multiplayer.get_unique_id():
+		AudioManager.interaction(object, false)
 	return result
 
 func _unregister_interactable(id: StringName, object: Interactable) -> void:

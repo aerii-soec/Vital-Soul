@@ -104,6 +104,9 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 			for personal in frame.get("personal",[]):
 				if int(personal.peer_id)==peer: point=personal.position
 			_drawing.soul(canvas,cell,point,slot,peer<0)
+			if peer > 0:
+				var cell_scale := cell.size / BattleModel.ARENA_SIZE
+				canvas.draw_personal_hit(peer, cell.position + point * cell_scale, cell_scale.x)
 			canvas.draw_string(ThemeDB.fallback_font,cell.position+Vector2(4,11),BattleVital.IDENTITIES[slot].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,9,COLORS[slot])
 	else:
 		# Shared morph sampler draws exactly the boundary used by host movement.

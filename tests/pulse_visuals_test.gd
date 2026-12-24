@@ -221,11 +221,7 @@ func _run() -> void:
 		count += 1
 	_check(count == PUZZLES.size(), "missing puzzle")
 	_context.actor.free()
-	for player in root.get_node("AudioManager").get_children():
-		if player is AudioStreamPlayer:
-			player.stop()
-	for i in 20:
-		await process_frame
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	print("%s %d puzzles, %d operations, %d lights, %d checks, %d failures, %d captures" %
 			["PASS" if not _failures else "FAIL", count, _steps, _lights, _checks, _failures, _shots])
 	quit(1 if _failures else 0)

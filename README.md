@@ -6,6 +6,15 @@ there is no inventory, shop, currency or consumable stock. See
 [the current system report](docs/BATTLE_GAMBLE.md) and
 [Step 26 file inventory](docs/STEP_26_FILES.md).
 
+**Touch movement** — Open **Settings → Controls → Movement** from the main menu
+or pause menu. Joystick is the default. Choose **Pad** to move up, down, left
+or right in the world and during dodges. Slide between arrows to turn, or
+release or return to the center to stop. Movement side, size and opacity
+apply to both controls. The game saves the choice in your local profile.
+
+Bright and dark frames mark damage to an enemy or Soul. Heavy attacks briefly
+shake the arena when they go live. The controls stay still.
+
 The foundation notes below preserve earlier development history and may describe
 retired prototype behavior.
 

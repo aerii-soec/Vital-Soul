@@ -81,8 +81,10 @@ var _profile_save_timer: Timer
 
 const SETTING_DEFAULTS := {
 	"master_volume": 1.0, "music_volume": 1.0, "sfx_volume": 1.0,
+	"dialogue_volume": 1.0, "ui_volume": 1.0, "critical_audio": true,
 	"text_speed": 0.0, "vibration_enabled": true,
 	"mobile_control_opacity": 0.75, "mobile_control_size": 1.0, "mobile_control_side": "left",
+	"mobile_control_type": "joystick",
 	"debug_touch": false, "debug_performance": false
 }
 
@@ -90,6 +92,7 @@ func _validated_setting(key: String, value: Variant) -> Variant:
 	if not SETTING_DEFAULTS.has(key): return value
 	var fallback: Variant = SETTING_DEFAULTS[key]
 	if key == "mobile_control_side": return String(value) if value is String and value in ["left","right"] else "left"
+	if key == "mobile_control_type": return "pad" if value is String and value == "pad" else "joystick"
 	if fallback is bool: return value if value is bool else fallback
 	if not (value is float or value is int) or not is_finite(float(value)): return fallback
 	match key:

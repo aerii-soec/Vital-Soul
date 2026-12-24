@@ -450,10 +450,7 @@ func _run() -> void:
 	await _yael()
 	await _environments()
 	_world.queue_free()
-	for player in root.get_node("AudioManager").get_children():
-		if player is AudioStreamPlayer:
-			player.stop()
-	await _wait(32)
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	print("%s %d room visits, %d operations, %d votes, %d checks, %d failures, %d captures" %
 			["PASS" if not _failures else "FAIL", _epoch, _actions, _votes, _checks, _failures, _shots])
 	quit(1 if _failures else 0)

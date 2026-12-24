@@ -121,5 +121,8 @@ func run_checks() -> void:
 	check(finished == ["victory", "defeat"], "Party defeat is evaluated once")
 	main.return_to_menu()
 	check(main.get_node("World").get_child_count() == 0, "Battle teardown follows menu/session lifecycle")
+	main.queue_free()
+	await process_frame
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	print("PASS: 1-4 battle model, phases, commands, dodge, UI, victory/defeat and preservation" if failures == 0 else "FAIL: battle foundation tests")
 	quit(0 if failures == 0 else 1)

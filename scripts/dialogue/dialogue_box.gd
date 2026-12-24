@@ -32,6 +32,8 @@ var _fade: Tween
 var _driver_name := ""
 var _new_entry := false
 
+var _speech_sfx := preload("res://scripts/audio/dialogue_sfx.gd").new()
+
 func _ready() -> void:
 	overlay.theme = MidnightUI.skin()
 	panel.add_theme_stylebox_override("panel", overlay.theme.get_stylebox("dialogue", "PanelContainer"))
@@ -59,6 +61,8 @@ func _present(view: Dictionary) -> void:
 	_view = view
 	overlay.visible = view.get("active", false)
 	portrait.present(view)
+	if _new_entry or not overlay.visible: _speech_sfx.stop()
+	_speech_sfx.speaker(portrait.actor, portrait.expression, opening)
 	_release_gate = true
 	_cancel_tap()
 	set_process(overlay.visible)
@@ -173,9 +177,14 @@ func _show_all() -> void:
 	_refresh_indicator()
 
 func _reveal_tick() -> void:
+	var start := int(_characters)
 	_characters += 40.0 * float(SaveManager.get_setting("text_speed", 0.0)) * _reveal.wait_time
 	label.visible_characters = int(_characters)
-	if _characters >= label.get_total_character_count(): _show_all()
+	if _characters >= label.get_total_character_count():
+		_show_all()
+		AudioManager.play_event(&"dialogue_complete")
+	else:
+		_speech_sfx.tick(label.text, start, int(_characters))
 
 func _refresh_indicator() -> void:
 	var ready_to_choose: bool = _pages.last() and not _typing and not _view.choices.is_empty()
@@ -195,9 +204,12 @@ func _process(_delta: float) -> void:
 
 func _advance() -> void:
 	if _release_gate or not overlay.visible: return
+	_speech_sfx.stop()
 	if _typing:
 		_show_all()
+		AudioManager.play_event(&"dialogue_complete")
 	elif not _pages.last():
+		AudioManager.play_event(&"dialogue_advance")
 		_pages.advance()
 		_set_page()
 	elif _view.can_control and _view.choices.is_empty():

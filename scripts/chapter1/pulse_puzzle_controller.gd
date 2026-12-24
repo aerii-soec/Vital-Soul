@@ -148,7 +148,7 @@ func _refresh(_revision: int) -> void:
 	if not is_node_ready(): return
 	var done := bool(StoryManager.get_global(definition.completion_key, false))
 	var values := _values()
-	if done and not _last_done: AudioManager.play_event(&"pulse_hum")
+	if done and not _last_done: AudioManager.play_event(&"world_puzzle")
 	_last_done = done
 	if definition.kind == PulsePuzzleDefinition.Kind.SIGNAL:
 		var light := int(StoryManager.get_global(definition.signal_light_key, -1))

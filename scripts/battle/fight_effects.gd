@@ -19,6 +19,7 @@ const COLORS := {
 	"will": Color("ffbc59"), "heart": Color("6dedff"),
 	"mind": Color("d8a3ff"), "spark": Color("a9fc82"),
 }
+signal contact
 const TRAVEL := 0.115
 const CUT := 0.28
 const STAGGER := 0.032
@@ -73,7 +74,11 @@ func strike(members: Array, souls: Node2D, hits: int) -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
+	var approaching := _age < TRAVEL
 	_age += delta
+	if approaching and _age >= TRAVEL and _hits > 0:
+		# One contrast change per party volley, even with four staggered cuts.
+		contact.emit()
 	if _age >= TRAVEL + CUT + (_fighters.size() - 1) * STAGGER:
 		finish()
 		return

@@ -15,7 +15,7 @@ Original synthesized electronic sound effects, authored for Vital Soul. These co
 
 Assignments are in `res://audio/audio_library.tres`, under **Emman / DJ Attack Effects**. Replace those streams with custom effects there; no filename lookup is used. Battle music assignments remain on the enemy definition.
 
-`res://scripts/audio/emman_attack_audio.gd` reads the existing replicated attack parameters and elapsed clock. Reliable state refreshes do not repeat cues; late joining or returning from background skips old beats. Overlapping final components share a bounded four-voice SFX pool, separate from UI/dialogue effects. Volume follows the existing SFX setting, with quiet per-cue gains to leave room for music.
+`res://scripts/audio/emman_attack_audio.gd` reads the replicated attack parameters and elapsed clock. Repeated snapshots and late joins skip old beats. The Combat bus shares the bounded VS05 mixer. Per-cue gains and the existing SFX setting leave room for music.
 
 This is local audio presentation only. It sends no network messages and changes no attack timing, damage, or gameplay state. Leaving a battle or backgrounding the app stops attack voices. No audio is synthesized during gameplay.
 

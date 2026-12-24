@@ -40,6 +40,7 @@ var _ages := PackedFloat32Array()
 func show_feedback(hp: int, cap: int, guard: int, theme: BattleFXTheme = null) -> void:
 	if _last_hp >= 0 and cap == _last_cap:
 		if hp < _last_hp:
+			_impact.play($Visual.sprite if $Visual.has_art() else self)
 			if theme == null:
 				_fx.play(&"hit-spark", Vector2.ZERO, 0.5, Color(1, 0.55, 0.65, 0.75))
 			else:
@@ -52,17 +53,25 @@ func show_feedback(hp: int, cap: int, guard: int, theme: BattleFXTheme = null) -
 	_last_hp = hp
 	_last_cap = cap
 
+func reset_feedback() -> void:
+	_last_hp = -1
+	_impact.reset()
+
+func draw_personal_hit(canvas: CanvasItem, center: Vector2, factor: float) -> void:
+	_impact.draw_cut(canvas, center, 0.43 * factor)
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED:
 		if not is_visible_in_tree():
-			_last_hp = -1
 			clear_trail()
 		set_process(is_visible_in_tree() and needs_motion())
 
 @onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
+@onready var _impact := preload("res://scripts/battle/impact_frames.gd").new()
 
 func _ready() -> void:
 	add_child(_fx)
+	add_child(_impact)
 	_update_appearance()
 	set_process(is_visible_in_tree() and needs_motion())
 

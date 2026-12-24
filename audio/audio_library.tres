@@ -2,39 +2,23 @@
 
 [ext_resource type="Script" uid="uid://ct867mjl4raat" path="res://scripts/audio/audio_library.gd" id="1"]
 [ext_resource type="AudioStream" uid="uid://cloth45aviu0m" path="res://audio/music/world/Vital_Soul_The_Arrival_Loop.ogg" id="2_arrival"]
-
-[sub_resource type="Resource" id="Resource_n6fec"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_bass_drop.wav"
-
-[sub_resource type="Resource" id="Resource_ai8j6"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_eight_track_grid.wav"
-
-[sub_resource type="Resource" id="Resource_a22k1"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_finale_finish.wav"
-
-[sub_resource type="Resource" id="Resource_vdqyl"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_finale_start.wav"
-
-[sub_resource type="Resource" id="Resource_v1ftp"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_spotlight.wav"
-
-[sub_resource type="Resource" id="Resource_wy15s"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_tentacle_mix.wav"
-
-[sub_resource type="Resource" id="Resource_wppay"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_warning.wav"
-
-[sub_resource type="Resource" id="Resource_gkxuj"]
-metadata/__load_path__ = "res://audio/sfx/battle/emman/emman_waveform.wav"
+[ext_resource type="AudioStream" uid="uid://c6a7e0bcp51bv" path="res://audio/sfx/battle/emman/emman_finale_finish.wav" id="Resource_a22k1"]
+[ext_resource type="AudioStream" uid="uid://sbtjl63myiir" path="res://audio/sfx/battle/emman/emman_eight_track_grid.wav" id="Resource_ai8j6"]
+[ext_resource type="AudioStream" uid="uid://bava75vjtnovu" path="res://audio/sfx/battle/emman/emman_waveform.wav" id="Resource_gkxuj"]
+[ext_resource type="AudioStream" uid="uid://rbjui8jhwb06" path="res://audio/sfx/battle/emman/emman_bass_drop.wav" id="Resource_n6fec"]
+[ext_resource type="AudioStream" uid="uid://cphldv6hdppvb" path="res://audio/sfx/battle/emman/emman_spotlight.wav" id="Resource_v1ftp"]
+[ext_resource type="AudioStream" uid="uid://x0skruln02hs" path="res://audio/sfx/battle/emman/emman_finale_start.wav" id="Resource_vdqyl"]
+[ext_resource type="AudioStream" uid="uid://c2m60ypbhs1ak" path="res://audio/sfx/battle/emman/emman_warning.wav" id="Resource_wppay"]
+[ext_resource type="AudioStream" uid="uid://d2sgwimjgw32y" path="res://audio/sfx/battle/emman/emman_tentacle_mix.wav" id="Resource_wy15s"]
 
 [resource]
 script = ExtResource("1")
-emman_bass_drop = SubResource("Resource_n6fec")
-emman_waveform = SubResource("Resource_gkxuj")
-emman_spotlight = SubResource("Resource_v1ftp")
-emman_tentacle_mix = SubResource("Resource_wy15s")
-emman_eight_track_grid = SubResource("Resource_ai8j6")
-emman_warning = SubResource("Resource_wppay")
-emman_finale_start = SubResource("Resource_vdqyl")
-emman_finale_finish = SubResource("Resource_a22k1")
+emman_bass_drop = ExtResource("Resource_n6fec")
+emman_waveform = ExtResource("Resource_gkxuj")
+emman_spotlight = ExtResource("Resource_v1ftp")
+emman_tentacle_mix = ExtResource("Resource_wy15s")
+emman_eight_track_grid = ExtResource("Resource_ai8j6")
+emman_warning = ExtResource("Resource_wppay")
+emman_finale_start = ExtResource("Resource_vdqyl")
+emman_finale_finish = ExtResource("Resource_a22k1")
 menu_music = ExtResource("2_arrival")

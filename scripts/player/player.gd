@@ -56,6 +56,7 @@ func apply_movement(movement: Vector2) -> void:
 		# Idle top-down bodies stay put; collision recovery must not push them.
 		move_and_slide()
 	update_animation(is_moving)
+	AudioManager.footsteps(self, global_position, is_moving)
 
 func update_animation(is_moving: bool) -> void:
 	var state := "walk" if is_moving else "idle"

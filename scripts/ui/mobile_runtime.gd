@@ -64,11 +64,13 @@ func _ready() -> void:
 	preferences = SETTINGS.instantiate()
 	pages.add_child(preferences)
 	resume_button = _button("Resume", _close_page)
+	resume_button.add_to_group("semantic_audio")
 	_menu_actions.append(_button("Settings", _show_settings))
 	var save_row := HBoxContainer.new()
 	pages.add_child(save_row)
 	_menu_actions.append(save_row)
 	_save_button = Button.new()
+	_save_button.add_to_group("semantic_audio")
 	_save_button.text = "Save"
 	_save_button.set_script(RETRO_BUTTON)
 	_save_button.theme_type_variation = &"QuietButton"
@@ -77,6 +79,7 @@ func _ready() -> void:
 	_save_button.pressed.connect(func() -> void: SaveManager.save_campaign())
 	save_row.add_child(_save_button)
 	_load_button = Button.new()
+	_load_button.add_to_group("semantic_audio")
 	_load_button.text = "Load"
 	_load_button.set_script(RETRO_BUTTON)
 	_load_button.theme_type_variation = &"QuietButton"
@@ -156,6 +159,7 @@ func _has_world() -> bool:
 
 func open_menu() -> void:
 	if root.visible: return
+	AudioManager.play_event(&"ui_open")
 	var in_battle := get_tree().get_nodes_in_group("battle_input").any(func(view: Node) -> bool: return view.is_active())
 	_shell.theme = MidnightUI.skin() if in_battle else null
 	title.add_theme_font_size_override("font_size", MidnightUI.TYPE if in_battle else 22)
@@ -183,6 +187,7 @@ func open_menu() -> void:
 
 func _close_page() -> void:
 	if preferences.visible:
+		AudioManager.play_event(&"ui_cancel")
 		preferences.hide()
 		for control in _menu_actions: control.show()
 		title.text = "LOCAL MENU" if NetworkManager.is_session_active() else "PAUSED"
@@ -196,6 +201,7 @@ func _close_page() -> void:
 	close_menu()
 
 func close_menu() -> void:
+	if root.visible: AudioManager.play_event(&"ui_close")
 	root.hide()
 	_state_timer.stop()
 	if _owned_pause:
@@ -203,10 +209,15 @@ func close_menu() -> void:
 		_owned_pause = false
 	_release_input()
 	if _focus_before != null:
-		var focus: Control = _focus_before.get_ref()
-		if is_instance_valid(focus) and focus.is_visible_in_tree(): focus.grab_focus.call_deferred()
+		_restore_focus.call_deferred(_focus_before)
 	_focus_before = null
 	get_parent().refresh_gameplay_controls()
+
+func _restore_focus(previous: WeakRef) -> void:
+	# Return to Menu can detach the whole world during this frame.
+	var focus := previous.get_ref() as Control
+	if is_inside_tree() and not root.visible and is_instance_valid(focus) and focus.is_visible_in_tree():
+		focus.grab_focus()
 
 func _leave() -> void:
 	close_menu()

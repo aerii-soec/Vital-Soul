@@ -190,7 +190,8 @@ func _landmarks(room: StringName) -> void:
 					_foot(x, 130, 36, 10)
 		&"GrandFoyer":
 			_foot(320, 113, 93, 12)
-		&"RehearsalHall", &"GrandTheatre", &"PrivateBox":
+		# RehearsalHall has its own stage wings and a walkable center aisle.
+		&"GrandTheatre", &"PrivateBox":
 			_foot(320, 132, 274, 15)
 		&"MirrorGallery":
 			for x in [112, 224, 416, 528]:

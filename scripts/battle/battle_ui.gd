@@ -64,6 +64,7 @@ func _ready() -> void:
 		if not _gate: controller.submit_battle_action())
 	$Controls/Continue.pressed.connect(func() -> void:
 		if not _gate: controller.close_battle())
+	$Controls/Menu.add_to_group("semantic_audio")
 	$Controls/Menu.pressed.connect(func() -> void: get_tree().call_group("local_input_gate", "open_menu"))
 
 func _resize() -> void:
@@ -414,11 +415,13 @@ func _choose(command: int) -> void:
 
 	if command == BattleModel.Command.ACT and _state.get("enemy_state",{}).get("act_command_disabled",false): return
 	if command == BattleModel.Command.ACT:
-		AudioManager.play_event(&"ui_confirm")
+		AudioManager.play_event(&"battle_act")
 		_open_act_menu()
 		return
 
-	AudioManager.play_event(&"battle_command")
+	# GAMBLE has its own cue when the host accepts and opens the reels.
+	if command == BattleModel.Command.FIGHT: AudioManager.play_event(&"battle_command")
+	elif command == BattleModel.Command.DEFEND: AudioManager.play_event(&"battle_mercy")
 	controller.submit_command(BattleModel.Command.MERCY if command==BattleModel.Command.DEFEND else command)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -552,7 +555,7 @@ func _choose_act(
 	act_menu.visible = false
 	commands.visible = true
 
-	AudioManager.play_event(&"battle_act")
+	AudioManager.play_event(&"ui_item_select")
 	controller.submit_act(act_id)
 
 

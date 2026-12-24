@@ -5,7 +5,7 @@ signal touch_debug_changed(enabled: bool)
 
 @export var preferences_path: String = "user://settings.cfg"
 
-@onready var menu: VBoxContainer = $SafeArea/Center/Pages/Menu
+@onready var menu: HBoxContainer = $SafeArea/Center/Pages/Menu
 @onready var play: VBoxContainer = $SafeArea/Center/Pages/Play
 @onready var internet: VBoxContainer = $SafeArea/Center/Pages/Internet
 @onready var internet_name: LineEdit = $SafeArea/Center/Pages/Internet/Name
@@ -30,22 +30,18 @@ func _ready() -> void:
 	var count := 0
 	for ending in preload("res://scripts/story/campaign_ending_resolver.gd").IDS:
 		if ending in unlocked: count+=1
-	if count>0:
-		var completion:=Label.new()
-		completion.text="ENDINGS %d/4" % count
-		completion.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		completion.modulate=Color("9c92ac")
-		menu.add_child(completion)
+	$SafeArea/Center.endings = count
 	preferences.load(preferences_path)
 
 	name_field.text = SaveManager.get_profile_name()
 	internet_name.text = name_field.text
 
-	debug_performance.visible = OS.is_debug_build()
-	debug_touch.visible = OS.is_debug_build()
-	settings.get_node("DevelopmentLabel").visible = OS.is_debug_build()
-	settings.get_node("DevelopmentDivider").visible = OS.is_debug_build()
-	settings.get_node("Help").visible = OS.is_debug_build()
+	# Scroll the extra debug controls with preferences. Keep Back reachable
+	# while a player changes movement mode at the bottom of the list.
+	for item in ["DevelopmentDivider", "DevelopmentLabel", "DebugTouch", "DebugPerformance", "Help"]:
+		var control := settings.get_node(item) as Control
+		control.visible = OS.is_debug_build()
+		control.reparent(settings.get_node("Preferences").contents, false)
 
 	debug_performance.set_pressed_no_signal(
 		bool(SaveManager.get_setting("debug_performance", false))
@@ -198,13 +194,7 @@ func show_page(page: Control) -> void:
 	]:
 		candidate.visible = candidate == page
 
-	$SafeArea/Center.set_page_width(
-		360
-		if page == menu
-		else 480
-		if page == settings or page == credits
-		else 448
-	)
+	$SafeArea/Center.present(page)
 
 	var focused := get_viewport().gui_get_focus_owner()
 

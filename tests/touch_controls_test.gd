@@ -27,6 +27,11 @@ func drag(index: int, point: Vector2) -> void:
 
 func run_checks() -> void:
 	root.size = Vector2i(640, 360)
+	var save := root.get_node("SaveManager")
+	var original: Dictionary = save.get_profile()["settings"].duplicate()
+	save.set_setting("debug_touch", false)
+	save.set_setting("mobile_control_type", "joystick")
+	save.set_setting("mobile_control_side", "left")
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	main.open_offline_test_room()
@@ -137,6 +142,38 @@ func run_checks() -> void:
 	Input.parse_input_event(mouse)
 	Input.flush_buffered_events()
 	check(overlay.get_movement_vector().is_zero_approx(), "Mouse debug joystick did not release")
+	# Use the actual pause preference and drive the shared touch surface.
+	var selector: OptionButton = runtime.preferences._widgets.mobile_control_type
+	selector.item_selected.emit(1)
+	check(overlay.joystick.pad_mode and selector.selected == 1, "Pad selection was not applied")
+	for side in ["left", "right"]:
+		save.set_setting("mobile_control_side", side)
+		await process_frame
+		var box: Rect2 = overlay.joystick.get_global_rect()
+		var middle := box.get_center()
+		check((middle.x < overlay.controls.size.x * 0.5) == (side == "left"), "Pad on incorrect side")
+		touch(7, middle, true)
+		check(overlay.get_movement_vector() == Vector2.ZERO, "Pad center should rest")
+		for axis: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
+			drag(7, middle + axis * box.size.x * 0.34 + axis.orthogonal() * 4)
+			await physics_frame
+			await physics_frame
+			check(overlay.get_movement_vector() == axis and player.velocity.normalized() == axis, "Pad axis " + str(axis))
+		touch(8, overlay.interact_button.position, true)
+		check(Input.is_action_pressed("interact") and overlay.get_movement_vector() == Vector2.LEFT, "Pad plus interact")
+		touch(8, overlay.interact_button.position, false)
+		drag(7, middle)
+		check(overlay.get_movement_vector() == Vector2.ZERO, "Pad center drag stuck")
+		touch(7, middle, false)
+		touch(9, middle + Vector2(0, -39), true)
+		check(overlay.get_movement_vector() == Vector2.UP, "Pad press from rest")
+		touch(9, middle, false)
+		check(overlay.get_movement_vector() == Vector2.ZERO, "Pad release stuck")
+	touch(7, overlay.joystick.get_global_rect().get_center() + Vector2.RIGHT * 35, true)
+	selector.item_selected.emit(0)
+	check(not overlay.joystick.pad_mode and overlay.joystick.touch_index == -1 and overlay.get_movement_vector().is_zero_approx(), "Type switch retained touch")
+	touch(7, center, false)
+	save.set_setting("mobile_control_side", "left")
 	# Resize the viewport to representative landscape aspect ratios.
 	for resolution in [Vector2i(640, 360), Vector2i(800, 360), Vector2i(640, 480)]:
 		root.size = resolution
@@ -148,8 +185,10 @@ func run_checks() -> void:
 			var radius: float = button.shape.radius
 			check(bounds.encloses(Rect2(button.position - Vector2.ONE * radius, Vector2.ONE * radius * 2)), "Button outside viewport")
 		check(overlay.interact_button.position.x > overlay.action_button.position.x, "Action is not beside Interact")
+	for key in ["debug_touch", "mobile_control_type", "mobile_control_side"]:
+		save.set_setting(key, original.get(key, save.SETTING_DEFAULTS[key]))
 	main.queue_free()
-	await process_frame
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	if failures == 0:
 		print("PASS: touch Player movement, multitouch actions, diagonals, desktop coexistence, visibility, focus cleanup, and landscape layouts.")
 	quit(0 if failures == 0 else 1)

@@ -215,9 +215,7 @@ func run() -> void:
 	check(peak > 0 and peak_details > 0, "No rendered coverage")
 	world.queue_free()
 	await process_frame
-	for child in root.get_node("AudioManager").get_children():
-		if child is AudioStreamPlayer: child.stop()
-	await create_timer(0.5).timeout
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	print("[VS04] %d definitions/routes, %d patterns, %d packets, %d samples, %d rendered patterns, peak %d hazards / %d decorated" % [
 		encounters, seen.size(), packets, frames, rendered.size(), peak, peak_details])
 	print("PASS: battle FX coverage and presentation isolation" if failures == 0 else "FAIL: %d battle FX checks" % failures)

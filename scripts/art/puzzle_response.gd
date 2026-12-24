@@ -21,5 +21,6 @@ func observe(owner_node: Node2D, state: Variant, effect: StringName,
 	_cues.clear()
 	queue_redraw()
 	if not effect.is_empty():
+		AudioManager.puzzle(owner_node, effect, at)
 		play(effect, at, scale_factor, tint)
 	return true

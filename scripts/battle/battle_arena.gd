@@ -50,7 +50,15 @@ func _on_resize() -> void:
 
 func set_battle_visible(enabled: bool) -> void:
 	set_process(enabled and not _attack.is_empty())
-	for soul in souls.get_children(): soul.set_process(enabled and soul.is_visible_in_tree() and soul.needs_motion())
+	for soul in souls.get_children():
+		# Chambers hide the shared proxy but keep its damage history until battle ends.
+		if not enabled: soul.reset_feedback()
+		soul.set_process(enabled and soul.is_visible_in_tree() and soul.needs_motion())
+
+func draw_personal_hit(peer_id: int, center: Vector2, factor: float) -> void:
+	var soul := souls.get_node_or_null(str(peer_id))
+	if soul != null: soul.draw_personal_hit(self, center, factor)
+
 func _extent(logical: Vector2) -> Vector2:
 	return logical * maxf(0.01, minf((size.x - 8) / logical.x, (size.y - 8) / logical.y))
 
@@ -142,8 +150,10 @@ func _layout_souls() -> void:
 			soul.scale = rect.size / BattleModel.ARENA_SIZE
 			soul.destination = rect.position + _positions[String(soul.name)] * (rect.size / BattleModel.ARENA_SIZE)
 func _draw() -> void:
-	draw_set_transform(_presentation_offset)
 	var rect := _arena_rect()
+	# While resizing, each half-height chamber needs 6 px of gutters and a 1 px inset per edge.
+	if rect.size.y <= 16.0: return
+	draw_set_transform(_presentation_offset)
 
 	var component := BattleJherome.component(_attack, _visual_attack_elapsed()) if BattleJherome.enabled(_attack) else {}
 	var morph := _uses_morph(component)

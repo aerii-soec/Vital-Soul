@@ -1,6 +1,6 @@
 class_name GameAudioLibrary
 extends Resource
-## Optional local audio assignments. Null streams are intentionally silent.
+## Optional overrides. Unassigned effects use the imported SFX catalog.
 @export_group("World Sound Effects")
 @export var interaction: AudioStream
 @export var room_transition: AudioStream

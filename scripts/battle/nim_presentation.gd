@@ -94,8 +94,12 @@ func draw(canvas: Control, rect: Rect2, packet: Dictionary, time: float, timelin
 			var alive := true
 			for p in personal:
 				if not echo and int(p.peer_id)==int(record.peer_id): alive=int(p.get("health",1))>0
-			if alive: soul(canvas,BattlePersonalArenas.identity_rect(rect,slot),point,slot,echo,int(record.get("peer_id",0)) in invulnerable)
-			else: label(canvas,BattlePersonalArenas.identity_rect(rect,slot).get_center(),"DOWN",9,Color("96839e"))
+			var cell := BattlePersonalArenas.identity_rect(rect,slot)
+			if alive: soul(canvas,cell,point,slot,echo,int(record.get("peer_id",0)) in invulnerable)
+			else: label(canvas,cell.get_center(),"DOWN",9,Color("96839e"))
+			if not echo:
+				var factor := cell.size / BattleModel.ARENA_SIZE
+				canvas.draw_personal_hit(int(record.peer_id), cell.position + point * factor, factor.x)
 		elif echo:
 			soul(canvas,rect,point,slot,true)
 			label(canvas,rect.position+point*rect.size/BattleModel.ARENA_SIZE+Vector2(-10,12),"ECHO",7,Color("9c86ab"))

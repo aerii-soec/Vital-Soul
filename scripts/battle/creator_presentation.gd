@@ -100,6 +100,7 @@ func _draw_personal(canvas: Control, rect: Rect2, component: Dictionary, peer: i
 		effects.render(canvas, hazard)
 	var soul := rect.position + Vector2(s.position) * factor
 	if int(s.get("health",1)) <= 0:
+		canvas.draw_personal_hit(int(s.peer_id), soul, factor.x)
 		canvas.draw_string(ThemeDB.fallback_font,soul,"FALLEN",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("897b91"))
 		return
 	var soul_ink: Color = COLORS[int(s.slot) % COLORS.size()]
@@ -107,6 +108,7 @@ func _draw_personal(canvas: Control, rect: Rect2, component: Dictionary, peer: i
 	if int(s.get("health",1)) > 0:
 		canvas.draw_rect(Rect2(soul - Vector2(6,6) * factor,Vector2(12,12) * factor),soul_ink)
 		canvas.draw_string(ThemeDB.fallback_font,soul + Vector2(-2,3),str(int(s.slot) + 1),HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("241b29"))
+		canvas.draw_personal_hit(int(s.peer_id), soul, factor.x)
 	if int(s.mode) == 1:
 		canvas.draw_arc(soul,14 * factor.x,0,TAU,20,Color("b2c4e2"),1)
 		canvas.draw_line(soul,soul + Vector2(s.facing) * 18 * factor,Color("f3d998"),3)

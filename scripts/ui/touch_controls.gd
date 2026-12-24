@@ -43,7 +43,8 @@ func _setting_changed(key: String, _value: Variant) -> void:
 func _apply_settings() -> void:
 	controls.modulate.a = float(SaveManager.get_setting("mobile_control_opacity", 0.75))
 	var factor := float(SaveManager.get_setting("mobile_control_size", 1.0))
-	joystick.size = Vector2.ONE * 112 * factor
+	joystick.pad_mode = SaveManager.get_setting("mobile_control_type", "joystick") == "pad"
+	joystick.size = Vector2.ONE * (maxf(112, roundf(132 * factor)) if joystick.pad_mode else 112 * factor)
 	for button in [interact_button, action_button, pause_button]:
 		# Small-control preference must not shrink a touch target below 44 units.
 		button.scale = Vector2.ONE * maxf(factor, 22.0 / (button.shape as CircleShape2D).radius)

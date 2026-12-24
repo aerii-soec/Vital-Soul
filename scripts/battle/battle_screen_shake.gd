@@ -1,5 +1,17 @@
 extends Node
 ## Cosmetic battle offset only. No camera, input, layout, or gameplay mutation.
+# Strength in internal pixels and duration in seconds. Emman and creator
+# gravity retain their authored presentation tracks.
+const RELEASE_COOLDOWN := 0.55
+const HEAVY := {
+	"table_rush": Vector2(2, 0.10),
+	"iron_rush": Vector2(3, 0.12), "groundbreaker": Vector2(4, 0.17),
+	"breaking_line": Vector2(3, 0.12), "shatter_drive": Vector2(3, 0.14),
+	"stone_impale": Vector2(3, 0.12), "molten_fracture": Vector2(2, 0.13),
+	"accidental_apocalypse": Vector2(4, 0.18), "authors_decree": Vector2(2, 0.11),
+	"nim_the_convergence": Vector2(3, 0.14), "vital_dead_pulse": Vector2(3, 0.15),
+	"vital_final_refusal": Vector2(4, 0.18),
+}
 @export_range(0.0,2.0,0.1) var strength_multiplier: float = 1.0
 @export_range(0.0,8.0,0.5) var max_offset_pixels: float = 4.0
 @export_range(0.0,8.0,0.5) var hit_strength: float = 3.0
@@ -11,6 +23,8 @@ var _remaining := 0.0
 var _duration := 0.0
 var _strength := 0.0
 var _clock := 0.0
+var _arena_only := false
+var _next_release := 0.0
 @onready var controller: Node = get_parent().get_node("Controller")
 @onready var cues: Node = get_parent().get_node("EmmanAttackAudio")
 @onready var arena: Control = get_parent().get_node("Screen/SafeArea/Layout/BattleArena")
@@ -28,10 +42,18 @@ func _ready() -> void:
 func player_hit() -> void:
 	kick(hit_strength,hit_duration)
 
-func kick(strength: float, seconds: float, limit_pixels: float = -1.0) -> void:
+func heavy_release(pattern: String, elapsed: float) -> void:
+	if not HEAVY.has(pattern) or elapsed < _next_release: return
+	if int(controller.view.get("phase", -1)) != BattleModel.Phase.DODGE: return
+	_next_release = elapsed + RELEASE_COOLDOWN
+	var beat: Vector2 = HEAVY[pattern]
+	kick(beat.x, beat.y, -1.0, true)
+
+func kick(strength: float, seconds: float, limit_pixels: float = -1.0, arena_only := false) -> void:
 	if get_tree().paused or not arena.is_visible_in_tree(): return
 	var amplitude := clampf(strength * strength_multiplier,0,max_offset_pixels if limit_pixels < 0 else limit_pixels)
 	if amplitude <= 0 or seconds <= 0: return
+	_arena_only = arena_only and (_remaining <= 0.0 or _arena_only)
 	# Concurrent beats refresh a single envelope instead of stacking transforms.
 	_strength = maxf(_strength,amplitude)
 	_remaining = maxf(_remaining,minf(seconds,0.25))
@@ -55,14 +77,16 @@ func _process(delta: float) -> void:
 
 func _apply(offset: Vector2) -> void:
 	if is_instance_valid(arena): arena.set_presentation_offset(offset)
-	if is_instance_valid(enemy): enemy.set_presentation_offset(offset)
+	if is_instance_valid(enemy): enemy.set_presentation_offset(Vector2.ZERO if _arena_only else offset)
 
 func _state_changed(state: Dictionary) -> void:
 	if not bool(state.get("active",false)) or int(state.get("phase",-1)) != BattleModel.Phase.DODGE:
 		_gravity_cues.clear()
+		_next_release = 0.0
 		reset()
 
 func reset() -> void:
+	_arena_only = false
 	_remaining = 0
 	_duration = 0
 	_strength = 0

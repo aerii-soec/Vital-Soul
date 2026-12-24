@@ -6,6 +6,11 @@ extends Button
 		if value == glyph: return
 		glyph = value
 		if is_node_ready(): _style()
+var symbol: Texture2D:
+	set(value):
+		if symbol == value: return
+		symbol = value
+		if is_node_ready(): _style()
 var _cursor := 0.0
 var _motion: Tween
 
@@ -17,7 +22,7 @@ func _ready() -> void:
 
 func _style() -> void:
 	var selected := has_focus() and is_visible_in_tree() and not disabled
-	if glyph >= 0:
+	if glyph >= 0 or symbol:
 		theme_type_variation = &"CommandChosen" if selected else &"Command"
 	else:
 		theme_type_variation = &"Chosen" if selected else &""
@@ -33,13 +38,14 @@ func _slide(value: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if glyph < 0 and (disabled or not has_focus()): return
+	var image := MidnightUI.icon(glyph) if glyph >= 0 else symbol
+	if not image and (disabled or not has_focus()): return
 	var label_width := get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, get_theme_font_size("font_size")).x
-	var room := (size.x - label_width - (26 if glyph >= 0 else 0)) * 0.5
-	if glyph >= 0:
+	var room := (size.x - label_width - (26 if image else 0)) * 0.5
+	if image:
 		var active := has_focus() or get_draw_mode() in [DRAW_PRESSED, DRAW_HOVER_PRESSED]
 		var tint := MidnightUI.DISABLED if disabled else MidnightUI.DARK if active else MidnightUI.PAPER
-		draw_texture(MidnightUI.icon(glyph), Vector2(room, size.y * 0.5 - 9).round(), tint)
+		draw_texture(image, Vector2(room, (size.y - image.get_height()) * 0.5).round(), tint)
 	if disabled or not has_focus() or room < 10 or text.contains("\n"): return
 	var width := 6 if room >= 16 else 4
 	var origin := Vector2(width + roundf(_cursor), roundf(size.y * 0.5))

@@ -1,31 +1,27 @@
-[gd_scene format=3]
-[ext_resource type="AudioStream" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
-[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+[gd_scene format=3 uid="uid://bn3pe1rd2aqvk"]
+
+[ext_resource type="Script" uid="uid://dry3wpc4mu81k" path="res://scripts/world/memory_anchor.gd" id="anchor"]
+[ext_resource type="Script" uid="uid://yd6dibvvrcye" path="res://scripts/art/theatre_environment.gd" id="architecture"]
+[ext_resource type="Texture2D" uid="uid://b6lu24a4xdpi5" path="res://art/environment/props/v3/bench.png" id="bench"]
+[ext_resource type="Script" uid="uid://crod40sceij0l" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://dc170y2e0rs2e" path="res://scripts/chapter3/evidence.gd" id="evidence"]
 [ext_resource type="PackedScene" path="res://scenes/world/objects/room_exit.tscn" id="exit"]
-[ext_resource type="Script" path="res://scripts/chapter1/route_exit.gd" id="gate"]
-[ext_resource type="Script" path="res://scripts/world/room_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://bwbyw2x0o7vr0" path="res://scripts/chapter1/route_exit.gd" id="gate"]
 [ext_resource type="PackedScene" path="res://scenes/world/chapter1/chapter_inspectable.tscn" id="inspect"]
-[ext_resource type="Script" path="res://scripts/chapter3/evidence.gd" id="evidence"]
-[ext_resource type="Script" path="res://scripts/world/memory_layer.gd" id="layer"]
-[ext_resource type="Script" path="res://scripts/world/memory_anchor.gd" id="anchor"]
-[ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="hitbox"]
-[ext_resource type="Script" path="res://scripts/art/theatre_environment.gd" id="architecture"]
-[ext_resource type="Script" path="res://scripts/world/audience_echoes.gd" id="echoes"]
-[ext_resource type="Script" path="res://scripts/world/investigation_interactable.gd" id="investigation"]
+[ext_resource type="Texture2D" uid="uid://drxmtc8bi2xrm" path="res://art/environment/props/v3/lamp.png" id="lamp"]
+[ext_resource type="Script" uid="uid://cijf0kpnbfamn" path="res://scripts/world/memory_layer.gd" id="layer"]
+[ext_resource type="AudioStream" uid="uid://48xf6ldr730t" path="res://audio/music/world/Vital_Soul_Chapter_3_Masks_Exploration_Trimmed_1_2s.ogg" id="music"]
+[ext_resource type="Texture2D" uid="uid://wwbdnvrh13gt" path="res://art/environment/props/v3/notice.png" id="notice"]
 [ext_resource type="PackedScene" path="res://scenes/world/chapter3/perspective_control.tscn" id="perspective"]
-[ext_resource type="Script" path="res://scripts/art/perspective_visual.gd" id="ray"]
-[ext_resource type="PackedScene" path="res://scenes/world/chapter3/stanly.tscn" id="stanly"]
-[ext_resource type="PackedScene" path="res://scenes/art/stanly_visual.tscn" id="art"]
-[ext_resource type="Script" path="res://scripts/art/theatre_projection.gd" id="projection"]
-[ext_resource type="Texture2D" path="res://art/environment/props/v3/house.png" id="house"]
-[ext_resource type="Texture2D" path="res://art/environment/props/v3/lamp.png" id="lamp"]
-[ext_resource type="Texture2D" path="res://art/environment/props/v3/bench.png" id="bench"]
-[ext_resource type="Texture2D" path="res://art/environment/props/v3/notice.png" id="notice"]
-[ext_resource type="Texture2D" path="res://art/environment/props/v3/basin.png" id="basin"]
-[sub_resource type="CircleShape2D" id="Reach"]
-radius = 18.0
+[ext_resource type="Script" uid="uid://c8atk5g05xq35" path="res://scripts/art/perspective_visual.gd" id="ray"]
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room"]
+
 [sub_resource type="RectangleShape2D" id="PropShape"]
 size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="StageWingShape"]
+size = Vector2(74, 15)
+
 [sub_resource type="SceneReplicationConfig" id="State"]
 properties/0/path = NodePath("Objects/Back:revision")
 properties/0/spawn = true
@@ -52,239 +48,243 @@ properties/7/path = NodePath("Objects/PerspectiveInstructions:revision")
 properties/7/spawn = true
 properties/7/replication_mode = 2
 
-[node name="RehearsalHall" instance=ExtResource("room")]
-background_music = ExtResource("music")
+[node name="RehearsalHall" unique_id=2090556548 instance=ExtResource("room")]
 room_id = &"RehearsalHall"
+background_music = ExtResource("music")
 
-[node name="MemoryLayer" type="Node2D" parent="."]
-script = ExtResource("layer")
-present_path = NodePath("../Objects/Present")
-memory_path = NodePath("../Objects/Memory")
-
-[node name="Back" parent="Objects" instance=ExtResource("exit")]
+[node name="Back" parent="Objects" index="0" unique_id=546573840 instance=ExtResource("exit")]
 position = Vector2(65, 245)
-interaction_id = &"rehearsal_hall_back"
 script = ExtResource("gate")
-display_name = "Back"
+required_flag = ""
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "The nearby Pulse system needs repair first."
 destination_room = &"DressingHall"
 destination_entry = &"east_entry"
-required_flag = ""
+interaction_id = &"rehearsal_hall_back"
+display_name = "Back"
 
-[node name="Forward" parent="Objects" instance=ExtResource("exit")]
+[node name="Forward" parent="Objects" index="1" unique_id=1021519403 instance=ExtResource("exit")]
 position = Vector2(575, 245)
-interaction_id = &"rehearsal_hall_forward"
 script = ExtResource("gate")
-display_name = "MirrorGallery"
+required_flag = "stanly_puzzle_2_complete"
+additional_flags = []
+closed_texture = null
+open_texture = null
+blocked_message = "Recover this room's evidence and finish its reconstruction first."
 destination_room = &"MirrorGallery"
 destination_entry = &"west_entry"
-required_flag = "stanly_puzzle_2_complete"
-blocked_message = "Recover this room's evidence and finish its reconstruction first."
+interaction_id = &"rehearsal_hall_forward"
+display_name = "MirrorGallery"
 
-[node name="MemoryAnchor" parent="Objects" instance=ExtResource("inspect")]
+[node name="MemoryAnchor" parent="Objects" index="2" unique_id=1947468114 instance=ExtResource("inspect")]
 position = Vector2(84, 280)
-interaction_id = &"rehearsal_hall_memoryanchor"
 script = ExtResource("anchor")
+discovered_key = "stanly_anchor_rehearsal"
+interaction_id = &"rehearsal_hall_memoryanchor"
 display_name = "Memory Anchor"
 interaction_prompt = "Shift Present / Memory"
-discovered_key = "stanly_anchor_rehearsal"
 
-[node name="Marker" parent="Objects/MemoryAnchor"]
-visible = false
-[node name="Present" type="Node2D" parent="Objects"]
+[node name="Present" type="Node2D" parent="Objects" index="3" unique_id=1480173609]
 y_sort_enabled = true
 
-[node name="Architecture" type="Node2D" parent="Objects/Present"]
+[node name="Architecture" type="Node2D" parent="Objects/Present" index="0" unique_id=405019796]
 z_index = -18
+texture_filter = 1
 script = ExtResource("architecture")
 kind = 3
-memory = false
 
-[node name="LeftLamp" type="Sprite2D" parent="Objects/Present"]
+[node name="LeftLamp" type="Sprite2D" parent="Objects/Present" index="1" unique_id=490424032]
+modulate = Color(0.65, 0.62, 0.7, 1)
+texture_filter = 1
 position = Vector2(104, 145)
-texture_filter = 1
 texture = ExtResource("lamp")
-offset = Vector2(0, -32.0)
-modulate = Color(0.65,0.62,0.70,1)
+offset = Vector2(0, -32)
 
-[node name="RightLamp" type="Sprite2D" parent="Objects/Present"]
+[node name="RightLamp" type="Sprite2D" parent="Objects/Present" index="2" unique_id=499475483]
+modulate = Color(0.65, 0.62, 0.7, 1)
+texture_filter = 1
 position = Vector2(536, 145)
-texture_filter = 1
 texture = ExtResource("lamp")
-offset = Vector2(0, -32.0)
-modulate = Color(0.65,0.62,0.70,1)
+offset = Vector2(0, -32)
 
-[node name="LeftBench" type="Sprite2D" parent="Objects/Present"]
+[node name="LeftBench" type="Sprite2D" parent="Objects/Present" index="3" unique_id=1342255431]
+modulate = Color(0.65, 0.62, 0.7, 1)
+texture_filter = 1
 position = Vector2(156, 292)
-texture_filter = 1
 texture = ExtResource("bench")
-offset = Vector2(0, -13.0)
-modulate = Color(0.65,0.62,0.70,1)
+offset = Vector2(0, -13)
 
-[node name="RightBench" type="Sprite2D" parent="Objects/Present"]
+[node name="RightBench" type="Sprite2D" parent="Objects/Present" index="4" unique_id=1339564258]
+modulate = Color(0.65, 0.62, 0.7, 1)
+texture_filter = 1
 position = Vector2(478, 292)
-texture_filter = 1
 texture = ExtResource("bench")
-offset = Vector2(0, -13.0)
-modulate = Color(0.65,0.62,0.70,1)
+offset = Vector2(0, -13)
 
-[node name="TicketBoard" type="Sprite2D" parent="Objects/Present"]
-position = Vector2(106, 194)
+[node name="TicketBoard" type="Sprite2D" parent="Objects/Present" index="5" unique_id=264187649]
+modulate = Color(0.65, 0.62, 0.7, 1)
 texture_filter = 1
+position = Vector2(106, 194)
 texture = ExtResource("notice")
-offset = Vector2(0, -22.0)
-modulate = Color(0.65,0.62,0.70,1)
+offset = Vector2(0, -22)
 
-[node name="Memory" type="Node2D" parent="Objects"]
-y_sort_enabled = true
+[node name="Memory" type="Node2D" parent="Objects" index="4" unique_id=681514092]
 visible = false
+y_sort_enabled = true
 
-[node name="Architecture" type="Node2D" parent="Objects/Memory"]
+[node name="Architecture" type="Node2D" parent="Objects/Memory" index="0" unique_id=1480867425]
 z_index = -18
+texture_filter = 1
 script = ExtResource("architecture")
 kind = 3
 memory = true
 
-[node name="LeftLamp" type="Sprite2D" parent="Objects/Memory"]
+[node name="LeftLamp" type="Sprite2D" parent="Objects/Memory" index="1" unique_id=768197644]
+texture_filter = 1
 position = Vector2(104, 145)
-texture_filter = 1
 texture = ExtResource("lamp")
-offset = Vector2(0, -32.0)
+offset = Vector2(0, -32)
 
-[node name="RightLamp" type="Sprite2D" parent="Objects/Memory"]
+[node name="RightLamp" type="Sprite2D" parent="Objects/Memory" index="2" unique_id=982868106]
+texture_filter = 1
 position = Vector2(536, 145)
-texture_filter = 1
 texture = ExtResource("lamp")
-offset = Vector2(0, -32.0)
+offset = Vector2(0, -32)
 
-[node name="LeftBench" type="Sprite2D" parent="Objects/Memory"]
+[node name="LeftBench" type="Sprite2D" parent="Objects/Memory" index="3" unique_id=1379314369]
+texture_filter = 1
 position = Vector2(156, 292)
-texture_filter = 1
 texture = ExtResource("bench")
-offset = Vector2(0, -13.0)
+offset = Vector2(0, -13)
 
-[node name="RightBench" type="Sprite2D" parent="Objects/Memory"]
+[node name="RightBench" type="Sprite2D" parent="Objects/Memory" index="4" unique_id=1561383830]
+texture_filter = 1
 position = Vector2(478, 292)
-texture_filter = 1
 texture = ExtResource("bench")
-offset = Vector2(0, -13.0)
+offset = Vector2(0, -13)
 
-[node name="TicketBoard" type="Sprite2D" parent="Objects/Memory"]
+[node name="TicketBoard" type="Sprite2D" parent="Objects/Memory" index="5" unique_id=3230414]
+texture_filter = 1
 position = Vector2(106, 194)
-texture_filter = 1
 texture = ExtResource("notice")
-offset = Vector2(0, -22.0)
+offset = Vector2(0, -22)
 
-[node name="PropSolid0" type="StaticBody2D" parent="Objects"]
+[node name="PropSolid0" type="StaticBody2D" parent="Objects" index="5" unique_id=176474521]
 position = Vector2(104, 145)
-collision_layer = 1
-collision_mask = 1
 
-[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid0"]
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid0" index="0" unique_id=1449122235]
 shape = SubResource("PropShape")
 
-[node name="PropSolid1" type="StaticBody2D" parent="Objects"]
+[node name="PropSolid1" type="StaticBody2D" parent="Objects" index="6" unique_id=193701835]
 position = Vector2(536, 145)
-collision_layer = 1
-collision_mask = 1
 
-[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid1"]
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid1" index="0" unique_id=1469878164]
 shape = SubResource("PropShape")
 
-[node name="PropSolid2" type="StaticBody2D" parent="Objects"]
+[node name="PropSolid2" type="StaticBody2D" parent="Objects" index="7" unique_id=195660835]
 position = Vector2(156, 292)
-collision_layer = 1
-collision_mask = 1
 
-[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid2"]
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid2" index="0" unique_id=1147096107]
 shape = SubResource("PropShape")
 
-[node name="PropSolid3" type="StaticBody2D" parent="Objects"]
+[node name="PropSolid3" type="StaticBody2D" parent="Objects" index="8" unique_id=1736151708]
 position = Vector2(478, 292)
-collision_layer = 1
-collision_mask = 1
 
-[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid3"]
+[node name="Shape" type="CollisionShape2D" parent="Objects/PropSolid3" index="0" unique_id=609730491]
 shape = SubResource("PropShape")
 
-[node name="BeamTrace" type="Node2D" parent="Objects"]
-z_index = 2
+[node name="BeamTrace" type="Node2D" parent="Objects" index="9" unique_id=2115538054]
+z_index = -1
+texture_filter = 1
 script = ExtResource("ray")
 
-[node name="Lamp" parent="Objects" instance=ExtResource("perspective")]
+[node name="Lamp" parent="Objects" index="10" unique_id=672437635 instance=ExtResource("perspective")]
 position = Vector2(160, 180)
+state_key = "stanly_lamp_angle"
 interaction_id = &"rehearsal_hall_lamp"
 display_name = "Lamp"
 interaction_prompt = "Adjust Lamp"
-state_key = "stanly_lamp_angle"
-positions = PackedStringArray("Aim up-right", "Aim right", "Aim down-right")
 
-[node name="Mirror" parent="Objects" instance=ExtResource("perspective")]
+[node name="Mirror" parent="Objects" index="11" unique_id=749618472 instance=ExtResource("perspective")]
 position = Vector2(300, 180)
+state_key = "stanly_mirror_angle"
 interaction_id = &"rehearsal_hall_mirror"
 display_name = "Mirror"
 interaction_prompt = "Adjust Mirror"
-state_key = "stanly_mirror_angle"
-positions = PackedStringArray("Descending diagonal", "Ascending diagonal", "Vertical")
 
-[node name="Reflector" parent="Objects" instance=ExtResource("perspective")]
+[node name="Reflector" parent="Objects" index="12" unique_id=1056479483 instance=ExtResource("perspective")]
 position = Vector2(300, 90)
+state_key = "stanly_reflector_angle"
 interaction_id = &"rehearsal_hall_reflector"
 display_name = "Reflector"
 interaction_prompt = "Adjust Reflector"
-state_key = "stanly_reflector_angle"
-positions = PackedStringArray("Descending diagonal", "Ascending diagonal", "Horizontal")
 
-[node name="Curtain" parent="Objects" instance=ExtResource("perspective")]
+[node name="Curtain" parent="Objects" index="13" unique_id=1182122718 instance=ExtResource("perspective")]
 position = Vector2(400, 150)
+state_key = "stanly_curtain_position"
 interaction_id = &"rehearsal_hall_curtain"
 display_name = "Curtain"
 interaction_prompt = "Adjust Curtain"
-state_key = "stanly_curtain_position"
-positions = PackedStringArray("Closed", "Half drawn", "Fully open")
 
-[node name="PerspectiveInstructions" parent="Objects" instance=ExtResource("inspect")]
+[node name="PerspectiveInstructions" parent="Objects" index="14" unique_id=484606863 instance=ExtResource("inspect")]
 position = Vector2(488, 220)
-interaction_id = &"rehearsal_hall_perspectiveinstructions"
 script = ExtResource("evidence")
-display_name = "PerspectiveInstructions"
-dialogue_file = "res://data/dialogue/chapter3/stanly/perspective_note.json"
+evidence_key = ""
 required_layer = -1
+dialogue_file = "res://data/dialogue/chapter3/stanly/perspective_note.json"
+interaction_id = &"rehearsal_hall_perspectiveinstructions"
+display_name = "PerspectiveInstructions"
 
+[node name="StageWings" type="StaticBody2D" parent="Objects" index="15" unique_id=1406969981]
+collision_mask = 0
 
-[node name="west_entry" type="Marker2D" parent="Entries"]
-position = Vector2(120,245)
-script = ExtResource("entry")
-party_spacing = 24.0
+[node name="Left" type="CollisionShape2D" parent="Objects/StageWings" index="0" unique_id=749604414]
+position = Vector2(220, 124.5)
+shape = SubResource("StageWingShape")
 
-[node name="east_entry" type="Marker2D" parent="Entries"]
-position = Vector2(520,245)
-script = ExtResource("entry")
-party_spacing = 24.0
-
-[node name="north_entry" parent="Entries" index="1"]
-position = Vector2(320,142)
-script = ExtResource("entry")
-party_spacing = 24.0
-
-[node name="south_entry" parent="Entries" index="2"]
-facing = Vector2(0, 1)
-position = Vector2(320,278)
-script = ExtResource("entry")
-party_spacing = 24.0
-
-[node name="CinematicMarkers" type="Node2D" parent="."]
-
-[node name="Party0" type="Marker2D" parent="CinematicMarkers"]
-position = Vector2(262,250)
-
-[node name="Party1" type="Marker2D" parent="CinematicMarkers"]
-position = Vector2(300,250)
-
-[node name="Party2" type="Marker2D" parent="CinematicMarkers"]
-position = Vector2(338,250)
-
-[node name="Party3" type="Marker2D" parent="CinematicMarkers"]
-position = Vector2(376,250)
+[node name="Right" type="CollisionShape2D" parent="Objects/StageWings" index="1" unique_id=925300846]
+position = Vector2(420, 124.5)
+shape = SubResource("StageWingShape")
 
 [node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("State")
+
+[node name="north_entry" parent="Entries" index="1"]
+position = Vector2(320, 142)
+party_spacing = 24.0
+
+[node name="south_entry" parent="Entries" index="2"]
+position = Vector2(320, 278)
+facing = Vector2(0, 1)
+party_spacing = 24.0
+
+[node name="west_entry" type="Marker2D" parent="Entries" index="3" unique_id=1877030743]
+position = Vector2(120, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="east_entry" type="Marker2D" parent="Entries" index="4" unique_id=222526358]
+position = Vector2(520, 245)
+script = ExtResource("entry")
+party_spacing = 24.0
+
+[node name="MemoryLayer" type="Node2D" parent="." index="8" unique_id=1426834500]
+script = ExtResource("layer")
+present_path = NodePath("../Objects/Present")
+memory_path = NodePath("../Objects/Memory")
+
+[node name="CinematicMarkers" type="Node2D" parent="." index="9" unique_id=1749274474]
+
+[node name="Party0" type="Marker2D" parent="CinematicMarkers" index="0" unique_id=1762777663]
+position = Vector2(262, 250)
+
+[node name="Party1" type="Marker2D" parent="CinematicMarkers" index="1" unique_id=904941451]
+position = Vector2(300, 250)
+
+[node name="Party2" type="Marker2D" parent="CinematicMarkers" index="2" unique_id=1063694894]
+position = Vector2(338, 250)
+
+[node name="Party3" type="Marker2D" parent="CinematicMarkers" index="3" unique_id=1658522467]
+position = Vector2(376, 250)

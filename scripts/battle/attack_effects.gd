@@ -77,6 +77,9 @@ var _flights := 0
 var _bursts := 0
 var _art := BattleAttackArt.new()
 var _drawn := 0
+# Audio observes the same visible batches as the local player. A negative
+# count is a telegraph only. No private targets or extra timeline evaluations.
+var sound_groups: Dictionary[String, int] = {}
 var _reticle_sheet := PixelSheet.new(&"lock-on-reticle")
 
 func _init() -> void:
@@ -91,6 +94,7 @@ func clear() -> void:
 	_second = ""
 	_active.clear()
 	_tracked = 0
+	sound_groups.clear()
 	_previous = 0
 	_polygon = PackedVector2Array()
 	_blockers = []
@@ -106,6 +110,7 @@ func begin(packet: Dictionary, elapsed: float, theme: BattleFXTheme, offset := V
 	_details = 0
 	_previous = _tracked if _delta >= 0.0 and _delta < 0.1 else 0
 	_tracked = 0
+	sound_groups.clear()
 	var old := _before
 	_before = _after
 	_after = old
@@ -220,6 +225,9 @@ func render(canvas: CanvasItem, h: Dictionary, focused := false) -> void:
 		# Use the shared schedule, never the private real-copy damage bit.
 		live = _time - _stage_at >= float(h.get("at",0)) + float(h.get("warning",0))
 		if focused and h.get("illusion_fake",false): faded = true
+	if not faded and not helper:
+		if live: sound_groups[id] = maxi(0, sound_groups.get(id, 0)) + 1
+		elif not sound_groups.has(id): sound_groups[id] = -1
 	var detailed := _details < DETAIL_LIMIT and not faded and not helper
 	if detailed: _details += 1
 	_drawn += 1

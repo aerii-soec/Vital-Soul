@@ -14,15 +14,23 @@ var _requested_scale := 1.0
 @onready var _fx := preload("res://scripts/ui/pixel_fx.gd").new()
 @onready var _charge := preload("res://scripts/battle/enemy_charge.gd").new()
 @onready var _fight := preload("res://scripts/battle/fight_effects.gd").new()
+@onready var _impact := preload("res://scripts/battle/impact_frames.gd").new()
 
 func _ready() -> void:
 	add_child(_charge)
 	move_child(_charge, 0)
 	add_child(_fx)
 	add_child(_fight)
+	add_child(_impact)
+	_fight.contact.connect(_contact)
 	set_process(false)
 	resized.connect(_layout_visual)
 	_layout_visual()
+
+func _contact() -> void:
+	var art: CanvasItem = visual if is_instance_valid(_custom_visual) else self
+	if visual.has_art(): art = visual.sprite
+	_impact.play(art, true)
 
 var _custom_visual: Node2D
 var _custom_scene: PackedScene
@@ -40,6 +48,7 @@ func set_presentation_offset(offset: Vector2) -> void:
 func present_outcome(state: Dictionary, definition: BattleEnemyDefinition, souls: Node2D) -> BattleFXTheme:
 	if not state.get("active", false) or definition == null:
 		_presentation_id = -1
+		_impact.reset()
 		_reset_hit_shake()
 		_charge.reset()
 		_fight.reset()
@@ -68,6 +77,7 @@ func present_outcome(state: Dictionary, definition: BattleEnemyDefinition, souls
 		visual.present_tension(float(state.get("enemy_state",{}).get("tension",0)),String(state.get("enemy_state",{}).get("puppet_state","AFRAID")),bool(state.get("final_attack_completed",false)) and bool(state.get("enemy_state",{}).get("stayed",false)))
 	var id := int(state.get("battle_id", -1))
 	if id != _presentation_id:
+		_impact.reset()
 		_presentation_id = id
 		_warning_turn = -1
 		_charge.reset()
@@ -104,6 +114,7 @@ func present(definition: BattleEnemyDefinition, friendly: bool) -> void:
 	var scene: PackedScene = definition.presentation_scene if definition != null else null
 	var scene_changed := scene != _custom_scene
 	if scene_changed:
+		_impact.reset()
 		if is_instance_valid(_custom_visual):
 			remove_child(_custom_visual)
 			_custom_visual.queue_free()
@@ -151,6 +162,7 @@ func _layout_visual() -> void:
 	if _frame_height == 0: visual.position = size * 0.5
 	_charge.position = ((center if _frame_height > 0 else size * 0.5) + _presentation_offset).round()
 	_fight.position = _charge.position + _hit_offset + Vector2(offset.x, 0)
+	_impact.position = _fight.position
 	visual.position += _presentation_offset + _hit_offset + Vector2(0,6 if _nim_exhausted else 0)
 	queue_redraw()
 

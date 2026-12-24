@@ -74,9 +74,9 @@ func try_interact() -> void:
 	refresh_target()
 	if current_target == null:
 		return
-	AudioManager.play_event(&"interaction") # Local press feedback, not success/authority.
 	if not current_target.affects_world_state():
 		var result := current_target.execute_local(player)
+		AudioManager.interaction(current_target, result.success)
 		if not result.message.is_empty():
 			get_tree().call_group("interaction_feedback", "show_message", result.message)
 		return

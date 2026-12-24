@@ -99,4 +99,5 @@ func run_checks() -> void:
 	await process_frame
 	if failures == 0:
 		print("PASS: Area2D discovery, priorities, indicator lifecycle, nested/renamed objects, generic links, sign feedback and occlusion.")
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	quit(0 if failures == 0 else 1)

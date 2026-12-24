@@ -5,6 +5,9 @@ func _notification(what: int) -> void:
 		reset()
 
 func _draw() -> void:
+	if pad_mode:
+		_draw_pad()
+		return
 	var center := (size * 0.5).round()
 	var radius := floorf(size.x * 0.5) - 3
 	if radius < 3: return

@@ -1,95 +1,28 @@
-# Audio asset setup
+# Audio setup
 
-No sound/music assets existed before this setup, and none were generated. All assignments are optional and empty by default, so the game remains silent until you add files. This prepares the current game without changing story, combat, votes, saves or multiplayer authority.
+Use the [VS05 report](VS05_AUDIO.md) for integration and checks. The [sound inventory](VS05_SOUND_INVENTORY.md) lists every event, file, bus and attack mapping.
 
-## Where files go
+## Audition
 
-| Category | Folder |
-| --- | --- |
-| Current world sound effects | `res://audio/sfx/world/` |
-| Dialogue sounds | `res://audio/sfx/dialogue/` |
-| UI/menu button sounds | `res://audio/sfx/ui/` |
-| Battle sound effects | `res://audio/sfx/battle/` |
-| Room background music | `res://audio/music/world/` |
-| Room ambience | `res://audio/ambience/world/` |
-| Menu/lobby music | `res://audio/music/menu/` |
-| Optional battle music | `res://audio/music/battle/` |
+Open `res://tools/audio/SFXPreview.tscn` in Godot 4.7 and press **F6**. Pick a category, event and take. **Play / loop** applies the local gain and pitch controls. **Stop** ends the selected sound or audition loop. **Stop all** also cancels spin and HP previews. The HP buttons follow the player's **Low HP pulse** preference.
 
-File names are up to you. Copying a file into a folder does not guess its meaning: assign the imported AudioStream to the relevant resource/scene property below.
+## Add or replace a sound
 
-## Assigning sound effects and menu music
+1. Put short mono PCM16 WAVs in the appropriate folder under `res://audio/sfx/`. Use 48 kHz for new recordings. Leave import looping off. Include the Godot-generated `.wav.import` files.
+2. In [sfx_catalog.gd](../scripts/audio/sfx_catalog.gd), use the same StringName in `EVENTS` and `SAMPLES`. The six settings are the bus, gain in dB, minimum interval in milliseconds, priority from 1 to 5, fractional pitch variation and simultaneous instance limit. List every take with an explicit preload. This makes dependencies available to the exporter.
+3. For an existing override field, drag the stream into `res://audio/audio_library.tres` in the Inspector. A custom assignment takes precedence over the catalog. Clearing that field restores the catalog sound. The eight DJ fields reference their original WAVs.
+4. Connect a presentation event once. Use `AudioManager.play_event(&"ui_confirm")` for non-positional audio or `AudioManager.effects.play(&"world_switch", 0.0, 1.0, global_position)` for a nearby object. A button with its own confirmation should join `semantic_audio` before activation. Buttons without a dedicated sound get generic click and focus feedback.
+5. For a new attack, map the pattern in [battle_sfx.gd](../scripts/audio/battle_sfx.gd). Use the local rendered group or an existing presentation signal. Keep timing, targeting and damage in the existing combat system. For another floor material, register its three or more takes and terrain key in [world_sfx.gd](../scripts/audio/world_sfx.gd). An optional TileSet string field named `footstep` overrides floor defaults.
+6. For a new sustained effect, prepare a clean loop seam, select PCM import and register its identifier in `LOOP_IDS`. Define who starts and stops it, including cancellation, scene changes and focus loss. Existing loops use private copies. Update the inventory and run the checks in the report.
 
-Open **`res://audio/audio_library.tres`** in Godot's FileSystem/Inspector. Drag imported audio files onto its exported AudioStream fields:
+## Music and ambience
 
-| Field | Existing hook |
-| --- | --- |
-| Interaction | Local Interact press with a nearby target; feedback for the request, not proof of a successful host transaction |
-| Room Transition | Existing fade/transition-start event on each participating peer |
-| UI Confirm | Visible/enabled ordinary button press, including menus, lobby and settings |
-| UI Focus | Button keyboard/gamepad focus, rate-limited; may also occur when a page assigns initial focus |
-| Dialogue Open | Local presentation becomes active |
-| Dialogue Advance | Local displayed session/node changes; repeated presentation/vote updates do not replay it |
-| Dialogue Close | Local presentation ends, including cancellation/reset |
-| Choice Select | Local dialogue/ChoiceOverlay option submission; existing host still validates results |
-| Battle Start | New battle START presentation |
-| Battle Command | Local FIGHT/ITEM/DEFEND submission |
-| Battle ACT | Local ACT option submission; opening ACT itself uses UI Confirm |
-| Battle Enemy Attack | Authoritative battle presentation enters ENEMY_ATTACK |
-| Battle Damage | Local participant HP decreases in authoritative presentation |
-| Battle End | Authoritative presentation enters END |
-| Menu Music | MainMenu and Lobby |
-| Default Battle Music | Optional fallback when an enemy has no specific battle music |
+Room roots expose **Audio → Background Music** and **Ambience**. For example, see [Arrival Wake](../scenes/world/arrival_wake.tscn). Enemy resources under `res://data/enemies/` expose **Presentation → Battle Music**. The library provides menu music and the optional default battle track. Godot import settings on each original stream govern its looping.
 
-Battle/choice/dialogue buttons with their own cues skip generic UI Confirm to avoid duplicate confirm sounds. There is no character-by-character dialogue beep, footstep timer, new positional-audio engine or fabricated door/pickup completion event. Additional distinct world-effect cues can be added later when the actual assets and desired triggers are known.
+The shared manager keeps a playing track when a refreshed snapshot names the same stream or resource path. Adjacent rooms using the same track keep it through the transition. Room ambience pauses during battle. Battle music continues through END until the battle closes. A new track starts through the existing music selection code.
 
-## Assigning room music and ambience
+## Mix and multiplayer
 
-Open the existing room scene, select its root Room node, and use **Audio → Background Music / Ambience**. Current Arrival rooms are:
+Music and room ambience go to **Music**. **Combat**, **Dialogue**, **UI**, **Footsteps**, **Environment** and **Gamble** feed **SFX**. Both parents feed **Master**. Zero on a volume slider mutes its bus. A limiter on SFX protects overlapping effects. A neutral-gain hard limiter on Master catches peaks above −0.3 dBFS when effects and music coincide. The game saves the additional UI and dialogue levels and low-HP preference with the profile.
 
-- `res://scenes/world/arrival_wake.tscn`
-- `res://scenes/world/arrival_hall.tscn`
-- `res://scenes/world/arrival_sanctum.tscn`
-
-Developer/test rooms use the same RoomController exports. Room entry selects its tracks; room exit releases them. Music/ambience are separate players, so they can overlap. Replacement rooms may restart music after the old room exits; no crossfade/resume-position system is added. No all-chapter/music preload is introduced.
-
-For enemy-specific battle music, open **`res://data/enemies/dummy.tres`** and assign **Presentation → Battle Music**. This overrides Default Battle Music. If both are unassigned, room music continues during battle; room ambience is suppressed during battle. Battle music stays through END until the existing Continue closes the battle, then room audio returns. Repeated battle snapshots never restart the same selected track. Late join selects current music without replaying historical damage/attack cues.
-
-## Formats and loops
-
-Short effects can use small WAV samples; music/long ambience can use compressed Ogg Vorbis streams. In Godot, enable looping on the imported music/ambience resource when desired and reimport. Effects normally should not loop. No format/loop flags are changed automatically, and no arbitrary file names are hardcoded. Listen for loop seams and balance actual assets after import; no listening tests were possible with empty assignments.
-
-## Volume, lifecycle and networking
-
-AudioManager is a small autoload registered after SaveManager. It owns two persistent track players and four reusable one-shot voices; when all voices overlap, a new cue replaces the oldest assigned voice. There are no per-frame processing callbacks or one-node-per-sound allocations. UI handlers attach through node-added events with connection guards, including dynamically generated controls.
-
-Menu/world/battle music and ambience route to the existing **Music** bus. All one-shot effects route to **SFX**. Existing Master/Music/SFX settings and zero mute apply; individual AudioStreamPlayer volume is not used as a replacement for bus settings.
-
-Local menu audio can continue while offline gameplay is paused. Focus loss/background stops transient effects and uses the existing MobileRuntime audio pause/mute restoration. New track selection while inactive is paused, and one-shot cues are ignored while the app is inactive. Resume restores saved volumes; it does not start another music player/session. Real Android audio focus still needs device checks.
-
-Audio is local presentation. No sound files, audio geometry, sound clocks or new RPCs are transmitted. Shared cues follow the existing authoritative presentations but are not sample-accurate synchronized playback. Each peer needs the same imported assets/resources. Gameplay decisions, hit detection and ACT/voting/save state remain unchanged.
-
-## Files
-
-Created:
-
-- `scripts/audio/audio_library.gd` and its generated UID
-- `autoload/audio_manager.gd` and its generated UID
-- `audio/audio_library.tres`
-- Eight audio category folders with `.gitkeep`
-- `docs/AUDIO_SETUP.md`
-
-Modified:
-
-- `project.godot` (AudioManager autoload)
-- `scripts/main.gd`
-- `scripts/ui/mobile_runtime.gd`
-- `scripts/world/room.gd`
-- `scripts/world/room_transitions.gd`
-- `scripts/interaction/player_interactor.gd`
-- `scripts/battle/enemy_definition.gd`
-- `scripts/battle/battle_view.gd`
-- `scripts/battle/battle_ui.gd`
-- `scripts/dialogue/dialogue_box.gd`
-- `scripts/ui/choice_overlay.gd`
-
-Parser/resource validation only; no automated tests, gameplay or audio listening sessions were run. After adding assets, manually check all buses/zero mute, loop behavior, four-player damage cues, dialogue advancement, repeated snapshots, room transitions, menu/battle track changes, app background/resume and Android interruptions. No audio assets or future music were invented.
+Each peer plays local sounds from the presentation data already available to that player. No audio files, additional clocks, random choices or playback messages cross the network. The host continues to own combat and world transactions.

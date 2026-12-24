@@ -185,6 +185,23 @@ func drag_checks(tag: String) -> void:
 	battle._apply_creator_controls({}, [])
 	check(rect == joystick.get_global_rect(), "Restored side")
 	compare(reference, "restore")
+	var save := root.get_node("SaveManager")
+	save.set_setting("mobile_control_type", "pad", true)
+	var pad_rect := joystick.get_global_rect()
+	check(joystick.pad_mode and not pad_rect.intersects(play.grow(4)) and not pad_rect.intersects(ui.get_global_rect()), "Pad over gameplay")
+	check(battle.layout.get_global_rect().encloses(pad_rect), "Pad outside safe area")
+	touch(4, pad_rect.get_center(), true)
+	for direction: Vector2 in [Vector2.UP, Vector2.LEFT, Vector2.DOWN, Vector2.RIGHT]:
+		drag(4, pad_rect.get_center() + direction * pad_rect.size.x * 0.32)
+		check(battle.get_dodge_touch_vector() == direction, "Pad direction " + str(direction))
+		compare(reference, "pad")
+	battle._apply_creator_controls({"swap": true}, [])
+	check(joystick.touch_index == -1 and joystick.movement_vector.is_zero_approx(), "Pad retained touch across swap")
+	check(pad_rect.get_center().x != joystick.get_global_rect().get_center().x, "Pad did not swap")
+	touch(4, pad_rect.get_center(), false)
+	battle._apply_creator_controls({}, [])
+	save.set_setting("mobile_control_type", "joystick", true)
+	check(joystick.get_global_rect() == rect and not joystick.pad_mode, "Joystick bounds not restored")
 	cases += 1
 
 func size_case(size: Vector2i, cutout := false) -> void:
@@ -319,7 +336,80 @@ func command_checks() -> void:
 	await start("vital_pacifist", &"PulseHeart")
 	check(status._hide_hp and buttons[BattleModel.Command.FIGHT].disabled, "Pacifist Vital conceals HP and locks FIGHT")
 
+func hit_checks() -> void:
+	_label = "impact frames"
+	await start("leynard", &"HearthbeatRegulator", 4)
+	var model: BattleModel = controller.model
+	var portrait = battle.portrait
+	var strike = portrait._fight
+	var hit = portrait._impact
+	var sprite: CanvasItem = portrait.visual.sprite
+	var original := sprite.material
+	for member in model.members: member.command = BattleModel.Command.FIGHT
+	model.resolve_actions(controller.enemy)
+	model.phase = BattleModel.Phase.RESOLVE_PLAYER_ACTIONS
+	controller._publish()
+	check(strike._hits == 4 and hit.frame == -1, "Flash before party volley arrived")
+	strike._process(strike.TRAVEL + 0.001)
+	check(hit.frame == 0 and sprite.material != original, "Missing enemy impact")
+	hit._process(0.04)
+	controller._publish()
+	strike._process(0.04)
+	check(hit.frame == 1, "Duplicate snapshot or staggered cut restarted impact")
+	hit._process(0.04)
+	check(hit.frame == 2, "Missing recovery frame")
+	hit._process(0.08)
+	check(hit.frame == -1 and sprite.material == original, "Enemy material leaked")
+	strike._process(0.5) # Let the last fighter's existing trail finish before the next turn.
+	model.next_turn()
+	command()
+	for member in model.members:
+		member.command = BattleModel.Command.FIGHT
+		member.gamble_status.fight_penalty = member.fight_damage
+	model.resolve_actions(controller.enemy)
+	model.phase = BattleModel.Phase.RESOLVE_PLAYER_ACTIONS
+	controller._publish()
+	check(not strike.is_processing() and hit.frame == -1, "Zero damage played contact")
+	dodge()
+	var party: Array = arena.souls.get_children()
+	for i in [0, 2]: model.members[i].health -= 1
+	controller._publish()
+	for i in 4:
+		check(party[i]._impact.frame == (0 if i in [0, 2] else -1), "Wrong damaged Soul %d" % i)
+	party[0]._impact._process(0.04)
+	controller._publish()
+	check(party[0]._impact.frame == 1, "Repeated damage snapshot")
+	root.focus_exited.emit()
+	root.focus_entered.emit()
+	check(party[0]._impact.frame == -1 and party[2]._impact.frame == -1, "Hit survived focus loss")
+	model.members[0].health += 1
+	controller._publish()
+	check(party[0]._impact.frame == -1, "Healing played a hit")
+	party[0].show_feedback(8, 8, 0)
+	check(party[0]._impact.frame == -1, "HP cap change played a hit")
+	var shake = battle.get_node("BattleScreenShake")
+	shake.reset()
+	var bounds := screen_arena()
+	var body: Vector2 = model.members[0].position
+	var stick := joystick.get_global_rect()
+	shake.heavy_release("plate_drop", 1.0)
+	check(arena._presentation_offset == Vector2.ZERO, "Light attack shook the arena")
+	shake.heavy_release("table_rush", 1.1)
+	var offset: Vector2 = arena._presentation_offset
+	check(offset != Vector2.ZERO and offset == arena.get_node("Players").position, "Arena not moving with Souls")
+	check(portrait._presentation_offset == Vector2.ZERO and joystick.get_global_rect() == stick, "Shake moved controls or enemy")
+	check(screen_arena() == bounds and body == model.members[0].position, "Shake moved hitboxes")
+	shake._process(0.3)
+	shake.heavy_release("table_rush", 1.3)
+	check(arena._presentation_offset == Vector2.ZERO, "Shake cooldown")
+	shake.heavy_release("table_rush", 2.0)
+	command()
+	check(arena._presentation_offset == Vector2.ZERO and not shake.is_processing(), "Shake survived dodge")
+
 func _run() -> void:
+	var save := root.get_node("SaveManager")
+	var original_mode: String = save.get_setting("mobile_control_type", "joystick")
+	save.set_setting("mobile_control_type", "joystick", true)
 	_capture = "--capture-ui" in OS.get_cmdline_user_args() and DisplayServer.get_name() != "headless"
 	if _capture: DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://midnight"))
 	root.borderless = true
@@ -342,9 +432,14 @@ func _run() -> void:
 	await size_case(Vector2i(1280, 720), true)
 	await size_case(Vector2i(1280, 720))
 	await secondary_touch()
+	save.set_setting("mobile_control_type", "pad", true)
+	await secondary_touch()
+	save.set_setting("mobile_control_type", original_mode, true)
 	await command_checks()
+	await hit_checks()
 	controller._set_phase(BattleModel.Phase.IDLE)
 	world.queue_free()
 	await settle()
 	print("PASS" if failures == 0 else "FAIL", ": ", _checks, " UI assertions, ", cases, " joystick cycles, ", failures, " failures")
+	await preload("res://tests/audio_cleanup.gd").drain(self)
 	quit(0 if failures == 0 else 1)

@@ -56,7 +56,7 @@ func _begin_fade(id: int) -> void:
 	_arrival_ready = false
 	_lock_ui()
 	transition_started.emit(id)
-	AudioManager.play_event(&"room_transition")
+	AudioManager.cross_room()
 	await fade.fade_out()
 	if not is_inside_tree() or id != epoch: return
 	_black = true

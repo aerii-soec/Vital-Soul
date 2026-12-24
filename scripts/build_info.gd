@@ -11,6 +11,8 @@ static func version() -> String:
 static func build_version() -> String:
 	return String(ProjectSettings.get_setting("ownership/build_version","development"))
 static func summary() -> String:
-	return "%s\nCreated by %s\n%s\n%s\nVersion: %s | Build: %s" % [GAME_TITLE,CREATOR,COPYRIGHT,BUILD_LABEL,version(),build_version()]
+	var release := version().strip_edges()
+	var prefix := "" if release.is_empty() else "Version: %s | " % release
+	return "%s\nCreated by %s\n%s\n%s\n%sBuild: %s" % [GAME_TITLE,CREATOR,COPYRIGHT,BUILD_LABEL,prefix,build_version()]
 static func save_metadata(schema: int) -> Dictionary:
 	return {"game_id":GAME_ID,"creator":CREATOR,"save_schema_version":schema,"game_version":version(),"build_version":build_version()}
