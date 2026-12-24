@@ -77,12 +77,31 @@ func _process(delta: float) -> void:
 	_time = maxf(0.0, _time - frames / 12.0)
 	_tick = (_tick + frames) % 5040
 	var occupied: Array[Rect2] = []
+	var hide_header := false
 	var world := get_tree().get_first_node_in_group("active_game_world")
 	if world and "players" in world:
 		for actor in world.players.get_children():
-			occupied.append(Rect2(actor.global_position - Vector2(15, 46), Vector2(30, 50)))
+			var actor_area := Rect2(actor.global_position - Vector2(15, 46), Vector2(30, 50))
+			if actor.name_label.visible:
+				actor_area = actor_area.merge(actor.name_label.get_global_rect())
+			occupied.append(actor_area)
+			if actor.get_node("Interactor").is_local_player():
+				hide_header = _card.get_global_rect().intersects(actor_area)
+	_card.visible = not hide_header
+	var puzzle := get_parent()
+	puzzle.get_node("Status").visible = not hide_header
+	puzzle.get_node("Instructions").visible = not hide_header and not _done and not _definition.instructions.is_empty()
+	if not hide_header:
+		occupied.append(_card.get_global_rect())
+	if _definition.kind == Kind.ROUTING:
+		occupied.append(puzzle.get_node("SourceLabel").get_global_rect())
+	for socket in _monuments:
+		occupied.append(Rect2(socket - Vector2(32, 40), Vector2(64, 48)))
 	for device in _instruments:
-		device.avoid_players(occupied)
+		var size := Vector2(24, 27) if device.operation else Vector2(39, 41)
+		occupied.append(Rect2(device.global_position - Vector2(size.x * 0.5, size.y), size))
+	for device in _instruments:
+		device.place_caption(occupied)
 		device.advance(_tick)
 	if _definition.kind in [Kind.ROUTING, Kind.ROOT_CONNECTIONS, Kind.LINKED_NODES,
 			Kind.ECHO_BRIDGE, Kind.SHARED_RESONANCE, Kind.ONE_MANY]:

@@ -42,9 +42,9 @@ func refresh_target() -> void:
 	if is_instance_valid(current_target) and can_reach(current_target) and score_target(current_target) >= best_score - 2.0:
 		best = current_target
 	current_target = best
-	indicator.visible = best != null
 	if best != null:
-		indicator.text = "Interact: " + best.get_prompt(player)
+		indicator.show_prompt("Interact: " + best.get_prompt(player))
+	indicator.visible = best != null
 
 func score_target(target: Interactable) -> float:
 	var offset := target.global_position - player.global_position

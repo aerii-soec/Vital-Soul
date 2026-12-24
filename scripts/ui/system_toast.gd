@@ -28,7 +28,7 @@ func _fit() -> void:
 	var safe: MarginContainer = $Root/SafeArea
 	var width := safe.size.x - safe.get_theme_constant("margin_left") - safe.get_theme_constant("margin_right")
 	var world := get_tree().get_first_node_in_group("active_game_world")
-	var explore: bool = is_instance_valid(world) and "battle" in world and not world.battle.controller.is_active()
+	var explore: bool = is_instance_valid(world) and "battle" in world and is_instance_valid(world.battle) and not world.battle.controller.is_active()
 	$Root/SafeArea/Stack/TopSpace.visible = not explore
 	$Root/SafeArea/Stack.alignment = BoxContainer.ALIGNMENT_END if explore else BoxContainer.ALIGNMENT_BEGIN
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if explore else Control.SIZE_SHRINK_END

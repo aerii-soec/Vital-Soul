@@ -36,7 +36,7 @@ func _ready() -> void:
 	var parent := get_parent()
 	var key := String(parent.name)
 	# Moving puzzle mechanisms and route gates provide their own indicators.
-	if not visible or parent is RoomExit or "mechanism" in parent:
+	if not visible or parent is RoomExit or "snap_positions" in parent or "positions" in parent or "discovered_key" in parent:
 		visible = false
 		set_process(false)
 		return
@@ -53,6 +53,9 @@ func _ready() -> void:
 		StoryManager.state_changed.connect(_refresh)
 		_refresh()
 	match key:
+		"Recovery":
+			_art = Art.CONSOLE
+			_size = Vector2(40, 35)
 		"SharedTable":
 			_base.y = -32
 			_size = Vector2(59, 46)

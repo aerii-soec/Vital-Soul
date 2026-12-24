@@ -10,7 +10,7 @@ func get_prompt(_actor: PlayerController) -> String:
 		return "Reset panel"
 	if operation == 1:
 		return "Replay sequence"
-	var title := String($Label.text).get_slice("\n", 0)
+	var title := String($Indicator.prompt_title)
 	return interaction_prompt + " / " + title if not title.is_empty() else display_name
 
 

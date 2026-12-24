@@ -11,7 +11,7 @@ const AMBER := Color("ffd579")
 const PARTS := {
 	Kind.ROUTING: [Art.BEND_PIPE, Art.BEND_PIPE, Art.BEND_PIPE],
 	Kind.SIGNAL: [Art.BULB, Art.BULB, Art.BULB, Art.BULB],
-	Kind.CALIBRATION: [Art.DIAL, Art.DIAL, Art.DIAL],
+	Kind.CALIBRATION: [Art.HOUSING, Art.HOUSING, Art.HOUSING],
 	Kind.BEAT_ALIGNMENT: [Art.RECORD, Art.RECORD, Art.RECORD],
 	Kind.LAYER_MIX: [Art.SPEAKER, Art.FORK, Art.MIXER],
 	Kind.LINKED_NODES: [Art.SOCKET, Art.SOCKET, Art.SOCKET],
@@ -34,8 +34,10 @@ var goal := 0
 var _steps := 3
 var _tick := 0
 var _pulse := 0
+var _previous := 0
 var _caption: Label
 var _rest := Vector2.ZERO
+var prompt_title := ""
 
 
 func bind(definition: PulsePuzzleDefinition) -> void:
@@ -64,6 +66,8 @@ func bind(definition: PulsePuzzleDefinition) -> void:
 
 func sync(definition: PulsePuzzleDefinition, number: int, gauge: int, lit: bool,
 		complete: bool, animate: bool) -> void:
+	if animate:
+		_previous = setting
 	setting = number
 	solved = complete
 	output = gauge
@@ -107,33 +111,46 @@ func sync(definition: PulsePuzzleDefinition, number: int, gauge: int, lit: bool,
 			width = 132 if kind in [Kind.MEMORY_PAIRS, Kind.ONE_MANY, Kind.SHARED_RESONANCE] else 110
 			if kind == Kind.MEMORY_PAIRS:
 				# Keep each phrase on two lines above the paired response.
-				title = ["AGAINST THE\nCOLD...", "WHEN A NAME\nWAS LOST...", "WHEN A VOICE\nRETURNED..."][channel]
+				title = Plate.wrap_words(title, 98)
 				center.y = 29
+	prompt_title = title.replace("\n", " ")
 	Plate.badge(_caption, title + "\n" + detail, center, width, color, "keycap" if active else "status")
 	_rest = _caption.position
 
 
-func avoid_players(occupied: Array[Rect2]) -> void:
+func place_caption(occupied: Array[Rect2]) -> void:
 	var origin := get_parent().global_position as Vector2
 	var preferred := Rect2(origin + _rest, _caption.size)
 	var above := preferred
-	above.position.y = origin.y - _caption.size.y - (65 if kind == Kind.CALIBRATION else 47)
+	var gap := 65 if kind in [Kind.CALIBRATION, Kind.BEAT_ALIGNMENT] else 47
+	above.position.y = origin.y - _caption.size.y - gap
+	if kind == Kind.ROUTING and channel == 0:
+		above.position.x += 21
 	var below := preferred
-	below.position.y = origin.y + (40 if operation == 0 else -68)
-	var options := [preferred, below, above] if kind == Kind.ROOT_CONNECTIONS else [preferred, above, below]
-	for box: Rect2 in options:
-		if box.end.y > 310 or box.position.y < 90:
+	below.position.y = origin.y + 36
+	var options: Array[Rect2] = [preferred, above, below]
+	if kind == Kind.ROOT_CONNECTIONS:
+		options = [preferred, below, above]
+	if operation > 0:
+		options = [preferred]
+		for offset in [21, -85, 48]:
+			options.append(Rect2(origin + Vector2(offset, -18), _caption.size))
+	var best := preferred
+	var score := INF
+	for box in options:
+		if box.end.y > 310 or box.position.y < 88 or box.position.x < 12:
 			continue
-		var clear := true
-		for person in occupied:
-			if box.intersects(person):
-				clear = false
-				break
-		if clear:
-			_caption.global_position = box.position
-			_caption.modulate.a = 1.0
-			return
-	_caption.modulate.a = 0.4
+		var area := 0.0
+		for obstacle in occupied:
+			area += box.intersection(obstacle).get_area()
+		if area < score:
+			best = box
+			score = area
+		if is_zero_approx(area):
+			break
+	_caption.global_position = best.position
+	_caption.modulate.a = 1.0 if score < 12 else 0.55
+	occupied.append(best.grow(2))
 
 
 func advance(tick: int) -> void:
@@ -172,9 +189,10 @@ func _draw() -> void:
 			if active:
 				Art.light(self, Vector2(0, -14), 27, 27, Color(SEA, brightness))
 		Kind.CALIBRATION:
-			draw_set_transform(Vector2(0, -20), TAU * setting / _steps)
-			Art.place(self, part, 0, 17, 33, 34)
-			draw_set_transform(Vector2.ZERO)
+			Art.place(self, part, 0, 0, 38, 36)
+			var progress := smoothstep(0.0, 1.0, 1.0 - _pulse / 6.0)
+			var angle := lerp_angle(TAU * _previous / _steps, TAU * setting / _steps, progress)
+			Art.hand(self, Vector2(0, -17), angle, 13)
 			_meter()
 		Kind.BEAT_ALIGNMENT:
 			Art.place(self, part, 0, lift, 39, 40)

@@ -27,6 +27,10 @@ enum {
 	RESET, REPLAY, METER, SOCKET,
 	RECORD, MIXER, FORK, CRYSTAL,
 	LILY, OAK, BELL, PETAL,
+	HOUSING, NEEDLE, FRAGMENT, RUNES,
+	COMPASS, DOCK, CRACKED_METER, ANCHOR_LOCK,
+	GEAR, WING_KEY, LOOM, BIRD,
+	SEWING, FIRESIDE, SLEEP, STAR_LAMP,
 }
 
 const PROPS := preload("res://art/environment/world/props.png")
@@ -35,7 +39,8 @@ const RELICS := preload("res://art/environment/world/relics.png")
 const CLUES := preload("res://art/environment/world/clues.png")
 const TRIALS := preload("res://art/environment/world/trials.png")
 const DEVICES := preload("res://art/environment/world/devices.png")
-const SHEETS := [PROPS, DETAILS, RELICS, CLUES, TRIALS, DEVICES]
+const SOCKETS := preload("res://art/environment/world/sockets.png")
+const SHEETS := [PROPS, DETAILS, RELICS, CLUES, TRIALS, DEVICES, SOCKETS]
 const WIDE := preload("res://art/environment/world/proscenium.png")
 const FALLOFF := preload("res://art/environment/world/falloff.tres")
 const EDGE := preload("res://art/environment/world/perimeter.tres")
@@ -96,3 +101,16 @@ static func flame(on: CanvasItem, x: int, y: int, cold := false) -> void:
 	light(on, Vector2(x, y - 19), 106, 84, tint)
 	light(on, Vector2(x, y + 3), 74, 22, Color(tint, 0.19))
 	place(on, LANTERN if cold else SCONCE, x, y, 19, 34)
+
+
+static func turn(on: CanvasItem, id: int, center: Vector2, angle: float, w: int, h: int,
+		tint := Color.WHITE) -> void:
+	on.draw_set_transform(center.round(), angle)
+	place(on, id, 0, h * 0.5, w, h, tint)
+	on.draw_set_transform(Vector2.ZERO)
+
+
+static func hand(on: CanvasItem, center: Vector2, angle: float, length: int) -> void:
+	on.draw_set_transform(center.round(), angle)
+	place(on, NEEDLE, 0, 2, maxi(5, length / 3), length + 2)
+	on.draw_set_transform(Vector2.ZERO)
