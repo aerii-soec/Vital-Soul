@@ -28,6 +28,14 @@ func _default_positions(key: String) -> PackedStringArray:
 			return PackedStringArray(["Closed", "Half drawn", "Fully open"])
 	return PackedStringArray()
 
+func get_prompt(_actor: PlayerController) -> String:
+	var key := _resolved_key()
+	var names := positions if positions.size() == 3 else _default_positions(key)
+	if names.size() != 3:
+		return interaction_prompt
+	return display_name + " / " + names[clampi(int(StoryManager.get_global(key, 0)), 0, 2)]
+
+
 func execute_authoritative(_context: InteractionContext) -> InteractionResult:
 	if StoryManager.get_global("stanly_puzzle_2_complete", false):
 		return InteractionResult.accepted("The combined shadow remains aligned.")

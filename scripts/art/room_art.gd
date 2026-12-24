@@ -31,6 +31,14 @@ enum {
 	COMPASS, DOCK, CRACKED_METER, ANCHOR_LOCK,
 	GEAR, WING_KEY, LOOM, BIRD,
 	SEWING, FIRESIDE, SLEEP, STAR_LAMP,
+	CODEX, DAIS, MOON_CARPET, MANUSCRIPT_SEAL,
+	WILL_CREST, HEART_KNOT, MIND_LENS, SPARK_STAR,
+	INKWELL, PAGES, STAR_CHART, CRESCENT_LAMP,
+	BOX_SEAT, HANDS_OPEN, HANDS_CLOSED, SWORD,
+	BOOT, HELD_BOOK, WAKE_SEAL, SANCTUM_SEAL,
+	CLAMP, VALVE, BANNER, BRAZIER,
+	MOTH, MOTH_B, MOTH_C, MOTH_D,
+	KOI, KOI_B, KOI_C, KOI_D,
 }
 
 const PROPS := preload("res://art/environment/world/props.png")
@@ -40,7 +48,9 @@ const CLUES := preload("res://art/environment/world/clues.png")
 const TRIALS := preload("res://art/environment/world/trials.png")
 const DEVICES := preload("res://art/environment/world/devices.png")
 const SOCKETS := preload("res://art/environment/world/sockets.png")
-const SHEETS := [PROPS, DETAILS, RELICS, CLUES, TRIALS, DEVICES, SOCKETS]
+const KEEPSAKES := preload("res://art/environment/world/keepsakes.png")
+const TRACKS := preload("res://art/environment/world/tracks.png")
+const SHEETS := [PROPS, DETAILS, RELICS, CLUES, TRIALS, DEVICES, SOCKETS, KEEPSAKES, TRACKS]
 const WIDE := preload("res://art/environment/world/proscenium.png")
 const FALLOFF := preload("res://art/environment/world/falloff.tres")
 const EDGE := preload("res://art/environment/world/perimeter.tres")
@@ -110,7 +120,26 @@ static func turn(on: CanvasItem, id: int, center: Vector2, angle: float, w: int,
 	on.draw_set_transform(Vector2.ZERO)
 
 
+static func applause(on: CanvasItem, seat: Vector2, phase: int, excited := false) -> void:
+	var clap := (phase / (1 if excited else 2)) % 4
+	var closed := clap == 1 or clap == 2
+	var w := 10 if closed else 14
+	place(on, HANDS_CLOSED if closed else HANDS_OPEN, seat.x, seat.y - (7 if closed else 5),
+			w, 9, Color("ddcdefde"))
+
+
 static func hand(on: CanvasItem, center: Vector2, angle: float, length: int) -> void:
 	on.draw_set_transform(center.round(), angle)
 	place(on, NEEDLE, 0, 2, maxi(5, length / 3), length + 2)
 	on.draw_set_transform(Vector2.ZERO)
+
+
+## Compact single-line readouts live in the same canvas as their sockets.
+static func plaque(on: CanvasItem, message: String, center: Vector2,
+		color := MidnightUI.PAPER, selected := false) -> void:
+	var font := MidnightUI.SMALL
+	var width := ceili(font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x) + 16
+	var bounds := Rect2((center - Vector2(width * 0.5, 10)).round(), Vector2(width, 20))
+	var frame := "keycap" if selected else "status"
+	on.draw_style_box(MidnightUI.skin().get_stylebox(frame, "PanelContainer"), bounds)
+	on.draw_string(font, bounds.position + Vector2(0, 14), message, HORIZONTAL_ALIGNMENT_CENTER, width, 11, color)

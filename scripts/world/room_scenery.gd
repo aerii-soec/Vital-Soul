@@ -225,6 +225,15 @@ func _details() -> void:
 	# always occupy their own original canvases above this layer.
 	var dusk := Color("9398bf")
 	match _room:
+		&"ArrivalWake":
+			Art.place(self, Art.WAKE_SEAL, 320, 218, 112, 56, Color("808dabac"))
+		&"ArrivalSanctum":
+			Art.place(self, Art.SANCTUM_SEAL, 320, 228, 112, 56, Color("a7a7c3a1"))
+		&"HearthbeatGate":
+			Art.strand(self, Art.Strand.PIPE, Vector2(259, 119), Vector2(581, 119), 20, Color("b8917d"))
+			for x in [270, 346, 432, 514, 570]:
+				Art.place(self, Art.CLAMP, x, 126, 19, 14)
+	match _room:
 		&"ArrivalWake", &"ArrivalHall":
 			Art.place(self, Art.RUIN, 74, 337, 89, 56, dusk)
 			Art.place(self, Art.FLOWERS, 552, 328, 56, 37, dusk)
@@ -235,8 +244,8 @@ func _details() -> void:
 			Art.place(self, Art.LOG, 467, 330, 83, 51, dusk)
 			Art.place(self, Art.FLOWERS, 78, 315, 54, 38, dusk)
 			if _room == &"PulsewakeExterior":
-				Art.strand(self, Art.Strand.PIPE, Vector2(115, 119), Vector2(265, 119), 14, dusk)
-				Art.strand(self, Art.Strand.PIPE, Vector2(306, 119), Vector2(365, 119), 14, dusk)
+				Art.strand(self, Art.Strand.PIPE, Vector2(115, 119), Vector2(365, 119), 22, dusk)
+				Art.place(self, Art.CLAMP, 298, 129, 23, 19)
 			else:
 				Art.strand(self, Art.Strand.PIPE, Vector2(350, 253), Vector2(466, 253), 13, dusk)
 				Art.shadow(self, 491, 85, 54)

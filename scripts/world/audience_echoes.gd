@@ -1,43 +1,84 @@
 @tool
-extends Node2D
+extends "res://scripts/art/ambient_canvas.gd"
 const Art := preload("res://scripts/art/room_art.gd")
-## Grouped preserved silhouettes, not living NPCs. Three gaze indicators at most.
+## Preserved reactions. Only the memory layer shows the recorded applause.
 @export var seats: int = 12
 @export var seat_spacing: float = 20.0
-@export var gaze_target: Vector2 = Vector2(80,-80)
-@export var investigating: bool = false
-@export var private_box: bool = false
-@export var fade_after_flag: String = ""
+@export var gaze_target := Vector2(80, -80)
+@export var investigating := false
+@export var private_box := false
+@export var fade_after_flag := ""
 var _applause := false
+var _faded := false
+var _named := false
+
+
 func _ready() -> void:
-	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(_changed)
-	_changed()
+	super._ready()
+	if not Engine.is_editor_hint():
+		StoryManager.state_changed.connect(_changed)
+		_changed()
+
+
 func pulse(level: int) -> void:
 	_applause = level > 0
 	queue_redraw()
-func _changed(_revision: int = 0) -> void: queue_redraw()
+
+
+func _changed(_revision := 0) -> void:
+	_faded = not fade_after_flag.is_empty() and bool(StoryManager.get_global(fade_after_flag, false))
+	_named = private_box and bool(StoryManager.get_global("masks_private_box_memory_seen", false))
+	queue_redraw()
+
+
 func _draw() -> void:
-	if not Engine.is_editor_hint() and not fade_after_flag.is_empty() and StoryManager.get_global(fade_after_flag,false): return
-	var count := mini(seats,24)
-	for index in range(count):
-		var p := Vector2(index % 6 * seat_spacing,floori(index / 6.0) * 23)
-		Art.shadow(self, p.x, p.y, 18, 6)
-		var actor := Art.GUEST if index % 3 == 0 else Art.ECHO
-		Art.place(self, actor, p.x, p.y, 16, 24, Color("e2dbf7db"))
-		var direction := (gaze_target - p).normalized()
-		draw_line(p + Vector2(0,-18),p + Vector2(0,-18) + direction * 5,Color("d5c59e"),1)
-		if _applause or index % 3 == 0:
-			draw_line(p + Vector2(-6,-10),p + Vector2(-2,-14),Color("a5a0b1"),1)
-			draw_line(p + Vector2(6,-10),p + Vector2(2,-14),Color("a5a0b1"),1)
-	if investigating:
-		var from := Vector2(50,-30)
-		draw_line(from,from + (gaze_target - from).normalized() * 30,Color(0.8,0.75,0.55,0.7),1)
-		draw_rect(Rect2(gaze_target - Vector2(3,3),Vector2(6,6)),Color("c9b78a"),false,1)
+	if _faded:
+		return
 	if private_box:
-		var third_x := seat_spacing * 2
-		draw_rect(Rect2(third_x - 7,-25,14,21),Color("b6a678"),false,1)
-		draw_string(ThemeDB.fallback_font,Vector2(third_x - 3,-28),"?",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("e5d5b2"))
-		draw_polyline(PackedVector2Array([Vector2(third_x - 4,-16),Vector2(third_x,-9),Vector2(third_x + 4,-16)]),Color("b6a678"),1)
-		if not Engine.is_editor_hint() and StoryManager.get_global("masks_private_box_memory_seen",false):
-			draw_string(ThemeDB.fallback_font,Vector2(-20,-30),"JHEROME",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("e5d5b2"))
-			draw_string(ThemeDB.fallback_font,Vector2(seat_spacing - 10,-30),"NIM",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("e5d5b2"))
+		_patrons()
+		return
+	for i in mini(seats, 24):
+		var p := Vector2(i % 6 * seat_spacing, floori(i / 6.0) * 23)
+		Art.shadow(self, p.x, p.y, 19, 6)
+		var actor := Art.GUEST if i % 3 == 0 else Art.ECHO
+		var direction := (gaze_target - p).normalized()
+		var width := 17 if direction.x >= 0 else -17
+		if seats == 1:
+			width = 21
+		Art.place(self, actor, p.x, p.y, width, 27 if seats == 1 else 24, Color("e2dbf7ed"))
+		if seats > 1:
+			var blink := 0.45 + 0.24 * sin(phase * TAU / 16.0 + i)
+			Art.light(self, p + Vector2(0, -18) + direction * 3, 6, 5, Color(Art.HONEY, blink))
+			if _applause or investigating or i % 3 == 0:
+				Art.applause(self, p, phase + i % 2, _applause)
+	if investigating:
+		# Three light trails converge on the existing performance mark.
+		var origin := Vector2((seats - 1) * seat_spacing / 2.0, -33)
+		var dest := gaze_target + Vector2(0, -6)
+		Art.strand(self, Art.Strand.SILK, origin, dest, 6, Color(1, 0.82, 0.48, 0.5))
+		var t := (phase + int(global_position.x) / 23) % 23 / 23.0
+		var glint := origin.lerp(dest, t)
+		Art.light(self, glint, 20, 17, Color(Art.HONEY, 0.45))
+		Art.place(self, Art.FEATHER, glint.x, glint.y + 5, 7 if dest.x > origin.x else -7, 11)
+		Art.light(self, dest, 44, 36, Color(Art.HONEY, 0.14))
+
+
+func _patrons() -> void:
+	var large := seat_spacing >= 64.0
+	var w := 55 if large else 20
+	var h := 56 if large else 25
+	for i in 3:
+		var x := i * seat_spacing
+		Art.shadow(self, x, 2, w * 1.14, 9)
+		Art.place(self, Art.BOX_SEAT, x, 1, w, h, Color("ccb6ce"))
+		if i < 2:
+			var actor := Art.GUEST if i == 0 else Art.ECHO
+			Art.place(self, actor, x, -h * 0.25, 26 if large else 13, 33 if large else 15)
+			if _named:
+				var label := "Jherome" if i == 0 else "Nim"
+				var at := Vector2(x, -h - 13) if large else Vector2(-23, -h - 14 - i * 21)
+				Art.plaque(self, label, at)
+		else:
+			# The third name is absent even after the archive identifies the others.
+			Art.place(self, Art.MANUSCRIPT_SEAL, x, -2, 18 if large else 10, 16 if large else 9)
+			Art.plaque(self, "?", Vector2(x, -h - 13), MidnightUI.GOLD)

@@ -27,6 +27,10 @@ var _layer := -1
 var _active := true
 var _read_key := ""
 var _read := false
+var _case: InvestigationDefinition
+var _feedback: Node2D
+var _progress := ""
+var _ready_to_solve := false
 var _glint: PixelSheet
 var _age := 0.0
 var _step := 0
@@ -48,8 +52,12 @@ func _ready() -> void:
 	if "evidence_key" in parent:
 		_read_key = parent.evidence_key
 	if "definition" in parent and parent.definition is InvestigationDefinition:
-		_read_key = parent.definition.completion_key
+		_case = parent.definition
+		_read_key = _case.completion_key
+	elif key == "Recovery":
+		_read_key = "yhuan_dropout_bypassed"
 	if _layer != -1 or not _read_key.is_empty():
+		_feedback = preload("res://scripts/art/puzzle_response.gd").new()
 		StoryManager.state_changed.connect(_refresh)
 		_refresh()
 	match key:
@@ -111,6 +119,31 @@ func _ready() -> void:
 func _refresh(_revision := 0) -> void:
 	_active = _layer < 0 or int(bool(StoryManager.get_global("masks_memory_active", false))) == _layer
 	_read = not _read_key.is_empty() and bool(StoryManager.get_global(_read_key, false))
+	if _case:
+		var found := 0
+		for key in _case.required_evidence:
+			if StoryManager.get_global(key, false):
+				found += 1
+		_ready_to_solve = found == _case.required_evidence.size()
+		var progress := int(StoryManager.get_global(_case.progress_key, 0))
+		_progress = "Clues %d/%d" % [found, _case.required_evidence.size()]
+		if _ready_to_solve:
+			_progress = "Step %d/%d" % [mini(progress + 1, _case.steps.size()), _case.steps.size()]
+		if _case.puzzle_id == "yhuan_clock" and not StoryManager.get_global("yhuan_dropout_bypassed", false):
+			_progress = "Bypass needed"
+			_ready_to_solve = false
+		if _read:
+			_progress = "Solved"
+		_feedback.observe(self, _progress, &"holy-cast" if _read else &"star-burst-pickup", Vector2(0, -20))
+	elif _read_key == "yhuan_dropout_bypassed":
+		var retries := clampi(int(StoryManager.get_global("yhuan_recovery_attempt", 0)), 0, 3)
+		_progress = "Retry %d/3" % retries if retries < 3 else "Bypass"
+		if _read:
+			_progress = "Bypassed"
+		_feedback.observe(self, _progress, &"holy-cast" if _read else &"attack-glint", Vector2(0, -23))
+	else:
+		_feedback.observe(self, Vector2i(int(_active), int(_read)),
+				&"attack-glint" if _active else &"", Vector2(0, -18), 0.54)
 	set_process(_active and not _read)
 	queue_redraw()
 
@@ -139,6 +172,15 @@ func _draw() -> void:
 			Art.place(self, _art, 0, -14, 21, 18, tint)
 		else:
 			Art.place(self, _art, _base.x, _base.y, int(_size.x), int(_size.y), tint)
+	if not _progress.is_empty():
+		var caption := Vector2(0, -46)
+		if _case and _case.puzzle_id == "masks_copies":
+			caption = Vector2(-79, -15)
+		Art.plaque(self, _progress, caption, MidnightUI.MINT if _read else MidnightUI.PAPER, _ready_to_solve)
+		if _ready_to_solve:
+			Art.light(self, Vector2(0, -20), 48, 42, Color(Art.HONEY, 0.33))
 	if _active and not _read:
 		Art.light(self, _pin, 21, 20, Art.FROST if _layer == 1 else Art.HONEY)
 		_glint.draw(self, _step if _step < 10 else 2, _pin, 0.43, Color(1, 1.4, 2.0) if _layer == 1 else Color.WHITE)
+	elif _active and _read and _progress.is_empty():
+		Art.place(self, Art.FEATHER, _pin.x, _pin.y + 3, 12, 15, MidnightUI.MINT)

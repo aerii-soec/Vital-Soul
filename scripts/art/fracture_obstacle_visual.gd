@@ -6,6 +6,14 @@ const Art := preload("res://scripts/art/room_art.gd")
 const CONDUIT := preload("res://art/environment/props/midnight/chapter4/conduit.png")
 @export var footprint := Vector2(64,64)
 @export_enum("Masonry","Chasm","Conduit") var appearance: int = 0
+
+
+func _ready() -> void:
+	if appearance == 1:
+		# The suspended anchor labels sit between the pit and the actors.
+		z_index = -6
+
+
 func _draw() -> void:
 	var size := Vector2i(footprint)
 	var origin := -footprint * 0.5

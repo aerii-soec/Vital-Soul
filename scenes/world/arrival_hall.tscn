@@ -132,12 +132,14 @@ position = Vector2(612, 255)
 texture = ExtResource("scale_pier")
 
 [node name="PulseFloorInlay" type="Line2D" parent="." index="13" unique_id=1859917506]
+visible = false
 z_index = -12
 points = PackedVector2Array(314, 170, 370, 142, 426, 170, 370, 198, 314, 170)
 width = 2.0
 default_color = Color(0.3, 0.38, 0.4, 1)
 
 [node name="PedestalFeed" type="Line2D" parent="." index="14" unique_id=1391599990]
+visible = false
 z_index = -12
 points = PackedVector2Array(320, 70, 320, 110, 370, 110, 370, 165)
 width = 2.0

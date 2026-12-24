@@ -2,7 +2,8 @@
 [ext_resource type="Script" path="res://scripts/arrival/resonance_pedestal.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/interaction/interaction_hitbox.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/art/world_art_visual.tscn" id="art_visual"]
-[ext_resource type="SpriteFrames" path="res://art/environment/props/v3/pedestal_frames.tres" id="default_art"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/midnight/v3/awakened_frames.tres" id="default_art"]
+[ext_resource type="SpriteFrames" path="res://art/environment/props/midnight/v3/answered_frames.tres" id="answered_art"]
 [sub_resource type="CircleShape2D" id="Reach"]
 radius = 18.0
 
@@ -23,4 +24,4 @@ shape = SubResource("Reach")
 [node name="Visual" parent="." instance=ExtResource("art_visual")]
 placeholder = 6
 sprite_frames = ExtResource("default_art")
-completed_frames = ExtResource("default_art")
+completed_frames = ExtResource("answered_art")

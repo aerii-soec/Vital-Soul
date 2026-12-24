@@ -11,6 +11,7 @@ const FOOTPRINTS := {
 	"lamp_warm": Vector2(9, 7), "lamp_weak": Vector2(9, 7), "fence": Vector2(83, 8),
 	"ruin_column": Vector2(32, 12), "tablet": Vector2(26, 9), "broken_column": Vector2(50, 10),
 	"stone_stack": Vector2(32, 9), "pedestal": Vector2(35, 12), "coupling": Vector2(22, 7),
+	"awakened": Vector2(35, 12), "answered": Vector2(35, 12),
 	"buttress": Vector2(56, 15), "broken_buttress": Vector2(56, 14),
 	"iron_brace": Vector2(69, 9), "scaffold": Vector2(80, 11),
 	"analysis_terminal": Vector2(31, 9), "inactive_terminal": Vector2(31, 9),
@@ -34,13 +35,26 @@ func install(room: Node2D, room_id: StringName) -> void:
 	for shape: CollisionShape2D in room.find_children("*", "CollisionShape2D", true, false):
 		if shape.get_parent() is StaticBody2D and shape.shape and not shape.disabled:
 			_fixed.append((room.global_transform.affine_inverse() * shape.global_transform) * shape.shape.get_rect())
-	for marker in room.find_children("Marker", "Node2D", true, false):
-		var object := marker.get_parent() as Interactable
+	for candidate in room.get_node("Objects").get_children():
+		var object := candidate as Interactable
 		if not object:
 			continue
 		var point := room.to_local(object.global_position)
 		if object.name == &"SharedTable":
 			_solid(object, point - Vector2(0, 38), Vector2(53, 12))
+		elif object.name == &"Record" and room_id in [&"AncientApproach", &"OriginHall", &"NimObservation", &"JheromeChamber"]:
+			_solid(object, point - Vector2(0, 5), Vector2(38 if room_id == &"JheromeChamber" else 30, 10))
+		elif object.name == &"AncientMural":
+			_solid(object, point - Vector2(0, 6), Vector2(116, 12))
+		elif "discovered_key" in object:
+			_solid(object, point - Vector2(0, 4), Vector2(23, 8))
+		elif "positions" in object or object.name in [&"Ramp", &"SupportingPin", &"ReleaseMass", &"ReleaseRam", &"Deflector"]:
+			_solid(object, point - Vector2(0, 4), Vector2(19, 8))
+		elif object.has_method("resolved_binding"):
+			# Bridge switches are deck plates. Walkers and the host must be
+			# able to cross every segment even when only two are latched.
+			if room_id != &"FractureBridge":
+				_solid(object, point - Vector2(0, 4), Vector2(26, 8))
 		elif "definition" in object and object.definition is InvestigationDefinition:
 			_solid(object, point - Vector2(0, 5), Vector2(42, 10))
 		elif object.name in [&"MusicBox", &"Luggage", &"Repair", &"Recovery", &"Recorder", &"Terminal"]:
@@ -152,10 +166,22 @@ func _landmarks(room: StringName) -> void:
 	# These are the bases of large, hand-drawn pieces in the environment
 	# scripts. Leave projected images and overhead ornaments passable.
 	match room:
-		&"ConnectionPath", &"LinkedGardens", &"QuietRelay", &"StillwaterCourt":
+		&"PulseworksLane", &"ConduitGallery", &"RelayApproach", &"SyncCourt":
+			_foot(65, 83, 35, 11)
+		&"WilsonWorkshop", &"WilsonBasement", &"MaintenanceJunction", &"LegacySoulRelay":
+			_foot(550, 85, 68, 12)
+			if room in [&"WilsonBasement", &"LegacySoulRelay"]:
+				_foot(81, 89, 44, 12)
+		&"OldArchive", &"SealedRecord", &"TrialArchive", &"SoulHall":
+			_foot(539, 85, 71, 11)
+	match room:
+		&"ConnectionPath", &"LinkedGardens", &"QuietRelay", &"StillwaterCourt", &"EchoGallery":
 			# StillwaterCrossing already has its own banks and bridge blocker.
 			_foot(368, 174, 12, 118)
 			_foot(368, 304, 12, 90)
+		&"SanctuaryApproach", &"Rootway", &"MemoryGarden", &"SoulHall", &"RootSanctuary":
+			_foot(60, 106, 48, 17)
+			_foot(574, 106, 48, 17)
 		&"ResonanceAvenue", &"HarmonyPlaza", &"RoyalSoundworks", &"BeatHall", &"PulseStage":
 			for x in [115, 525]:
 				_foot(x, 131, 36, 14)
@@ -177,6 +203,9 @@ func _landmarks(room: StringName) -> void:
 				_foot(x, 125, 23, 15)
 			if room == &"ChampionMemorial":
 				_foot(320, 134, 62, 15)
+			elif room == &"FracturesApproach":
+				_foot(395, 137, 52, 10)
+				_foot(246, 105, 41, 9)
 		&"FractureLine", &"EmergencyHub", &"MainRepairRoad", &"StabilizerYard", &"LanceCourt":
 			for x in [280, 376]:
 				_foot(x, 121, 74, 10)
@@ -186,9 +215,12 @@ func _landmarks(room: StringName) -> void:
 				_foot(x + 16, 304, 10, 8)
 			if room in [&"StillfallBasin", &"QuietGravity"]:
 				_foot(462, 143, 62, 19)
+			elif room == &"RestStation":
+				_foot(450, 232, 27, 9)
 		&"LastlightDistrict", &"StoppedClockwork", &"EmptyHouse", &"LastMusicBox", &"StillstringWalk", &"HollowStage", &"WaitingPulse":
 			for x in [96, 176, 448, 528]:
 				_foot(x + 32, 142, 54, 9)
+				_foot(x + 15, 132, 9, 8)
 			match room:
 				&"StoppedClockwork":
 					for x in [246, 320, 394]:

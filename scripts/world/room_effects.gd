@@ -95,8 +95,8 @@ func populate(room: StringName) -> void:
 			focal = Vector2(307, 236)
 			glint = &"fairy-motes"
 		&"LastMusicBox":
-			focal = Vector2(320, 94)
-			glint = &"music-notes"
+			focal = Vector2(306, 67)
+			glint = &"attack-glint"
 	var phase := posmod(room.hash(), 97) * 0.01
 	for i in range(points.size()):
 		var sheet := a if i == 0 or i == 3 else b

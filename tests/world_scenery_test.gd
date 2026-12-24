@@ -103,6 +103,11 @@ func _run() -> void:
 			if shape.get_parent().name == &"SceneryBody":
 				_check(not _free_at(shape.global_position), "%s inactive base %s" % [room.room_id, shape.get_path()])
 				solid_count += 1
+		if room.room_id in [&"ConnectionPath", &"LinkedGardens", &"QuietRelay", &"StillwaterCourt", &"EchoGallery"]:
+			for y in [152, 228]:
+				_check(not _free_at(Vector2(368, y)), "%s bank %d" % [room.room_id, y])
+			for x in range(345, 390, 4):
+				_check(_free_at(Vector2(x, 194)), "%s blocked crossing %d" % [room.room_id, x])
 		await _interactions(room)
 		room_count += 1
 		room.queue_free()

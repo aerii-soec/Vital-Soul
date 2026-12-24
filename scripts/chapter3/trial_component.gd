@@ -6,7 +6,11 @@ extends Interactable
 @export var snap_positions: Array[Vector2] = []
 @export var labels: PackedStringArray = []
 
+const Art := preload("res://scripts/art/room_art.gd")
+@onready var _response := preload("res://scripts/art/puzzle_response.gd").new()
 var _origin := Vector2.ZERO
+var _slide := Vector2.ZERO
+var _motion: Tween
 
 # The interaction_id is defined on Interactable and is required for a prompt
 # and room registration. Use it as a stable fallback when *derived* exports
@@ -58,16 +62,33 @@ func _snaps() -> Array[Vector2]:
 	return []
 
 func _ready() -> void:
+	texture_filter = TEXTURE_FILTER_NEAREST
 	_origin = position
 	StoryManager.state_changed.connect(_refresh)
 	_refresh()
 
 func _refresh(_revision: int = 0) -> void:
+	var key := _key()
+	var value := int(StoryManager.get_global(key, 0)) if not key.is_empty() else 0
+	var changed := _response.observe(self, value, &"attack-glint", Vector2(0, -19), 0.78)
+	var previous := position + _slide
 	var choices: Array[Vector2] = _snaps()
 	if not choices.is_empty():
 		var index := clampi(int(StoryManager.get_global(_key(), 0)), 0, choices.size() - 1)
 		position = _origin + choices[index]
+		if changed:
+			# The authoritative snap is immediate. Ease only the iron weight.
+			if _motion:
+				_motion.kill()
+			_slide = previous - position
+			_motion = create_tween()
+			_motion.tween_method(_slide_to, _slide, Vector2.ZERO, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	queue_redraw()
+
+func _slide_to(offset: Vector2) -> void:
+	_slide = offset.round()
+	queue_redraw()
+
 
 func execute_authoritative(_context: InteractionContext) -> InteractionResult:
 	var kind := _kind()
@@ -111,23 +132,49 @@ func _fire(world: Node, direction: int) -> void:
 		cinematic.finish()
 		SaveManager.request_autosave()
 
+func get_prompt(_actor: PlayerController) -> String:
+	var choices := _choices()
+	if _key().is_empty() or choices.is_empty():
+		return display_name
+	return display_name.capitalize() + " / " + choices[clampi(int(StoryManager.get_global(_key(), 0)), 0, choices.size() - 1)]
+
+
 func _draw() -> void:
 	var key := _key()
 	var value := int(StoryManager.get_global(key, 0)) if not key.is_empty() else 0
-	var iron := Color("9c9587")
+	var choices := _choices()
+	var state := choices[clampi(value, 0, choices.size() - 1)] if not choices.is_empty() else ""
+	var base := Vector2(0, -1)
+	Art.shadow(self, 0, 0, 45, 12)
 	match _kind():
 		0:
-			draw_rect(Rect2(-12,-20,24,20), Color("4e4a47"))
-			draw_rect(Rect2(-12,-20,24,20), iron, false, 2)
-			for rivet in [-7,7]: draw_rect(Rect2(rivet,-15,2,2), iron)
+			var a := key == "renz_weight_a"
+			var start := _origin - position
+			var snaps := _snaps()
+			if snaps.size() == 3:
+				Art.strand(self, Art.Strand.PIPE, start, start + snaps[2], 16, Color("c9c8d6"))
+				for seat in snaps:
+					Art.place(self, Art.DOCK, start.x + seat.x, 4, 17, 8)
+			Art.place(self, Art.WEIGHT, _slide.x, 0, 29, 31)
+			# Fix the legend above the rail so the actor and bridge never cover it.
+			var title_x := start.x + snaps[2].x * 0.5 if snaps.size() == 3 else 0.0
+			Art.plaque(self, ("A " if a else "B ") + state, Vector2(title_x, -46))
 		1:
-			draw_polyline(PackedVector2Array([Vector2(-16,0),Vector2(16,-12 if value == 1 else 0),Vector2(16,2)]), iron, 3)
+			if value == 0:
+				Art.place(self, Art.RAMP, 0, 0, 41, 29)
+			else:
+				Art.place(self, Art.BRIDGE, 0, 0, 44, 19)
+			Art.plaque(self, state, Vector2(-63, -27))
 		2:
-			draw_line(Vector2(-9,-12), Vector2(9,-12), iron, 3)
-			draw_line(Vector2(0,-12), Vector2(0,-2 if value == 1 else 7), iron, 4)
+			Art.place(self, Art.DOCK, 0, 2, 26, 13)
+			Art.place(self, Art.PIN, 0, -11 if value == 1 else 1, 20, 30)
+			Art.plaque(self, state, Vector2(64, -27))
 		4:
-			var axis := Vector2.RIGHT if value == 0 else Vector2(1,-1).normalized() if value == 1 else Vector2(1,1).normalized()
-			draw_line(-axis * 20, axis * 20, iron, 5)
+			var angle := 0.0 if value == 0 else (-PI / 4 if value == 1 else PI / 4)
+			Art.turn(self, Art.DEFLECTOR, base, angle, 42, 30)
+			Art.plaque(self, state, Vector2(107, -34))
 		_:
-			draw_rect(Rect2(-8,-20,16,20), iron, false, 2)
-			draw_line(Vector2.ZERO, Vector2(0,-14), iron, 3)
+			var complete := bool(StoryManager.get_global("renz_puzzle_1_complete" if _kind() == 3 else "renz_puzzle_2_complete", false))
+			Art.place(self, Art.LEVER, 0, 0, -30 if complete else 30, 28)
+			Art.plaque(self, "Release" if _kind() == 3 else "Fire",
+					Vector2(0, -27) if _kind() == 3 else Vector2(57, -1), MidnightUI.GOLD)

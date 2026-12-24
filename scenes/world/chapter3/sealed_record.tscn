@@ -82,6 +82,7 @@ blocked_message = "Finish this room's evidence reconstruction first."
 [node name="OriginalRecord" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(320,170)
 script = ExtResource("evidence")
+evidence_key = "masks_record_recovered"
 interaction_id = &"sealed_record_originalrecord"
 display_name = "OriginalRecord"
 dialogue_file = "res://data/dialogue/chapter3/real_record.json"

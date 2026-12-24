@@ -4,29 +4,42 @@ extends Node2D
 @export var collider_path: NodePath
 @export var ram_target: bool = false
 @export var training_target: bool = false
+const Art := preload("res://scripts/art/room_art.gd")
+@onready var _response := preload("res://scripts/art/puzzle_response.gd").new()
 var _broken := false
 func _ready() -> void:
+	texture_filter = TEXTURE_FILTER_NEAREST
 	StoryManager.state_changed.connect(_refresh)
 	_refresh()
 func _refresh(_revision: int = 0) -> void:
-	_broken = bool(StoryManager.get_global(completion_key,false))
+	_observe(bool(StoryManager.get_global(completion_key,false)))
 	var shape := get_node_or_null(collider_path) as CollisionShape2D
 	if shape != null: shape.set_deferred("disabled",_broken)
 	queue_redraw()
 func pulse(level: int) -> void:
-	_broken = level > 0
+	_observe(level > 0)
 	queue_redraw()
+
+func _observe(value: bool) -> void:
+	_broken = value
+	var hit := &"counter-hit-burst" if ram_target or training_target else &"holy-cast"
+	_response.observe(self, value, hit if value else &"", Vector2(0, -16))
+
+
 func _draw() -> void:
 	if training_target or ram_target:
+		Art.shadow(self, 0, 0, 46)
 		if _broken:
-			for piece in range(5): draw_rect(Rect2(piece * 5 - 12,-3,4,3),Color("897b68"))
+			Art.place(self, Art.WRECK, 0, 1, 45, 18)
 		else:
-			draw_rect(Rect2(-18,-34,36,34),Color("514949"))
-			draw_rect(Rect2(-18,-34,36,34),Color("b9a379"),false,3)
-			draw_line(Vector2(-13,-29),Vector2(13,-5),Color("a6a093"),3)
+			Art.place(self, Art.GONG if ram_target else Art.TARGET, 0, 0, 40, 44)
+			if ram_target:
+				Art.light(self, Vector2(0, -19), 37, 38, Art.HONEY)
 	else:
-		var box := Rect2(-40,-30,80,60)
-		draw_rect(box,Color("978b76") if _broken else Color("15141b"))
+		# Match the existing 80 x 60 bridge gap exactly.
+		Art.pit(self, Rect2(-40, -30, 80, 60))
 		if _broken:
-			for x in range(-36,40,12): draw_line(Vector2(x,-29),Vector2(x,29),Color("4c4440"),2)
-		else: draw_rect(box,Color("7e6d58"),false,3)
+			Art.place(self, Art.BRIDGE, 0, 30, 83, 61)
+		else:
+			for side in [-1, 1]:
+				Art.place(self, Art.GEAR, 38 * side, 2, 13, 13)

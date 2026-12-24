@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BattleEnemyDefinition" format=3 uid="uid://euhlrn4far3g"]
 
 [ext_resource type="Script" uid="uid://463q4x0joup8" path="res://scripts/battle/battle_act_combination_definition.gd" id="1_dhg4d"]
-[ext_resource type="AudioStream" uid="uid://1fic8ok76k77" path="res://audio/music/battle/james/Vital_Soul_James_Battle_Nine_Tails_One_Lie_Loop.ogg" id="5_4mx4v"]
+[ext_resource type="AudioStream" uid="uid://b20kyh2yl61gl" path="res://audio/music/battle/james/Vital_Soul_James_Battle_Nine_Tails_One_Lie_Loop.mp3" id="5_4mx4v"]
 [ext_resource type="Script" uid="uid://dffnu4j3p2ccf" path="res://scripts/battle/battle_act_definition.gd" id="act"]
 [ext_resource type="SpriteFrames" uid="uid://cjchrr6guwtxe" path="res://art/characters/monsters/james/james_sprite_frames.tres" id="art"]
 [ext_resource type="Script" uid="uid://cdf3l7v006e5t" path="res://scripts/battle/battle_attack_definition.gd" id="attack"]

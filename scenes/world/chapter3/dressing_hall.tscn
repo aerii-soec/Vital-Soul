@@ -214,6 +214,7 @@ shape = SubResource("PropShape")
 position = Vector2(320, 184)
 interaction_id = &"dressing_hall_worncostume"
 script = ExtResource("evidence")
+evidence_key = "stanly_costume_evidence"
 display_name = "WornCostume"
 dialogue_file = "res://data/dialogue/chapter3/stanly/dressing_note.json"
 required_layer = 0

@@ -1,5 +1,7 @@
 @tool
 extends Interactable
+const Art := preload("res://scripts/art/room_art.gd")
+var _feedback: Node2D
 ## Delayed mechanisms use the existing host room transaction path.
 @export_enum("Auto:-1","Platform:0","Gravity:1","Rest:2") var control: int = -1
 @export_range(-1,3) var index: int = -1
@@ -26,7 +28,13 @@ func get_prompt(_actor: PlayerController) -> String:
 	if binding.x == 2 and binding.y in range(3): return "Wake component " + ["A","B","C"][binding.y]
 	return interaction_prompt
 func _ready() -> void:
-	if not Engine.is_editor_hint(): StoryManager.state_changed.connect(func(_revision: int) -> void: queue_redraw())
+	texture_filter = TEXTURE_FILTER_NEAREST
+	if not Engine.is_editor_hint() and resolved_binding().y >= 0 and resolved_binding().x >= 0:
+		_feedback = preload("res://scripts/art/puzzle_response.gd").new()
+		StoryManager.state_changed.connect(_visual_changed)
+		_visual_changed(0)
+
+
 func execute_authoritative(_context: InteractionContext) -> InteractionResult:
 	if multiplayer == null or not multiplayer.is_server(): return InteractionResult.rejected()
 	var binding := resolved_binding()
@@ -53,28 +61,86 @@ func execute_authoritative(_context: InteractionContext) -> InteractionResult:
 		var penalty := 22 if active == slot else 8
 		StoryManager.update_variables({key:mini(100,fatigue + penalty),"yael_rest_active":slot,"yael_rest_used_mask":int(StoryManager.get_global("yael_rest_used_mask",0)) | (1 << slot)})
 		SaveManager.request_autosave()
-		return InteractionResult.accepted("WAKE: %s. Rotate A/B/C, then leave them alone to recover. Repeated waking raises fatigue." % display_name)
+		return InteractionResult.accepted("Component %s is awake. Rotate A/B/C to let each one rest. Repeated waking raises fatigue." % ["A", "B", "C"][slot])
 	SaveManager.request_autosave()
 	return InteractionResult.accepted("DELAYED RESPONSE: 3 active seconds. The marked mechanism will move; no further input needed.")
+
+
+func _read(key: String, fallback: Variant) -> Variant:
+	return fallback if Engine.is_editor_hint() else StoryManager.get_global(key, fallback)
+
+
+func _due(binding: Vector2i) -> int:
+	if binding.x == 0:
+		return int(_read("yael_platform_due_%d" % binding.y, 0))
+	if binding.x == 1 and int(_read("yael_gravity_pending", -1)) == binding.y:
+		return int(_read("yael_gravity_due", 0))
+	return 0
+
+
+func _docked(binding: Vector2i) -> bool:
+	var key := "yael_platform_mask" if binding.x == 0 else "yael_gravity_docked"
+	return bool(int(_read(key, 0)) & (1 << binding.y))
+
+
+func _visual_changed(_revision: int) -> void:
+	var binding := resolved_binding()
+	if binding.x == 2:
+		var powered := int(_read("yael_rest_active", -1)) == binding.y
+		var restored := bool(int(_read("yael_restored_mask", 0)) & (1 << binding.y))
+		_feedback.observe(self, Vector2i(int(powered), int(restored)), &"holy-cast" if restored else &"attack-glint", Vector2(0, -13))
+	elif binding.x >= 0:
+		var queued := _due(binding) > 0
+		_feedback.observe(self, Vector2i(int(queued), int(_docked(binding))),
+				&"attack-glint" if queued else &"star-burst-pickup", Vector2(0, -14))
+	queue_redraw()
+
+
 func _draw() -> void:
 	var binding := resolved_binding()
-	var kind := binding.x
-	var slot := clampi(binding.y,0,3)
-	draw_rect(Rect2(-12,-23,24,25),Color("333242"))
-	draw_rect(Rect2(-9,-20,18,12),Color("8c8fb6"),false,2)
-	var text := str(slot + 1)
-	if kind == 1: text = ["D","L","U","R"][slot]
-	if kind == 2: text = ["A","B","C"][mini(slot,2)]
-	draw_string(ThemeDB.fallback_font,Vector2(-4,-10),text,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("e0d3ed"))
-	if Engine.is_editor_hint(): return
-	var clock := int(StoryManager.get_global("yael_dormant_clock",0))
-	var due := int(StoryManager.get_global("yael_platform_due_%d" % slot,0)) if kind == 0 else int(StoryManager.get_global("yael_gravity_due",0)) if kind == 1 else 0
-	if due > 0: draw_string(ThemeDB.fallback_font,Vector2(-28,-31),"DELAY %ds" % maxi(0,due - clock),HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("c1d9df"))
-	if kind == 2:
-		var fatigue := int(StoryManager.get_global("yael_fatigue_%d" % mini(slot,2),0))
-		var active := int(StoryManager.get_global("yael_rest_active",-1)) == slot
-		var restored := bool(int(StoryManager.get_global("yael_restored_mask",0)) & (1 << slot))
-		var state := "WAKE" if active and fatigue < 60 else "TIRED" if active else "RESTORED" if restored and fatigue == 0 else "SLEEPING"
-		draw_string(ThemeDB.fallback_font,Vector2(-25,-31),state,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("c1d9df"))
-		draw_rect(Rect2(-12,5,24,3),Color("242536"))
-		draw_rect(Rect2(-12,5,fatigue * 0.24,3),Color("b6a0ce"))
+	if binding.y < 0 or binding.x < 0:
+		return
+	var slot := binding.y
+	Art.shadow(self, 0, 1, 43)
+	if binding.x == 2:
+		_component(mini(slot, 2))
+		return
+	var due := _due(binding)
+	var docked := _docked(binding)
+	var tint := MidnightUI.GOLD if due > 0 else MidnightUI.MINT if docked else MidnightUI.PAPER
+	var label: String = str(slot + 1) if binding.x == 0 else ["Down", "Left", "Up", "Right"][slot]
+	Art.place(self, Art.DOCK, 0, 1, 39, 19)
+	if binding.x == 0:
+		Art.place(self, Art.CRYSTAL if docked else Art.HOURGLASS, 0, -8, 21, 27, tint)
+	else:
+		var angle: float = [PI, -PI / 2.0, 0.0, PI / 2.0][slot]
+		Art.turn(self, Art.COMPASS, Vector2(0, -21), angle, 33, 33, tint)
+	if due > 0:
+		var remaining := maxi(0, due - int(_read("yael_dormant_clock", 0)))
+		label += " / %ds" % remaining
+		Art.light(self, Vector2(0, -18), 53, 52, Art.HONEY)
+	elif docked:
+		Art.light(self, Vector2(0, -20), 49, 47, Color(tint, 0.44))
+	Art.plaque(self, label, Vector2(0, -49), tint, due > 0 or docked)
+
+
+func _component(slot: int) -> void:
+	var fatigue := int(_read("yael_fatigue_%d" % slot, 0))
+	var active := int(_read("yael_rest_active", -1)) == slot
+	var restored := bool(int(_read("yael_restored_mask", 0)) & (1 << slot))
+	var tag := "Rest" if fatigue else "Ready"
+	if active:
+		tag = "Tired" if fatigue >= 60 else "Awake"
+	if fatigue >= 80:
+		tag = "Sleep"
+	if restored and fatigue == 0:
+		tag = "Renewed"
+	var tint := MidnightUI.CORAL if fatigue >= 80 else MidnightUI.GOLD if active else MidnightUI.MINT if restored else MidnightUI.PAPER
+	var letter: String = ["A", "B", "C"][slot]
+	Art.place(self, Art.DOCK, 0, 1, 44, 20)
+	var image: int = [Art.FORK, Art.COIL, Art.WING_KEY][slot]
+	Art.place(self, image, 0, -7, 33, 36, tint if active or fatigue >= 80 else Color.WHITE)
+	if active or restored:
+		Art.light(self, Vector2(0, -18), 54, 52, Color(tint, 0.46))
+	Art.plaque(self, "%s %d%%" % [letter, fatigue], Vector2(0, -78), tint, active)
+	Art.plaque(self, tag, Vector2(0, -56), tint)

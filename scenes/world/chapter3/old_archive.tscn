@@ -111,6 +111,7 @@ shape = SubResource("Reach")
 [node name="Hinges" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(150,135)
 script = ExtResource("evidence")
+evidence_key = "masks_physical_hinges"
 interaction_id = &"old_archive_hinges"
 display_name = "Hinges"
 dialogue_file = "res://data/dialogue/chapter3/hinges.json"
@@ -119,6 +120,7 @@ required_layer = 0
 [node name="Strip" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(350,140)
 script = ExtResource("evidence")
+evidence_key = "masks_clock_evidence"
 interaction_id = &"old_archive_strip"
 display_name = "Strip"
 dialogue_file = "res://data/dialogue/chapter3/clock_evidence.json"
@@ -127,6 +129,7 @@ required_layer = 0
 [node name="Recorder" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(490,140)
 script = ExtResource("evidence")
+evidence_key = "masks_memory_fragments"
 interaction_id = &"old_archive_recorder"
 display_name = "Recorder"
 dialogue_file = "res://data/dialogue/chapter3/memory_fragments.json"

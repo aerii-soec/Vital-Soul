@@ -130,6 +130,7 @@ position = Vector2(612, 255)
 texture = ExtResource("scale_pier")
 
 [node name="PulseFloorInlay" type="Line2D" parent="." index="13" unique_id=765773005]
+visible = false
 z_index = -12
 points = PackedVector2Array(264, 190, 320, 162, 376, 190, 320, 218, 264, 190)
 width = 2.0

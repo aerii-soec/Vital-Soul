@@ -375,6 +375,7 @@ texture = ExtResource("env_wood")
 polygon = PackedVector2Array(115, 116, 365, 116, 365, 122, 115, 122)
 
 [node name="CopperRepair" type="Polygon2D" parent="." index="13" unique_id=883462208]
+visible = false
 z_index = -15
 texture_repeat = 2
 color = Color(0.75, 0.85, 0.82, 1)

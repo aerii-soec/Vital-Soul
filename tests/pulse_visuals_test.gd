@@ -140,6 +140,9 @@ func _solve() -> void:
 		Kind.LINKED_NODES:
 			presses = Vector3i.ONE
 		Kind.ECHO_BRIDGE:
+			var bridge := _room.get_node("GardenPresentation")
+			_check(not bridge.get_node("BridgeBlocker/CollisionShape2D").disabled, "premature crossing")
+			_check(bridge._bloom._cues.is_empty(), "unexpected bridge cue")
 			_act("Panel0")
 			_act("Panel0", false)
 			_act("Panel1")
@@ -164,6 +167,9 @@ func _solve() -> void:
 		for i in 124:
 			await process_frame
 		_check(not _puzzle._view._pending, "mirror settled")
+		var bridge := _room.get_node("GardenPresentation")
+		_check(bridge.get_node("BridgeBlocker/CollisionShape2D").disabled, "completed bridge still closed")
+		_check(bridge._bloom._cues.size() == 3, "missing bank lights")
 
 
 func _run() -> void:
@@ -204,6 +210,8 @@ func _run() -> void:
 		await process_frame
 		_puzzle = _room.get_node("Objects/Puzzle")
 		_check(_puzzle._view._done and _puzzle._view._effects._cues.is_empty(), "restored visual")
+		if _room.room_id == &"StillwaterCrossing":
+			_check(_room.get_node("GardenPresentation")._bloom._cues.is_empty(), "replayed bridge cue")
 		print("Verified ", definition.room_id)
 		_room.queue_free()
 		await process_frame

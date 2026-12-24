@@ -74,10 +74,6 @@ func _refresh() -> void:
 	if get_parent() is CanvasItem: get_parent().queue_redraw()
 
 func _draw() -> void:
-	if placeholder == 6:
-		var complete := bool(_story_flag("arrival_resonance_complete"))
-		var status := "Gate answered" if complete else "%d/%d Souls answered" % [int(get_parent().get("answered")), int(get_parent().get("required"))]
-		draw_string(ThemeDB.fallback_font, Vector2(-70, -48), status, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 	if _has_art: return
 	match placeholder:
 		0:

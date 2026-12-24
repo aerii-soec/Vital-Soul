@@ -379,6 +379,7 @@ color = Color(0.43, 0.29, 0.23, 1)
 polygon = PackedVector2Array(420, 65, 518, 65, 518, 79, 420, 79)
 
 [node name="RepairPipe" type="Polygon2D" parent="." index="16" unique_id=1874127859]
+visible = false
 z_index = -15
 texture_repeat = 2
 color = Color(0.75, 0.85, 0.82, 1)

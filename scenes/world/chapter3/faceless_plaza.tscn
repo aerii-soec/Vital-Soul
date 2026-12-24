@@ -107,6 +107,7 @@ shape = SubResource("Reach")
 [node name="Fragments" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(245,215)
 script = ExtResource("evidence")
+evidence_key = "masks_present_plaque"
 interaction_id = &"faceless_plaza_fragments"
 display_name = "Fragments"
 dialogue_file = "res://data/dialogue/chapter3/present_plaque.json"
@@ -115,6 +116,7 @@ required_layer = 0
 [node name="OldSlots" parent="Objects" instance=ExtResource("inspect")]
 position = Vector2(405,215)
 script = ExtResource("evidence")
+evidence_key = "masks_memory_plaque"
 interaction_id = &"faceless_plaza_oldslots"
 display_name = "OldSlots"
 dialogue_file = "res://data/dialogue/chapter3/memory_plaque.json"
