@@ -93,7 +93,9 @@ func populate(room: Node2D, id: StringName) -> void:
 	texture_filter = TEXTURE_FILTER_NEAREST
 	z_as_relative = false
 	z_index = -19
-	for path in ["Floor", "WallVisual"]:
+	# Keep the authored title as the source for the safe-area HUD and puzzle
+	# plaque. Drawing it in world space as well covers the room's focal point.
+	for path in ["Floor", "WallVisual", "RoomTitle"]:
 		var backdrop := room.get_node_or_null(path) as CanvasItem
 		if backdrop:
 			backdrop.hide()

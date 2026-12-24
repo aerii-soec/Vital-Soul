@@ -7,6 +7,12 @@ signal return_to_menu # Retained composition API; HUD now opens the local menu.
 var _controls_timer: Timer
 var _room_instance: int = 0
 func _ready() -> void:
+	$Root.theme = MidnightUI.skin()
+	$Root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	location_panel.custom_minimum_size.y = 30
+	location_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	location_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	location_label.add_theme_color_override("font_color", MidnightUI.GOLD)
 	_controls_timer = Timer.new()
 	_controls_timer.wait_time = 0.25
 	_controls_timer.timeout.connect(_refresh_controls)
@@ -57,4 +63,4 @@ func _fit_location() -> void:
 	var available := safe.size.x - safe.get_theme_constant("margin_left") - safe.get_theme_constant("margin_right") - 100
 	var font := location_label.get_theme_font("font")
 	var text_width := font.get_string_size(location_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, location_label.get_theme_font_size("font_size")).x
-	location_panel.custom_minimum_size.x = maxf(0, minf(text_width + 20, available))
+	location_panel.custom_minimum_size.x = maxf(0, minf(ceilf(text_width) + 24, available))

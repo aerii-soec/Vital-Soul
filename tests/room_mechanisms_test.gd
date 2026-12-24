@@ -164,7 +164,7 @@ func _trials() -> void:
 	_act("WeightB")
 	_act("Ramp")
 	_act("SupportingPin")
-	await _wait(17)
+	await create_timer(0.28).timeout
 	_check(weight._slide.is_zero_approx(), "sliding weight did not settle")
 	await _shot("balanced")
 	_act("ReleaseMass")
@@ -179,18 +179,18 @@ func _trials() -> void:
 		for turn in posmod(direction - _state("renz_deflector"), 3):
 			_act("Deflector")
 		_act("ReleaseRam")
-		var runs := 0
+		var elapsed := 0.0
 		var struck := false
-		for f in 240:
+		while elapsed < 4.0:
 			await process_frame
-			runs += 1
+			elapsed += root.get_process_delta_time()
 			if _dialogue.current_view().get("active", false):
 				struck = struck or ram._head.is_equal_approx(ram.ENDS[direction])
 				await _shot("impact-" + str(direction))
 				_finish_dialogue()
-			if not _world.get_node("CutsceneDirector").blocks_checkpoint() and runs > 2:
+			if not _world.get_node("CutsceneDirector").blocks_checkpoint() and elapsed > 0.035:
 				break
-		_check(runs < 240 and runs >= 60, "host ram timing")
+		_check(elapsed < 4.0 and elapsed >= 1.0, "host ram timing %.3f s" % elapsed)
 		_check(struck, "ram landing " + str(direction))
 		_check(_state("renz_puzzle_2_complete") == int(direction == 1), "ram destination changed outcome")
 		_structure("renz_puzzle_2_complete", direction == 1)
@@ -382,10 +382,10 @@ func _environments() -> void:
 	var curtain := _obj("Memory/Architecture")
 	_check(curtain._opening == 0, "curtain was not initially closed")
 	curtain.pulse(1)
-	await _wait(18)
+	await create_timer(0.3).timeout
 	_check(curtain._opening > 0 and curtain._opening < 1, "no intermediate curtain pose")
 	await _shot("opening")
-	await _wait(24)
+	await create_timer(0.4).timeout
 	_story.set_global("stanly_met", true)
 	curtain.pulse(0)
 	_check(curtain._goal == 1 and curtain._opening == 1, "curtain closed after introduction")
@@ -401,11 +401,11 @@ func _environments() -> void:
 	await _enter(&"RootSanctuary")
 	var garden := _room.get_node("SanctuaryPresentation")
 	garden.pulse(1)
-	await _wait(39)
+	await create_timer(0.65).timeout
 	_check(garden._sprout == 1, "sanctuary did not flower")
 	await _shot("flowering")
 	garden.pulse(0)
-	await _wait(39)
+	await create_timer(0.65).timeout
 	_check(garden._sprout == 0, "sanctuary did not settle")
 	await _enter(&"VitalThreshold")
 	await _shot("seals")

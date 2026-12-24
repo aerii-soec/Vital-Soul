@@ -13,6 +13,8 @@ func _ready() -> void:
 		caption.z_index = 12
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caption.position.y = 5.0 if position.y < 286 else -48.0
+		caption.add_theme_font_override("font", MidnightUI.SMALL)
+		caption.add_theme_font_size_override("font_size", MidnightUI.DETAIL)
 		caption.add_theme_constant_override("outline_size", 4)
 		caption.add_theme_color_override("font_outline_color", Color("090916"))
 		caption.add_theme_color_override("font_color", Color("ffe3a4"))

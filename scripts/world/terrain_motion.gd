@@ -27,6 +27,11 @@ func populate(room: StringName, path: String, creek: PackedVector2Array) -> void
 	_surface = path.get_file().get_basename()
 	_room = room
 	_creek = creek
+	if not creek.is_empty():
+		# Above the water (-19), below the actual Stillwater deck (-12).
+		# The planks now occlude the fish only while the bridge is present.
+		z_as_relative = false
+		z_index = -13
 	_tick = posmod(room.hash(), 150)
 	visibility_changed.connect(_visible)
 	_visible()
@@ -92,8 +97,6 @@ func _draw() -> void:
 			var slot := (_tick + i * 20) % 60
 			var p := float(slot) * (_creek.size() - 1) / 60.0
 			var at := _creek[floori(p)].lerp(_creek[ceili(p)], fmod(p, 1.0)).round()
-			if absf(at.x - 368) < 22.0 and absf(at.y - 194) < 21.0:
-				continue
 			_detail(2, Rect2(at - Vector2(11, 5), Vector2(22, 10)), Color(0.72, 0.89, 1.0, 0.78))
 			Motion.ripple(self, at, slot + 8 * i, 0.61)
 	if _room in [&"QuietGravity", &"StillfallBasin"]:
@@ -122,8 +125,6 @@ func _swim() -> void:
 	var axis := (_creek[i + 1] - _creek[i - 1]).normalized()
 	var across := Vector2(-axis.y, axis.x)
 	var at := _creek[i].lerp(_creek[i + 1], cursor - i) + across * sin(a) * 3
-	if _room != &"HearthbeatRoad" and absf(at.y - 194) < 26.0:
-		return
 	var direction := axis * sin(a) + across * cos(a) * 0.22
 	var pose := (_tick / 2) % 4
 	Art.turn(self, Art.KOI + pose, at, direction.angle() + PI / 2.0,

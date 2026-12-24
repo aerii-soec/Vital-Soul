@@ -87,11 +87,11 @@ func _ready() -> void:
 			if label:
 				_art = Art.SCORE if key == "Notes" else Art.SPEAKER
 				label.position.y = -49
+				label.add_theme_font_override("font", MidnightUI.SMALL)
+				label.add_theme_font_size_override("font_size", MidnightUI.DETAIL)
 				if label.text == "REFERENCE":
 					label.position = Vector2(-57, -52)
 					label.size.x = 72
-					label.add_theme_font_override("font", MidnightUI.SMALL)
-					label.add_theme_font_size_override("font_size", MidnightUI.DETAIL)
 				label.add_theme_color_override("font_color", Color("ffeab9"))
 				label.add_theme_color_override("font_outline_color", Color("0a0918"))
 				label.add_theme_constant_override("outline_size", 4)

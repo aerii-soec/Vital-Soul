@@ -27,6 +27,21 @@ func _free_at(point: Vector2) -> bool:
 	return _actor.get_world_2d().direct_space_state.intersect_shape(_query, 1).is_empty()
 
 
+func _crossing(room: Node) -> void:
+	var deck: Node2D = room.get_node("GardenPresentation")
+	var water: Node2D = room._fx.get_node("Weather")
+	_check(water.z_index < deck.z_index and not water.z_as_relative, "Koi drawn over the deck")
+	var start := Transform2D(0.0, Vector2(336, 194))
+	for open in [false, true, false]:
+		root.get_node("StoryManager").set_global(deck.bridge_flag, open)
+		await physics_frame
+		await physics_frame
+		_check(_free_at(deck.bridge_position) == open, "Crossing blocker disagrees with artwork")
+		_check(_actor.test_move(start, Vector2(64, 0)) != open, "Crossing motion open=%s" % open)
+		for y in [152, 228]:
+			_check(_actor.test_move(Transform2D(0.0, Vector2(336, y)), Vector2(64, 0)), "Open bank %d" % y)
+
+
 func _approach(target: Node2D) -> bool:
 	var interactor := _actor.get_node("Interactor")
 	for distance in [22, 15, 28]:
@@ -94,6 +109,9 @@ func _run() -> void:
 		await physics_frame
 		await physics_frame
 		_check(room._fx.get_node("Scenery")._floor != null, "%s floor" % definition.room_id)
+		var title := room.get_node_or_null("RoomTitle") as Label
+		if title:
+			_check(not title.visible and not title.text.is_empty(), "%s duplicated or missing title" % room.room_id)
 		for entry in room.get_node("Entries").get_children():
 			for slot in 4:
 				var pos: Vector2 = room.get_entry_position(entry.name, slot)
@@ -109,6 +127,8 @@ func _run() -> void:
 			for x in range(345, 390, 4):
 				_check(_free_at(Vector2(x, 194)), "%s blocked crossing %d" % [room.room_id, x])
 		await _interactions(room)
+		if room.room_id == &"StillwaterCrossing":
+			await _crossing(room)
 		room_count += 1
 		room.queue_free()
 		await physics_frame

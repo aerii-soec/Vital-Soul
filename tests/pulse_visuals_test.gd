@@ -78,16 +78,19 @@ func _layout() -> void:
 func _scan(round_index: int, tag: String) -> void:
 	var seen := PackedInt32Array()
 	var last := -1
-	var limit := 500
-	var last_tick := 0
-	while _puzzle._playing and limit > 0:
+	var clock := 0.0
+	var last_change := 0.0
+	# Timers advance in simulation seconds. Keep the same 1/30 s tolerance
+	# at the reference 60 Hz and allow one late display frame either side.
+	var tolerance := 1.0 / 30.0
+	while _puzzle._playing and clock < 8.33:
 		var lit := int(_story.get_global(_puzzle.definition.signal_light_key))
 		if lit != last:
-			var elapsed := 500 - limit - last_tick
-			if limit < 500:
-				var expected := 45 if lit < 0 else 21
-				_check(absi(elapsed - expected) <= 2, "lamp duration %d frames" % elapsed)
-			last_tick = 500 - limit
+			if clock > 0.0:
+				var expected := 0.75 if lit < 0 else 0.35
+				_check(absf(clock - last_change - expected) <= tolerance, "lamp duration %.3f s" % (clock - last_change))
+			last_change = clock
+			tolerance = 1.0 / 30.0
 			for i in 4:
 				var lamp := _puzzle.get_node("Panel%d/Indicator" % i)
 				_check(lamp.active == (lit == i), "lamp %d, host %d" % [i, lit])
@@ -98,8 +101,10 @@ func _scan(round_index: int, tag: String) -> void:
 			if seen.size() == 1:
 				await _shot(tag + ("-dark" if lit < 0 else "-lit"))
 			last = lit
-		limit -= 1
 		await process_frame
+		var delta := root.get_process_delta_time()
+		clock += delta
+		tolerance = maxf(tolerance, delta * 2.0)
 	_check(not _puzzle._playing and last == -1, "end of scan")
 	_check(seen == _puzzle.definition.sequences[round_index], "displayed pattern %s" % [seen])
 
@@ -147,8 +152,7 @@ func _solve() -> void:
 			_act("Panel0", false)
 			_act("Panel1")
 			_check(_puzzle._view._pending, "pending echo")
-			for i in 124:
-				await process_frame
+			await create_timer(2.06).timeout
 			_check(_puzzle._values()[1] == 1, "first echo")
 			presses = Vector3i(1, 0, 1)
 	for i in 3:
@@ -164,8 +168,7 @@ func _solve() -> void:
 				var instrument := _puzzle.get_node("Panel%d/Indicator" % j)
 				_check(str(instrument.output) + " / Target " + str(spec.target[j]) in instrument._caption.text, "coupled gauge missing")
 	if spec.kind == Kind.ECHO_BRIDGE:
-		for i in 124:
-			await process_frame
+		await create_timer(2.06).timeout
 		_check(not _puzzle._view._pending, "mirror settled")
 		var bridge := _room.get_node("GardenPresentation")
 		_check(bridge.get_node("BridgeBlocker/CollisionShape2D").disabled, "completed bridge still closed")
