@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"ask_vital"
 display_name = "ASK VITAL"
-response = "I want my life back. Not because you chose to take it. Because I remember living it."
+response = "\"I want an ordinary day back. I want to get halfway through it before I remember to be grateful.\""
 required_state = {"peace_step":0}
 set_state = {"peace_step":1}
 add_state = {}

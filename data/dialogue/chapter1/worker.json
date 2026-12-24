@@ -1,6 +1,6 @@
 {
   "id": "first_beat_worker",
-  "start": "line0",
+  "start": "friend_mourning",
   "nodes": [
     {
       "id": "line0",
@@ -24,11 +24,172 @@
       "id": "line3",
       "speaker": "Orrin",
       "text": "Step around the pale stones, please. They're new. I've explained this to three carts. Terrible listeners.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "line0"
+    },
+    {
+      "id": "friend_grief",
+      "speaker": "Orrin",
+      "text": "There's a part of the road we fixed together. I'm going to leave it alone today.",
+      "next": "end"
+    },
+    {
+      "id": "friend_mourning",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_grief",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Orrin",
+      "text": "Would you mind standing there? I need to see where people naturally step.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Step on the crack.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Hold the hammer.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Orrin",
+      "text": "Go on through. That counts as research.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Orrin gives the road a long look.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Orrin",
+      "text": "Fine. You were right. People DO go there.",
+      "next": "end",
+      "set": {
+        "global.ve03_orrin": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Orrin",
+      "text": "I moved the path six inches. The road sends its regards.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "He rubs the red groove across his palm.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Orrin",
+      "text": "Forgot what an empty hand feels like.",
+      "next": "end",
+      "set": {
+        "global.ve03_orrin": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Orrin",
+      "text": "Took a whole lunch break yesterday. Road's still here.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "For once, the road has nothing to say.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_offer",
+      "else": "end"
     }
   ]
 }

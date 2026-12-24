@@ -1,6 +1,6 @@
 {
   "id": "first_beat_square_resident",
-  "start": "line0",
+  "start": "friend_mourning",
   "nodes": [
     {
       "id": "line0",
@@ -18,11 +18,189 @@
       "id": "line2",
       "speaker": "Iona",
       "text": "He'll tell you it weighed nothing. Ask the people under that roof how much it weighed.",
-      "next": "end"
+      "next": "friend_saw_orrin"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_iona",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_iona",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "line0"
+    },
+    {
+      "id": "friend_grief",
+      "speaker": "Iona",
+      "text": "We used to leave the middle clear. Today people keep stopping there.",
+      "next": "end"
+    },
+    {
+      "id": "friend_mourning",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_grief",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Iona",
+      "text": "I used to chalk a little town on these stones for the children. What should go here?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "A bakery.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "An open window.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Iona",
+      "text": "Mind the blue bit. That's the sea.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "You draw a crooked chimney.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Iona",
+      "text": "Now every time it rains, the whole town smells like wet bread.",
+      "next": "end",
+      "set": {
+        "global.ve03_iona": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Iona",
+      "text": "The children drew a queue outside your bakery. Goes round the fountain twice.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "Iona draws a tiny elbow resting on the sill.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Iona",
+      "text": "That's how my dad used to wait for me.",
+      "next": "end",
+      "set": {
+        "global.ve03_iona": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Iona",
+      "text": "Someone drew a second elbow. I think he's got company.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "A little chalk dust rubs off on your sleeve.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_iona",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_offer",
+      "else": "end"
+    },
+    {
+      "id": "friend_saw_orrin",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_saw_orrin_line",
+      "else": "friend_unused"
+    },
+    {
+      "id": "friend_saw_orrin_line",
+      "speaker": "Iona",
+      "text": "I saw Orrin eating lunch with both hands today. I wondered who'd talked him into it.",
+      "next": "friend_unused"
     }
   ]
 }

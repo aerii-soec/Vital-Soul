@@ -5,6 +5,13 @@ script = ExtResource("script")
 act_id = &"share_memory"
 display_name = "SHARE MEMORY"
 response = "I can feel you meeting them. But I was not there."
+response_variants = Array[Dictionary]([{
+"required_state": {"shared_bun": true, "table_keeper": "killed"},
+"text": "I remember his place at the table. Did anyone else sit there?"
+}, {
+"required_state": {"shared_bun": true},
+"text": "I know how hot the middle of the bun was. I don't know where I was sitting."
+}])
 required_state = {"peace_step":1}
 set_state = {"peace_step":2}
 add_state = {"overlap":-10}

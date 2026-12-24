@@ -13,7 +13,7 @@
 script = ExtResource("act")
 act_id = &"challenge"
 display_name = "Challenge Him"
-response = "Renz accepts immediately. His stance sharpens; he puts more force into the next trial."
+response = "\"YES.\" You hadn't finished asking. Renz plants his feet for a harder charge."
 set_state = {
 "challenged": true,
 "persona": "competing"
@@ -26,7 +26,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"respect"
 display_name = "Respect Him"
-response = "You acknowledge the strength he earned. He stops mistaking your questions for contempt."
+response = "You tell him you can see the work it took. \"Most people just ask how much the medal weighs.\""
 response_variants = Array[Dictionary]([{
 "add_state": {
 "momentum": -6
@@ -34,7 +34,7 @@ response_variants = Array[Dictionary]([{
 "required_state": {
 "staggered_once": true
 },
-"text": "You acknowledge his effort after the collision. Renz accepts the respect without demanding another impact."
+"text": "You acknowledge the force of the collision. Renz lets the dust settle before lining up again."
 }])
 required_state = {
 "challenged": true
@@ -48,7 +48,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"question"
 display_name = "Question Him"
-response = "He snaps: I train because I can. Do you need another answer?"
+response = "\"I train because I can.\" His heel taps twice. \"Next question.\""
 response_variants = Array[Dictionary]([{
 "add_state": {
 "momentum": -10
@@ -60,7 +60,7 @@ response_variants = Array[Dictionary]([{
 "persona": "defensive",
 "questioned": true
 },
-"text": "Why do you need to prove it again? Renz looks toward the discarded medal. He has no immediate answer."
+"text": "You ask why he has to prove it again. Renz looks at the medal like it might know."
 }])
 add_state = {
 "momentum": 6
@@ -70,7 +70,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"champion"
 display_name = "Mention the Champion"
-response = "You cite the defeat and the cheering witnesses. Renz rejects the comparison, then cannot explain the applause."
+response = "You remind him the crowd cheered after the defeat. \"But he'd already lost. Who were they...\" He stops."
 required_state = {
 "evidence": true,
 "questioned": true
@@ -87,12 +87,12 @@ add_state = {
 script = ExtResource("act")
 act_id = &"strong"
 display_name = "Call Him Strong"
-response = "He accepts the praise, then resets his stance as though it has already worn out."
+response = "\"Thanks.\" He resets his stance before the word is out."
 response_variants = Array[Dictionary]([{
 "required_state": {
 "praise_count": 2
 },
-"text": "He asks you to say it again. For a moment it sounds less like pride than a question he cannot put down."
+"text": "\"Say that again?\" He leans closer. This time he's asking."
 }])
 add_state = {
 "momentum": 4,
@@ -103,7 +103,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"enough"
 display_name = "Call Him Enough"
-response = "Your strength is real. Losing this does not take it, or your worth, away. He answers quietly: If I stop... No. One more trial."
+response = "You tell him a loss can't take his strength away. \"Would you still come watch?\" One more trial."
 required_state = {
 "champion_mentioned": true,
 "respected": true
@@ -118,7 +118,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You lower your guard. Renz stays standing, but does not demand another victory."
+response = "Renz stays on his feet. \"Same time tomorrow?\" He glances at the bench. \"We could just sit.\""
 required_state = {
 "final_survived": true
 }
@@ -297,7 +297,7 @@ attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("nor
 lethal_fight = true
 outcome_story_key = "renz_boss_outcome"
 completion_story_key = "renz_boss_complete"
-death_text = "Renz falls. The trial waits for another impact that does not come."
+death_text = "Renz falls. The last impact echoes back. For a moment it sounds like another step."
 aggressive_threshold = 0.7
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

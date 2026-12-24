@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"reassure"
 display_name = "REASSURE"
-response = "No one chooses for all four. Nim loosens the threads."
+response = "You tell her one voice can't decide for four. The threads slacken. \"I needed to hear that.\""
 required_state = {
 "peace_step": 1
 }

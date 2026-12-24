@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"remind_him"
 display_name = "REMIND HIM"
-response = "The sanctuary still has its mother. The broken puppet moves by his own hand. \"...I know,\" Jherome says."
+response = "You tell him Yhuan is alive. Jherome looks down at the hand holding the pen. \"I see.\""
 required_state = {"route_variant": "pacifist", "peace_step": 3}
 set_state = {"peace_step": 4, "peace_stage": "LISTENING"}

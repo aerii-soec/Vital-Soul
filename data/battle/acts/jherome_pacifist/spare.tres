@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"spare"
 display_name = "MERCY"
-response = "You choose Mercy. Jherome closes the book without crossing out another name."
+response = "You choose mercy. Jherome shuts the book. A little wet ink comes off on his thumb."
 required_state = {"route_variant": "pacifist", "peace_step": 8}
 set_state = {"peace_step": 8, "peace_stage": "SPARED"}
 makes_friendly = true

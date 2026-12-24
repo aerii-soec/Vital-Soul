@@ -1,6 +1,6 @@
 {
   "id": "connections_jhanell_followup",
-  "start": "loss",
+  "start": "friend_no_janella",
   "nodes": [
     {
       "id": "loss",
@@ -23,17 +23,285 @@
       "id": "n0",
       "speaker": "Jhanell",
       "text": "The answer I gave does not make your names less real.",
-      "next": "n1"
+      "next": "friend_boats"
     },
     {
       "id": "n1",
       "speaker": "Jhanell",
       "text": "The records from before the separation remain obscured. Look for the people whose histories were hidden with them.",
-      "next": "end"
+      "next": "friend_hold"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_jhanell",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_jhanell",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "loss"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_loss",
+      "speaker": "Jhanell",
+      "text": "I keep finding scraps of folded paper between the pages.",
+      "next": "end"
+    },
+    {
+      "id": "friend_forgiveness",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "loss"
+    },
+    {
+      "id": "friend_hold",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_loss",
+      "else": "friend_unused"
+    },
+    {
+      "id": "friend_no_janella",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_forgiveness",
+      "else": "friend_missing"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Jhanell",
+      "text": "Some things are easier to show you than to say.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Jhanell",
+      "text": "I keep a box of things that never made it into the archive. Choose one.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "The bent teaspoon.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "The little mitten.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Jhanell",
+      "text": "Some days I leave the lid closed too.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "Jhanell",
+      "text": "Janella tried to row a paper boat with that.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "",
+      "text": "Jhanell smiles.",
+      "next": "friend_a2"
+    },
+    {
+      "id": "friend_a2",
+      "speaker": "Jhanell",
+      "text": "From the shore.",
+      "next": "end",
+      "set": {
+        "global.ve03_jhanell": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Jhanell",
+      "text": "The spoon is missing again. I suspect a naval expedition.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "loss"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "Jhanell",
+      "text": "I made the left one first. By the time I finished the right, neither fit.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "",
+      "text": "She folds it gently over your thumb.",
+      "next": "end",
+      "set": {
+        "global.ve03_jhanell": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Jhanell",
+      "text": "I started a new pair. Both at once this time.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "loss"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "She leaves the lid open.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_jhanell",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
+    },
+    {
+      "id": "friend_saw_janella_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_saw_janella_a_line",
+      "else": "n1"
+    },
+    {
+      "id": "friend_saw_janella_a_line",
+      "speaker": "Jhanell",
+      "text": "I see you've met the captain. She gets seasick on a footbridge.",
+      "next": "n1"
+    },
+    {
+      "id": "friend_saw_janella_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_saw_janella_b_line",
+      "else": "friend_saw_janella_a"
+    },
+    {
+      "id": "friend_saw_janella_b_line",
+      "speaker": "Jhanell",
+      "text": "I saw a boat with no destination written on it. I let it through.",
+      "next": "n1"
+    },
+    {
+      "id": "friend_boats",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "n1",
+      "else": "friend_saw_janella_b"
     }
   ]
 }

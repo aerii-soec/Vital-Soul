@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"remember_your_life"
 display_name = "REMEMBER YOUR LIFE"
-response = "A workshop light; a song shared; a hand reached out. Your memories began after the split."
+response = "You remember the first time someone called your name and you knew to turn around."
 required_state = {"peace_step":1,"vital_named":true}
 set_state = {"peace_step":2}
 add_state = {"coexistence":15}

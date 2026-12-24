@@ -6,37 +6,37 @@
 script = ExtResource("script")
 act_id = &"remember"
 display_name = "REMEMBER"
-response = "We have our own lives now. Our own memories, and our own responsibilities."
+response = "You describe a day you each remember differently. Nim asks you to tell it again, one voice at a time."
 response_variants = Array[Dictionary]([{
 "required_state": {
 "memory_emman": "peaceful"
 },
-"text": "Emman is still making music. We each hear a different part of it. The same song does not make us the same person."
+"text": "You remember Emman's music. One voice follows the beat. Another remembers the little gaps he left."
 }, {
 "required_state": {
 "memory_emman": "victory"
 },
-"text": "Emman is still making music. We each hear a different part of it. The same song does not make us the same person."
+"text": "You remember the roar of Emman's stage. Someone else remembers how quiet it was when he stopped."
 }, {
 "required_state": {
 "memory_jhanell": "peaceful"
 },
-"text": "We remember the sanctuary, and the people who still have a home there. We each carry something different from that place."
+"text": "You remember Jhanell's sanctuary. One voice recalls the names. Another recalls how she said them."
 }, {
 "required_state": {
 "memory_jhanell": "victory"
 },
-"text": "We remember the sanctuary, and the people who still have a home there. We each carry something different from that place."
+"text": "You remember the sanctuary. One voice recalls the stone. Another remembers the threads."
 }, {
 "required_state": {
 "memory_wilson": "peaceful"
 },
-"text": "We remember the workshop. The things we tried to mend, and the choices we made with our own hands."
+"text": "You remember Wilson's workshop. One voice recalls the readings. Another remembers his pencil going still."
 }, {
 "required_state": {
 "memory_wilson": "victory"
 },
-"text": "We remember the workshop. The things we tried to mend, and the choices we made with our own hands."
+"text": "You remember Wilson's workshop. Nobody agrees how many times he checked the same thing."
 }])
 required_state = {
 "peace_step": 2

@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"acknowledge_him"
 display_name = "ACKNOWLEDGE HIM"
-response = "You were a real person. You still are. Vital lowers his eyes."
+response = "You tell him he was real. Then you correct yourself. \"You are.\" Vital looks up."
 required_state = {"peace_step":2}
 set_state = {"peace_step":3}
 add_state = {}

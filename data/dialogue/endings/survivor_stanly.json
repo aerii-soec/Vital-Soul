@@ -1,6 +1,6 @@
 {
   "id": "ending_survivor_stanly",
-  "start": "n0",
+  "start": "friend_a",
   "nodes": [
     {
       "id": "n0",
@@ -11,6 +11,40 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_echo_a",
+      "else": "friend_b"
+    },
+    {
+      "id": "friend_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_echo_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_echo_a",
+      "speaker": "",
+      "text": "One small wave. The house erupts.",
+      "next": "end"
+    },
+    {
+      "id": "friend_echo_b",
+      "speaker": "",
+      "text": "Two seats beneath the painted moon are folded down.",
+      "next": "end"
     }
   ]
 }

@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"still_here"
 display_name = "WE'RE STILL HERE"
-response = "\"You are still yourselves. And the people behind you are still here.\" Jherome sets down the quill. \"I will hear you.\""
+response = "\"You're still yourselves. They're still here.\" He lays the quill down. \"I'm listening.\""
 required_state = {"route_variant": "pacifist", "peace_step": 7}
 set_state = {"peace_step": 8, "peace_stage": "SPAREABLE"}
 makes_spareable = true

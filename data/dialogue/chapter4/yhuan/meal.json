@@ -6,11 +6,85 @@
       "id": "n0",
       "speaker": "Heart",
       "text": "Four places laid. One plate washed and put away. The other meals dried where they were left.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_yael",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "You start to yawn and turn to pass it on, the way Yael did.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "You finish it facing an empty chair.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_yael": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You remember watching Yael fall asleep in the middle of a sentence.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "You hope somebody stayed here until the last person finished eating.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_yael": true
+      }
     }
   ]
 }

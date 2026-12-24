@@ -1,6 +1,6 @@
 {
   "id": "ending_survivor_wilson",
-  "start": "n0",
+  "start": "friend_a",
   "nodes": [
     {
       "id": "n0",
@@ -11,6 +11,40 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_wilson",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_echo_a",
+      "else": "friend_b"
+    },
+    {
+      "id": "friend_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_wilson",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_echo_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_echo_a",
+      "speaker": "",
+      "text": "One screwdriver sits at a very slight angle. Wilson lets it.",
+      "next": "end"
+    },
+    {
+      "id": "friend_echo_b",
+      "speaker": "",
+      "text": "Five pencilled fingertips peek out from a frame above the workbench.",
+      "next": "end"
     }
   ]
 }

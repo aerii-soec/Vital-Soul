@@ -12,7 +12,7 @@
 script = ExtResource("combo")
 combination_id = &"question_and_trust"
 required_acts = Array[StringName]([&"ask_why", &"trust"])
-response = "A question and a promise arrive together. Leynard hears that you are worried about the town too."
+response = "\"You want to know why I'm scared and help anyway?\" Leynard lowers his guard."
 required_state = {
 "meaningful": true
 }
@@ -26,7 +26,7 @@ makes_spareable = true
 script = ExtResource("combo")
 combination_id = &"shared_memory"
 required_acts = Array[StringName]([&"share_food", &"remind_him"])
-response = "Ordinary memories overlap. Leynard stops seeing only the machines and looks at the people in front of him."
+response = "\"You remember the little things.\" Leynard looks back at the market. \"That's what I'm trying to keep.\""
 required_state = {
 "asked": true
 }
@@ -40,7 +40,7 @@ makes_spareable = true
 script = ExtResource("combo")
 combination_id = &"party_trust"
 required_acts = Array[StringName]([&"trust", &"trust"])
-response = "More than one voice offers trust. Leynard no longer wants to hold this line."
+response = "Leynard counts the offers of help on his fingers. \"Been a while since I needed the other paw.\""
 required_state = {
 "asked": true,
 "meaningful": true
@@ -55,12 +55,12 @@ makes_spareable = true
 script = ExtResource("act")
 act_id = &"ask_why"
 display_name = "Ask Why"
-response = "Leynard glances toward the town. \"I cannot protect them from something I do not understand.\""
+response = "Leynard glances down the road. \"I know who lives behind every one of those doors. I don't know what follows you.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "meaningful": true
 },
-"text": "Leynard admits the fear under his guard: \"What if the next answer reaches somebody we cannot get out of the way?\""
+"text": "\"I keep thinking about the walk back. Which door do I knock on first if I'm wrong?\""
 }])
 set_state = {
 "asked": true,
@@ -71,12 +71,12 @@ set_state = {
 script = ExtResource("act")
 act_id = &"share_food"
 display_name = "Share Food"
-response = "You offer to share another ordinary afternoon when this is over. Leynard remembers the people at the market table."
+response = "You offer to meet him at the market after this. \"Pella'll want to know how many places to set.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "shared_food": true
 },
-"text": "You remind Leynard of the hearth buns you shared. \"That was a good minute,\" he says. \"You were just neighbors then.\""
+"text": "\"Pella told me to let the bun cool.\" Leynard looks at his paws. \"She had to tell me twice.\""
 }])
 set_state = {
 "meaningful": true,
@@ -108,7 +108,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"trust"
 display_name = "Trust"
-response = "You ask Leynard to let you help find an answer instead of becoming another unanswered warning. His guard lowers."
+response = "You ask him to let you help. \"All right. If this goes wrong, we knock on those doors together.\""
 required_state = {
 "asked": true,
 "meaningful": true
@@ -123,7 +123,7 @@ makes_spareable = true
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You give Leynard room to stop. He steps aside. \"Then let us find a better answer.\""
+response = "Leynard steps aside. \"When we get back, let me do the talking. Pella thinks I've had lunch.\""
 required_state = {
 "final_survived": true,
 "trusted": true
@@ -237,7 +237,7 @@ attacks = Array[ExtResource("attack")]([SubResource("attack0"), SubResource("att
 lethal_fight = true
 outcome_story_key = "leynard_boss_outcome"
 completion_story_key = "leynard_boss_complete"
-death_text = "Leynard's guard drops. The yard falls silent. He does not get up."
+death_text = "Leynard falls facing the town. A door opens down the road. Someone calls his name twice."
 aggressive_threshold = 0.6
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2")])
 final_attack_threshold = 0.25

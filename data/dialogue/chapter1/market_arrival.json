@@ -24,7 +24,7 @@
       "id": "line3",
       "speaker": "Leynard",
       "text": "You feed half this street, Pella. You think we'd let you worry about that oven alone?",
-      "next": "line4"
+      "next": "delivery"
     },
     {
       "id": "line4",
@@ -41,6 +41,41 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "delivery",
+      "type": "branch",
+      "when": {
+        "key": "global.present_will",
+        "op": "==",
+        "value": true
+      },
+      "next": "delivery0",
+      "else": "line4"
+    },
+    {
+      "id": "delivery0",
+      "speaker": "Will",
+      "text": "I'll carry that box for you.",
+      "next": "delivery1"
+    },
+    {
+      "id": "delivery1",
+      "speaker": "",
+      "text": "Will gets two steps down the road.",
+      "next": "delivery2"
+    },
+    {
+      "id": "delivery2",
+      "speaker": "Pella",
+      "text": "Thank you. Where are you going?",
+      "next": "delivery3"
+    },
+    {
+      "id": "delivery3",
+      "speaker": "Will",
+      "text": "I was hoping you'd catch up and tell me.",
+      "next": "line4"
     }
   ]
 }

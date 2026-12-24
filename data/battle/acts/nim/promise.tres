@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"promise"
 display_name = "PROMISE"
-response = "Every Soul will be allowed to choose its own future. Nim lowers her hands."
+response = "You promise each Soul a choice. Nim opens her hands. \"Even if I hate the answer. Even then.\""
 required_state = {
 "peace_step": 4,
 "nim_choices_complete": true,

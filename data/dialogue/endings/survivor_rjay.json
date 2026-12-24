@@ -1,6 +1,6 @@
 {
   "id": "ending_survivor_rjay",
-  "start": "n0",
+  "start": "friend_a",
   "nodes": [
     {
       "id": "n0",
@@ -11,6 +11,40 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_echo_a",
+      "else": "friend_b"
+    },
+    {
+      "id": "friend_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_echo_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_echo_a",
+      "speaker": "",
+      "text": "The Relay clicks. Someone, somewhere, groans.",
+      "next": "end"
+    },
+    {
+      "id": "friend_echo_b",
+      "speaker": "",
+      "text": "Rjay leans towards the receiver. \"Morning. I'm here.\"",
+      "next": "end"
     }
   ]
 }

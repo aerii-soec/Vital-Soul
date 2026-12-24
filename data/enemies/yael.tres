@@ -14,7 +14,7 @@
 script = ExtResource("act")
 act_id = &"offer_pillow"
 display_name = "OFFER PILLOW"
-response = "A pillow appears under his cheek. \"...acceptable.\""
+response = "The pillow rotates in midair. Yael has not moved."
 response_variants = Array[Dictionary]([{
 "add_state": {
 "peace_steps": 1
@@ -25,7 +25,7 @@ response_variants = Array[Dictionary]([{
 "set_state": {
 "pillow": true
 },
-"text": "A pillow appears under his cheek. \"...acceptable.\""
+"text": "A pillow slips under his cheek. Yael opens one eye. \"Cold side up, please.\""
 }])
 add_state = {
 "awakening": -20
@@ -35,7 +35,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"bedtime_story"
 display_name = "TELL BEDTIME STORY"
-response = "\"The pacing needs work.\" His eyes are already closing."
+response = "\"You skipped the bit with the little door.\" Both eyes stay shut."
 response_variants = Array[Dictionary]([{
 "add_state": {
 "peace_steps": 1
@@ -46,7 +46,7 @@ response_variants = Array[Dictionary]([{
 "set_state": {
 "story": true
 },
-"text": "\"The pacing needs work.\" His eyes are already closing."
+"text": "\"The pacing needs work.\" You stop. One eye opens. \"I didn't say stop.\""
 }])
 add_state = {
 "awakening": -15
@@ -56,7 +56,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"stay_quiet"
 display_name = "STAY QUIET"
-response = "The party stops talking. For once, nothing asks anything of him."
+response = "You sit quietly again. A stone settles beside you, almost without a sound."
 response_variants = Array[Dictionary]([{
 "add_state": {
 "peace_steps": 1
@@ -67,7 +67,7 @@ response_variants = Array[Dictionary]([{
 "set_state": {
 "quiet": true
 },
-"text": "The party stops talking. For once, nothing asks anything of him."
+"text": "Nobody asks him for anything. It takes Yael a while to believe it."
 }])
 set_state = {
 "quiet_cycle": true
@@ -80,7 +80,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"offer_snacks"
 display_name = "OFFER SNACKS"
-response = "One claw hooks the snack closer. \"You may continue standing there.\""
+response = "A second claw appears. Apparently it has a separate lunch break."
 response_variants = Array[Dictionary]([{
 "add_state": {
 "peace_steps": 1
@@ -91,7 +91,7 @@ response_variants = Array[Dictionary]([{
 "set_state": {
 "snacks": true
 },
-"text": "One claw hooks the snack closer. \"You may continue standing there.\""
+"text": "One claw draws the snack closer. \"Leave the wrapper. I'll read it in the morning.\""
 }])
 add_state = {
 "awakening": -23
@@ -113,7 +113,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "SPARE"
-response = "Yael curls up again. Opening a portal later sounds easier than walking."
+response = "Yael curls up again. \"If anyone asks, I was awake for the important bit.\""
 required_state = {
 "final_dream": true,
 "final_passed": true
@@ -321,14 +321,14 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "yael_boss_outcome"
 completion_story_key = "yael_boss_complete"
-death_text = "The resting shape grows still. For the first time, nothing holds the floating stones."
+death_text = "Yael lies still. One by one the stones settle around him. None rise again."
 aggressive_threshold = 0.7
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
 final_attack_threshold = 0.3
 final_attack = SubResource("ultimate")
 major_boss = true
 final_sequence = ExtResource("final")
-final_attack_text = "The dormant node surges. BOTH EYES OPEN. WAKE UP ? REALITY COLLAPSE."
+final_attack_text = "The dormant node surges. BOTH EYES OPEN. WAKE UP - REALITY COLLAPSE."
 final_test_state = {
 "final_dream": true
 }

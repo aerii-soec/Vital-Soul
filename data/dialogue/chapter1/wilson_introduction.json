@@ -6,7 +6,7 @@
       "id": "line0",
       "speaker": "Wilson",
       "text": "Please leave the tools where they are. I know it looks like a heap. It's an alphabetical heap.",
-      "next": "line1"
+      "next": "latch"
     },
     {
       "id": "line1",
@@ -64,6 +64,47 @@
       "speaker": "Wilson",
       "text": "Please let me check the independent scanner. If you have questions, one voice at a time helps.",
       "next": "end"
+    },
+    {
+      "id": "latch",
+      "type": "branch",
+      "when": {
+        "key": "global.present_mind",
+        "op": "==",
+        "value": true
+      },
+      "next": "latch0",
+      "else": "line1"
+    },
+    {
+      "id": "latch0",
+      "speaker": "Mind",
+      "text": "I checked the latch three times.",
+      "next": "latch1"
+    },
+    {
+      "id": "latch1",
+      "speaker": "Wilson",
+      "text": "Good.",
+      "next": "latch2"
+    },
+    {
+      "id": "latch2",
+      "speaker": "",
+      "text": "Click.",
+      "next": "latch3"
+    },
+    {
+      "id": "latch3",
+      "speaker": "Mind",
+      "text": "That was four.",
+      "next": "latch4"
+    },
+    {
+      "id": "latch4",
+      "speaker": "Wilson",
+      "text": "That was my first.",
+      "next": "line1"
     }
   ]
 }

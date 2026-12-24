@@ -14,7 +14,7 @@
 script = ExtResource("act")
 act_id = &"watch"
 display_name = "Watch Closely"
-response = "You watch the breath between poses. Stanly notices."
+response = "You watch the breath between poses. \"Oh, good. Someone saw that part.\""
 set_state = {
 "persona": "charming",
 "watched": true
@@ -24,7 +24,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"compliment"
 display_name = "Compliment Him"
-response = "A sincere compliment. He accepts it without pretending he did not need it."
+response = "You tell him exactly what you liked. Stanly starts a bow, stops, and asks you to say it again."
 set_state = {
 "complimented": true
 }
@@ -36,7 +36,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"steal"
 display_name = "Steal the Spotlight"
-response = "You step into the conversation instead of remaining his audience."
+response = "You step into his light. He adjusts his wings to give you a better angle. Pure habit."
 required_state = {
 "watched": true
 }
@@ -52,12 +52,12 @@ add_state = {
 script = ExtResource("act")
 act_id = &"drop"
 display_name = "Drop the Act"
-response = "You ask for the person who decides when the curtain falls."
+response = "\"I chose this act.\" Stanly smooths a feather. \"Ask me who gets to end it.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "unmasked": false
 },
-"text": "He smiles: A performance can be honest. Ask me who decides when it ends."
+"text": "\"I meant every word of that scene. Ask me who decides when the curtain comes down.\""
 }])
 required_state = {
 "challenged": true
@@ -71,7 +71,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"share"
 display_name = "Share the Stage"
-response = "Performance can be part of you without deciding what we see. Stanly asks for one final show."
+response = "You make room on the stage. \"A duet? Give me one last show. I'll take the smaller half.\" He measures."
 required_state = {
 "unmasked": true
 }
@@ -84,7 +84,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You leave the stage together."
+response = "You leave the stage together. In the wings, Stanly whispers, \"How was I?\""
 required_state = {
 "final_survived": true
 }
@@ -237,7 +237,7 @@ enemy_id = &"stanly"
 display_name = "Stanly"
 health = 48
 health_per_extra_player = 15
-encounter_text = "Stand in a outlined S spotlight and use Action to steal Attention. A warned retake targets where you stood. Spiral feathers briefly pull; movement remains yours."
+encounter_text = "Stand in an outlined S spotlight and use Action to steal Attention. Retakes target your old spot. Feathers tug briefly."
 hit_grace = 0.8
 defend_hits = 4
 attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4")])
@@ -245,7 +245,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "stanly_boss_outcome"
 completion_story_key = "stanly_boss_complete"
-death_text = "Stanly falls. No bow follows. The stage projections extinguish."
+death_text = "Stanly falls. The lights go out on cue. Nobody comes through the curtain to bow."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

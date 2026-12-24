@@ -13,12 +13,12 @@
 script = ExtResource("act")
 act_id = &"truth"
 display_name = "Ask the Truth"
-response = "Jhanell: \"I will not let a missing name decide who you are. Tell me who is asking first.\""
+response = "\"I can look for a name in the archive. I'd like to hear yours from you first.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "janella_outcome": "killed"
 },
-"text": "Jhanell: \"You killed Janella. An answer will not absolve that. You may still tell me who is asking.\""
+"text": "\"I had something to tell Janella tonight. You killed her.\" Jhanell waits. \"You can still tell me your name.\""
 }, {
 "required_state": {
 "prior_losses": 3
@@ -44,7 +44,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"name"
 display_name = "Name Yourself"
-response = "{character}: \"That is who I am now.\" Jhanell hears this voice separately from the others."
+response = "\"{character}.\" Jhanell repeats it carefully, the way you said it."
 required_state = {
 "asked": true
 }
@@ -58,12 +58,12 @@ affirms_identity = true
 script = ExtResource("act")
 act_id = &"reach"
 display_name = "Reach Out"
-response = "You accept the connection without asking anyone to disappear into it. Jhanell listens."
+response = "You reach out. Jhanell keeps her palm open so you can pull away."
 response_variants = Array[Dictionary]([{
 "required_state": {
 "janella_outcome": "killed"
 },
-"text": "Jhanell: \"Acknowledging a bond is not repairing what you broke. I hear your understanding. I have not forgiven you.\""
+"text": "\"I hear you. I still have to go home without her. Please don't ask me for forgiveness.\""
 }])
 required_state = {
 "named": true
@@ -78,7 +78,7 @@ requires_named_party = true
 script = ExtResource("act")
 act_id = &"apart"
 display_name = "Stand Apart"
-response = "Connected, but each choice remains your own. Jhanell: \"Stay together. Stay yourselves.\""
+response = "You stand apart. The bond holds. Jhanell lets out a breath. \"Good. I can still hear each of you.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "janella_outcome": "killed"
@@ -97,7 +97,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You choose to end the trial. Jhanell lowers the sanctuary field. She will answer now."
+response = "Jhanell lowers the field. \"I'll answer now.\" She turns the record around so you can read it with her."
 required_state = {
 "final_survived": true,
 "final_trial": true
@@ -275,7 +275,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "jhanell_boss_outcome"
 completion_story_key = "jhanell_boss_complete"
-death_text = "Jhanell lowers one hand toward the memorial. The last thread goes quiet. She does not move again."
+death_text = "Jhanell reaches toward the memorial and falls still. The last thread goes slack."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

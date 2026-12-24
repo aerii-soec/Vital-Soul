@@ -12,11 +12,85 @@
       "id": "n1",
       "speaker": "Mind",
       "text": "An observation hall. Whatever they watched, it was here before the present districts.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_stanly",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "You clap once. The hall sends it all the way back.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "Stanly would have taken three bows by now.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_stanly": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You look up before you look out.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "You've been checking ceilings for little painted moons ever since you sat beside Stanly.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_stanly": true
+      }
     }
   ]
 }

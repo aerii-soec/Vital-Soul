@@ -1,6 +1,6 @@
 {
   "id": "first_beat_shared_food",
-  "start": "line0",
+  "start": "check_table",
   "nodes": [
     {
       "id": "line0",
@@ -28,7 +28,7 @@
       "id": "accept",
       "speaker": "Leynard",
       "text": "Then we can spend one minute being neighbors instead of mysteries. Thank you, Pella.",
-      "next": "end",
+      "next": "half",
       "set": {
         "global.leynard_food_shared": true
       }
@@ -59,6 +59,69 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "check_table",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "empty",
+      "else": "already"
+    },
+    {
+      "id": "empty",
+      "speaker": "",
+      "text": "The table is set. One plate is still covered.",
+      "next": "end"
+    },
+    {
+      "id": "already",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_food_shared",
+        "op": "==",
+        "value": true
+      },
+      "next": "crumbs",
+      "else": "line0"
+    },
+    {
+      "id": "crumbs",
+      "speaker": "Pella",
+      "text": "Leave the crumbs. The birds have a reservation.",
+      "next": "end"
+    },
+    {
+      "id": "half",
+      "type": "branch",
+      "when": {
+        "key": "global.present_heart",
+        "op": "==",
+        "value": true
+      },
+      "next": "half0",
+      "else": "end"
+    },
+    {
+      "id": "half0",
+      "speaker": "",
+      "text": "Heart tears a bun in two and offers half to Pella.",
+      "next": "half1"
+    },
+    {
+      "id": "half1",
+      "speaker": "Pella",
+      "text": "You've got one each.",
+      "next": "half2"
+    },
+    {
+      "id": "half2",
+      "speaker": "Heart",
+      "text": "I know. This half's less hot.",
+      "next": "end"
     }
   ]
 }

@@ -12,11 +12,46 @@
       "id": "n1",
       "speaker": "Party",
       "text": "His shadow matched the lamp, and his footprints reached the shelf. The other copies had neither.",
-      "next": "end"
+      "next": "coat"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "coat",
+      "type": "branch",
+      "when": {
+        "key": "global.present_heart",
+        "op": "==",
+        "value": true
+      },
+      "next": "coat0",
+      "else": "end"
+    },
+    {
+      "id": "coat0",
+      "speaker": "",
+      "text": "One last figure faces the wall.",
+      "next": "coat1"
+    },
+    {
+      "id": "coat1",
+      "speaker": "Heart",
+      "text": "Can that one see the show?",
+      "next": "coat2"
+    },
+    {
+      "id": "coat2",
+      "speaker": "James",
+      "text": "That one's a coat.",
+      "next": "coat3"
+    },
+    {
+      "id": "coat3",
+      "speaker": "",
+      "text": "James turns the coat around.",
+      "next": "end"
     }
   ]
 }

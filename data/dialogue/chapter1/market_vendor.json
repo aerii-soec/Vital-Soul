@@ -1,6 +1,6 @@
 {
   "id": "first_beat_market_vendor",
-  "start": "death_check",
+  "start": "friend_mourning",
   "nodes": [
     {
       "id": "line0",
@@ -18,7 +18,7 @@
       "id": "line2",
       "speaker": "Pella",
       "text": "He keeps getting called away. I've warmed his bun twice. Third time, I'm taking it out to him.",
-      "next": "end"
+      "next": "friend_saw_iona"
     },
     {
       "id": "end",
@@ -40,6 +40,178 @@
       "speaker": "Pella",
       "text": "I kept his lunch warm. I do not know what to do with it now.",
       "next": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_pella",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_pella",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "death_check"
+    },
+    {
+      "id": "friend_mourning",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "death_line",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Pella",
+      "text": "I've got one bun left that came out looking exactly like a foot.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Give it a little shoe.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Split it with Pella.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Pella",
+      "text": "I'll let it walk home.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Pella folds a paper slipper around it.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Pella",
+      "text": "There. Ready to go.",
+      "next": "end",
+      "set": {
+        "global.ve03_pella": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Pella",
+      "text": "Someone ordered a pair. I hope you know what you've started.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "death_check"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "Pella pulls up a stool on your side of the counter.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Pella",
+      "text": "Huh. You can see the hills from here.",
+      "next": "end",
+      "set": {
+        "global.ve03_pella": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Pella",
+      "text": "I moved my stool. Now I get the hills every lunch.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "death_check"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "Pella breaks off the crisp corner for you.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_pella",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_offer",
+      "else": "end"
+    },
+    {
+      "id": "friend_saw_iona",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_iona",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_saw_iona_line",
+      "else": "friend_unused"
+    },
+    {
+      "id": "friend_saw_iona_line",
+      "speaker": "Pella",
+      "text": "So you're the competition. I hear your little bakery already has a queue.",
+      "next": "friend_unused"
     }
   ]
 }

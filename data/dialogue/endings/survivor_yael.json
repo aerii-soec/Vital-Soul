@@ -1,6 +1,6 @@
 {
   "id": "ending_survivor_yael",
-  "start": "n0",
+  "start": "friend_a",
   "nodes": [
     {
       "id": "n0",
@@ -11,6 +11,40 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_echo_a",
+      "else": "friend_b"
+    },
+    {
+      "id": "friend_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_echo_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_echo_a",
+      "speaker": "",
+      "text": "A whole row of workers yawns in sequence.",
+      "next": "end"
+    },
+    {
+      "id": "friend_echo_b",
+      "speaker": "",
+      "text": "One small stone rests on the ground beside him.",
+      "next": "end"
     }
   ]
 }

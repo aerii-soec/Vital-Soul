@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"apologize"
 display_name = "APOLOGIZE"
-response = "I cannot give them their lives back. Neither can you."
+response = "\"I believe you're sorry. Who do you want me to tell?\""
 required_state = {}
 set_state = {}
 add_state = {}

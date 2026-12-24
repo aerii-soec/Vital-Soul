@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"spare"
 display_name = "MERCY"
-response = "I will not choose for you again."
+response = "Nim folds her wings. \"It's your turn to choose. I'll be here when you have.\""
 required_state = {
 "peace_step": 5,
 "nim_choices_complete": true,

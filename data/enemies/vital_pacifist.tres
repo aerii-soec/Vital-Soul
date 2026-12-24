@@ -125,7 +125,7 @@ final_attack_threshold = 0.25
 final_attack = SubResource("ultimate")
 major_boss = true
 final_sequence = ExtResource("final")
-final_attack_text = "FIVE HEARTBEATS"
+final_attack_text = "Vital: \"Can you hear mine in there?\" FIVE HEARTBEATS."
 final_test_state = {
 "final_ready": true
 }

@@ -12,11 +12,96 @@
       "id": "n1",
       "speaker": "Party",
       "text": "The present shows damage. The memory shows a record of it. Neither is proof on its own.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_jhanell",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_pair"
+    },
+    {
+      "id": "ve04_pair",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_jhanell",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "A glint in the stone looks just like the end of Jhanell's spoon.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "For a second you can see Janella on the bank, trying to row.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_jhanell": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_jhanell",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You tuck one thumb into your palm where the little mitten went.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "Funny. You remember exactly how warm it was.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_jhanell": true
+      }
     }
   ]
 }

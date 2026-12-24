@@ -1,6 +1,6 @@
 {
   "id": "connections_emman_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
@@ -12,11 +12,215 @@
       "id": "n1",
       "speaker": "Emman",
       "text": "Take the record to Janella. I will maintain the amplifier at this level. A beautiful sound is no reason to push it again.",
-      "next": "end"
+      "next": "pencil"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "pencil",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.emman_squeak_heard",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.emman_boss_outcome",
+            "op": "==",
+            "value": "peaceful"
+          }
+        ]
+      },
+      "next": "mark",
+      "else": "friend_unused"
+    },
+    {
+      "id": "mark",
+      "speaker": "",
+      "text": "Before you go, Emman marks the squeaky knob's exact position with a pencil.",
+      "next": "friend_unused"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_emman",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_emman",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Emman",
+      "text": "No loud noises this time. How about a little game?",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Emman",
+      "text": "One last test. Which hand am I hiding the coin in?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "The other one.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Ask him to sit down.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Emman",
+      "text": "Good call. I lost track at six.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "He opens seven hands.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Emman",
+      "text": "You've made a very strong start.",
+      "next": "end",
+      "set": {
+        "global.ve03_emman": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Emman",
+      "text": "I found the coin. It was in my pocket.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "Eight hands settle in his lap, one at a time.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Emman",
+      "text": "I thought it would feel like dropping everything.",
+      "next": "end",
+      "set": {
+        "global.ve03_emman": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Emman",
+      "text": "I saved us the two quiet seats.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "He turns the lights down in your row.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_emman",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

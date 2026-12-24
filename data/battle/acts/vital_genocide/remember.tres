@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"remember"
 display_name = "REMEMBER"
-response = "I already see those memories. I will not call them mine."
+response = "\"I see the same faces you do. You don't get to give me the part that comes after.\""
 required_state = {}
 set_state = {}
 add_state = {}

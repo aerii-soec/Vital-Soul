@@ -1,12 +1,12 @@
 {
   "id": "first_beat_market_worker",
-  "start": "line0",
+  "start": "friend_mourning",
   "nodes": [
     {
       "id": "line0",
       "speaker": "Mara",
       "text": "We have a rule: an odd Pulse gets written down. Two odd Pulses get checked.",
-      "next": "line1"
+      "next": "friend_status"
     },
     {
       "id": "line1",
@@ -18,11 +18,206 @@
       "id": "line2",
       "speaker": "Mara",
       "text": "I have asked Leynard to come to the yard. People listen when he tells them there is room to step back.",
-      "next": "end"
+      "next": "friend_saw_tavi"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_mara",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_mara",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "line0"
+    },
+    {
+      "id": "friend_grief",
+      "speaker": "Mara",
+      "text": "I wrote down the time the lamps came back. I can't write the next line yet.",
+      "next": "end"
+    },
+    {
+      "id": "friend_mourning",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_grief",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_repaired",
+      "speaker": "Mara",
+      "text": "The lamps are holding. I'm on the quiet shift.",
+      "next": "friend_unused"
+    },
+    {
+      "id": "friend_status",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "friend_repaired",
+      "else": "line1"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Mara",
+      "text": "Listen a second. Is that a third click?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "It's your pencil.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Take the next watch.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Mara",
+      "text": "Right. I'll ask the next pair of ears.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Mara lifts her pencil. The clicking stops.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Mara",
+      "text": "I'm going to have to file a report on myself.",
+      "next": "end",
+      "set": {
+        "global.ve03_mara": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Mara",
+      "text": "The pencil has been suspended pending investigation.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "You count the beats. Mara closes her eyes.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Mara",
+      "text": "I could hear it in my sleep. Thanks for taking a few of them.",
+      "next": "end",
+      "set": {
+        "global.ve03_mara": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Mara",
+      "text": "I slept through the first bell. It was wonderful.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "You listen together. One hum. One click.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_mara",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_offer",
+      "else": "end"
+    },
+    {
+      "id": "friend_saw_tavi",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_tavi",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_saw_tavi_line",
+      "else": "friend_unused"
+    },
+    {
+      "id": "friend_saw_tavi_line",
+      "speaker": "Mara",
+      "text": "A parcel went by whistling. I nearly wrote it down as a warning.",
+      "next": "friend_unused"
     }
   ]
 }

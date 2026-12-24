@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"call_your_name"
 display_name = "CALL YOUR NAME"
-response = "Four names answer. Each voice must affirm itself."
+response = "Four names answer. Vital waits for each voice to affirm its own."
 required_state = {"peace_step":0}
 set_state = {"peace_step":1}
 add_state = {"coexistence":10}

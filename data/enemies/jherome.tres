@@ -299,7 +299,7 @@ enemy_id = &"jherome"
 display_name = "Jherome - The Creator"
 health = 100
 health_per_extra_player = 15
-encounter_text = "The Creator closes an old manuscript. You have arrived with an unfinished history."
+encounter_text = "Jherome closes the manuscript. A finger stays between the pages, keeping his place."
 hit_grace = 0.65
 defend_hits = 1
 attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("normal1"), SubResource("normal2"), SubResource("normal3"), SubResource("normal4"), SubResource("normal5")])
@@ -307,7 +307,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "jherome_boss_outcome"
 completion_story_key = "jherome_boss_complete"
-death_text = "The quill slips from his hand. The records remain. Nim knows the part he did not write."
+death_text = "The quill rolls into the fold of the book. Jherome falls still. Nim knows what he left out."
 aggressive_threshold = 0.7
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
 final_attack_threshold = 0.25
@@ -316,7 +316,7 @@ battle_intro_dialogue = "res://data/dialogue/chapter5/jherome/meeting.json"
 final_attack = SubResource("ultimate")
 major_boss = true
 final_sequence = ExtResource("final")
-final_attack_text = "Every chapter must eventually reach its conclusion."
+final_attack_text = "Jherome: \"I have written this ending six times. I still reach for the ink.\""
 final_test_state = {
 "neutral_mercy": true
 }

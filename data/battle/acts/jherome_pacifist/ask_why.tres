@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"ask_why"
 display_name = "ASK WHY"
-response = "\"He became someone I had not planned. I called my fear caution. It does not excuse what I chose.\""
+response = "\"I was afraid of what he might choose. There. That sentence took me years to write.\""
 required_state = {"route_variant": "pacifist", "peace_step": 2}
 set_state = {"peace_step": 3, "peace_stage": "DOUBTING"}

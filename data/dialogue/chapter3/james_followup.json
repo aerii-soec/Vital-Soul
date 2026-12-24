@@ -1,16 +1,194 @@
 {
   "id": "masks_james_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
       "speaker": "James",
       "text": "Even an honest record can be read crooked. Keep the original handy. Especially when I'm explaining it.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_james",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_james",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "James",
+      "text": "I can manage a small trick if we leave the rest alone.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "James",
+      "text": "Pick a card. I promise there's only one of me.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Pick his library card.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Let him teach the trick.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "James",
+      "text": "And just like that, my audience disappears.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "James checks both sleeves.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "James",
+      "text": "That explains the overdue notices.",
+      "next": "end",
+      "set": {
+        "global.ve03_james": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "James",
+      "text": "I returned the book. They fined all five of me.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "The card slips from his fingers. He lets it fall.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "James",
+      "text": "You know, it's a relief when somebody sees that part.",
+      "next": "end",
+      "set": {
+        "global.ve03_james": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "James",
+      "text": "I dropped it again yesterday. This time I took a bow.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "For a moment even his shadow seems to be reading.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_james",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

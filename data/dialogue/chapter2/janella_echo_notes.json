@@ -12,11 +12,85 @@
       "id": "n1",
       "speaker": "Spark",
       "text": "A delay is still an answer. We just have to leave time for it.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_rjay",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "You whisper the joke you sent with Rjay.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "Two seconds later, you discover the exact length of a bad pause.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_rjay": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You say “I'm here” into the gap.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "This time, before the echo comes back, you add “Good morning.”",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_rjay": true
+      }
     }
   ]
 }

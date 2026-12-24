@@ -13,7 +13,7 @@
 script = ExtResource("act")
 act_id = &"laugh"
 display_name = "Laugh With Him"
-response = "James enjoys the joke. He still keeps the record closed."
+response = "James laughs with you. A second James laughs a beat late. The book stays firmly shut."
 set_state = {
 "laughed": true,
 "mood": "teasing"
@@ -23,7 +23,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"question"
 display_name = "Question Him"
-response = "You ask why the hinge record disagrees. His next joke arrives a little late."
+response = "You ask about the hinge. Two copies start different jokes. Neither gets very far."
 set_state = {
 "mood": "deflecting",
 "questioned": true
@@ -33,7 +33,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"bluff"
 display_name = "Call the Bluff"
-response = "You cite the outward hinge and the altered strip. James stops offering a convenient answer."
+response = "You point out the outward hinge and the changed strip. \"I liked you better before you started reading.\""
 required_state = {
 "evidence": true,
 "questioned": true
@@ -47,7 +47,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"name"
 display_name = "Name the Real One"
-response = "You identify the book-holder and the stable intent behind the copies."
+response = "You point to the one holding the book. Every other James looks at him for instructions."
 required_state = {
 "bluff": true
 }
@@ -59,7 +59,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"serious"
 display_name = "Get Serious"
-response = "You refuse to treat the lost history as entertainment. James puts away the smile."
+response = "You ask whose history went missing. James takes off the smile. One copy forgets to."
 required_state = {
 "named": true
 }
@@ -72,7 +72,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "James closes the trick and opens the original archive."
+response = "James closes the trick and opens the archive. \"I'll read the bits I usually skip.\""
 required_state = {
 "final_survived": true
 }
@@ -239,7 +239,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "james_boss_outcome"
 completion_story_key = "james_boss_complete"
-death_text = "James drops the book. The projections go out together. He does not rise."
+death_text = "The book hits the floor. The copies vanish. One James stays on the ground."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

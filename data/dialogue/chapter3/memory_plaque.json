@@ -12,13 +12,98 @@
       "id": "n1",
       "speaker": "Party",
       "text": "We can restore the arrangement without pretending to know who the monument honored.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
       "type": "end",
       "set": {
         "masks_memory_plaque": true
+      }
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_janella",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_pair"
+    },
+    {
+      "id": "ve04_pair",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "You fold a corner of your scrap paper into a very small hat.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "For a moment you can picture the missing face trying to keep it on.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_janella": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You leave a space for the name.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "A little paper boat went a long way without one.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_janella": true
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "id": "lance_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
@@ -18,11 +18,189 @@
       "id": "n2",
       "speaker": "Lance",
       "text": "Turns out they have hands. Good ones, too. I'm trying to remember to ask.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_lance",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_lance",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Lance",
+      "text": "One job at a time. Keep to the other side of the brace.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Lance",
+      "text": "I've got the beam. Could you pass me the little wedge?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Offer the biggest one.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Ask before taking weight.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Lance",
+      "text": "All right. I'll call the crew.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "He studies the enormous block.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Lance",
+      "text": "I see we've gone straight to building a second bridge.",
+      "next": "end",
+      "set": {
+        "global.ve03_lance": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Lance",
+      "text": "I've marked the little one. In very large letters.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "You wait until he nods. Then you lift together.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Lance",
+      "text": "That shoulder hasn't been free since the first crack.",
+      "next": "end",
+      "set": {
+        "global.ve03_lance": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Lance",
+      "text": "I asked the crew before it started hurting this time.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "The bridge holds. He lets the crew take over.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_lance",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"resist"
 display_name = "RESIST"
-response = "We will not disappear. Vital hears you, but cannot yet let go."
+response = "You hold on to your names. \"I know.\" Vital's grip trembles. \"I want to keep mine too.\""
 required_state = {"peace_step":3}
 set_state = {"peace_step":5}
 add_state = {"overlap":-20}

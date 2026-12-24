@@ -1,6 +1,6 @@
 {
   "id": "yael_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
@@ -18,11 +18,195 @@
       "id": "n2",
       "speaker": "Yael",
       "text": "Finally. A practical plan.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Yael",
+      "text": "Let's leave the field alone. I've had enough excitement.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Yael",
+      "text": "If you're heading that way, could you take this yawn with you?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Yawn back.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Keep watch for a minute.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Yael",
+      "text": "Leave it on the pile.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Yael yawns. You yawn. Yael yawns again.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Yael",
+      "text": "Terrible. We've made more.",
+      "next": "end",
+      "set": {
+        "global.ve03_yael": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Yael",
+      "text": "It's spread to the next room. Excellent work.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "For once, the stones settle before he does.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Yael",
+      "text": "Wake me if...",
+      "next": "friend_b2"
+    },
+    {
+      "id": "friend_b2",
+      "speaker": "",
+      "text": "He never finishes the sentence.",
+      "next": "end",
+      "set": {
+        "global.ve03_yael": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Yael",
+      "text": "I had a dream where the floor stayed put.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "A pebble drifts down and settles beside you.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yael",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

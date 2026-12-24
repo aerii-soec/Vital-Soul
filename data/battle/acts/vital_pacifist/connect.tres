@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"connect"
 display_name = "CONNECT"
-response = "Five distinguishable patterns form a living network. Nothing is erased."
+response = "Five rhythms settle together. Between the beats, you can still pick out your own."
 required_state = {"peace_step":4}
 set_state = {"peace_step":5}
 add_state = {"coexistence":20}

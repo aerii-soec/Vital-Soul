@@ -12,7 +12,7 @@
       "id": "n1",
       "speaker": "Emman",
       "text": "Ah, the quiet seats. Reserved for people who listen for the second layer. Best seats in the house.",
-      "next": "n2"
+      "next": "squeak"
     },
     {
       "id": "n2",
@@ -29,6 +29,50 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "squeak",
+      "type": "branch",
+      "when": {
+        "key": "global.present_spark",
+        "op": "==",
+        "value": true
+      },
+      "next": "squeak0",
+      "else": "n2"
+    },
+    {
+      "id": "squeak0",
+      "speaker": "",
+      "text": "A knob squeaks.",
+      "next": "squeak1"
+    },
+    {
+      "id": "squeak1",
+      "speaker": "Spark",
+      "text": "Can you do that little squeak again?",
+      "next": "squeak2"
+    },
+    {
+      "id": "squeak2",
+      "speaker": "Emman",
+      "text": "I have spent six years getting rid of that little squeak.",
+      "next": "squeak3"
+    },
+    {
+      "id": "squeak3",
+      "speaker": "",
+      "text": "Emman turns the knob very carefully.",
+      "next": "squeak4"
+    },
+    {
+      "id": "squeak4",
+      "speaker": "",
+      "text": "Squeak.",
+      "next": "n2",
+      "set": {
+        "global.emman_squeak_heard": true
+      }
     }
   ]
 }

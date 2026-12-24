@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"reach_out"
 display_name = "REACH OUT"
-response = "You offer to keep listening, not forgiveness. \"Then show me. Hold to that answer through one last test.\""
+response = "You offer to listen. Forgiveness can wait. \"Then hold to that answer through one last test.\""
 required_state = {"route_variant": "pacifist", "peace_step": 5}
 set_state = {"peace_step": 6, "peace_stage": "FINAL_TEST"}

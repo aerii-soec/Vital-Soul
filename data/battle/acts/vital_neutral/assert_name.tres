@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"assert_name"
 display_name = "ASSERT NAME"
-response = "I am {character}. The boundary becomes clearer."
+response = "\"I'm {character}.\" The boundary steadies. Vital gives you room to finish."
 required_state = {}
 set_state = {}
 add_state = {"overlap":-15}

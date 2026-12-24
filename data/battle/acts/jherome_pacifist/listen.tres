@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"listen"
 display_name = "LISTEN"
-response = "You listen. \"I expected you to choose the efficient answer. You kept choosing the difficult one.\""
+response = "\"I kept a list of the quickest solutions. You kept stopping to ask people their names.\""
 required_state = {"route_variant": "pacifist", "peace_step": 0}
 set_state = {"peace_step": 1, "peace_stage": "QUESTIONING", "gentle_next": true}

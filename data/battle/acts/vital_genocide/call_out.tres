@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"call_out"
 display_name = "CALL OUT"
-response = "I hear you. That does not make me yours."
+response = "\"I hear you. I still get to say no.\""
 required_state = {}
 set_state = {}
 add_state = {}

@@ -1,6 +1,6 @@
 {
   "id": "connections_janella_followup",
-  "start": "n0",
+  "start": "friend_no_jhanell",
   "nodes": [
     {
       "id": "n0",
@@ -12,11 +12,217 @@
       "id": "n1",
       "speaker": "Janella",
       "text": "She is my best friend. Ask about the record, and give her time to answer.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_loss",
+      "speaker": "Janella",
+      "text": "I still owe her a boat. Please give me a moment.",
+      "next": "end"
+    },
+    {
+      "id": "friend_grief",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_loss"
+    },
+    {
+      "id": "friend_no_jhanell",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_grief",
+      "else": "friend_missing"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Janella",
+      "text": "Let's stay on the bank for a while. We can fold paper here.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Janella",
+      "text": "Jhanell and I fold little boats when the current is kind. Want to make one?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Fold a very large hat.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Leave the boat blank.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Janella",
+      "text": "The paper will keep.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "The paper boat fits neatly on Janella's head.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Janella",
+      "text": "The captain traditionally goes down with the hat.",
+      "next": "end",
+      "set": {
+        "global.ve03_janella": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Janella",
+      "text": "Captain. Your fleet is taking on water.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "She steadies your paper hull with one finger.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Janella",
+      "text": "We used to write where we wanted to go. I like that this one can decide later.",
+      "next": "end",
+      "set": {
+        "global.ve03_janella": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Janella",
+      "text": "Your boat came back. I think it just wanted a look around.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "The current takes a paper scrap around the bend.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

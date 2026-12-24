@@ -57,6 +57,9 @@ properties/4/replication_mode = 2
 properties/5/path = NodePath("Objects/Market:revision")
 properties/5/spawn = true
 properties/5/replication_mode = 2
+properties/6/path = NodePath("Objects/BenchSeat:revision")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [node name="HearthbeatSquare" unique_id=367872796 instance=ExtResource("room")]
 script = ExtResource("town")
@@ -227,6 +230,13 @@ interaction_prompt = "Market"
 texture_filter = 1
 position = Vector2(0, -18)
 texture = ExtResource("art_sign")
+
+[node name="BenchSeat" parent="Objects" index="12" instance=ExtResource("inspect")]
+position = Vector2(290, 289)
+dialogue_file = "res://data/dialogue/chapter1/south_bench.json"
+interaction_id = &"hearthbeat_south_bench"
+display_name = "South bench"
+interaction_prompt = "Sit"
 
 [node name="StateSynchronizer" parent="." index="6"]
 replication_config = SubResource("TownState")

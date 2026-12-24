@@ -13,7 +13,7 @@
 script = ExtResource("act")
 act_id = &"ask"
 display_name = "Ask Her"
-response = "Jhanell knows the older records. Janella asks whether an answer would make you less yourselves."
+response = "\"Jhanell knows the old records. If she finds a different name for you, which one should I use?\""
 set_state = {
 "asked": true,
 "mood": "watching"
@@ -23,7 +23,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"still"
 display_name = "Stay Still"
-response = "You let a moment settle without grabbing at it. Each voice remains distinct. Janella listens."
+response = "You let the water settle. Janella counts the separate ripples. \"There you are.\""
 required_state = {
 "asked": true
 }
@@ -36,7 +36,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"open"
 display_name = "Open Up"
-response = "You admit that VITAL frightens you. Janella stops treating the question lightly. Fear deserves an honest answer."
+response = "You admit VITAL scares you. Janella draws her hand back from the controls. \"It scares me too.\""
 required_state = {
 "settled": true
 }
@@ -49,7 +49,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"let_go"
 display_name = "Let Go"
-response = "You release the need to control every answer, not your identities. Janella: \"Good. Hold on to each other through the uncertainty.\""
+response = "You let the answer wait. \"Good. Now hold on to each other. The deep part comes next.\""
 required_state = {
 "opened": true
 }
@@ -62,7 +62,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You choose to end the test. Janella switches off the connection field and stays to talk."
+response = "Janella switches off the field. \"Tell me your name again? I'd like to get it right when I tell Jhanell.\""
 required_state = {
 "final_survived": true,
 "final_test": true
@@ -236,7 +236,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "janella_boss_outcome"
 completion_story_key = "janella_boss_complete"
-death_text = "Janella's hand slips from the field control. The current stops. She does not rise."
+death_text = "Janella slips from the controls. The current stops. A ripple reaches the far bank alone."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

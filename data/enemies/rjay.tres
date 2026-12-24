@@ -12,7 +12,7 @@
 script = ExtResource("combo")
 combination_id = &"rjay_combo0"
 required_acts = Array[StringName]([&"relay", &"calm"])
-response = "A question with room to answer steadies Rjay?s explanation."
+response = "You wait out the crackle. Rjay tries the explanation again, a little slower."
 set_state = {
 "mood": "uncertain"
 }
@@ -21,7 +21,7 @@ set_state = {
 script = ExtResource("combo")
 combination_id = &"rjay_combo1"
 required_acts = Array[StringName]([&"call_out", &"calm"])
-response = "You challenge the performance without denying the danger."
+response = "\"Fine. The smile was for the audience. The warning was real.\""
 required_state = {
 "relay": true
 }
@@ -33,7 +33,7 @@ set_state = {
 script = ExtResource("combo")
 combination_id = &"rjay_combo2"
 required_acts = Array[StringName]([&"honest", &"honest"])
-response = "More than one voice accepts the uncertainty. The final test still has to be survived."
+response = "\"Nobody knows? Great. Excellent team meeting.\" Rjay steadies the dial. One final test remains."
 required_state = {
 "called_out": true,
 "calmed": true,
@@ -48,7 +48,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"relay"
 display_name = "Ask Relay"
-response = "Rjay explains the containment references. His confident timing stumbles when you ask why the references disagree."
+response = "\"Both references are perfectly reliable.\" You point out they disagree. \"I was hoping to get past that slide.\""
 set_state = {
 "mood": "defensive",
 "relay": true
@@ -58,7 +58,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"call_out"
 display_name = "Call Out"
-response = "You name the hesitation behind the display. Rjay stops pretending every unexpected response was planned."
+response = "You ask how much of this he rehearsed. \"Up to the part where the Relay answered back.\""
 required_state = {
 "relay": true
 }
@@ -71,7 +71,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"calm"
 display_name = "Calm Him"
-response = "You give him room to correct the circuit without defending every decision."
+response = "You give him time to correct the circuit. This time he lets you hear him count under his breath."
 set_state = {
 "calmed": true,
 "mood": "uncertain"
@@ -81,7 +81,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"honest"
 display_name = "Be Honest"
-response = "You admit you do not understand the relationship either. Rjay asks you to hold steady through one final Relay test."
+response = "You admit you're lost too. \"That's two of us. Hold steady through one last test. I'll count us in.\""
 required_state = {
 "called_out": true,
 "calmed": true,
@@ -96,7 +96,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You choose to stop. Rjay releases the override and helps steady the Relay."
+response = "Rjay releases the override. \"Testing. One, two.\" He leaves the channel open for your reply."
 required_state = {
 "final_survived": true,
 "final_test": true
@@ -295,7 +295,7 @@ opening_turns = 2
 lethal_fight = true
 outcome_story_key = "rjay_boss_outcome"
 completion_story_key = "rjay_boss_complete"
-death_text = "Rjay reaches for the Relay latch. His hand falls away. The override ends without his answer."
+death_text = "Rjay falls short of the latch. The override ends. The Relay keeps a channel open for his reply."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

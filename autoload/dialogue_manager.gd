@@ -32,6 +32,20 @@ func is_host() -> bool:
 func party_size() -> int:
 	return maxi(1, NetworkManager.get_loaded_peers().size()) if NetworkManager.is_session_active() else 1
 
+# Dialogue-only presence. A remote profile cannot supply an absent speaker.
+func _shared_context() -> Dictionary:
+	var context: Dictionary = StoryManager.dialogue_context(_shared.story_player_id)
+	for identity in ["will", "mind", "heart", "spark"]:
+		context["global.present_" + identity] = false
+	if NetworkManager.is_session_active():
+		for peer in NetworkManager.get_loaded_peers():
+			var record := NetworkManager.get_player(peer)
+			if record != null:
+				context["global.present_" + String(record.character_id)] = true
+	else:
+		context["global.present_" + SaveManager.get_selected_character()] = true
+	return context
+
 func current_view() -> Dictionary:
 	if shared_view.get("active", false):
 		var view := shared_view.duplicate(true)
@@ -82,7 +96,7 @@ func _start_shared(path: String, driver_peer: int, allowed_battle: Node) -> bool
 	_shared.driver_peer = driver_peer
 	_shared.story_player_id = StoryManager.player_id_for_peer(driver_peer)
 	_last_step_ms = Time.get_ticks_msec()
-	_shared.enter(definition.start, StoryManager.dialogue_context(_shared.story_player_id), party_size())
+	_shared.enter(definition.start, _shared_context(), party_size())
 	if not _commit_story_writes():
 		_complete_shared(true)
 		return false
@@ -148,7 +162,7 @@ func _apply_request(peer_id: int, session_id: int, revision: int, choice_id: Str
 			if sequence.active: return # Story cinematics do not offer a skip/cancel route.
 		_last_step_ms = Time.get_ticks_msec()
 		_complete_shared(true)
-	elif _shared.advance(choice_id, StoryManager.dialogue_context(_shared.story_player_id), party_size()):
+	elif _shared.advance(choice_id, _shared_context(), party_size()):
 		_last_step_ms = Time.get_ticks_msec()
 		if not _commit_story_writes():
 			_complete_shared(true)
@@ -193,7 +207,7 @@ func _emit_completion(session: DialogueSession, scope: String, cancelled: bool) 
 
 func _publish() -> void:
 	_serial += 1
-	if _shared != null: _shared.refresh_choices(StoryManager.dialogue_context(_shared.story_player_id), party_size())
+	if _shared != null: _shared.refresh_choices(_shared_context(), party_size())
 	shared_view = _shared.snapshot() if _shared != null else {"active": false}
 	_notify()
 	if NetworkManager.is_session_active() and multiplayer.is_server() and not NetworkManager.is_disconnecting:

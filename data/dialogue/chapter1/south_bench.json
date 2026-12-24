@@ -1,0 +1,167 @@
+{
+  "id": "hearthbeat_south_bench",
+  "start": "arrival",
+  "nodes": [
+    {
+      "id": "arrival",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "quiet",
+      "else": "visited"
+    },
+    {
+      "id": "visited",
+      "type": "branch",
+      "when": {
+        "key": "global.south_bench_visits",
+        "op": "==",
+        "value": 0
+      },
+      "next": "free",
+      "else": "twice"
+    },
+    {
+      "id": "twice",
+      "type": "branch",
+      "when": {
+        "key": "global.south_bench_visits",
+        "op": "==",
+        "value": 1
+      },
+      "next": "again",
+      "else": "third"
+    },
+    {
+      "id": "third",
+      "type": "branch",
+      "when": {
+        "key": "global.south_bench_visits",
+        "op": "==",
+        "value": 2
+      },
+      "next": "coin",
+      "else": "rest"
+    },
+    {
+      "id": "free",
+      "speaker": "",
+      "text": "You sit down. It's free.",
+      "next": "ve04_seen",
+      "set": {
+        "global.south_bench_visits": 1
+      }
+    },
+    {
+      "id": "again",
+      "speaker": "",
+      "text": "Still free. You wonder how they stay in business.",
+      "next": "ve04_seen",
+      "set": {
+        "global.south_bench_visits": 2
+      }
+    },
+    {
+      "id": "coin",
+      "speaker": "",
+      "text": "There's a coin between the slats. They're losing money.",
+      "next": "ve04_seen",
+      "set": {
+        "global.south_bench_visits": 3
+      }
+    },
+    {
+      "id": "rest",
+      "speaker": "",
+      "text": "You leave the coin where it is.",
+      "next": "ve04_seen"
+    },
+    {
+      "id": "quiet",
+      "speaker": "",
+      "text": "You sit for a while. From here you can see the west lamps.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_nessa",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_nessa",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "",
+      "text": "You sit down. Something crunches in your pocket.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "",
+      "text": "One peppercorn. Nessa's been sending reinforcements.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_nessa": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_nessa",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "",
+      "text": "You try to remember what went in the soup at home.",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "",
+      "text": "You remember the sound of a spoon scraping the pot. Somebody always wanted the last bit.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_nessa": true
+      }
+    }
+  ]
+}

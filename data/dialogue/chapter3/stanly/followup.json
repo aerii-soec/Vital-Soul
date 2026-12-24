@@ -1,16 +1,194 @@
 {
   "id": "stanly_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
       "speaker": "Stanly",
       "text": "I tried a scene with the seats empty. Still meant every word. I'd forgotten how peaceful that could be.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Stanly",
+      "text": "We can leave the stage lights off for this one.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Stanly",
+      "text": "Would you help me try out a new ending?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Applaud very early.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Wait in the front row.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Stanly",
+      "text": "Another night, then.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "You clap before he opens his mouth.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Stanly",
+      "text": "A triumph. My shortest run to date.",
+      "next": "end",
+      "set": {
+        "global.ve03_stanly": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Stanly",
+      "text": "I've cut the first act. We're down to a wave.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "Stanly comes down the steps and sits beside you.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Stanly",
+      "text": "I've worked here for years. Never seen the ceiling from this seat.",
+      "next": "end",
+      "set": {
+        "global.ve03_stanly": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Stanly",
+      "text": "Look up. There's a little painted moon over our row.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "A little dust turns in the light above the stage.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_stanly",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

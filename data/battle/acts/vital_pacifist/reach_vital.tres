@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"reach_vital"
 display_name = "REACH VITAL"
-response = "You are not us. And we are not you. Vital is quiet."
+response = "You call him Vital. He turns before you finish the second syllable."
 required_state = {"peace_step":2}
 set_state = {"peace_step":3}
 add_state = {"coexistence":15}

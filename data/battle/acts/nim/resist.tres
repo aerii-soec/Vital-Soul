@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"resist"
 display_name = "RESIST"
-response = "Together does not mean the same. Four Souls hold their ground without becoming one."
+response = "Four Souls hold their ground. Nim can hear where each voice starts and stops."
 required_state = {
 "peace_step": 3,
 "convergence_survived": true

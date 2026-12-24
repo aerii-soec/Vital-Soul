@@ -18,7 +18,7 @@
       "id": "line2",
       "speaker": "Orrin",
       "text": "The regulator yard is past the market. Keep clear of the service platform until someone has checked it.",
-      "next": "end"
+      "next": "ve04_seen"
     },
     {
       "id": "end",
@@ -40,6 +40,80 @@
       "speaker": "Hearthbeat worker",
       "text": "Word reached the square. Leynard is dead. Give the market some quiet today.",
       "next": "end"
+    },
+    {
+      "id": "ve04_seen",
+      "type": "branch",
+      "when": {
+        "key": "global.ve04_seen_orrin",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve04_guard"
+    },
+    {
+      "id": "ve04_guard",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "end",
+      "else": "ve04_a"
+    },
+    {
+      "id": "ve04_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve04_a0",
+      "else": "ve04_b"
+    },
+    {
+      "id": "ve04_a0",
+      "speaker": "Orrin",
+      "text": "I've been watching that crack since you left.",
+      "next": "ve04_a1"
+    },
+    {
+      "id": "ve04_a1",
+      "speaker": "Orrin",
+      "text": "Fourteen people stepped on it. Fifteen if you count me going over to check.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_orrin": true
+      }
+    },
+    {
+      "id": "ve04_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_orrin",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve04_b0",
+      "else": "end"
+    },
+    {
+      "id": "ve04_b0",
+      "speaker": "Orrin",
+      "text": "See that bit of cloth around the handle?",
+      "next": "ve04_b1"
+    },
+    {
+      "id": "ve04_b1",
+      "speaker": "Orrin",
+      "text": "After you held the hammer for me, I went and cut up an old shirt. Here, feel the difference.",
+      "next": "end",
+      "set": {
+        "global.ve04_seen_orrin": true
+      }
     }
   ]
 }

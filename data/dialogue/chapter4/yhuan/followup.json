@@ -1,6 +1,6 @@
 {
   "id": "yhuan_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
@@ -12,11 +12,201 @@
       "id": "n1",
       "speaker": "Heart",
       "text": "Of course. Right where it is.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yhuan",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yhuan",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Yhuan",
+      "text": "Please stay over there for now. I want to try something myself.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Yhuan",
+      "text": "Would you stay while I try something?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Wait by the window.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Sit in the other chair.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Yhuan",
+      "text": "All right. Thank you for asking me first.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "His hand moves past the strings. One finger draws a crooked bird on the glass.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Yhuan",
+      "text": "I meant to draw a fish.",
+      "next": "friend_a2"
+    },
+    {
+      "id": "friend_a2",
+      "speaker": "",
+      "text": "He adds a fin.",
+      "next": "friend_a3"
+    },
+    {
+      "id": "friend_a3",
+      "speaker": "Yhuan",
+      "text": "There.",
+      "next": "end",
+      "set": {
+        "global.ve03_yhuan": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Yhuan",
+      "text": "It flew away when the glass cleared. I drew it again.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "Yhuan pulls his chair an inch closer. You leave yours exactly where it is.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Yhuan",
+      "text": "I wanted to be the one who moved this time.",
+      "next": "end",
+      "set": {
+        "global.ve03_yhuan": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Yhuan",
+      "text": "I put our chairs by the window. Is that all right?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "Two chairs. Two shadows. Nobody pulls a string.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_yhuan",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

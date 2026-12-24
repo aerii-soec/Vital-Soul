@@ -138,7 +138,7 @@ final_attack_threshold = 0.25
 final_attack = SubResource("ultimate")
 major_boss = true
 final_sequence = ExtResource("final")
-final_attack_text = "THE LIFE I LOST"
+final_attack_text = "Vital: \"I had plans for tomorrow.\" THE LIFE I LOST."
 final_test_state = {
 "final_ready": true
 }
@@ -154,6 +154,10 @@ presentation_scene = ExtResource("visual")
 battle_sprite_frames = ExtResource("frames")
 battle_friendly_frames = ExtResource("frames")
 battle_music = ExtResource("10_syrg0")
+story_state_bindings = {
+"shared_bun": "leynard_food_shared",
+"table_keeper": "leynard_boss_outcome"
+}
 initial_state = {
 "coexistence": 0.0,
 "final_ready": false,

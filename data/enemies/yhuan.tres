@@ -14,7 +14,7 @@
 script = ExtResource("act")
 act_id = &"listen"
 display_name = "LISTEN"
-response = "The party listens. \"The chairs were full once. Then one. Then...\""
+response = "\"There used to be an argument about who got the chair by the window. I miss the argument.\""
 set_state = {
 "listened": true
 }
@@ -26,7 +26,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"comfort"
 display_name = "COMFORT"
-response = "\"You do not have to be useful for us to stay.\" His arm lowers a fraction."
+response = "You tell him he can stay without putting on a show. \"What do I do with my hands?\""
 set_state = {
 "comforted": true
 }
@@ -38,7 +38,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"hold_hand"
 display_name = "HOLD HIS HAND"
-response = "A Soul approaches his hand. He tries to hold it still. One forced layer loosens."
+response = "You hold out a hand and wait. His fingers meet yours halfway. One forced layer loosens."
 set_state = {
 "hand_cycle": true,
 "held_hand": true
@@ -51,7 +51,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"untangle"
 display_name = "UNTANGLE"
-response = "The party loosens a reachable control string. Something above him stops pulling."
+response = "You loosen a reachable string. His arm drops. \"Oh. I'd forgotten how much it weighs.\""
 required_state = {
 "reachable_string": true
 }
@@ -66,7 +66,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"stay"
 display_name = "STAY"
-response = "Nobody leaves. \"Even if I cannot stop?\" The strings tighten for one final performance."
+response = "Nobody leaves. \"Even if it happens again?\" The strings pull tight for one final performance."
 required_state = {
 "stay_ready": true
 }
@@ -78,7 +78,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "MERCY / SPARE"
-response = "You stay. His hand moves, just once, without a string."
+response = "Yhuan lifts one finger. \"That one was me.\""
 required_state = {
 "final_passed": true,
 "stayed": true
@@ -286,7 +286,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "yhuan_boss_outcome"
 completion_story_key = "yhuan_boss_complete"
-death_text = "The strings pull once more. There is nobody left to answer."
+death_text = "Yhuan falls still. The strings lift his hand once more. This time the fingers stay open."
 aggressive_threshold = 0.55
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5")])
 final_attack_threshold = 0.25

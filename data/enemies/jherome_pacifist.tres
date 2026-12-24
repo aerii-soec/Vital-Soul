@@ -197,7 +197,7 @@ enemy_id = &"jherome"
 display_name = "Jherome - The Creator"
 health = 100
 health_per_extra_player = 14
-encounter_text = "The Creator leaves the page open. He waits for your answer. ACT to speak."
+encounter_text = "Jherome turns to a blank page. For once, he waits for someone else to begin. ACT to speak."
 hit_grace = 0.8
 defend_hits = 1
 attacks = Array[ExtResource("attack")]([SubResource("peace0"), SubResource("peace1"), SubResource("peace2"), SubResource("peace3"), SubResource("peace4"), SubResource("peace5")])
@@ -211,7 +211,7 @@ battle_intro_dialogue = "res://data/dialogue/chapter5/jherome/meeting_pacifist.j
 final_attack = SubResource("final_attack")
 major_boss = true
 final_sequence = ExtResource("final")
-final_attack_text = "One final test. This time, the page has room for your answer."
+final_attack_text = "Jherome: \"One final test. I'll leave the last line to you.\""
 final_test_state = {
 "peace_step": 6
 }

@@ -14,7 +14,7 @@
 script = ExtResource("act")
 act_id = &"ask"
 display_name = "Ask What Happened"
-response = "He has reinforced the same support six times. Each repair lasts less than the last."
+response = "\"Six times I've braced that support. First one held a week. Last one held while I was looking at it.\""
 set_state = {
 "asked": true,
 "persona": "angry"
@@ -24,7 +24,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"help"
 display_name = "Help Him"
-response = "You take a stabilizer load off his side of the arena. He stops ordering you away."
+response = "You take some of the stabilizer load. \"Get away from there! ...A little to your left. There.\""
 required_state = {
 "asked": true
 }
@@ -41,7 +41,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"calm"
 display_name = "Stay Calm"
-response = "You keep your voice steady. He lowers the lance a little, still watching the failing braces."
+response = "You keep your voice level. Lance lowers his weapon. His eyes keep counting cracks."
 required_state = {
 "helped": true
 }
@@ -57,7 +57,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"call_out"
 display_name = "Call Him Out"
-response = "He snaps that the region cannot afford another gamble."
+response = "\"You want me to gamble on this holding? People walk under it.\""
 response_variants = Array[Dictionary]([{
 "add_state": {
 "pressure": -16
@@ -71,7 +71,7 @@ response_variants = Array[Dictionary]([{
 "honest": true,
 "persona": "honest"
 },
-"text": "You are taking the fractures out on us. He starts to argue, then looks at the support you are holding. ...I know."
+"text": "You tell him who's taking the hit for those cracks. He sees you holding the support. \"I know. I'm sorry.\""
 }])
 add_state = {
 "pressure": 8
@@ -81,7 +81,7 @@ add_state = {
 script = ExtResource("act")
 act_id = &"everything"
 display_name = "You Cannot Fix Everything"
-response = "Not alone. That does not make every broken support your failure. His cracks flare. One last test. Then you can help."
+response = "\"If I let go and somebody's under there...\" His cracks flare. \"One last test. Then we lift together.\""
 required_state = {
 "honest": true
 }
@@ -94,7 +94,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Mercy"
-response = "You lower your weapons. Exhausted and still irritable, Lance lets you take the other side of the brace."
+response = "Lance lets you take the other side. \"On three.\" For once he actually waits until three."
 required_state = {
 "final_survived": true
 }
@@ -316,7 +316,7 @@ attacks = Array[ExtResource("attack")]([SubResource("normal0"), SubResource("nor
 lethal_fight = true
 outcome_story_key = "lance_boss_outcome"
 completion_story_key = "lance_boss_complete"
-death_text = "The lance drops. The repairs remain; their maker does not."
+death_text = "The lance hits the stone. The brace holds. Lance falls beneath it."
 aggressive_threshold = 0.7
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4"), SubResource("hard5"), SubResource("hard6")])
 final_attack_threshold = 0.35

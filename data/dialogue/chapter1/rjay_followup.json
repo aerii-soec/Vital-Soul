@@ -1,6 +1,6 @@
 {
   "id": "first_beat_rjay_followup",
-  "start": "line0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "line0",
@@ -12,11 +12,195 @@
       "id": "line1",
       "speaker": "Rjay",
       "text": "I do not know whose name it is. I will not turn a broken line into an answer about you.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "line0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Rjay",
+      "text": "Let's keep the channel low today. My hands are still shaking.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Rjay",
+      "text": "The Relay has a spare channel. Want to see if it reaches the other end of the room?",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Send a terrible joke.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Send 'I'm here.'",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Rjay",
+      "text": "Sure. It's good at waiting.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "You lean in and whisper. The far speaker crackles.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "",
+      "text": "Rjay laughs before the punchline reaches him.",
+      "next": "friend_a2"
+    },
+    {
+      "id": "friend_a2",
+      "speaker": "Rjay",
+      "text": "Sorry. Fast connection.",
+      "next": "end",
+      "set": {
+        "global.ve03_rjay": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Rjay",
+      "text": "I sent your joke up the line. Someone sent it back with a better ending.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "The little speaker says it back.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Rjay",
+      "text": "I used to do that on night shifts.",
+      "next": "end",
+      "set": {
+        "global.ve03_rjay": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Rjay",
+      "text": "I leave that channel open now. Someone said good morning.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "The receiver hums softly between you.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_rjay",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

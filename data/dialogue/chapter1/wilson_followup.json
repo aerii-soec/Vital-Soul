@@ -1,6 +1,6 @@
 {
   "id": "first_beat_wilson_followup",
-  "start": "line0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "line0",
@@ -18,11 +18,189 @@
       "id": "line2",
       "speaker": "Wilson",
       "text": "You can step off the marks now. Sorry. I should've asked what you needed before I lined up another scan.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_wilson",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_wilson",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "line0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.wilson_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.wilson_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Wilson",
+      "text": "I'm not ready to run another test with you. We could fix this drawer, though.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Wilson",
+      "text": "You can borrow a tool. Any one. I'll be very normal about it.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Borrow a screwdriver.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Borrow a pencil.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Wilson",
+      "text": "I'll leave the drawer open.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Wilson watches you turn a screw.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Wilson",
+      "text": "Clockwise. Sorry. That was for me.",
+      "next": "end",
+      "set": {
+        "global.ve03_wilson": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Wilson",
+      "text": "I put your screwdriver back where you left it. It took considerable effort.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "You use it to trace his hand on the back of a diagram.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Wilson",
+      "text": "Nobody's drawn me in years.",
+      "next": "end",
+      "set": {
+        "global.ve03_wilson": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Wilson",
+      "text": "I framed the diagram backwards. Best side's showing.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "line0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "Wilson works with his back to you, leaving the tools in easy reach.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_wilson",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

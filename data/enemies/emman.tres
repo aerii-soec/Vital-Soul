@@ -13,7 +13,7 @@
 script = ExtResource("combo")
 combination_id = &"party_sync"
 required_acts = Array[StringName]([&"listen", &"match"])
-response = "PARTY SYNC: one Soul marks the beat while another leaves space around it. Emman hears the shared reference and accepts the warning. The finale remains ahead."
+response = "PARTY SYNC: One marks the beat. Another leaves room. \"There it is. I hear it now.\" The finale still awaits."
 required_state = {
 "listened": true
 }
@@ -27,7 +27,7 @@ set_state = {
 script = ExtResource("combo")
 combination_id = &"shared_limit"
 required_acts = Array[StringName]([&"call_out", &"lower"])
-response = "The party names the feedback and lowers its demand together. Emman commits to the final discharge; it cannot be skipped."
+response = "Together you trace the feedback and ease it down. Emman nods. \"One last discharge. No shortcuts.\""
 required_state = {
 "called_out": true,
 "matched": true
@@ -41,7 +41,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"listen"
 display_name = "Listen"
-response = "You leave space between your movements. Emman notices you are listening, not waiting to interrupt."
+response = "You leave a gap in the beat. Emman lifts a hand to fill it, then gives you the rest of the bar."
 set_state = {
 "listened": true,
 "mood": "curious"
@@ -51,7 +51,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"match"
 display_name = "Match Beat"
-response = "You match a marked beat. The independent channels answer the same harmonic root. Emman stops smiling for a moment."
+response = "You match the marked beat. Every channel answers the same root. \"Hang on. Who's leading?\""
 required_state = {
 "listened": true
 }
@@ -64,7 +64,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"call_out"
 display_name = "Call Out"
-response = "Emman shakes his head. \"I am still holding the controls. Let me finish this pass.\""
+response = "\"I have eight hands on this.\" Emman checks. \"Seven. Still plenty. Let me finish the pass.\""
 response_variants = Array[Dictionary]([{
 "required_state": {
 "matched": true
@@ -73,14 +73,14 @@ response_variants = Array[Dictionary]([{
 "called_out": true,
 "mood": "listening"
 },
-"text": "You point out that the return loop is controlling his corrections. Emman lowers one hand from the gain control."
+"text": "You point out the return loop. \"How long have I been taking requests from my own echo?\""
 }])
 
 [sub_resource type="Resource" id="act3"]
 script = ExtResource("act")
 act_id = &"lower"
 display_name = "Lower Volume"
-response = "Emman releases the extra gain. The stored feedback still has to discharge through one final performance."
+response = "Emman lets the gain fall. \"There's enough feedback left for one finale. Stay with me.\""
 required_state = {
 "called_out": true,
 "listened": true,
@@ -95,7 +95,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You choose to stop. Emman opens every feedback return and leaves the recorder running safely."
+response = "Emman opens the returns safely. He finally has a hand free to scratch his nose."
 required_state = {
 "final_performance": true,
 "final_survived": true
@@ -247,7 +247,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "emman_boss_outcome"
 completion_story_key = "emman_boss_complete"
-death_text = "The last tentacle releases its fader. The emergency isolator catches the feedback. Emman does not answer."
+death_text = "Emman's last hand slips from the fader. The isolator cuts the feedback. The recorder keeps running."
 aggressive_threshold = 0.65
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3"), SubResource("hard4")])
 final_attack_threshold = 0.3

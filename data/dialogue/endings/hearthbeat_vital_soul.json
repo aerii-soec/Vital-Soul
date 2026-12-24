@@ -6,11 +6,49 @@
       "id": "n0",
       "speaker": "",
       "text": "The lamps hold steady. Someone opens a window. Breakfast will be late.",
-      "next": "end"
+      "next": "table"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "table",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.leynard_food_shared",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.leynard_boss_outcome",
+            "op": "!=",
+            "value": "killed"
+          }
+        ]
+      },
+      "next": "order",
+      "else": "end"
+    },
+    {
+      "id": "order",
+      "speaker": "Pella",
+      "text": "And for you?",
+      "next": "jam"
+    },
+    {
+      "id": "jam",
+      "speaker": "Vital",
+      "text": "Do you have anything with jam?",
+      "next": "answer"
+    },
+    {
+      "id": "answer",
+      "speaker": "Pella",
+      "text": "I do now.",
+      "next": "end"
     }
   ]
 }

@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"ask_vital"
 display_name = "ASK ABOUT VITAL"
-response = "His quill stops. \"Vital was real. I created him. That is not the same as owning who he became.\""
+response = "\"I made Vital. The first time he disagreed with me, I wrote it down as an error.\""
 required_state = {"route_variant": "pacifist", "peace_step": 1}
 set_state = {"peace_step": 2, "peace_stage": "REMEMBERING"}

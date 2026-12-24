@@ -12,7 +12,7 @@
 script = ExtResource("combo")
 combination_id = &"space_to_think"
 required_acts = Array[StringName]([&"wait", &"device"])
-response = "A question with room to answer lets Wilson follow his own technical reasoning."
+response = "Wilson finishes his explanation. \"Oh. That's the first time I've heard the end of it.\""
 set_state = {
 "mood": "uncertain"
 }
@@ -21,7 +21,7 @@ set_state = {
 script = ExtResource("combo")
 combination_id = &"steady_promise"
 required_acts = Array[StringName]([&"reassure", &"wait"])
-response = "You offer reassurance, then let it stand without demanding another answer."
+response = "Nobody rushes to fill the silence. Wilson manages to put the pencil down."
 required_state = {
 "calm": true
 }
@@ -33,7 +33,7 @@ set_state = {
 script = ExtResource("combo")
 combination_id = &"measured_explanation"
 required_acts = Array[StringName]([&"device", &"explain"])
-response = "The admission and the device model meet: the unexplained reading is evidence, not intent."
+response = "\"The reading tells me what happened. I added the part about why.\" Wilson strikes out a sentence."
 set_state = {
 "mood": "analyzing"
 }
@@ -51,7 +51,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"explain"
 display_name = "Explain"
-response = "You explain that you do not know why the instruments react. Wilson records the admission instead of inventing an answer."
+response = "You admit you don't know. Wilson writes UNKNOWN, underlines it, then adds a small, relieved check mark."
 set_state = {
 "explained": true,
 "mood": "uncertain"
@@ -61,7 +61,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"wait"
 display_name = "Wait"
-response = "You leave a quiet gap. Wilson steadies his breathing and finishes a thought."
+response = "Wilson takes a breath. Then another. \"I usually have to finish that thought on the stairs.\""
 set_state = {
 "mood": "listening",
 "waited": true
@@ -71,7 +71,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"device"
 display_name = "Ask Device"
-response = "Wilson describes the independent reference supply. He hears himself say that a valid reference cannot guarantee a valid model."
+response = "\"Independent supply. Perfect reference.\" Wilson goes quiet. \"I could be measuring the wrong thing perfectly.\""
 set_state = {
 "device": true,
 "mood": "analyzing"
@@ -81,7 +81,7 @@ set_state = {
 script = ExtResource("act")
 act_id = &"reassure"
 display_name = "Reassure"
-response = "You offer cooperation after hearing his explanation. Wilson stops treating the control loop as a reason to stop listening."
+response = "You offer to check his work together. \"Start on page one. I may have made a very tidy mistake.\""
 required_state = {
 "device": true,
 "explained": true,
@@ -97,7 +97,7 @@ makes_spareable = true
 script = ExtResource("act")
 act_id = &"spare"
 display_name = "Spare"
-response = "You give Wilson room to shut the field down. He chooses to stop the diagnostic loop."
+response = "Wilson shuts down the loop. His hand hovers over RESTART. He reaches for a second stool instead."
 required_state = {
 "calm": true,
 "final_survived": true
@@ -224,7 +224,7 @@ randomize_attacks = true
 lethal_fight = true
 outcome_story_key = "wilson_boss_outcome"
 completion_story_key = "wilson_boss_complete"
-death_text = "Wilson releases the console. The field dims. He does not answer the terminal."
+death_text = "Wilson's hand slips from the console. The field fades. The terminal asks him to confirm."
 aggressive_threshold = 0.6
 aggressive_attacks = Array[ExtResource("attack")]([SubResource("hard0"), SubResource("hard1"), SubResource("hard2"), SubResource("hard3")])
 final_attack_threshold = 0.25

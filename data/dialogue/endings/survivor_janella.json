@@ -1,6 +1,6 @@
 {
   "id": "ending_survivor_janella",
-  "start": "n0",
+  "start": "friend_a",
   "nodes": [
     {
       "id": "n0",
@@ -11,6 +11,40 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_a",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_echo_a",
+      "else": "friend_b"
+    },
+    {
+      "id": "friend_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_janella",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_echo_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_echo_a",
+      "speaker": "",
+      "text": "A paper hat sails past, upside down.",
+      "next": "end"
+    },
+    {
+      "id": "friend_echo_b",
+      "speaker": "",
+      "text": "A little blank boat noses up to the landing again.",
+      "next": "end"
     }
   ]
 }

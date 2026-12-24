@@ -1,6 +1,6 @@
 {
   "id": "renz_followup",
-  "start": "n0",
+  "start": "friend_missing",
   "nodes": [
     {
       "id": "n0",
@@ -12,11 +12,201 @@
       "id": "n1",
       "speaker": "Renz",
       "text": "I keep reaching to put it away. So far, it's still there.",
-      "next": "end"
+      "next": "friend_unused"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "friend_visit",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_renz",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "friend_again_a",
+      "else": "friend_check_b"
+    },
+    {
+      "id": "friend_check_b",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_renz",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "friend_again_b",
+      "else": "n0"
+    },
+    {
+      "id": "friend_absent",
+      "speaker": "",
+      "text": "There's nobody here.",
+      "next": "end"
+    },
+    {
+      "id": "friend_missing",
+      "type": "branch",
+      "when": {
+        "key": "global.renz_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "friend_absent",
+      "else": "friend_visit"
+    },
+    {
+      "id": "friend_tone",
+      "type": "branch",
+      "when": {
+        "key": "global.renz_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "friend_cautious",
+      "else": "friend_offer"
+    },
+    {
+      "id": "friend_cautious",
+      "speaker": "Renz",
+      "text": "I'm not up for another match. You can sit here, though.",
+      "next": "friend_offer"
+    },
+    {
+      "id": "friend_offer",
+      "speaker": "Renz",
+      "text": "I'm trying a new event. Sitting on this bench for a whole minute.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "join_a",
+          "text": "Race him.",
+          "next": "friend_a0"
+        },
+        {
+          "id": "join_b",
+          "text": "Keep him company.",
+          "next": "friend_b0"
+        },
+        {
+          "id": "later",
+          "text": "Another time.",
+          "next": "friend_later"
+        }
+      ]
+    },
+    {
+      "id": "friend_later",
+      "speaker": "Renz",
+      "text": "No whistle, then. I'll start when I'm ready.",
+      "next": "end"
+    },
+    {
+      "id": "friend_a0",
+      "speaker": "",
+      "text": "Neither of you moves.",
+      "next": "friend_a1"
+    },
+    {
+      "id": "friend_a1",
+      "speaker": "Renz",
+      "text": "Tie.",
+      "next": "friend_a2"
+    },
+    {
+      "id": "friend_a2",
+      "speaker": "",
+      "text": "He looks at the medal.",
+      "next": "friend_a3"
+    },
+    {
+      "id": "friend_a3",
+      "speaker": "Renz",
+      "text": "I can live with that.",
+      "next": "end",
+      "set": {
+        "global.ve03_renz": "a"
+      }
+    },
+    {
+      "id": "friend_again_a",
+      "speaker": "Renz",
+      "text": "Rematch? I've been practicing all afternoon.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_b0",
+      "speaker": "",
+      "text": "His heel taps faster and faster. Then it stops.",
+      "next": "friend_b1"
+    },
+    {
+      "id": "friend_b1",
+      "speaker": "Renz",
+      "text": "I didn't know there were birds here.",
+      "next": "end",
+      "set": {
+        "global.ve03_renz": "b"
+      }
+    },
+    {
+      "id": "friend_again_b",
+      "speaker": "Renz",
+      "text": "Three kinds of birds. One of them sounds like the bell.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "visit",
+          "text": "Stay a little longer.",
+          "next": "friend_quiet"
+        },
+        {
+          "id": "recall",
+          "text": "Talk about earlier.",
+          "next": "n0"
+        },
+        {
+          "id": "bye",
+          "text": "See you later.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "friend_quiet",
+      "speaker": "",
+      "text": "Neither of you checks the time.",
+      "next": "end"
+    },
+    {
+      "id": "friend_unused",
+      "type": "branch",
+      "when": {
+        "key": "global.ve03_renz",
+        "op": "==",
+        "value": ""
+      },
+      "next": "friend_tone",
+      "else": "end"
     }
   ]
 }

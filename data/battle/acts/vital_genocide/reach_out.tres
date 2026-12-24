@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"reach_out"
 display_name = "REACH OUT"
-response = "Vital pulls away. Keep your hands."
+response = "Vital takes a step back. \"I saw what you did with those hands.\""
 required_state = {}
 set_state = {}
 add_state = {}

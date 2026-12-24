@@ -4,7 +4,7 @@
 script = ExtResource("script")
 act_id = &"explain"
 display_name = "EXPLAIN"
-response = "We want to understand and stop the Pulse from collapsing. We are not offering ourselves as a repair."
+response = "You want to stop the collapse and live to see what comes after. Nim's wings draw closer."
 required_state = {
 "peace_step": 0
 }

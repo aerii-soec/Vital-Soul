@@ -4,6 +4,6 @@
 script = ExtResource("script")
 act_id = &"we_chose_them"
 display_name = "WE CHOSE THEM"
-response = "\"Not because you could not strike. Because they were people.\" His next page is almost empty."
+response = "\"I wrote 'twelve lives preserved.' You could tell me what each of them sounds like.\""
 required_state = {"route_variant": "pacifist", "peace_step": 4}
 set_state = {"peace_step": 5, "peace_stage": "CONVINCED", "gentle_next": true}
