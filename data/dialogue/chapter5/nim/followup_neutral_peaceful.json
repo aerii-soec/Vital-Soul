@@ -6,11 +6,23 @@
       "id": "n0",
       "speaker": "Nim",
       "text": "Go as yourselves. I still fear the answer. But I can hear you listening to each other, and I trust you. I won't choose for you again.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "Nim",
+      "text": "If you don't know what to write, start with the weather.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "Nim",
+      "text": "That's how I used to tell him I missed him.",
+      "next": "end"
     }
   ]
 }

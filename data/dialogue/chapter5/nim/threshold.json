@@ -12,11 +12,284 @@
       "id": "n1",
       "speaker": "Will",
       "text": "Beyond this seal lies the Heart of the Great Pulse. No more trials. Only the oldest rhythm in Veyra.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_tomorrow",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_will",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_spark",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_mind",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Tomorrow morning",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Tomorrow morning",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_tomorrow",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_intro0"
+    },
+    {
+      "id": "ve07_intro0",
+      "speaker": "Spark",
+      "text": "Can we decide something really small before we go in?",
+      "next": "ve07_intro1"
+    },
+    {
+      "id": "ve07_intro1",
+      "speaker": "Mind",
+      "text": "How small?",
+      "next": "ve07_intro2"
+    },
+    {
+      "id": "ve07_intro2",
+      "speaker": "Spark",
+      "text": "Breakfast tomorrow.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Plan breakfast.",
+          "next": "ve07_jam"
+        },
+        {
+          "id": "b",
+          "text": "Leave a blank page.",
+          "next": "ve07_blank0"
+        }
+      ]
+    },
+    {
+      "id": "ve07_jam",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_bun0",
+      "else": "ve07_diagram"
+    },
+    {
+      "id": "ve07_diagram",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_circles0",
+      "else": "ve07_plain0"
+    },
+    {
+      "id": "ve07_bun0",
+      "speaker": "Heart",
+      "text": "Buns. Mind gets the jam this time.",
+      "next": "ve07_bun1"
+    },
+    {
+      "id": "ve07_bun1",
+      "speaker": "Mind",
+      "text": "I will accept a completely unreasonable amount.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_circles0",
+      "speaker": "Heart",
+      "text": "Mind, draw us four buns.",
+      "next": "ve07_circles1"
+    },
+    {
+      "id": "ve07_circles1",
+      "speaker": "Mind",
+      "text": "Four circles. The next person who calls this a diagram is doing the washing up.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_plain0",
+      "speaker": "Heart",
+      "text": "Something warm. I'll make extra.",
+      "next": "ve07_plain1"
+    },
+    {
+      "id": "ve07_plain1",
+      "speaker": "Mind",
+      "text": "How much extra?",
+      "next": "ve07_plain2"
+    },
+    {
+      "id": "ve07_plain2",
+      "speaker": "Heart",
+      "text": "Ask me again when we know who's coming.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_blank0",
+      "speaker": "Will",
+      "text": "Leave a page for it. We can decide when we get there.",
+      "next": "ve07_blank1"
+    },
+    {
+      "id": "ve07_blank1",
+      "speaker": "Spark",
+      "text": "A whole page for breakfast?",
+      "next": "ve07_blank2"
+    },
+    {
+      "id": "ve07_blank2",
+      "speaker": "Will",
+      "text": "I want to know what we complained about. Who got up late. If it rained.",
+      "next": "ve07_title"
+    },
+    {
+      "id": "ve07_title",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_spark",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_late0",
+      "else": "ve07_drum"
+    },
+    {
+      "id": "ve07_drum",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_spark",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_roll0",
+      "else": "ve07_quiet0"
+    },
+    {
+      "id": "ve07_late0",
+      "speaker": "Spark",
+      "text": "Will, First of His Name, Last to Get Out of Bed.",
+      "next": "ve07_late1"
+    },
+    {
+      "id": "ve07_late1",
+      "speaker": "Will",
+      "text": "I'd like that.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_roll0",
+      "speaker": "Spark",
+      "text": "I could wake you up with a drumroll.",
+      "next": "ve07_roll1"
+    },
+    {
+      "id": "ve07_roll1",
+      "speaker": "Will",
+      "text": "I would complain about that for at least a page.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_quiet0",
+      "speaker": "Heart",
+      "text": "I'd like to know all that too.",
+      "next": "ve07_close0"
+    },
+    {
+      "id": "ve07_close0",
+      "speaker": "Mind",
+      "text": "What date do I put at the top?",
+      "next": "ve07_close1"
+    },
+    {
+      "id": "ve07_close1",
+      "speaker": "Spark",
+      "text": "Just write tomorrow.",
+      "next": "ve07_close2"
+    },
+    {
+      "id": "ve07_close2",
+      "speaker": "Will",
+      "text": "Underline it.",
+      "next": "end",
+      "set": {
+        "global.ve07_tomorrow": true
+      }
     }
   ]
 }

@@ -45,7 +45,7 @@
       "id": "n6",
       "speaker": "Vital",
       "text": "I can feel you meeting them. I almost remember it. But I wasn't there. Those memories are yours.",
-      "next": "n7"
+      "next": "ve08_route"
     },
     {
       "id": "n7",
@@ -56,6 +56,111 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n6_0",
+      "speaker": "Vital",
+      "text": "I've been trying to remember your voices.",
+      "next": "ve08_n6_1"
+    },
+    {
+      "id": "ve08_n6_1",
+      "speaker": "Vital",
+      "text": "Could you say something? Anything.",
+      "next": "ve08_n6_2"
+    },
+    {
+      "id": "ve08_n6_2",
+      "speaker": "Spark",
+      "text": "Anything.",
+      "next": "ve08_n6_3"
+    },
+    {
+      "id": "ve08_n6_3",
+      "speaker": "Vital",
+      "text": "...I was hoping one of you would do that.",
+      "next": "ve08_n6_4"
+    },
+    {
+      "id": "ve08_n6_4",
+      "speaker": "Vital",
+      "text": "If we get through this, where do I find you?",
+      "next": "ve08_check"
+    },
+    {
+      "id": "ve08_n6_5",
+      "speaker": "Heart",
+      "text": "Come looking for us. We'll be looking for you, too.",
+      "next": "n7"
+    },
+    {
+      "id": "ve08_route",
+      "type": "branch",
+      "when": {
+        "key": "global.campaign_route",
+        "op": "==",
+        "value": "pacifist"
+      },
+      "next": "ve08_n6_0",
+      "else": "ve08_other"
+    },
+    {
+      "id": "ve08_other",
+      "type": "branch",
+      "when": {
+        "key": "global.campaign_route",
+        "op": "==",
+        "value": "genocide"
+      },
+      "next": "ve08_empty",
+      "else": "ve08_mixed"
+    },
+    {
+      "id": "ve08_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_tomorrow",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve08_invite",
+      "else": "ve08_n6_5"
+    },
+    {
+      "id": "ve08_invite",
+      "speaker": "Spark",
+      "text": "Breakfast. Tomorrow.",
+      "next": "ve08_page"
+    },
+    {
+      "id": "ve08_page",
+      "speaker": "Mind",
+      "text": "I'll put your name down.",
+      "next": "ve08_wish"
+    },
+    {
+      "id": "ve08_wish",
+      "speaker": "Vital",
+      "text": "Could I write it myself?",
+      "next": "n7"
+    },
+    {
+      "id": "ve08_empty",
+      "speaker": "Vital",
+      "text": "I can feel where you stopped to talk. Why can't I feel anyone there now?",
+      "next": "n7"
+    },
+    {
+      "id": "ve08_mixed",
+      "speaker": "Vital",
+      "text": "Did anyone ever call out to you in a crowd?",
+      "next": "ve08_turn"
+    },
+    {
+      "id": "ve08_turn",
+      "speaker": "Vital",
+      "text": "I miss knowing when to turn around.",
+      "next": "n7"
     }
   ]
 }

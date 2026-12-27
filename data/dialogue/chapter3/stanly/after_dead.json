@@ -6,7 +6,7 @@
       "id": "n0",
       "speaker": "Party",
       "text": "His stage magic is gone. The preserved audience fades independently.",
-      "next": "n1"
+      "next": "ve08_n0_0"
     },
     {
       "id": "n1",
@@ -17,6 +17,12 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n0_0",
+      "speaker": "",
+      "text": "One last pair of hands lifts to applaud. The seats are empty before they meet.",
+      "next": "n1"
     }
   ]
 }

@@ -18,7 +18,7 @@
       "id": "n2",
       "speaker": "Stanly",
       "text": "I know. Give me a moment. I'm trying to say thank you without taking a bow.",
-      "next": "n3"
+      "next": "ve08_n2_0"
     },
     {
       "id": "n3",
@@ -29,6 +29,30 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n2_0",
+      "speaker": "Heart",
+      "text": "Want me to turn around?",
+      "next": "ve08_n2_1"
+    },
+    {
+      "id": "ve08_n2_1",
+      "speaker": "Stanly",
+      "text": "...Would you?",
+      "next": "ve08_n2_2"
+    },
+    {
+      "id": "ve08_n2_2",
+      "speaker": "",
+      "text": "Heart turns around.",
+      "next": "ve08_n2_3"
+    },
+    {
+      "id": "ve08_n2_3",
+      "speaker": "Stanly",
+      "text": "Thank you.",
+      "next": "n3"
     }
   ]
 }

@@ -12,7 +12,7 @@
       "id": "line1",
       "speaker": "Rjay",
       "text": "I can steady the feed from here. The archive is finally responding.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
@@ -39,7 +39,110 @@
       "id": "killed1",
       "speaker": "Relay terminal",
       "text": "The Relay settles without Rjay at the controls. Emergency reference retained.",
+      "next": "ve10_start"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Rjay",
+      "text": "Want me to send that card over the Relay?",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Mind",
+      "text": "Can you transmit handwriting?",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2",
+      "speaker": "Rjay",
+      "text": "...I suddenly have a very important project.",
       "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Rjay",
+      "text": "I could read it over the Relay for you.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Rjay",
+      "text": "Actually, no. Whoever gets it ought to hear your voice.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "You press the switch marked RETURN.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "For exactly as long as you hold it, you can hear the room you're in.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_mind",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "You ask if the Relay can transmit handwriting.",
+      "next": "ve10_p2"
     }
   ]
 }

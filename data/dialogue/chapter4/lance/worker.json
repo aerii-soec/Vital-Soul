@@ -6,11 +6,91 @@
       "id": "n0",
       "speaker": "Repair worker",
       "text": "Keep the escape path clear. We can replace stone. We cannot replace everyone standing under it.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Repair worker",
+      "text": "We put Tuesday on the rota as his day off.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "Repair worker",
+      "text": "He tried to volunteer to cover it.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Repair worker",
+      "text": "He let me take the other end today.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Repair worker",
+      "text": "That's the first time he's told me which end hurts.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "Repair worker",
+      "text": "We still call out before we lift.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "Repair worker",
+      "text": "There's a gap where he used to say, \"Wait, I've got it.\"",
+      "next": "end"
     }
   ]
 }

@@ -21,8 +21,8 @@ static func after_battle(outcome: String) -> Array[Dictionary]:
 	if outcome != "killed": steps.append({"kind":"effect","actor":"Objects/Jhanell/Visual","level":1})
 	steps.append_array([{"kind":"dialogue","file":DATA + "jhanell_after_battle.json"},
 		{"kind":"dialogue","file":DATA + "jhanell_revelation.json"},{"kind":"wait","seconds":1.4},
-		{"kind":"dialogue","file":DATA + "jhanell_truth_context.json"},{"kind":"dialogue","file":DATA + "jhanell_janella_reaction.json"},
-		{"kind":"dialogue","file":DATA + "masks_lead.json"},
+		{"kind":"dialogue","file":DATA + "jhanell_truth_context.json"},{"kind":"wait","seconds":0.45},{"kind":"dialogue","file":DATA + "jhanell_janella_reaction.json"},
+		{"kind":"wait","seconds":1.05 if outcome == "killed" else 0.35},{"kind":"dialogue","file":DATA + "masks_lead.json"},
 		{"kind":"flags","values":{"jhanell_post_battle_seen":true,"connections_origin_truth_seen":true,"chapter_2_complete":true}},
-		{"kind":"wait","seconds":3.0},{"kind":"quiet","enabled":false}])
+		{"kind":"wait","seconds":0.2},{"kind":"quiet","enabled":false}])
 	return steps

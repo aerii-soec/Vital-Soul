@@ -12,7 +12,7 @@
       "id": "n1",
       "speaker": "Heart",
       "text": "I've got it. A brace can break without it being your fault, Lance.",
-      "next": "n2"
+      "next": "ve08_n1_0"
     },
     {
       "id": "n2",
@@ -23,6 +23,36 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n1_0",
+      "speaker": "Lance",
+      "text": "If I let go, you'll feel it all at once.",
+      "next": "ve08_n1_1"
+    },
+    {
+      "id": "ve08_n1_1",
+      "speaker": "Heart",
+      "text": "On three, then.",
+      "next": "ve08_n1_2"
+    },
+    {
+      "id": "ve08_n1_2",
+      "speaker": "",
+      "text": "Heart starts counting. At two, Lance lets go.",
+      "next": "ve08_n1_3"
+    },
+    {
+      "id": "ve08_n1_3",
+      "speaker": "Lance",
+      "text": "Sorry.",
+      "next": "ve08_n1_4"
+    },
+    {
+      "id": "ve08_n1_4",
+      "speaker": "Heart",
+      "text": "I've got it.",
+      "next": "n2"
     }
   ]
 }

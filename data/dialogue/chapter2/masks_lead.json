@@ -23,7 +23,7 @@
       "id": "dead1",
       "speaker": "Party",
       "text": "If we were not always four, what were we? We need the histories behind those hidden names.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "alive0",
@@ -41,11 +41,108 @@
       "id": "alive2",
       "speaker": "Party",
       "text": "If we were not always four, what were we?",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.jhanell_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Jhanell",
+      "text": "That's a very small space for four names.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "",
+      "text": "She trims a strip off the border and stitches it to the bottom.",
+      "next": "ve10_boat"
+    },
+    {
+      "id": "ve10_boat",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_boat_yes",
+      "else": "end"
+    },
+    {
+      "id": "ve10_boat_yes",
+      "speaker": "Jhanell",
+      "text": "I know who made those folds.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Jhanell",
+      "text": "Write your names before you write anything else.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Jhanell",
+      "text": "You can argue about the rest on the way.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A length of thread catches on the postcard.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "You wind it around the edge, one careful turn at a time.",
+      "next": "end"
     }
   ]
 }

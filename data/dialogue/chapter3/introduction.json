@@ -24,7 +24,7 @@
       "id": "n3",
       "speaker": "James",
       "text": "James. Archive scavenger, occasional historian, fox. That last part is usually the easiest to establish.",
-      "next": "n4"
+      "next": "ve08_n3_0"
     },
     {
       "id": "n4",
@@ -41,6 +41,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n3_0",
+      "speaker": "James copy",
+      "text": "Also a fox.",
+      "next": "ve08_n3_1"
+    },
+    {
+      "id": "ve08_n3_1",
+      "speaker": "James",
+      "text": "You're a bookmark with ambitions.",
+      "next": "n4"
     }
   ]
 }

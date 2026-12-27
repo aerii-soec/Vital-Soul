@@ -42,11 +42,69 @@
       "id": "n6",
       "speaker": "",
       "text": "The pull eases. Five separate lights settle into a steady rhythm.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "",
+      "text": "On the back of a battered Hearthbeat postcard, four names crowd the edge.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "Vital",
+      "text": "Where do I sign?",
+      "next": "ve10_x2"
+    },
+    {
+      "id": "ve10_x2",
+      "speaker": "Spark",
+      "text": "Across the picture. It's mostly sky.",
+      "next": "ve10_duck"
+    },
+    {
+      "id": "ve10_x3",
+      "speaker": "",
+      "text": "Vital writes his name across the sky.",
+      "next": "ve10_breakfast"
+    },
+    {
+      "id": "ve10_breakfast",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_tomorrow",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_breakfast_yes",
+      "else": "end"
+    },
+    {
+      "id": "ve10_breakfast_yes",
+      "speaker": "Vital",
+      "text": "There. Now they know how many plates to put out.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_duck",
+      "type": "branch",
+      "when": {
+        "key": "global.emman_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_duck_yes",
+      "else": "ve10_x3"
+    },
+    {
+      "id": "ve10_duck_yes",
+      "speaker": "Spark",
+      "text": "Mind the duck.",
+      "next": "ve10_x3"
     }
   ]
 }

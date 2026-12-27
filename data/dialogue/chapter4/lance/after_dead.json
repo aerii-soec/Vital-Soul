@@ -6,7 +6,7 @@
       "id": "n0",
       "speaker": "Party",
       "text": "The cracked stone goes still. The lance lies beside the brace he kept repairing.",
-      "next": "n1"
+      "next": "ve08_n0_0"
     },
     {
       "id": "n1",
@@ -23,6 +23,12 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n0_0",
+      "speaker": "",
+      "text": "Someone scratched a little calendar into the brace. Every Tuesday is circled.",
+      "next": "n1"
     }
   ]
 }

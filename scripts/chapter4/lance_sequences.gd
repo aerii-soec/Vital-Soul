@@ -10,7 +10,7 @@ static func introduction() -> Array[Dictionary]:
 		{"kind":"move","actor":"Objects/WorkerA","marker":"CinematicMarkers/EscapeA","seconds":0.8},
 		{"kind":"move","actor":"Objects/WorkerB","marker":"CinematicMarkers/EscapeB","seconds":0.8},
 		{"kind":"flags","values":{"lance_met":true}},{"kind":"effect","actor":"Objects/Environment","level":0},
-		{"kind":"move","actor":"Objects/Lance","marker":"CinematicMarkers/Rest","seconds":0.7},{"kind":"dialogue","file":DATA + "introduction.json"}]
+		{"kind":"wait","seconds":0.38},{"kind":"move","actor":"Objects/Lance","marker":"CinematicMarkers/Rest","seconds":0.7},{"kind":"dialogue","file":DATA + "introduction.json"}]
 static func confrontation(retry: bool) -> Array[Dictionary]:
 	var steps: Array[Dictionary] = [{"kind":"quiet"},{"kind":"party"}]
 	if not retry:
@@ -24,7 +24,7 @@ static func confrontation(retry: bool) -> Array[Dictionary]:
 	steps.append({"kind":"fade","out":true})
 	return steps
 static func after_battle(outcome: String) -> Array[Dictionary]:
-	return [{"kind":"quiet"},{"kind":"party"},{"kind":"dialogue","file":DATA + ("after_dead.json" if outcome == "killed" else "after_alive.json")},{"kind":"flags","values":{"lance_post_battle_seen":true,"lance_analysis_open":true}}]
+	return [{"kind":"quiet"},{"kind":"party"},{"kind":"wait","seconds":0.95 if outcome == "killed" else 0.35},{"kind":"dialogue","file":DATA + ("after_dead.json" if outcome == "killed" else "after_alive.json")},{"kind":"flags","values":{"lance_post_battle_seen":true,"lance_analysis_open":true}}]
 static func analysis() -> Array[Dictionary]:
 	var steps: Array[Dictionary] = [{"kind":"quiet"},{"kind":"party"},{"kind":"dialogue","file":DATA + "analysis.json"}]
 	steps.append({"kind":"dialogue","file":DATA + ("analysis_dead.json" if StoryManager.get_global("lance_boss_outcome","") == "killed" else "analysis_alive.json")})

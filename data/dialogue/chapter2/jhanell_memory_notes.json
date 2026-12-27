@@ -5,18 +5,182 @@
     {
       "id": "n0",
       "speaker": "Memory stone",
-      "text": "AGAINST THE COLD... / ...WE SHELTERED\nWHEN A NAME WAS LOST... / ...WE REMEMBERED\nWHEN A VOICE RETURNED... / ...WE LISTENED",
+      "text": "AGAINST THE COLD... / ...WE SHELTERED\u000aWHEN A NAME WAS LOST... / ...WE REMEMBERED\u000aWHEN A VOICE RETURNED... / ...WE LISTENED",
       "next": "n1"
     },
     {
       "id": "n1",
       "speaker": "Caretaker note",
       "text": "These fragments recall ordinary care. Pair them before opening the older hall.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_heart_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_will",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Cold hands",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Cold hands",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_heart_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_intro0"
+    },
+    {
+      "id": "ve07_intro0",
+      "speaker": "Will",
+      "text": "I've discovered a way to keep your hands warm without gloves.",
+      "next": "ve07_intro1"
+    },
+    {
+      "id": "ve07_intro1",
+      "speaker": "Heart",
+      "text": "Is it putting them in my pockets?",
+      "next": "ve07_intro2"
+    },
+    {
+      "id": "ve07_intro2",
+      "speaker": "Will",
+      "text": "You've heard of it.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Share a pocket.",
+          "next": "ve07_a0"
+        },
+        {
+          "id": "b",
+          "text": "Offer one mitten.",
+          "next": "ve07_b0"
+        }
+      ]
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Heart",
+      "text": "Left pocket's free.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Will",
+      "text": "What's in the right one?",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Heart",
+      "text": "Emergency crumbs.",
+      "next": "ve07_a3"
+    },
+    {
+      "id": "ve07_a3",
+      "speaker": "Will",
+      "text": "I have several questions about the emergency.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_heart": "a",
+        "global.ve07_will_heart_read": true
+      }
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Heart",
+      "text": "Take this one.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Will",
+      "text": "What about your other hand?",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Heart",
+      "text": "It's in your pocket.",
+      "next": "ve07_b3"
+    },
+    {
+      "id": "ve07_b3",
+      "speaker": "Will",
+      "text": "I've been outmaneuvered.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_heart": "b",
+        "global.ve07_will_heart_read": true
+      }
     }
   ]
 }

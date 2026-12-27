@@ -18,11 +18,175 @@
       "id": "line2",
       "speaker": "",
       "text": "A note says: If your parcel is humming, please do not stack it with the eggs.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_spark_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_spark",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Special delivery",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Special delivery",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_spark_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_intro0"
+    },
+    {
+      "id": "ve07_intro0",
+      "speaker": "Spark",
+      "text": "If the parcel's humming, what do you think is in it?",
+      "next": "ve07_intro1"
+    },
+    {
+      "id": "ve07_intro1",
+      "speaker": "Heart",
+      "text": "Something trying very hard to keep itself company.",
+      "next": "ve07_intro2"
+    },
+    {
+      "id": "ve07_intro2",
+      "speaker": "Spark",
+      "text": "Well. Now I feel bad about guessing bees.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hum back.",
+          "next": "ve07_a0"
+        },
+        {
+          "id": "b",
+          "text": "Write a tiny address.",
+          "next": "ve07_b0"
+        }
+      ]
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Heart",
+      "text": "Mmm-mmm.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Spark",
+      "text": "Mmm?",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Heart",
+      "text": "That was you?",
+      "next": "ve07_a3"
+    },
+    {
+      "id": "ve07_a3",
+      "speaker": "Spark",
+      "text": "Sorry. It was a really good question.",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_spark": "a",
+        "global.ve07_heart_spark_read": true
+      }
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Spark",
+      "text": "Dear Bees, care of The Box.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Heart",
+      "text": "Put a return address on it.",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Spark",
+      "text": "Why?",
+      "next": "ve07_b3"
+    },
+    {
+      "id": "ve07_b3",
+      "speaker": "Heart",
+      "text": "What if they write back?",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_spark": "b",
+        "global.ve07_heart_spark_read": true
+      }
     }
   ]
 }

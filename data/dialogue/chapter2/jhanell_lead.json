@@ -23,7 +23,7 @@
       "id": "dead1",
       "speaker": "Caretaker",
       "text": "That was her best friend. The route is marked. Take the note with you.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "alive0",
@@ -35,11 +35,91 @@
       "id": "alive1",
       "speaker": "Janella",
       "text": "She is going to hate that I am sending you. Ask her what you were before. Then let her decide how to answer.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.janella_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Janella",
+      "text": "May I fold that for you?",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "",
+      "text": "It takes her three seconds to make a boat and several minutes to make a postcard again.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Janella",
+      "text": "Paper remembers where you fold it. Here.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "",
+      "text": "She runs a thumbnail along the crease until the card lies flat.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "The route note opens along four familiar creases.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "For a moment it stands up like a little boat.",
+      "next": "end"
     }
   ]
 }

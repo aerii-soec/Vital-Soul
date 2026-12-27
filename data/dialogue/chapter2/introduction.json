@@ -6,7 +6,7 @@
       "id": "n0",
       "speaker": "Emman",
       "text": "Emman. Prince, keeper of the royal decks, and the person who promised this room a clean mix.",
-      "next": "n1"
+      "next": "ve08_n0_0"
     },
     {
       "id": "n1",
@@ -29,6 +29,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n0_0",
+      "speaker": "Emman",
+      "text": "And yes, I saw the last hand.",
+      "next": "ve08_n0_1"
+    },
+    {
+      "id": "ve08_n0_1",
+      "speaker": "Emman",
+      "text": "We rehearse. It has other commitments.",
+      "next": "n1"
     }
   ]
 }

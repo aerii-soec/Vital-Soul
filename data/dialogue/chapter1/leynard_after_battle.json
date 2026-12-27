@@ -2,79 +2,121 @@
   "id": "first_beat_leynard_after_battle",
   "start": "death_check",
   "nodes": [
-	{
-	  "id": "line0",
-	  "type": "branch",
-	  "when": {
-		"key": "global.leynard_boss_outcome",
-		"op": "==",
-		"value": "peaceful"
-	  },
-	  "next": "peace0",
-	  "else": "fight0"
-	},
-	{
-	  "id": "peace0",
-	  "speaker": "Leynard",
-	  "text": "You saw the gaps in my guard. You could've hit me. You kept talking. Even when I made it hard.",
-	  "next": "peace1"
-	},
-	{
-	  "id": "peace1",
-	  "speaker": "Leynard",
-	  "text": "I still don't understand those machines. I was scared, and I made you prove you deserved to get past me. I'm sorry.",
-	  "next": "common"
-	},
-	{
-	  "id": "fight0",
-	  "speaker": "Leynard",
-	  "text": "Enough. Give me a second. I'd like to finish this conversation on my feet.",
-	  "next": "fight1"
-	},
-	{
-	  "id": "fight1",
-	  "speaker": "Leynard",
-	  "text": "You can defend yourselves. I noticed. I am not pleased about how we proved it, but I will not pretend I learned nothing.",
-	  "next": "common"
-	},
-	{
-	  "id": "common",
-	  "speaker": "Mara",
-	  "text": "The service feed is holding. Lamps are steady. Nobody in the market is hurt.",
-	  "next": "line1"
-	},
-	{
-	  "id": "line1",
-	  "speaker": "Leynard",
-	  "text": "Good. Keep the yard clear until we know why it answered after you closed it.",
-	  "next": "line2"
-	},
-	{
-	  "id": "line2",
-	  "speaker": "Leynard",
-	  "text": "The danger has eased. The question has not. We need somebody who understands the old work better than I do.",
-	  "next": "end"
-	},
-	{
-	  "id": "end",
-	  "type": "end"
-	},
-	{
-	  "id": "death_check",
-	  "type": "branch",
-	  "when": {
-		"key": "global.leynard_boss_outcome",
-		"op": "==",
-		"value": "killed"
-	  },
-	  "next": "death_line",
-	  "else": "line0"
-	},
-	{
-	  "id": "death_line",
-	  "speaker": "Mara",
-	  "text": "Leynard's gone. Give us a moment, please. I keep turning to tell him the lamps are steady.",
-	  "next": "end"
-	}
+    {
+      "id": "line0",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "peace0",
+      "else": "fight0"
+    },
+    {
+      "id": "peace0",
+      "speaker": "Leynard",
+      "text": "You saw the gaps in my guard. You could've hit me. You kept talking. Even when I made it hard.",
+      "next": "peace1"
+    },
+    {
+      "id": "peace1",
+      "speaker": "Leynard",
+      "text": "I still don't understand those machines. I was scared, and I made you prove you deserved to get past me. I'm sorry.",
+      "next": "ve08_peace1_0"
+    },
+    {
+      "id": "fight0",
+      "speaker": "Leynard",
+      "text": "Enough. Give me a second. I'd like to finish this conversation on my feet.",
+      "next": "fight1"
+    },
+    {
+      "id": "fight1",
+      "speaker": "Leynard",
+      "text": "You can defend yourselves. I noticed. I am not pleased about how we proved it, but I will not pretend I learned nothing.",
+      "next": "ve08_fight1_0"
+    },
+    {
+      "id": "common",
+      "speaker": "Mara",
+      "text": "The service feed is holding. Lamps are steady. Nobody in the market is hurt.",
+      "next": "ve08_common_0"
+    },
+    {
+      "id": "line1",
+      "speaker": "Leynard",
+      "text": "Good. Keep the yard clear until we know why it answered after you closed it.",
+      "next": "line2"
+    },
+    {
+      "id": "line2",
+      "speaker": "Leynard",
+      "text": "The danger has eased. The question has not. We need somebody who understands the old work better than I do.",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "death_check",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "death_line",
+      "else": "line0"
+    },
+    {
+      "id": "death_line",
+      "speaker": "Mara",
+      "text": "Leynard's gone. Give us a moment, please. I keep turning to tell him the lamps are steady.",
+      "next": "ve08_death_line_0"
+    },
+    {
+      "id": "ve08_peace1_0",
+      "speaker": "Leynard",
+      "text": "Halfway through, I ran out of reasons to keep going.",
+      "next": "ve08_peace1_1"
+    },
+    {
+      "id": "ve08_peace1_1",
+      "speaker": "Leynard",
+      "text": "You waited for me to notice.",
+      "next": "common"
+    },
+    {
+      "id": "ve08_fight1_0",
+      "speaker": "Leynard",
+      "text": "Give me a minute. I'd like to be able to shake your hand without looking at it first.",
+      "next": "common"
+    },
+    {
+      "id": "ve08_common_0",
+      "speaker": "Mara",
+      "text": "Pella wants to know if she can get her money back.",
+      "next": "ve08_common_1"
+    },
+    {
+      "id": "ve08_common_1",
+      "speaker": "Leynard",
+      "text": "Of course. Tell her I'll walk her back to the stall.",
+      "next": "line1"
+    },
+    {
+      "id": "ve08_death_line_0",
+      "speaker": "Mara",
+      "text": "I'll walk Pella back to her stall.",
+      "next": "ve08_death_line_1"
+    },
+    {
+      "id": "ve08_death_line_1",
+      "speaker": "Mara",
+      "text": "He always did that on the late shift.",
+      "next": "end"
+    }
   ]
 }

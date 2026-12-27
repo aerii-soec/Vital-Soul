@@ -12,11 +12,175 @@
       "id": "line1",
       "speaker": "Hearthbeat board",
       "text": "If a Pulse lamp flickers, tell a worker. Please do not shake it. Yes, this notice was necessary.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_mind_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_will",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_mind",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  The lamp incident",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  The lamp incident",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_mind_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_intro0"
+    },
+    {
+      "id": "ve07_intro0",
+      "speaker": "Mind",
+      "text": "Someone added a rule about shaking lamps.",
+      "next": "ve07_intro1"
+    },
+    {
+      "id": "ve07_intro1",
+      "speaker": "Will",
+      "text": "A good rule. Sensible. Long overdue.",
+      "next": "ve07_intro2"
+    },
+    {
+      "id": "ve07_intro2",
+      "speaker": "Mind",
+      "text": "Will. The ink is on your sleeve.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Claim responsibility.",
+          "next": "ve07_a0"
+        },
+        {
+          "id": "b",
+          "text": "Blame the lamp.",
+          "next": "ve07_b0"
+        }
+      ]
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Will",
+      "text": "I was checking if the pole was loose.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Mind",
+      "text": "And?",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Will",
+      "text": "It is now.",
+      "next": "ve07_a3"
+    },
+    {
+      "id": "ve07_a3",
+      "speaker": "Mind",
+      "text": "I'll put us both down for repairs.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_mind": "a",
+        "global.ve07_will_mind_read": true
+      }
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Will",
+      "text": "It started it.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Mind",
+      "text": "I'll need a statement from the lamp.",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Will",
+      "text": "It keeps blinking.",
+      "next": "ve07_b3"
+    },
+    {
+      "id": "ve07_b3",
+      "speaker": "Mind",
+      "text": "Take your time. I'm writing this down.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_mind": "b",
+        "global.ve07_will_mind_read": true
+      }
     }
   ]
 }

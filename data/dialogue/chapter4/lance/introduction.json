@@ -18,7 +18,7 @@
       "id": "n2",
       "speaker": "Lance",
       "text": "I reset that lock twice. Both times I heard it catch. I told them it was safe.",
-      "next": "n3"
+      "next": "ve08_n2_0"
     },
     {
       "id": "n3",
@@ -35,6 +35,30 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n2_0",
+      "speaker": "Will",
+      "text": "When did you last take a break?",
+      "next": "ve08_n2_1"
+    },
+    {
+      "id": "ve08_n2_1",
+      "speaker": "Lance",
+      "text": "Tuesday.",
+      "next": "ve08_n2_2"
+    },
+    {
+      "id": "ve08_n2_2",
+      "speaker": "Will",
+      "text": "It's been that long?",
+      "next": "ve08_n2_3"
+    },
+    {
+      "id": "ve08_n2_3",
+      "speaker": "Lance",
+      "text": "I'm trying to remember which Tuesday.",
+      "next": "n3"
     }
   ]
 }

@@ -24,11 +24,125 @@
       "id": "n3",
       "speaker": "Mind",
       "text": "Chapter 5 is unlocked. The oldest records lie beyond this district.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.yhuan_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "",
+      "text": "There's a new mark beside the names. Four shaky fingers and a thumb.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Heart",
+      "text": "He traced his own hand.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "",
+      "text": "There's a little line on the card. It wanders, doubles back, then starts again.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "",
+      "text": "You leave it just the way he drew it.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "You turn the card over. The address side is still empty.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1_live",
+      "speaker": "Will",
+      "text": "I wish we'd asked where he wanted to go.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_heart",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "He traced his own hand.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_will",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_k1_live",
+      "else": "ve10_k1_absent"
+    },
+    {
+      "id": "ve10_k1_absent",
+      "speaker": "",
+      "text": "You wish you'd asked where he wanted to go.",
+      "next": "end"
     }
   ]
 }

@@ -42,11 +42,52 @@
       "id": "n6",
       "speaker": "Vital",
       "text": "I remember. All four of you.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "",
+      "text": "Vital turns over a postcard of Hearthbeat. Four names, in four different hands.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "",
+      "text": "He starts to write \"I arrived safely.\"",
+      "next": "ve10_x2"
+    },
+    {
+      "id": "ve10_x2",
+      "speaker": "",
+      "text": "He rubs out the first word.",
+      "next": "ve10_x3"
+    },
+    {
+      "id": "ve10_x3",
+      "speaker": "Vital",
+      "text": "We.",
+      "next": "ve10_hand"
+    },
+    {
+      "id": "ve10_hand",
+      "type": "branch",
+      "when": {
+        "key": "global.rjay_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_hand_yes",
+      "else": "end"
+    },
+    {
+      "id": "ve10_hand_yes",
+      "speaker": "",
+      "text": "He tries four different ways of writing the W. He keeps them all.",
+      "next": "end"
     }
   ]
 }

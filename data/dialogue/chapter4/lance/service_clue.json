@@ -12,11 +12,163 @@
       "id": "n1",
       "speaker": "Mind",
       "text": "A local failure should not lead the incoming signal like that.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_mind_spark_return",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_mind",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_spark",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  A bad reading",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  A bad reading",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_mind_spark",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_a0",
+      "else": "ve07_other"
+    },
+    {
+      "id": "ve07_other",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_mind_spark",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_b0",
+      "else": "ve07_n0"
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Mind",
+      "text": "I nearly put 'Pip sounds frightened' in the fault report.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Spark",
+      "text": "Would've been your clearest report yet.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Spark",
+      "text": "Professor Clank wants a second opinion.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Mind",
+      "text": "Good. So do I.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_n0",
+      "speaker": "Mind",
+      "text": "I've checked the readings three times.",
+      "next": "ve07_n1"
+    },
+    {
+      "id": "ve07_n1",
+      "speaker": "Spark",
+      "text": "Want me to check too?",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_end0",
+      "speaker": "Mind",
+      "text": "I know what the numbers say. I just wanted them to say something else.",
+      "next": "ve07_end1"
+    },
+    {
+      "id": "ve07_end1",
+      "speaker": "Spark",
+      "text": "Give me the pencil.",
+      "next": "ve07_end2"
+    },
+    {
+      "id": "ve07_end2",
+      "speaker": "Mind",
+      "text": "Spark, don't change them.",
+      "next": "ve07_end3"
+    },
+    {
+      "id": "ve07_end3",
+      "speaker": "Spark",
+      "text": "I'm drawing you a chair. You've been standing for hours.",
+      "next": "end",
+      "set": {
+        "global.ve07_mind_spark_return": true
+      }
     }
   ]
 }

@@ -18,7 +18,7 @@
       "id": "n2",
       "speaker": "Yael",
       "text": "...I was working? In my sleep? Good. Efficient.",
-      "next": "n3"
+      "next": "ve08_n2_0"
     },
     {
       "id": "n3",
@@ -35,6 +35,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n2_0",
+      "speaker": "Heart",
+      "text": "Do you need anything?",
+      "next": "ve08_n2_1"
+    },
+    {
+      "id": "ve08_n2_1",
+      "speaker": "Yael",
+      "text": "If you're going to thank me, could you do it in a smaller font?",
+      "next": "n3"
     }
   ]
 }

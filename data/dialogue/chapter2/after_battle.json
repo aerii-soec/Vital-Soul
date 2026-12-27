@@ -17,13 +17,13 @@
       "id": "dead",
       "speaker": "Attendant",
       "text": "The booth is empty. Please leave the controls. The independent recorder is still finishing its analysis.",
-      "next": "end"
+      "next": "ve08_dead_0"
     },
     {
       "id": "alive",
       "speaker": "Emman",
       "text": "I can still hear each of you. Underneath, there's a sound I can't separate... You asked me to stop. I heard that, too.",
-      "next": "alive2"
+      "next": "ve08_alive_0"
     },
     {
       "id": "alive2",
@@ -34,6 +34,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_alive_0",
+      "speaker": "",
+      "text": "One hand reaches for a dial. Another takes it gently by the wrist.",
+      "next": "alive2"
+    },
+    {
+      "id": "ve08_dead_0",
+      "speaker": "",
+      "text": "The recorder leaves a space for the operator's name.",
+      "next": "end"
     }
   ]
 }

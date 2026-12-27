@@ -6,11 +6,23 @@
       "id": "n0",
       "speaker": "Nim",
       "text": "You do not owe the Pulse your disappearance. I will stay here. Whatever comes next, let your answer belong to all of you.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "Nim",
+      "text": "You left room for another name.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "Nim",
+      "text": "Oh. I need a minute.",
+      "next": "end"
     }
   ]
 }

@@ -12,11 +12,131 @@
       "id": "n1",
       "speaker": "Party",
       "text": "We have proof the record was altered. We have a lead. We do not have the whole history.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "",
+      "text": "A tiny fox appears in the stamp box.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Spark",
+      "text": "Do we owe postage?",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2_live",
+      "speaker": "Mind",
+      "text": "Apparently we owe him a library book.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "",
+      "text": "There's a fox-shaped hole in the corner of the card.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "",
+      "text": "A second scrap fits it perfectly. You put the two pieces back together.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A scrap of paper falls out of the record.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "You smooth it flat. You can still see where the ears were.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_spark",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "You check whether a fox counts as postage.",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2",
+      "type": "branch",
+      "when": {
+        "key": "global.present_mind",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p2_live",
+      "else": "ve10_p2_absent"
+    },
+    {
+      "id": "ve10_p2_absent",
+      "speaker": "",
+      "text": "A tiny notice under its paw says OVERDUE LIBRARY BOOK.",
+      "next": "end"
     }
   ]
 }

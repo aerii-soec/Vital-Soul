@@ -18,7 +18,7 @@
       "id": "n2",
       "speaker": "Nim",
       "text": "I was there. I knew them both. This is not something I pieced together from an archive. I lived it.",
-      "next": "n3"
+      "next": "ve08_n2_0"
     },
     {
       "id": "n3",
@@ -78,7 +78,7 @@
       "id": "n12",
       "speaker": "Spark",
       "text": "And mine is Spark. Whatever we came from, those names are ours.",
-      "next": "n13"
+      "next": "ve08_n12_0"
     },
     {
       "id": "n13",
@@ -155,6 +155,42 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n2_0",
+      "speaker": "Heart",
+      "text": "What did he do when he was happy?",
+      "next": "ve08_n2_1"
+    },
+    {
+      "id": "ve08_n2_1",
+      "speaker": "Nim",
+      "text": "He'd come looking for me.",
+      "next": "ve08_n2_2"
+    },
+    {
+      "id": "ve08_n2_2",
+      "speaker": "Nim",
+      "text": "Sometimes he'd forget to tell me what he was happy about.",
+      "next": "n3"
+    },
+    {
+      "id": "ve08_n12_0",
+      "speaker": "Heart",
+      "text": "Mind?",
+      "next": "ve08_n12_1"
+    },
+    {
+      "id": "ve08_n12_1",
+      "speaker": "Mind",
+      "text": "Here.",
+      "next": "ve08_n12_2"
+    },
+    {
+      "id": "ve08_n12_2",
+      "speaker": "Heart",
+      "text": "Good. I just wanted you to answer.",
+      "next": "n13"
     }
   ]
 }

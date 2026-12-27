@@ -24,11 +24,114 @@
       "id": "n3",
       "speaker": "Heart",
       "text": "Find Yhuan. Before the last signal goes out.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.yael_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "",
+      "text": "A sleepy warning is pencilled across the card.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "",
+      "text": "DO NOT DISTURB.",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2",
+      "speaker": "",
+      "text": "Underneath, in smaller letters, UNLESS YOU'RE BACK.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "",
+      "text": "One corner of the card is warm.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1_live",
+      "speaker": "Heart",
+      "text": "I think he used it as a pillow.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A down feather rests on the address line.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "You tuck the card away without brushing it off.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_heart",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_v1_live",
+      "else": "ve10_v1_absent"
+    },
+    {
+      "id": "ve10_v1_absent",
+      "speaker": "",
+      "text": "You can make out the imprint of a sleepy cheek.",
+      "next": "end"
     }
   ]
 }

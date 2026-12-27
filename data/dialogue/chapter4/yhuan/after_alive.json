@@ -24,7 +24,7 @@
       "id": "n3",
       "speaker": "Will",
       "text": "We can sit a while. There's no hurry.",
-      "next": "n4"
+      "next": "ve08_n3_0"
     },
     {
       "id": "n4",
@@ -41,6 +41,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n3_0",
+      "speaker": "",
+      "text": "Yhuan lifts his hand again. This time he waves.",
+      "next": "ve08_n3_1"
+    },
+    {
+      "id": "ve08_n3_1",
+      "speaker": "",
+      "text": "Heart waves back.",
+      "next": "n4"
     }
   ]
 }

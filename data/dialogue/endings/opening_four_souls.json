@@ -48,11 +48,52 @@
       "id": "n7",
       "speaker": "",
       "text": "His light loosens, then fades. The four children remain. Somewhere below them, the Pulse misses a beat, then keeps going.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "Mind",
+      "text": "What do we put on the card? We haven't arrived anywhere yet.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "",
+      "text": "Heart borrows the pencil.",
+      "next": "ve10_x2"
+    },
+    {
+      "id": "ve10_x2",
+      "speaker": "",
+      "text": "Still on our way. All four of us.",
+      "next": "ve10_x3"
+    },
+    {
+      "id": "ve10_x3",
+      "speaker": "",
+      "text": "Leave a light on.",
+      "next": "ve10_mara"
+    },
+    {
+      "id": "ve10_mara",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_mara_yes",
+      "else": "end"
+    },
+    {
+      "id": "ve10_mara_yes",
+      "speaker": "",
+      "text": "Heart addresses it to Mara, care of the night shift.",
+      "next": "end"
     }
   ]
 }

@@ -12,11 +12,131 @@
       "id": "n1",
       "speaker": "Spark",
       "text": "Another part of the record survived. We have a route, not the rest of the story.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.stanly_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "",
+      "text": "The back of the card now bears a small gold star.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Spark",
+      "text": "For bravery?",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2",
+      "speaker": "",
+      "text": "Under it, in even smaller writing, EXCELLENT AUDIENCE.",
+      "next": "ve10_fox"
+    },
+    {
+      "id": "ve10_fox",
+      "type": "branch",
+      "when": {
+        "key": "global.james_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_fox_yes",
+      "else": "end"
+    },
+    {
+      "id": "ve10_fox_yes",
+      "speaker": "",
+      "text": "A second, much smaller star has been awarded to the fox.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "",
+      "text": "A ticket stub is tucked against the card. The seat number has been crossed out.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "",
+      "text": "Sit wherever you're comfortable.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A ticket stub sticks to the card. Admit two.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "Only one end has been torn.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_spark",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "You check the fine print. Is it for bravery?",
+      "next": "ve10_p2"
     }
   ]
 }

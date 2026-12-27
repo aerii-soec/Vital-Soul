@@ -30,6 +30,7 @@ var enemy_spareable: bool = false
 var enemy_friendly: bool = false
 var members: Array[BattleParticipant] = []
 var log: Array[String] = []
+var ve09_accepted: Array[String] = []
 var outcome: String = ""
 var current_hp_cap: int = 0 # Battle-only rule, never a profile or campaign stat.
 var hit_grace: float = 0.4
@@ -158,6 +159,7 @@ func resolve_actions(
 	enemy: BattleEnemyDefinition
 ) -> void:
 	log.clear()
+	ve09_accepted.clear()
 
 	var selected_acts: Array[StringName] = []
 
@@ -431,6 +433,7 @@ func _resolve_act(
 	if enemy.enemy_id == &"yhuan" and not is_act_available(act):
 		log.append("The reachable string is already loose. Wait for the next opening.")
 		return
+	ve09_accepted.append(String(act.act_id))
 	_apply_state_changes(
 		act.set_state,
 		act.add_state

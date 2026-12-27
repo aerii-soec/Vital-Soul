@@ -17,7 +17,7 @@
       "id": "quiet",
       "speaker": "Leynard",
       "text": "The yard is stable enough for now. Ask Wilson what could make it answer with the service feed closed.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "warning",
@@ -44,6 +44,86 @@
       "id": "death_line",
       "speaker": "Service panel",
       "text": "The feed is closed. The regulator remains stable. The maintenance records name Wilson as the machinery specialist beyond the service road.",
+      "next": "ve10_start"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Leynard",
+      "text": "You're back already? I could've saved a stamp.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "Leynard",
+      "text": "...Stay a minute anyway.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Leynard",
+      "text": "It's easier to talk with this thing off.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Leynard",
+      "text": "I should've tried that first.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A sheet of delivery addresses is tucked under the panel.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "Beside one door, a note says BABY ASLEEP. Beside it, a later note says STARTED SCHOOL.",
       "next": "end"
     }
   ]

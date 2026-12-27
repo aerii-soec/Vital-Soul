@@ -36,11 +36,23 @@
       "id": "n5",
       "speaker": "Mind",
       "text": "The way to Nim is recorded. We do not yet know her reasons, the exact split, or what bringing Vital back would do.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "",
+      "text": "At the bottom of a page of corrections, a word has been circled three times.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "",
+      "text": "In the margin, a child's handwriting. I LIKE IT THAT WAY.",
+      "next": "end"
     }
   ]
 }

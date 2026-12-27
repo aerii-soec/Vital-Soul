@@ -11,7 +11,7 @@ static func confrontation(retry: bool) -> Array[Dictionary]:
 		{"kind":"flags","values":{"stanly_confrontation_seen":true}},{"kind":"fade","out":true}]
 static func after_battle(outcome: String) -> Array[Dictionary]:
 	return [{"kind":"fade","out":false},{"kind":"quiet"},{"kind":"party"},{"kind":"effect","actor":"Objects/Memory/Audience","level":0},
-		{"kind":"dialogue","file":DATA + ("after_dead.json" if outcome == "killed" else "after_alive.json")},
+		{"kind":"wait","seconds":1.15 if outcome == "killed" else 0.35},{"kind":"dialogue","file":DATA + ("after_dead.json" if outcome == "killed" else "after_alive.json")},
 		{"kind":"flags","values":{"stanly_post_battle_seen":true}},{"kind":"quiet","enabled":false}]
 static func private_memory() -> Array[Dictionary]:
 	var steps: Array[Dictionary] = [{"kind":"quiet"},{"kind":"party"},{"kind":"flags","values":{"masks_memory_active":true}},

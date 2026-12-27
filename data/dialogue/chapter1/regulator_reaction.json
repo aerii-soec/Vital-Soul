@@ -12,7 +12,7 @@
       "id": "line1",
       "speaker": "Pella",
       "text": "The stall lamps did that too. Leynard?",
-      "next": "line2"
+      "next": "ve08_line1_0"
     },
     {
       "id": "line2",
@@ -35,6 +35,12 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_line1_0",
+      "speaker": "Pella",
+      "text": "They charged me extra for 'steady'.",
+      "next": "line2"
     }
   ]
 }

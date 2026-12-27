@@ -24,11 +24,108 @@
       "id": "n3",
       "speaker": "Will",
       "text": "Then that is our next lead. We still do not know what the network wants with Vital.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.lance_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "",
+      "text": "Someone has reinforced the postcard with a narrow strip of wood.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Will",
+      "text": "It can probably support a second postcard now.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "",
+      "text": "A thin brace keeps the card from bending.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "",
+      "text": "In tiny letters on the back, THIS SIDE UP. Both sides.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "A work order slips out of the manifest. One loose step outside a house.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "Priority raised. A child tripped.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_will",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "You could probably build a second postcard on top of it.",
+      "next": "end"
     }
   ]
 }

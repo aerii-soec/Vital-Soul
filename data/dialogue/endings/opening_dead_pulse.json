@@ -12,7 +12,7 @@
       "id": "n1",
       "speaker": "",
       "text": "Will. Heart. Mind. Spark. Four lives remain.",
-      "next": "n2"
+      "next": "ve10_x0"
     },
     {
       "id": "n2",
@@ -23,6 +23,18 @@
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "",
+      "text": "A postcard of Hearthbeat falls picture side up.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "",
+      "text": "Every window on the card is lit.",
+      "next": "n2"
     }
   ]
 }

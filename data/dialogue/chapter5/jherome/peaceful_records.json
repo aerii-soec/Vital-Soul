@@ -36,11 +36,29 @@
       "id": "n5",
       "speaker": "Jherome",
       "text": "I am leaving the question open. That is something I should have learned earlier.",
-      "next": "end"
+      "next": "ve10_x0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve10_x0",
+      "speaker": "Jherome",
+      "text": "You've made a spelling mistake.",
+      "next": "ve10_x1"
+    },
+    {
+      "id": "ve10_x1",
+      "speaker": "",
+      "text": "His pen hovers over the card.",
+      "next": "ve10_x2"
+    },
+    {
+      "id": "ve10_x2",
+      "speaker": "Jherome",
+      "text": "Would you like to borrow my pen?",
+      "next": "end"
     }
   ]
 }

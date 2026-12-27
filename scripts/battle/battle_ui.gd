@@ -336,6 +336,10 @@ func present(state: Dictionary) -> void:
 	_nav()
 	for gate in get_tree().get_nodes_in_group("local_input_gate"):
 		if gate.blocks_input(): return
+	var ve09_line := String(state.get("ve09_line",""))
+	if not ve09_line.is_empty() and not local.is_empty() and phase in [BattleModel.Phase.RESOLVE_PLAYER_ACTIONS, BattleModel.Phase.EVALUATE_RESULTS, BattleModel.Phase.DEATH]:
+		$Log.text = ve09_line
+
 	var focused := get_viewport().gui_get_focus_owner()
 
 	if phase == BattleModel.Phase.DODGE:

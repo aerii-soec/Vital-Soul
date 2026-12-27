@@ -12,11 +12,187 @@
       "id": "n1",
       "speaker": "Party",
       "text": "Adjust the actual snapped directions. The combined light and shadow should point to the old mirror passage.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_spark_return",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_will",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_spark",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Out of the light",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Out of the light",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_spark",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_a0",
+      "else": "ve07_other"
+    },
+    {
+      "id": "ve07_other",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_spark",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_b0",
+      "else": "ve07_n0"
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Spark",
+      "text": "Make way for Will, First of His...",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Will",
+      "text": "Could we skip the title today?",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Spark",
+      "text": "Sure.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Spark",
+      "text": "Brrr...",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Will",
+      "text": "Could we skip the entrance today?",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Spark",
+      "text": "Sure.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_n0",
+      "speaker": "Will",
+      "text": "I used to think I'd like a spotlight.",
+      "next": "ve07_n1"
+    },
+    {
+      "id": "ve07_n1",
+      "speaker": "Spark",
+      "text": "Too bright?",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_end0",
+      "speaker": "Will",
+      "text": "Everyone looks at me right before we do something dangerous.",
+      "next": "ve07_end1"
+    },
+    {
+      "id": "ve07_end1",
+      "speaker": "Spark",
+      "text": "I do that.",
+      "next": "ve07_end2"
+    },
+    {
+      "id": "ve07_end2",
+      "speaker": "Will",
+      "text": "I know.",
+      "next": "ve07_end3"
+    },
+    {
+      "id": "ve07_end3",
+      "speaker": "Spark",
+      "text": "I'm checking if you want me to go first.",
+      "next": "ve07_end4"
+    },
+    {
+      "id": "ve07_end4",
+      "speaker": "Will",
+      "text": "...Would you?",
+      "next": "ve07_end5"
+    },
+    {
+      "id": "ve07_end5",
+      "speaker": "Spark",
+      "text": "Been practicing my entrance for weeks.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_spark_return": true
+      }
     }
   ]
 }

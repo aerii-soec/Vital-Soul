@@ -12,11 +12,175 @@
       "id": "n1",
       "speaker": "Mind",
       "text": "The individual and shared measurements use different ranges. Neither replaces the other.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_mind",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  The bigger half",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  The bigger half",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind_read",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_intro0"
+    },
+    {
+      "id": "ve07_intro0",
+      "speaker": "Heart",
+      "text": "When you split something, do you ever give yourself the bigger half?",
+      "next": "ve07_intro1"
+    },
+    {
+      "id": "ve07_intro1",
+      "speaker": "Mind",
+      "text": "There is no bigger half.",
+      "next": "ve07_intro2"
+    },
+    {
+      "id": "ve07_intro2",
+      "speaker": "Heart",
+      "text": "That wasn't my question.",
+      "next": "end",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Split an imaginary bun.",
+          "next": "ve07_a0"
+        },
+        {
+          "id": "b",
+          "text": "Ask for a diagram.",
+          "next": "ve07_b0"
+        }
+      ]
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Mind",
+      "text": "There. Precisely equal.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Heart",
+      "text": "You gave me all the jam.",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Mind",
+      "text": "The question concerned mass.",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_mind": "a",
+        "global.ve07_heart_mind_read": true
+      }
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Mind",
+      "text": "This circle represents a bun.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Heart",
+      "text": "And the little circle?",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Mind",
+      "text": "Your bun.",
+      "next": "ve07_b3"
+    },
+    {
+      "id": "ve07_b3",
+      "speaker": "Heart",
+      "text": "Where's yours?",
+      "next": "ve07_b4"
+    },
+    {
+      "id": "ve07_b4",
+      "speaker": "Mind",
+      "text": "...I see the problem.",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_mind": "b",
+        "global.ve07_heart_mind_read": true
+      }
     }
   ]
 }

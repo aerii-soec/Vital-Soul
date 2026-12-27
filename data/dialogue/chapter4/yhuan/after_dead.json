@@ -24,11 +24,17 @@
       "id": "n3",
       "speaker": "Heart",
       "text": "There is an empty chair beside it.",
-      "next": "end"
+      "next": "ve08_n3_0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n3_0",
+      "speaker": "",
+      "text": "Heart turns the chair away from the stage.",
+      "next": "end"
     }
   ]
 }

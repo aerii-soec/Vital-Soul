@@ -18,7 +18,7 @@
       "id": "line2",
       "speaker": "Rook",
       "text": "You can tell somebody knows a place when they remember which door needs a quiet knock.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
@@ -39,6 +39,80 @@
       "id": "death_line",
       "speaker": "Rook",
       "text": "I saw what happened in the yard. I am keeping my distance. Please do the same.",
+      "next": "ve10_start"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Rook",
+      "text": "He asked me how long a postcard takes.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1",
+      "speaker": "Rook",
+      "text": "I said two days. He asked again after lunch.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Rook",
+      "text": "Every time I open my bag, he looks over.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Rook",
+      "text": "Then he gets very interested in the price of bowls.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "",
+      "text": "Rook fastens the bag. A little tag on the strap says QUIET KNOCK.",
       "next": "end"
     }
   ]

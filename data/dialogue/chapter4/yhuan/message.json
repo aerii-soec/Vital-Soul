@@ -12,11 +12,175 @@
       "id": "n1",
       "speaker": "Heart",
       "text": "His footprints cover the tracks going out. Someone stayed after everyone else left.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_spark_return",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_spark",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  The side door",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  The side door",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_spark",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_a0",
+      "else": "ve07_other"
+    },
+    {
+      "id": "ve07_other",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_spark",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_b0",
+      "else": "ve07_n0"
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Spark",
+      "text": "Mmm-mmm.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Heart",
+      "text": "I know that one.",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Spark",
+      "text": "I wanted to make sure somebody answered this time.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Spark",
+      "text": "I used to think the return address was the boring bit.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Heart",
+      "text": "And now?",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Spark",
+      "text": "It's the bit that says where to find you.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_n0",
+      "speaker": "Spark",
+      "text": "I keep reading the part about the side door.",
+      "next": "ve07_n1"
+    },
+    {
+      "id": "ve07_n1",
+      "speaker": "Heart",
+      "text": "Me too.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_end0",
+      "speaker": "Spark",
+      "text": "If I was late, how long would you wait?",
+      "next": "ve07_end1"
+    },
+    {
+      "id": "ve07_end1",
+      "speaker": "Heart",
+      "text": "I'd bring a chair.",
+      "next": "ve07_end2"
+    },
+    {
+      "id": "ve07_end2",
+      "speaker": "Spark",
+      "text": "That's not a time.",
+      "next": "ve07_end3"
+    },
+    {
+      "id": "ve07_end3",
+      "speaker": "Heart",
+      "text": "And something to eat. You always come back hungry.",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_spark_return": true
+      }
     }
   ]
 }

@@ -23,6 +23,8 @@ static func confrontation(retry: bool) -> Array[Dictionary]:
 			{"kind":"camera", "position":Vector2(320,180)},
 			{"kind":"face", "actor":"Objects/Leynard", "direction":Vector2.DOWN},
 			{"kind":"dialogue", "file":DATA+"leynard_pattern.json"},
+			{"kind":"face", "actor":"Objects/Leynard", "direction":Vector2.UP}, {"kind":"wait","seconds":0.55},
+			{"kind":"face", "actor":"Objects/Leynard", "direction":Vector2.DOWN},
 			{"kind":"choice", "id":"leynard_confrontation", "key":"leynard_confrontation_response", "prompt":"What do you tell Leynard?", "options":[
 				{"id":"innocent", "text":"We did not mean to."}, {"id":"uncertain", "text":"We are frightened too."},
 				{"id":"help", "text":"Help us understand."}, {"id":"move", "text":"Let us through."}]},
@@ -42,7 +44,7 @@ static func after_battle(outcome: String) -> Array[Dictionary]:
 		{"kind":"fade", "out":false}, {"kind":"quiet"},
 		{"kind":"camera", "position":Vector2(320,180)}, {"kind":"party"},
 
-		{"kind":"wait", "seconds":0.7}, {"kind":"dialogue", "file":DATA+"leynard_after_battle.json"},
+		{"kind":"wait","seconds":1.1 if outcome == "killed" else 0.35}, {"kind":"dialogue", "file":DATA+"leynard_after_battle.json"},
 		{"kind":"effect", "actor":"Objects/Regulator/Visual", "level":0}, {"kind":"wait", "seconds":0.6},
 		{"kind":"dialogue", "file":DATA+"wilson_lead.json"},
 		{"kind":"flags", "values":{"leynard_post_battle_seen":true,"wilson_route_unlocked":true}},

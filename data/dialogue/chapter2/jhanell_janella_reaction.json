@@ -34,17 +34,35 @@
       "id": "grief",
       "speaker": "Janella",
       "text": "I brought you to her because I thought you could listen. Take the record. Leave me a moment.",
-      "next": "end"
+      "next": "ve08_grief_0"
     },
     {
       "id": "understood",
       "speaker": "Janella",
       "text": "I suspected the outline. She knew the part I could not hear.",
-      "next": "end"
+      "next": "ve08_understood_0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_understood_0",
+      "speaker": "Janella",
+      "text": "When we were little, she'd stop halfway through a song.",
+      "next": "ve08_understood_1"
+    },
+    {
+      "id": "ve08_understood_1",
+      "speaker": "Janella",
+      "text": "I'd come running from the next room to finish it. Took me years to catch on.",
+      "next": "end"
+    },
+    {
+      "id": "ve08_grief_0",
+      "speaker": "",
+      "text": "Janella hums half a tune. She waits for the rest.",
+      "next": "end"
     }
   ]
 }

@@ -119,6 +119,8 @@ func begin() -> bool:
 		stats.max_health = debug_player_max_health
 		stats.fight_damage = debug_player_fight_damage
 	if not model.initialize(records, enemy,stats): return false
+	_ve09_reset()
+	_ve09_seen.clear()
 	_vital_owners.clear()
 	if BattleVital.is_enemy(enemy):
 		for member in model.members: _vital_owners[member.slot]={"peer":member.peer_id,"player":member.player_id}
@@ -258,7 +260,11 @@ func _accept_command(peer_id: int, id: int, turn: int, command: int) -> void:
 
 func _resolve() -> void:
 	model.phase = BattleModel.Phase.RESOLVE_PLAYER_ACTIONS
+	_ve09_reset()
+	var offered := not _mercy_act().is_empty()
+	var serial := model.enemy_hit_serial
 	model.resolve_actions(enemy)
+	_ve09_after(offered,serial)
 	if BattleJherome.MERCY.enabled(model) and int(model.enemy_state.get("peace_step",0)) >= 2 and not StoryManager.get_global("jherome_creator_truth_seen",false): StoryManager.update_variables({"jherome_creator_truth_seen":true})
 	if enemy.enemy_id == &"jherome" and model.enemy_state.get("route_variant","") == "genocide":
 		model.log.append(["You erased every answer you were given.","Now you expect the story to answer you.","You call this resolve?"][model.turn % 3])
@@ -269,10 +275,13 @@ func _resolve() -> void:
 		if member.health > 0: action_resolved.emit(member.peer_id, member.command)
 
 func _duration() -> float:
+	return maxf(_ve09_base_duration(), _ve09_until)
+
+func _ve09_base_duration() -> float:
 	match model.phase:
 		BattleModel.Phase.COMMAND_SELECTION: return maxf(30.0,command_timeout) if BattleVital.is_enemy(enemy) or enemy.enemy_id == &"nim" or BattleJherome.MERCY.enabled(model) else command_timeout
 		BattleModel.Phase.RESOLVE_PLAYER_ACTIONS: return 4.5 if BattleVital.is_enemy(enemy) or enemy.enemy_id == &"nim" or BattleJherome.MERCY.enabled(model) else 0.8 if _has_gamble() else 0.3
-		BattleModel.Phase.DEATH: return 1.8
+		BattleModel.Phase.DEATH: return clampf(" ".join(model.log).length()*0.04,2.0,5.0)
 		BattleModel.Phase.ENEMY_ATTACK: return 1.8 if model.final_attack_pending else 0.8
 		BattleModel.Phase.DODGE: return float(attack_state.get("duration", dodge_duration))
 	return 0.3
@@ -315,6 +324,7 @@ func _physics_process(delta: float) -> void:
 		elif BattleJherome.enabled(attack_state): _tick_creator(delta)
 		else: _tick_standard_dodge(delta)
 
+	if _ve09_tick(): return
 	if _elapsed < _duration(): return
 	match model.phase:
 		BattleModel.Phase.START: _set_phase(BattleModel.Phase.ENEMY_ATTACK if (enemy.enemy_id in [&"jherome",&"nim"] or BattleVital.is_enemy(enemy)) else BattleModel.Phase.COMMAND_SELECTION)
@@ -487,6 +497,9 @@ func _set_phase(phase: BattleModel.Phase) -> void:
 	model.soul_time_scale = 1.0
 	model.flow_control_ratio = 1.0
 	model.phase = phase
+	_ve09_reset()
+	if phase == BattleModel.Phase.DEATH: _ve09_death()
+	elif phase == BattleModel.Phase.EVALUATE_RESULTS and not _nim_story_wait: _ve09_opening()
 	if phase == BattleModel.Phase.ENEMY_ATTACK and model.final_attack_pending and model.enemy_state.get("route_variant","") == "genocide":
 		model.rewrite_health_cap(8)
 		model.log = ["Jherome writes 8 over the party's HP. Eight will be enough."]
@@ -587,7 +600,7 @@ func _publish() -> void:
 		"turn": model.turn, "enemy": enemy.display_name, "enemy_path": enemy.resource_path, "enemy_health": model.enemy_health, "enemy_hit_serial":model.enemy_hit_serial,
 		"defend_hint": _defend_hint(), "enemy_max_health": model.enemy_max_health,
 		"final_attack_pending": model.final_attack_pending, "final_attack_active": model.final_attack_active,"final_attack_completed":model.final_attack_completed,
-		"final_hp_cap":model.current_hp_cap, "members": members, "log": model.log.duplicate(), "outcome": model.outcome,
+		"final_hp_cap":model.current_hp_cap, "members": members, "log": model.log.duplicate(), "ve09_line": _ve09_text(), "outcome": model.outcome,
 		"momentum": _momentum.snapshot(model,attack_state,_elapsed), "audience": _audience.snapshot(model,attack_state,_elapsed), "remaining": maxf(0, _duration() - _elapsed), "attack": attack_state.duplicate(true), "act_options":
 		model.available_act_options(enemy), "enemy_state": model.enemy_state.duplicate(true), "enemy_spareable": model.enemy_spareable, "mercy_available":not _mercy_act().is_empty(), "enemy_friendly": model.enemy_friendly})
 	if multiplayer.is_server() and not world.offline_mode and not NetworkManager.is_disconnecting:
@@ -1584,6 +1597,317 @@ func _incoming_hit_damage(kind: String, soul: BattleParticipant) -> int:
 	if BattleVital.is_enemy(enemy): return 2 if BattleVital.route(model)!="pacifist" and kind in ["vital_prediction","vital_memory_core","vital_dead_region","vital_break"] else 1
 	if enemy.enemy_id==&"nim": return 4 if kind=="nim_shockwave" else 2 if kind in ["nim_break","nim_core","nim_overlap","nim_thread"] else 1
 	return 1
+
+# VE09. Only the host selects pages. The action log and combat rules stay intact.
+const VE09_VOICES = {
+ "leynard": [
+  "ask_why",
+  "I practiced this speech on a lamp. It blinked.",
+  "Easy. Sit down. That's an order. ...Please.",
+  "I thought we were past this.",
+  "Could we walk back together?",
+  "Tell Pella I'll be a little late.",
+  "Leynard"
+ ],
+ "wilson": [
+  "wait",
+  "You waited. I've never got this far in a conversation.",
+  "Hold still. I'm counting your breaths.",
+  "I had my hands off the controls.",
+  "Here. You can keep the pencil.",
+  "There's a spare key under the mat.",
+  "Wilson"
+ ],
+ "rjay": [
+  "relay",
+  "The echo just asked me to explain it again.",
+  "Your signal keeps cutting out. Talk to me.",
+  "I left the channel open for you.",
+  "Call me when you get there.",
+  "Can anybody hear me?",
+  "Rjay"
+ ],
+ "emman": [
+  "listen",
+  "That little cough was hand six asking for a solo.",
+  "You're losing the beat. Take mine for a bit.",
+  "Every hand was up. All eight.",
+  "Eight hands and I still needed yours.",
+  "Leave the quiet seats open.",
+  "Emman"
+ ],
+ "janella": [
+  "still",
+  "I can hear you trying very hard to be quiet.",
+  "Breathe with me. I'll go first.",
+  "I thought you were reaching for my hand.",
+  "Meet me by the water tomorrow?",
+  "The boat's caught on something...",
+  "Janella"
+ ],
+ "jhanell": [
+  "name",
+  "I heard you. I liked hearing you say it.",
+  "Stay with my voice. Let the rest go by.",
+  "I let the thread go slack for you.",
+  "I'll remember how you said your name.",
+  "I can't quite finish the song.",
+  "Jhanell"
+ ],
+ "james": [
+  "laugh",
+  "My copy laughed first. Contractually obliged.",
+  "Hey. Look at the real me. Right here.",
+  "That one was the real me.",
+  "Keep the bookmark. He's terrible at goodbyes.",
+  "I never got to the last page.",
+  "James"
+ ],
+ "stanly": [
+  "compliment",
+  "Could you say that again toward the cheap seats?",
+  "House lights up. I need to see their face.",
+  "I came down here because I trusted you.",
+  "Could you wait by the little door?",
+  "I can see the front row now.",
+  "Stanly"
+ ],
+ "renz": [
+  "challenge",
+  "Best of three. Unless I lose. Then five.",
+  "Time out. I know what a bad landing looks like.",
+  "I thought we'd shaken on it.",
+  "Walk a lap with me? You set the pace.",
+  "Did anybody see how far I got?",
+  "Renz"
+ ],
+ "lance": [
+  "help",
+  "A second Lance would help. He could do paperwork.",
+  "Lean here. I've got room on this shoulder.",
+  "You waited until I put it down.",
+  "I'll take Tuesday off. I mean it.",
+  "Stay clear of the left brace.",
+  "Lance"
+ ],
+ "yael": [
+  "bedtime_story",
+  "Skip to the part where everybody lies down.",
+  "You look awful. Here. Good side of the pillow.",
+  "I closed my eyes for one second.",
+  "Wake me when you get home. Just so I know.",
+  "Leave the little light on.",
+  "Yael"
+ ],
+ "yhuan": [
+  "listen",
+  "I tapped twice. You heard both?",
+  "My hand's free. You can hold it.",
+  "I thought that was you reaching back.",
+  "Can I be the one who waves first?",
+  "I was going to wave.",
+  "Yhuan"
+ ],
+ "jherome": [
+  "ask_why",
+  "I've rewritten that answer so many times.",
+  "The ink is shaking. That's my hand.",
+  "I should have known better than to write in ink.",
+  "I want to hear how you tell it.",
+  "Leave the next page loose.",
+  "Jherome"
+ ],
+ "nim": [
+  "remember",
+  "He used to save the good bit of a story for me.",
+  "I know that look. Please don't be brave for me.",
+  "I thought you were letting me step aside.",
+  "May I learn your names all over again?",
+  "",
+  "Nim"
+ ],
+ "vital_pacifist": [
+  "remember_your_life",
+  "Was that your laugh? Can I hear it again?",
+  "Stay with me. One breath each.",
+  "",
+  "Save me a seat. Anywhere near you.",
+  "",
+  "Vital"
+ ],
+ "vital_neutral": [
+  "share_memory",
+  "You got to be there. I'm glad somebody did.",
+  "I can feel that too. I'm scared too.",
+  "",
+  "",
+  "",
+  "Vital"
+ ],
+ "vital_genocide": [
+  "remember",
+  "I remember the spaces where they stood.",
+  "You're still breathing. Listen to it.",
+  "",
+  "",
+  "I wanted a morning.",
+  "Vital"
+ ]
+}
+var _ve09_seen := {}
+var _ve09_pages: Array[String] = []
+var _ve09_index := -1
+var _ve09_until := 0.0
+
+func _ve09_reset() -> void:
+	_ve09_pages.clear()
+	_ve09_index = -1
+	_ve09_until = 0.0
+
+func _ve09_memory(who: String, fallback: String) -> String:
+	match who:
+		"leynard":
+			if StoryManager.get_global("ve07_will_mind","") == "b": return "The lamp filed a complaint. In Morse code."
+			if StoryManager.get_global("ve07_will_mind","") == "a": return "I saw both signatures on that repair slip."
+			if StoryManager.get_global("ve03_pella","") == "a": return "Pella sent me a bun. Why was it wearing a shoe?"
+			if StoryManager.get_global("ve03_pella","") == "b": return "Pella moved her stool. Says you showed her the hills."
+			if StoryManager.get_global("leynard_food_shared",false): return "I liked it better when we were sharing lunch."
+		"wilson":
+			if StoryManager.get_global("leynard_boss_outcome","") == "killed": return "I keep leaving gaps for Leynard to interrupt."
+		"emman":
+			if StoryManager.get_global("emman_squeak_heard",false): return "That squeak has requested a solo."
+		"jhanell":
+			if StoryManager.get_global("janella_boss_outcome","") == "killed": return "Say hers too. Please. Janella."
+		"stanly":
+			if StoryManager.get_global("ve04_seen_leynard",false) and StoryManager.get_global("leynard_boss_outcome","") != "killed": return "Even Leynard would take an encore for that."
+			if StoryManager.get_global("ve03_james","") == "a": return "James tried to get in with a library card."
+		"renz":
+			if StoryManager.get_global("ve03_stanly","") == "a": return "No clapping early. Stanly warned me."
+		"lance":
+			if StoryManager.get_global("ve03_renz","") == "a": return "Renz told me you tied him at sitting down."
+		"yhuan":
+			if StoryManager.get_global("ve03_yael","") == "b": return "You kept watch for him. Could you stay here too?"
+		"vital_pacifist":
+			if StoryManager.get_global("ve07_tomorrow",false): return "I keep thinking about breakfast. Is that silly?"
+	return fallback
+
+func _ve09_reply(kind: String) -> String:
+	for m in model.members:
+		if m.health <= 0: continue
+		var key := String(m.character_id).to_lower()
+		var replies := {
+			"will":["I'll go first. Slowly.","I saw them lower their guard."],
+			"heart":["Take your time. We're still here.","I saw them reach for us."],
+			"mind":["We can put our hands down too.","We had another way."],
+			"spark":["Okay. Do we shake hands? Is there a form?","I thought we were done."]
+		}
+		if replies.has(key):
+			return key.capitalize()+": "+String(replies[key][["peace","hurt"].find(kind)])
+	return ""
+
+func _ve09_show(line: String) -> void:
+	if not line.is_empty(): _ve09_pages.append(line)
+
+func _ve09_seconds(line: String) -> float:
+	return clampf(0.65 + line.length() * 0.043, 1.65, 3.5)
+
+func _ve09_text() -> String:
+	if _ve09_index < 0 or _ve09_index >= _ve09_pages.size(): return ""
+	return _ve09_pages[_ve09_index]
+
+func _ve09_tick() -> bool:
+	if _ve09_pages.is_empty() or _elapsed < _ve09_until: return false
+	_ve09_index += 1
+	if _ve09_index == _ve09_pages.size():
+		_ve09_reset()
+		if model.phase != BattleModel.Phase.DEATH: return false
+		_elapsed = 0.0
+	else:
+		_ve09_until = _elapsed + _ve09_seconds(_ve09_text())
+	_publish()
+	return true
+
+func _ve09_death() -> void:
+	var row: Array = VE09_VOICES.get(String(enemy.enemy_id),[])
+	if row.is_empty() or row[5] == "": return
+	_ve09_show(String(row[6])+": "+String(row[5]))
+	_ve09_index = 0
+	_ve09_until = _ve09_seconds(_ve09_text())
+
+func _ve09_after(offered: bool, serial: int) -> void:
+	var who := String(enemy.enemy_id)
+	var row: Array = VE09_VOICES.get(who,[])
+	if row.is_empty() or model.enemy_health <= 0 or not model.alive(): return
+	var prefix := String(row[6])+": "
+	var struck := model.enemy_hit_serial > serial
+	var urgent := false
+	for m in model.members:
+		if m.health > 0 and m.health * 4 <= m.max_health: urgent = true
+	if model.enemy_friendly and row[4] != "":
+		if _ve09_seen.has("hurt") or (offered and struck):
+			_ve09_show(prefix+String(VE09_REPAIR.get(who,"Give me a moment.")))
+		_ve09_show(prefix+String(row[4]))
+		if not struck and not _ve09_seen.has("hurt") and who != "vital_pacifist": _ve09_show(_ve09_reply("peace"))
+	elif offered and struck and row[3] != "" and not _ve09_seen.has("hurt"):
+		_ve09_seen["hurt"] = true
+		_ve09_show(prefix+String(row[3]))
+		_ve09_show(_ve09_reply("hurt"))
+	elif urgent and not _ve09_seen.has("low"):
+		_ve09_seen["low"] = true
+		_ve09_show(prefix+String(row[2]))
+	elif not struck and not _ve09_seen.has("hurt") and not _ve09_seen.has("act") and model.ve09_accepted.has(String(row[0])):
+		_ve09_seen["act"] = true
+		_ve09_show(prefix+_ve09_memory(who,String(row[1])))
+	elif not offered and not _mercy_act().is_empty() and not _ve09_seen.has("offer"):
+		_ve09_seen["offer"] = true
+		_ve09_show(String(row[6])+" hesitates. You have time to choose MERCY.")
+	if not _ve09_pages.is_empty():
+		_ve09_until = maxf(_ve09_base_duration(),clampf(0.4 + " ".join(model.log).length()*0.03,1.3,4.5))
+
+func _ve09_opening() -> void:
+	if _ve09_seen.has("offer") or model.enemy_friendly or model.enemy_health <= 0 or not model.alive(): return
+	if _mercy_act().is_empty(): return
+	var pose: String = VE09_POSES.get(String(enemy.enemy_id),"")
+	if pose.is_empty(): return
+	_ve09_seen["offer"] = true
+	_ve09_show(pose+" MERCY is open.")
+	_ve09_index = 0
+	_ve09_until = _ve09_seconds(_ve09_text())
+
+const VE09_POSES = {
+	"leynard":"Leynard takes one paw off the rail.",
+	"wilson":"Wilson turns the console toward you.",
+	"rjay":"Rjay lets the switch spring back.",
+	"emman":"Eight hands wait for your cue.",
+	"janella":"Janella opens her palm.",
+	"jhanell":"Jhanell leaves the knot untied.",
+	"james":"Even the copies stand still.",
+	"stanly":"Stanly steps out of the spotlight.",
+	"renz":"Renz breaks his stance first.",
+	"lance":"The point of the lance touches stone.",
+	"yael":"One eye opens. Just checking.",
+	"yhuan":"Yhuan reaches out on his own.",
+	"jherome":"The quill stops above your name.",
+	"nim":"Nim steps out of your way."
+}
+
+const VE09_REPAIR = {
+	"leynard":"Give me a minute to unclench my paws.",
+	"wilson":"I'm leaving the safety on. You understand.",
+	"rjay":"Say it again. I need to hear it twice.",
+	"emman":"Give me a count of four. I'll come in after you.",
+	"janella":"Let's walk back on opposite banks for a bit.",
+	"jhanell":"I can listen from here.",
+	"james":"The copy's going first this time.",
+	"stanly":"I'll stay up here. I can hear you fine.",
+	"renz":"I want to shake on it again.",
+	"lance":"I'm keeping both hands on this until I'm sure.",
+	"yael":"I'll keep one eye open. For a while.",
+	"yhuan":"Let me reach first this time.",
+	"jherome":"I won't cross out what just happened.",
+	"nim":"Let me be afraid for a moment."
+}
+
 func _mercy_act() -> StringName:
 	if enemy==null: return &""
 	for act in enemy.act_options:

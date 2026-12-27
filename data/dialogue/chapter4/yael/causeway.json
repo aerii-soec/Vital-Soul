@@ -12,11 +12,181 @@
       "id": "n1",
       "speaker": "Old maintenance note",
       "text": "Dock all four bridge sections. Independent requests may run together. Once complete, the causeway stays locked safely in place. No precision jumps required.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind_return",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_mind",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Room to wait",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Room to wait",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_a0",
+      "else": "ve07_other"
+    },
+    {
+      "id": "ve07_other",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_heart_mind",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_b0",
+      "else": "ve07_n0"
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Heart",
+      "text": "You still owe yourself some jam.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Mind",
+      "text": "I thought we'd settled this mathematically.",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Heart",
+      "text": "You did. I'm appealing.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Heart",
+      "text": "I finished your diagram.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Mind",
+      "text": "Two circles.",
+      "next": "ve07_b2"
+    },
+    {
+      "id": "ve07_b2",
+      "speaker": "Heart",
+      "text": "There's one for you now.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_n0",
+      "speaker": "Heart",
+      "text": "You count how long everything takes.",
+      "next": "ve07_n1"
+    },
+    {
+      "id": "ve07_n1",
+      "speaker": "Mind",
+      "text": "Usually.",
+      "next": "ve07_n2"
+    },
+    {
+      "id": "ve07_n2",
+      "speaker": "Heart",
+      "text": "How long have you been tired?",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_end0",
+      "speaker": "Mind",
+      "text": "If I ask for a break, everyone has to wait.",
+      "next": "ve07_end1"
+    },
+    {
+      "id": "ve07_end1",
+      "speaker": "Heart",
+      "text": "Yes.",
+      "next": "ve07_end2"
+    },
+    {
+      "id": "ve07_end2",
+      "speaker": "Mind",
+      "text": "That's my whole argument.",
+      "next": "ve07_end3"
+    },
+    {
+      "id": "ve07_end3",
+      "speaker": "Heart",
+      "text": "I like waiting with you. We get to talk about very stupid things.",
+      "next": "end",
+      "set": {
+        "global.ve07_heart_mind_return": true
+      }
     }
   ]
 }

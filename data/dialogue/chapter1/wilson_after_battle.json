@@ -18,7 +18,7 @@
 	  "id": "line2",
 	  "speaker": "Wilson",
 	  "text": "I asked three machines if it was safe. I never asked you. I'm sorry.",
-	  "next": "end"
+	  "next": "ve10_start"
 	},
 	{
 	  "id": "end",
@@ -45,6 +45,109 @@
 	  "id": "alternate1",
 	  "speaker": "Diagnostic terminal",
 	  "text": "Emergency analysis retained. The room is quiet. Wilson does not return to the controls.",
+	  "next": "ve10_start"
+	},
+	{
+	  "id": "ve10_start",
+	  "type": "branch",
+	  "when": {
+		"key": "global.wilson_boss_complete",
+		"op": "==",
+		"value": true
+	  },
+	  "next": "ve10_peace",
+	  "else": "end"
+	},
+	{
+	  "id": "ve10_peace",
+	  "type": "branch",
+	  "when": {
+		"key": "global.wilson_boss_outcome",
+		"op": "==",
+		"value": "peaceful"
+	  },
+	  "next": "ve10_p0",
+	  "else": "ve10_victory"
+	},
+	{
+	  "id": "ve10_victory",
+	  "type": "branch",
+	  "when": {
+		"key": "global.wilson_boss_outcome",
+		"op": "==",
+		"value": "victory"
+	  },
+	  "next": "ve10_v0",
+	  "else": "ve10_loss"
+	},
+	{
+	  "id": "ve10_loss",
+	  "type": "branch",
+	  "when": {
+		"key": "global.wilson_boss_outcome",
+		"op": "==",
+		"value": "killed"
+	  },
+	  "next": "ve10_k0",
+	  "else": "end"
+	},
+	{
+	  "id": "ve10_p0",
+	  "speaker": "Wilson",
+	  "text": "If you're writing home, use this pencil. It has a very good eraser.",
+	  "next": "ve10_p1"
+	},
+	{
+	  "id": "ve10_p1",
+	  "speaker": "",
+	  "text": "The rubber is worn down to the metal.",
+	  "next": "ve10_p2"
+	},
+	{
+	  "id": "ve10_p2",
+	  "speaker": "Wilson",
+	  "text": "It had a very good eraser.",
+	  "next": "ve10_pencil"
+	},
+	{
+	  "id": "ve10_pencil",
+	  "type": "branch",
+	  "when": {
+		"key": "global.leynard_boss_outcome",
+		"op": "==",
+		"value": "killed"
+	  },
+	  "next": "ve10_pencil_yes",
+	  "else": "end"
+	},
+	{
+	  "id": "ve10_pencil_yes",
+	  "speaker": "Wilson",
+	  "text": "He used to borrow it. I kept buying the same kind.",
+	  "next": "end"
+	},
+	{
+	  "id": "ve10_v0",
+	  "speaker": "Wilson",
+	  "text": "Here's a pencil. Don't press too hard.",
+	  "next": "ve10_v1"
+	},
+	{
+	  "id": "ve10_v1",
+	  "speaker": "",
+	  "text": "Wilson loosens his grip on it first.",
+	  "next": "end"
+	},
+	{
+	  "id": "ve10_k0",
+	  "speaker": "",
+	  "text": "A pencil rolls off the console.",
+	  "next": "ve10_k1"
+	},
+	{
+	  "id": "ve10_k1",
+	  "speaker": "",
+	  "text": "You catch it before it hits the floor. For a second you expect a thank-you.",
 	  "next": "end"
 	}
   ]

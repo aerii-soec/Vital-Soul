@@ -12,11 +12,17 @@
       "id": "n1",
       "speaker": "James",
       "text": "It's sealed in the next room. Compare it with the official sheet. Don't take my word for it. Even I don't.",
-      "next": "end"
+      "next": "ve08_n1_0"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve08_n1_0",
+      "speaker": "",
+      "text": "James slips a bookmark between the pages. He draws a little tail on it.",
+      "next": "end"
     }
   ]
 }

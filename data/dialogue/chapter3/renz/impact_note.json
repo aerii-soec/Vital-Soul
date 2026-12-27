@@ -12,11 +12,175 @@
       "id": "n1",
       "speaker": "Party",
       "text": "Rotate the deflector before releasing the ram. We have time to choose the direction; no one has to stand in front of it.",
-      "next": "end"
+      "next": "ve07_check"
     },
     {
       "id": "end",
       "type": "end"
+    },
+    {
+      "id": "ve07_check",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_heart_return",
+        "op": "==",
+        "value": true
+      },
+      "next": "end",
+      "else": "ve07_cast"
+    },
+    {
+      "id": "ve07_cast",
+      "type": "branch",
+      "when": {
+        "all": [
+          {
+            "key": "global.present_will",
+            "op": "==",
+            "value": true
+          },
+          {
+            "key": "global.present_heart",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "next": "ve07_live",
+      "else": "ve07_book"
+    },
+    {
+      "id": "ve07_live",
+      "speaker": "",
+      "text": "A quiet moment  /  Behind the line",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Stay a minute",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_book",
+      "speaker": "",
+      "text": "In the travel notebook  /  Behind the line",
+      "next": "end",
+      "choices": [
+        {
+          "id": "stay",
+          "text": "Read the page",
+          "next": "ve07_start"
+        },
+        {
+          "id": "later",
+          "text": "Keep walking",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "ve07_start",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_heart",
+        "op": "==",
+        "value": "a"
+      },
+      "next": "ve07_a0",
+      "else": "ve07_other"
+    },
+    {
+      "id": "ve07_other",
+      "type": "branch",
+      "when": {
+        "key": "global.ve07_will_heart",
+        "op": "==",
+        "value": "b"
+      },
+      "next": "ve07_b0",
+      "else": "ve07_n0"
+    },
+    {
+      "id": "ve07_a0",
+      "speaker": "Heart",
+      "text": "Left pocket's still free.",
+      "next": "ve07_a1"
+    },
+    {
+      "id": "ve07_a1",
+      "speaker": "Will",
+      "text": "You kept it empty?",
+      "next": "ve07_a2"
+    },
+    {
+      "id": "ve07_a2",
+      "speaker": "Heart",
+      "text": "Well, the crumbs moved out.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_b0",
+      "speaker": "Will",
+      "text": "I still have your mitten.",
+      "next": "ve07_b1"
+    },
+    {
+      "id": "ve07_b1",
+      "speaker": "Heart",
+      "text": "I know. You keep trying to give it back right before something scary.",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_n0",
+      "speaker": "Heart",
+      "text": "The sign says nobody has to stand in front of it.",
+      "next": "ve07_n1"
+    },
+    {
+      "id": "ve07_n1",
+      "speaker": "Will",
+      "text": "I read it.",
+      "next": "ve07_n2"
+    },
+    {
+      "id": "ve07_n2",
+      "speaker": "Heart",
+      "text": "Then why are you in front of me?",
+      "next": "ve07_end0"
+    },
+    {
+      "id": "ve07_end0",
+      "speaker": "Will",
+      "text": "If something happens, I'd rather it hit me.",
+      "next": "ve07_end1"
+    },
+    {
+      "id": "ve07_end1",
+      "speaker": "Heart",
+      "text": "I know. That's why I keep stepping beside you.",
+      "next": "ve07_end2"
+    },
+    {
+      "id": "ve07_end2",
+      "speaker": "Will",
+      "text": "That makes it really hard to protect you.",
+      "next": "ve07_end3"
+    },
+    {
+      "id": "ve07_end3",
+      "speaker": "Heart",
+      "text": "Good. Now you know how I feel.",
+      "next": "end",
+      "set": {
+        "global.ve07_will_heart_return": true
+      }
     }
   ]
 }

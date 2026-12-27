@@ -30,7 +30,7 @@
       "id": "line4",
       "speaker": "Leynard",
       "text": "Find Wilson. We need an answer, not another argument in the street.",
-      "next": "end"
+      "next": "ve10_start"
     },
     {
       "id": "end",
@@ -51,7 +51,116 @@
       "id": "death_line",
       "speaker": "Mara",
       "text": "Wilson studies the old Pulse machines. His workshop is beyond the service road. I will send word. Tell him the regulator answered with its feed closed. Give him time to think.",
+      "next": "ve10_start"
+    },
+    {
+      "id": "ve10_start",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_complete",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_peace",
+      "else": "end"
+    },
+    {
+      "id": "ve10_peace",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "peaceful"
+      },
+      "next": "ve10_p0",
+      "else": "ve10_victory"
+    },
+    {
+      "id": "ve10_victory",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "victory"
+      },
+      "next": "ve10_v0",
+      "else": "ve10_loss"
+    },
+    {
+      "id": "ve10_loss",
+      "type": "branch",
+      "when": {
+        "key": "global.leynard_boss_outcome",
+        "op": "==",
+        "value": "killed"
+      },
+      "next": "ve10_k0",
+      "else": "end"
+    },
+    {
+      "id": "ve10_p0",
+      "speaker": "Leynard",
+      "text": "Here. A postcard. Send it back when you get there.",
+      "next": "ve10_p1"
+    },
+    {
+      "id": "ve10_p1_live",
+      "speaker": "Spark",
+      "text": "Where's \"there\"?",
+      "next": "ve10_p2"
+    },
+    {
+      "id": "ve10_p2",
+      "speaker": "Leynard",
+      "text": "Anywhere. I just like knowing people made it.",
       "next": "end"
+    },
+    {
+      "id": "ve10_v0",
+      "speaker": "Leynard",
+      "text": "Take a card. You can leave the message blank.",
+      "next": "ve10_v1"
+    },
+    {
+      "id": "ve10_v1",
+      "speaker": "Leynard",
+      "text": "If I see the stamp, I'll know you got there.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_k0",
+      "speaker": "Mara",
+      "text": "He kept these by the gate for people leaving town.",
+      "next": "ve10_k1"
+    },
+    {
+      "id": "ve10_k1",
+      "speaker": "",
+      "text": "A postcard of Hearthbeat. On the back, in pencil, two words.",
+      "next": "ve10_k2"
+    },
+    {
+      "id": "ve10_k2",
+      "speaker": "",
+      "text": "Arrived safely.",
+      "next": "end"
+    },
+    {
+      "id": "ve10_p1",
+      "type": "branch",
+      "when": {
+        "key": "global.present_spark",
+        "op": "==",
+        "value": true
+      },
+      "next": "ve10_p1_live",
+      "else": "ve10_p1_absent"
+    },
+    {
+      "id": "ve10_p1_absent",
+      "speaker": "",
+      "text": "You turn the card over. Where exactly is \"there\"?",
+      "next": "ve10_p2"
     }
   ]
 }
