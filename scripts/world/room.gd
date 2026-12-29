@@ -4,6 +4,7 @@ extends Node2D
 
 @export var room_id: StringName = &"TestRoom"
 @export var spawn_offline_player: bool = false
+@export var perspective_enabled := true
 @export_group("Audio")
 @export var background_music: AudioStream
 @export var ambience: AudioStream
@@ -13,8 +14,6 @@ var generation: int = 0
 @onready var _fx := preload("res://scripts/world/room_effects.gd").new()
 
 func _ready() -> void:
-	if not preload("res://scripts/world/room_scenery.gd").surface(room_id).is_empty():
-		preload("res://scripts/world/room_furnishings.gd").new().install(self, room_id)
 	add_child(_fx)
 	_fx.populate(room_id)
 	AudioManager.enter_room(self, background_music, ambience)
@@ -26,6 +25,10 @@ func _ready() -> void:
 		player.name = "Player"
 		player.position = Vector2(320, 180)
 		add_child(player)
+	if perspective_enabled and $Camera2D.enabled:
+		var stage := preload("res://scripts/world/room_perspective.gd").new()
+		stage.name = "RoomPerspective"
+		add_child(stage)
 
 func register_interactable(object: Interactable) -> void:
 	if object.interaction_id.is_empty():
@@ -88,9 +91,6 @@ func apply_interaction(object: Interactable, expected_revision: int, context: In
 	if result.success:
 		for member in members:
 			member.revision += 1
-			AudioManager.interaction(member, true)
-	elif context.actor != null and context.actor.peer_id == multiplayer.get_unique_id():
-		AudioManager.interaction(object, false)
 	return result
 
 func _unregister_interactable(id: StringName, object: Interactable) -> void:

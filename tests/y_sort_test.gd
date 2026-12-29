@@ -45,6 +45,8 @@ func run_checks() -> void:
 	frames.add_frame(&"default", solid_texture(Color.RED, Vector2i(16, 24)))
 	var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
 	sprite.sprite_frames = frames
+	# The solid fixtures are 24px tall, not the live character art's 48px.
+	sprite.offset = Vector2(0, -10)
 	sprite.animation = &"default"
 	await expect_pixel(viewport, Vector2i(80, 65), Color.BLUE, "Player behind room object")
 	player.position.y = 85
@@ -61,10 +63,32 @@ func run_checks() -> void:
 	other_frames.add_frame(&"default", solid_texture(Color.GREEN, Vector2i(16, 24)))
 	var other_sprite: AnimatedSprite2D = other.get_node("AnimatedSprite2D")
 	other_sprite.sprite_frames = other_frames
+	other_sprite.offset = sprite.offset
 	other_sprite.animation = &"default"
 	object.hide()
 	await expect_pixel(viewport, Vector2i(80, 60), Color.GREEN, "Players sort against rendered feet")
 	other.position.y = 68
 	await expect_pixel(viewport, Vector2i(80, 60), Color.RED, "Player order changes when crossing")
+	# Activate the normal camera and test both sides of a crossing under projection.
+	viewport.size = Vector2i(640, 360)
+	room.free()
+	room = load("res://scenes/world/room.tscn").instantiate()
+	world.get_node("Rooms").add_child(room)
+	var stage := room.get_node("RoomPerspective")
+	var near_pose: Transform2D = stage.project_feet(Vector2(320, 280))
+	var far_pose: Transform2D = stage.project_feet(Vector2(320, 80))
+	if near_pose.x.x <= far_pose.x.x or near_pose.origin.y <= far_pose.origin.y:
+		failures += 1
+		push_error("Projected size and Y must increase toward the camera")
+	player.position = Vector2(320, 210)
+	sprite.position = Vector2(0, -25)
+	other.position = Vector2(320, 190)
+	var sample := Vector2i(stage.project_feet(other.position).origin) - Vector2i(0, 10)
+	await expect_pixel(viewport, sample, Color.GREEN, "Projected order follows smoothed feet")
+	sprite.position = Vector2(0, -15)
+	await expect_pixel(viewport, sample, Color.RED, "Projected sprites cross at the feet")
+	if player.position != Vector2(320, 210) or sprite.position != Vector2(0, -15):
+		failures += 1
+		push_error("Presentation changed the player or interpolation transform")
 	print("PASS: rendered Y sorting" if failures == 0 else "FAIL: rendered Y sorting")
 	quit(0 if failures == 0 else 1)
